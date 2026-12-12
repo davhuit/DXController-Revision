@@ -143,6 +143,10 @@ function RegisterNavControllers()
     RegisterNav(Class'DeusEx.MenuMain',             Class'MenuMainNavController');
     RegisterNav(Class'DeusEx.MenuSettings',         Class'MenuMainNavController');
     RegisterNav(Class'DeusEx.MenuSelectDifficulty', Class'MenuMainNavController');
+    // Revision port: generic fallback for any other button-list menu (Revision adds its
+    // own, e.g. RevMenuNewGame2, the Story/... campaign choice before the difficulty).
+    // FindNavIndex prefers the most-derived match, so the specific entries above win.
+    RegisterNav(Class'DeusEx.MenuUIMenuWindow',     Class'MenuMainNavController');
 
     // Options sub-screens: MenuUIScreenWindow subclasses using the
     // standard choices[] pattern. Driven by OptionsNavController.
