@@ -13,9 +13,7 @@ etc. below are his reports.
 - [DXController](https://github.com/dsgls/DXController) adds Xbox gamepad support to the
   original Deus Ex. Its gamepad backend (SDL3) lives in a custom `DeusEx.exe` launcher, and
   it modifies `DeusEx.u` (about 550 lines, mostly in `DeusExPlayer`).
-- [DXController-French](https://github.com/davhuit/DXController-French) is the French
-  adaptation; [DeusEx-Buildtools-French](https://github.com/davhuit/DeusEx-Buildtools-French)
-  holds what is needed to rebuild it.
+- [DXController-French](https://github.com/davhuit/DXController-French) is the French adaptation.
 - Question: can it run on Deus Ex: Revision?
 
 ## 1. Feasibility study
@@ -139,6 +137,8 @@ Claude reads `UCC.log`.
   `PrePaintProgress` also fires on the first map load, so the wheel stayed hidden. Fixed;
   weapon (LB) and augmentation (RB) wheels confirmed working.
 
+  ![Augmentation wheel in Revision](docs/screenshots/aug-wheel.jpg)
+
 ## 6. Crash after the mission-start autosave
 
 - Two reports of `General protection fault` in `TickAllActors <- ULevelPatch::Tick`, right
@@ -159,12 +159,21 @@ Claude reads `UCC.log`.
   Menu" as the step) and a ghost "Previous Menu" at the top: Revision's
   `CreateMenuButtons` loops over 12 slots while `NewButtonNames` has 11, so a full list
   reads past the end. Fixed with a fixed 36 px step and a bounded `CreateMenuButtons`.
-  The Controller settings screen works (values changed with the D-pad).
+
+  | Before | After |
+  |---|---|
+  | ![Settings menu, first version](docs/screenshots/settings-menu-before-fix.jpg) | ![Settings menu, fixed](docs/screenshots/settings-menu.jpg) |
+
+- The Controller and Autosave screens work (values changed with the D-pad).
+
+  ![Controller settings](docs/screenshots/controller-settings.jpg)
+  ![Autosave settings](docs/screenshots/autosave-settings.jpg)
+
 - **Runaway loop when quitting** (main menu -> Quit -> Yes):
   `DeusExRootWindow.ClearWindowStack` only decrements `winCount` when the top entry is not
   None, so a None left on the window stack loops forever. Origin of the None not found
   yet; `ControllerRootWindow` now overrides `ClearWindowStack` to skip (and log) None
-  entries.
+  entries. The same sequence no longer crashes.
 
 ## Known gaps
 
