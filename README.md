@@ -38,13 +38,12 @@ handler (`Extension.InputExt`), selected with one ini line.
    Console=DXController.ControllerConsole
    Root=DXController.ControllerRootWindow
    ```
-3. Optional but recommended: in `Deus Ex\Revision\System\RevisionUser.ini`, section
-   `[DefaultPlayer]`, replace `Class=Revision.RevJCDentonMale` with
-   `Class=DXController.DXCPlayer`. This player subclass adds DXController's player-side
-   behaviour: walk/run and speed follow the L-stick deflection, and small right-stick
-   moves are no longer lost while scoped. Keyboard/mouse play is unchanged.
-   **Saves made this way need the mod to load** (they record the player class). Skip this
-   step, or undo it before uninstalling, if your saves must stay loadable without the mod.
+3. In `Deus Ex\Revision\System\RevisionUser.ini`, section `[DefaultPlayer]`, replace
+   `Class=Revision.RevJCDentonMale` with `Class=DXController.DXCPlayer`. This player
+   subclass carries DXController's player-side behaviour: walk/run and speed follow the
+   L-stick deflection, small right-stick moves are no longer lost while scoped, and the
+   wheels are closed safely on level changes. Keyboard/mouse play is unchanged.
+   **Saves made this way need the mod to load** (they record the player class).
 4. In Steam, disable Steam Input for Deus Ex (Properties → Controller), otherwise Steam
    translates the pad to keyboard/mouse on top of the mod.
 
