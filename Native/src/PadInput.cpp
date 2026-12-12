@@ -54,10 +54,10 @@ class UPadInput : public XInputExt
 		{
 			{IK_Joy1,TEXT("Jump")}, {IK_Joy2,TEXT("ReloadWeapon")}, {IK_Joy3,TEXT("ParseRightClick")},
 			{IK_Joy4,TEXT("SwitchAmmo")}, {IK_Joy5,TEXT("")},
-			// Provisoire, en attendant la partie script du mod (qui gere les gachettes) : RB = tir.
-			{IK_Joy6,TEXT("ParseLeftClick|Fire")},
-			// TogglePlayerMenuWindow est ajoute par le mod dans DeusExPlayer (partie script) ; en attendant :
-			{IK_Joy7,TEXT("ShowInventoryWindow")}, {IK_Joy8,TEXT("ShowMainMenu")},
+			{IK_Joy6,TEXT("")},
+			// TogglePlayerMenuWindow : exec de DXController.ControllerConsole (dans le mod d'origine,
+			// de DeusExPlayer).
+			{IK_Joy7,TEXT("TogglePlayerMenuWindow")}, {IK_Joy8,TEXT("ShowMainMenu")},
 			{IK_Joy9,TEXT("")}, {IK_Joy10,TEXT("")}, {IK_Joy11,TEXT("")}, {IK_Joy12,TEXT("")},
 			{IK_Joy13,TEXT("")}, {IK_Joy14,TEXT("")}, {IK_Joy15,TEXT("")}, {IK_Joy16,TEXT("")},
 			{IK_JoyPovUp,TEXT("ActivateBelt 1")}, {IK_JoyPovLeft,TEXT("ActivateBelt 2")},

@@ -1,10 +1,10 @@
 # DXController-Revision
 Gamepad support for Deus Ex: Revision. Port of [DXController](https://github.com/dsgls/DXController)
 
-> **Work in progress.** Current state: the gamepad backend of DXController (SDL3: analog
-> sticks, deadzones, response curves, button/axis remapping) runs inside Revision. The
-> script-side features of the mod (weapon wheel, on-screen keyboard, menu navigation,
-> controller settings screen) are not ported yet.
+> **Work in progress.** Done: the gamepad backend of DXController (SDL3: analog sticks,
+> deadzones, response curves, button/axis remapping) and the first part of its console
+> (triggers, crouch, player menu). Not ported yet: weapon/aug wheels, on-screen keyboard,
+> full menu navigation, controller settings screen.
 
 ## Why a port is needed
 
@@ -18,20 +18,22 @@ handler (`Extension.InputExt`), selected with one ini line.
 
 ## Installation
 
-1. Copy `DXCRev.dll` and `SDL3.dll` into `Deus Ex\Revision\System\`.
+1. Copy `DXCRev.dll`, `SDL3.dll` and `DXController.u` into `Deus Ex\Revision\System\`.
 2. In `Deus Ex\Revision\System\Revision.ini` (and `RevisionDefault.ini`), section
    `[Engine.Engine]`, replace
    ```
    Input=Extension.InputExt
+   Console=Revision.RevConsole
    ```
    with
    ```
    Input=DXCRev.PadInput
+   Console=DXController.ControllerConsole
    ```
 3. In Steam, disable Steam Input for Deus Ex (Properties → Controller), otherwise Steam
    translates the pad to keyboard/mouse on top of the mod.
 
-To uninstall, put `Input=Extension.InputExt` back.
+To uninstall, put the two original lines back.
 
 ## Default controls (same as DXController)
 
@@ -40,8 +42,9 @@ To uninstall, put `Input=Extension.InputExt` back.
 | Left stick | Move |
 | Right stick | Look |
 | A / B / X / Y | Jump / Reload / Use / Switch ammo |
-| RB | Fire (temporary, until the script part handles the triggers) |
-| Back / Start | Inventory (temporary; player menu once the script part is ported) / Main menu |
+| RT / LT | Fire / Scope (hold) or laser (toggle) |
+| L-stick click | Crouch (hold) |
+| Back / Start | Player menu (toggle) / Main menu |
 | D-pad | Belt slots 1-4 |
 
 Stick and button tuning uses the same ini sections as DXController
@@ -58,6 +61,10 @@ that cross build.
 
 `Native/check-imports.py build/DXCRev.dll <Revision\System>` checks that every function
 the DLL imports exists in the game's DLLs.
+
+Script part: `Script/DXController/Classes`, compiled with UCC on Windows from
+`Revision\System` (`Script/DXCRev-make.bat`, sources in `Revision\DXController\Classes`,
+`DXCRevBuild.ini` = `Revision.ini` + `EditPackages=DXController`).
 
 ## Licence
 
