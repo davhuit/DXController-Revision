@@ -132,7 +132,8 @@ Claude reads `UCC.log`.
   share `[DXController.ControllerSettings]`).
 - Tested: persona menu navigation, LB/RB tab switching, reopening on the last tab.
 - **Wheels did not appear**: the travel cleanup called `Hide()` on the wheel, and
-  `PrePaintProgress` also fires on the first map load, so the wheel stayed hidden. Fixed.
+  `PrePaintProgress` also fires on the first map load, so the wheel stayed hidden. Fixed;
+  weapon (LB) and augmentation (RB) wheels confirmed working.
 
 ## 6. Crash after the mission-start autosave
 
