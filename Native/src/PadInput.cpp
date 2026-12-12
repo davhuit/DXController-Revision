@@ -46,30 +46,66 @@ class UPadInput : public XInputExt
 	UEngine* GetEngine() { return Viewport ? Viewport->GetOuterUClient()->Engine : NULL; }
 
 	// Liaisons manette par defaut, identiques a celles qu'impose le lanceur de DXController
-	// (en memoire seulement : rien n'est ecrit dans l'ini du joueur).
-	void ApplyJoyBindings()
+	// (en memoire seulement : rien n'est ecrit dans l'ini du joueur). Par numero de touche.
+	struct SJoyBinding { INT Key; const TCHAR* Cmd; };
+	static const SJoyBinding* JoyBindings(INT& Count)
 	{
-		static const TCHAR* Joy[][2] =
+		static const SJoyBinding B[] =
 		{
-			{TEXT("Joy1"),TEXT("Jump")}, {TEXT("Joy2"),TEXT("ReloadWeapon")}, {TEXT("Joy3"),TEXT("ParseRightClick")},
-			{TEXT("Joy4"),TEXT("SwitchAmmo")}, {TEXT("Joy5"),TEXT("")},
+			{IK_Joy1,TEXT("Jump")}, {IK_Joy2,TEXT("ReloadWeapon")}, {IK_Joy3,TEXT("ParseRightClick")},
+			{IK_Joy4,TEXT("SwitchAmmo")}, {IK_Joy5,TEXT("")},
 			// Provisoire, en attendant la partie script du mod (qui gere les gachettes) : RB = tir.
-			{TEXT("Joy6"),TEXT("ParseLeftClick|Fire")},
-			{TEXT("Joy7"),TEXT("TogglePlayerMenuWindow")}, {TEXT("Joy8"),TEXT("ShowMainMenu")},
-			{TEXT("Joy9"),TEXT("")}, {TEXT("Joy10"),TEXT("")}, {TEXT("Joy11"),TEXT("")}, {TEXT("Joy12"),TEXT("")},
-			{TEXT("Joy13"),TEXT("")}, {TEXT("Joy14"),TEXT("")}, {TEXT("Joy15"),TEXT("")}, {TEXT("Joy16"),TEXT("")},
-			{TEXT("JoyPovUp"),TEXT("ActivateBelt 1")}, {TEXT("JoyPovLeft"),TEXT("ActivateBelt 2")},
-			{TEXT("JoyPovRight"),TEXT("ActivateBelt 3")}, {TEXT("JoyPovDown"),TEXT("ActivateBelt 4")},
-			{TEXT("JoyX"),TEXT("Axis aStrafe")}, {TEXT("JoyY"),TEXT("Axis aBaseY")},
-			{TEXT("JoyU"),TEXT("Axis aTurn")}, {TEXT("JoyV"),TEXT("Axis aLookUp")},
-			{TEXT("JoyZ"),TEXT("")}, {TEXT("JoyR"),TEXT("")},
+			{IK_Joy6,TEXT("ParseLeftClick|Fire")},
+			{IK_Joy7,TEXT("TogglePlayerMenuWindow")}, {IK_Joy8,TEXT("ShowMainMenu")},
+			{IK_Joy9,TEXT("")}, {IK_Joy10,TEXT("")}, {IK_Joy11,TEXT("")}, {IK_Joy12,TEXT("")},
+			{IK_Joy13,TEXT("")}, {IK_Joy14,TEXT("")}, {IK_Joy15,TEXT("")}, {IK_Joy16,TEXT("")},
+			{IK_JoyPovUp,TEXT("ActivateBelt 1")}, {IK_JoyPovLeft,TEXT("ActivateBelt 2")},
+			{IK_JoyPovRight,TEXT("ActivateBelt 3")}, {IK_JoyPovDown,TEXT("ActivateBelt 4")},
+			{IK_JoyX,TEXT("Axis aStrafe")}, {IK_JoyY,TEXT("Axis aBaseY")},
+			{IK_JoyU,TEXT("Axis aTurn")}, {IK_JoyV,TEXT("Axis aLookUp")},
+			{IK_JoyZ,TEXT("")}, {IK_JoyR,TEXT("")},
 		};
-		for (INT i = 0; i < ARRAY_COUNT(Joy); i++)
+		Count = ARRAY_COUNT(B);
+		return B;
+	}
+	// Renvoie le nombre de liaisons qu'il a fallu (re)mettre.
+	INT ApplyJoyBindings()
+	{
+		INT Count, Changed = 0;
+		const SJoyBinding* B = JoyBindings(Count);
+		for (INT i = 0; i < Count; i++)
+			if (appStrcmp(*Bindings[B[i].Key], B[i].Cmd) != 0)
+			{
+				Bindings[B[i].Key] = B[i].Cmd;
+				Changed++;
+			}
+		return Changed;
+	}
+
+	// Navigation provisoire dans les menus (en attendant la partie script du mod) : un
+	// bouton manette est d'abord propose a l'interface sous la forme d'une touche qu'elle
+	// comprend deja. S'il est pris, on s'arrete la ; sinon, il garde son action normale.
+	BYTE MenuHeld[256]; // touche clavier envoyee a l'interface pour ce bouton manette (0 = aucune)
+	static BYTE MenuKeyFor(INT k)
+	{
+		switch (k)
 		{
-			EInputKey Key;
-			if (FindKeyName(Joy[i][0], Key))
-				Bindings[Key] = Joy[i][1];
+			case IK_JoyPovUp:    return IK_Up;
+			case IK_JoyPovDown:  return IK_Down;
+			case IK_JoyPovLeft:  return IK_Left;
+			case IK_JoyPovRight: return IK_Right;
+			case IK_Joy1:        return IK_Space;   // A : valider
+			case IK_Joy2:        return IK_Escape;  // B : retour
+			case IK_Joy8:        return IK_Escape;  // Start
 		}
+		return 0;
+	}
+	XRootWindow* GetRoot()
+	{
+		AActor* A = Viewport ? Viewport->Actor : NULL;
+		if (A && A->IsA(APlayerPawnExt::StaticClass()))
+			return ((APlayerPawnExt*)A)->rootWindow;
+		return NULL;
 	}
 
 	void Init(UViewport* InViewport)
@@ -78,7 +114,8 @@ class UPadInput : public XInputExt
 		// depuis [Extension.InputExt], comme la classe d'origine.
 		LoadConfig(0, XInputExt::StaticClass());
 		XInputExt::Init(InViewport);
-		ApplyJoyBindings();
+		GLog->Logf(TEXT("DXCRev: %i liaisons manette mises"), ApplyJoyBindings());
+		appMemzero(MenuHeld, sizeof(MenuHeld));
 
 		bPollPending = bSendingHold = bEngineSendsHold = 0;
 		Pad = new CGamepad();
@@ -116,6 +153,10 @@ class UPadInput : public XInputExt
 			GOldProc = SetWindowLongW(W, GWL_WNDPROC, (long)&PadWndProc);
 			GLog->Logf(TEXT("DXCRev: branche sur la fenetre du jeu"));
 		}
+		// Si quelque chose a recharge les liaisons du joueur, on remet celles du mod.
+		if (INT n = ApplyJoyBindings())
+			GLog->Logf(TEXT("DXCRev: %i liaisons manette remises (ecrasees entre-temps)"), n);
+
 		// Demande une lecture de la manette avant la prochaine image.
 		if (GHookWnd && !bPollPending)
 			bPollPending = PostMessageW(GHookWnd, PAD_POLL_MSG, 0, 0) != 0;
@@ -139,6 +180,26 @@ class UPadInput : public XInputExt
 		{
 			bEngineSendsHold = 1;
 			GLog->Logf(TEXT("DXCRev: le pilote envoie deja les IST_Hold manette, on arrete les notres"));
+		}
+		if (State == IST_Press || State == IST_Release)
+		{
+			if (State == IST_Press)
+			{
+				BYTE MenuKey = MenuKeyFor(iKey);
+				XRootWindow* Root = MenuKey ? GetRoot() : NULL;
+				if (Root && Root->Process((EInputKey)MenuKey, IST_Press, 0.f))
+				{
+					MenuHeld[iKey] = MenuKey;
+					return 1;
+				}
+			}
+			else if (MenuHeld[iKey])
+			{
+				if (XRootWindow* Root = GetRoot())
+					Root->Process((EInputKey)MenuHeld[iKey], IST_Release, 0.f);
+				MenuHeld[iKey] = 0;
+				return 1;
+			}
 		}
 		return XInputExt::Process(Ar, iKey, State, Delta);
 	}
