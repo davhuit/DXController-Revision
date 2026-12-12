@@ -26,6 +26,7 @@ class DXCPlayer extends RevJCDentonMale;
 const GamepadWalkRunThreshold     = 0.60;
 const GamepadWalkRunThresholdHyst = 0.05;
 const GamepadMinScaledSpeed       = 30;
+const GamepadWalkAnimSpeedFraction = 0.50;
 
 var float ViewPitchCarry, ViewYawCarry;
 var float BaseWaterSpeed;
@@ -71,6 +72,41 @@ function HandleWalking()
         else
             bIsWalking = mag < (GamepadWalkRunThreshold - GamepadWalkRunThresholdHyst);
     }
+}
+
+// Leg animation rate follows the L-stick speed (DXController's Human.uc edit):
+// walk anim assumed authored at ~half run pace. Back to the default rate when
+// the stick is centered (keyboard play; standalone never changes it otherwise).
+final function float CurrentSpeedFraction()
+{
+    if (Default.GroundSpeed <= 0)
+        return 1.0;
+    return FClamp(GroundSpeed / Default.GroundSpeed, 0.0, 1.5);
+}
+
+function PlayWalking()
+{
+    if (Level.NetMode == NM_Standalone)
+    {
+        if (GetGamepadStickMag() > 0.0)
+            humanAnimRate = FClamp(Default.humanAnimRate
+                * (CurrentSpeedFraction() / GamepadWalkAnimSpeedFraction), 0.25, 2.0);
+        else
+            humanAnimRate = Default.humanAnimRate;
+    }
+    Super.PlayWalking();
+}
+
+function PlayRunning()
+{
+    if (Level.NetMode == NM_Standalone)
+    {
+        if (GetGamepadStickMag() > 0.0)
+            humanAnimRate = FClamp(Default.humanAnimRate * CurrentSpeedFraction(), 0.50, 2.0);
+        else
+            humanAnimRate = Default.humanAnimRate;
+    }
+    Super.PlayRunning();
 }
 
 // Travel is scheduled: let the root window drop window-held actor refs before

@@ -93,6 +93,14 @@ event bool KeyEvent(EInputKey Key, EInputAction Action, FLOAT Delta)
     if (p == None)
         return Super.KeyEvent(Key, Action, Delta);
 
+    // Revision port of DXController's ComputerUIWindow edit: a physical-keyboard
+    // Escape while the gamepad on-screen keyboard is open closes the keyboard
+    // only, instead of reaching the terminal (which would close the screen).
+    if (Key == IK_Escape && Action == IST_Press
+        && ControllerRootWindow(p.rootWindow) != None
+        && ControllerRootWindow(p.rootWindow).CloseGamepadKeyboard())
+        return true;
+
     // Notify root window so it can flip from CM_Mouse → CM_Gamepad —
     // but ONLY for genuine gamepad events. KeyEvent also carries mouse
     // and keyboard input; treating mouse-movement axes (IK_MouseX/Y) as
@@ -440,6 +448,21 @@ exec function TogglePlayerMenuWindow()
     if (LastPersonaScreen == None)
         LastPersonaScreen = Class'DeusEx.PersonaScreenInventory';
     p.InvokeUIScreen(LastPersonaScreen);
+}
+
+// DXController cheat: add a configurable amount of skill points instead of
+// AllSkillPoints' fixed jump (negative values subtract). Console:
+// AddSkillPoints 5000
+exec function AddSkillPoints(int numPoints)
+{
+    local DeusExPlayer p;
+
+    if (Viewport != None)
+        p = DeusExPlayer(Viewport.Actor);
+    if (p == None || !p.bCheatsEnabled)
+        return;
+    p.SkillPointsTotal += numPoints;
+    p.SkillPointsAvail += numPoints;
 }
 
 // Former DeusExPlayer.OnGamepadLeftStick: listen-only tap of the L-stick

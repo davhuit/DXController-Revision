@@ -29,6 +29,40 @@ static void*      GHookWnd = NULL;
 static long       GOldProc = 0;
 static long __stdcall PadWndProc(void* h, unsigned Msg, unsigned W, long L);
 
+// Correctif repris du lanceur de DXController (BytePatch.cpp) : dans DeusEx.dll,
+// XGameDirectory::GetNewSaveFileIndex ne lit que les 3 derniers chiffres des dossiers
+// "SaveNNNN" ; passe Save1000, chaque nouvelle sauvegarde ecrase Save1000. Revision
+// utilise le meme DeusEx.dll (verifie). On ne patche que si les octets correspondent
+// exactement ; sinon on ne touche a rien.
+static void PatchSaveIndex()
+{
+	static int Done = 0;
+	if (Done) return;
+	unsigned char* Base = (unsigned char*)GetModuleHandleW(L"DeusEx.dll");
+	if (!Base) return; // pas encore charge : on reessaiera
+	Done = 1;
+	static const unsigned char Exp[] = { 0x66,0xC7,0x40,0x08,0x00,0x00,0x83,0xC0,0x0A };
+	static const unsigned char Rep[] = { 0x90,0x90,0x90,0x90,0x90,0x90,0x83,0xC0,0x08 };
+	unsigned char* P = Base + 0x17D13; // 0x10017D13 - base preferee 0x10000000
+	if (appMemcmp(P, Exp, sizeof(Exp)) != 0)
+	{
+		GLog->Logf(appMemcmp(P, Rep, sizeof(Rep)) == 0
+			? TEXT("DXCRev: correctif sauvegardes >1000 deja en place")
+			: TEXT("DXCRev: DeusEx.dll inattendu, correctif sauvegardes >1000 non applique"));
+		return;
+	}
+	unsigned long Old = 0;
+	if (!VirtualProtect(P, sizeof(Rep), PAGE_EXECUTE_READWRITE, &Old))
+	{
+		GLog->Logf(TEXT("DXCRev: VirtualProtect a echoue, correctif sauvegardes >1000 non applique"));
+		return;
+	}
+	appMemcpy(P, Rep, sizeof(Rep));
+	VirtualProtect(P, sizeof(Rep), Old, &Old);
+	FlushInstructionCache(GetCurrentProcess(), P, sizeof(Rep));
+	GLog->Logf(TEXT("DXCRev: correctif sauvegardes >1000 applique (DeusEx.dll)"));
+}
+
 static bool IsJoyKey(INT k) { return (k >= IK_Joy1 && k <= IK_Joy16) || (k >= 0xF0 && k <= 0xF3); }
 
 class UPadInput : public XInputExt
@@ -132,6 +166,7 @@ class UPadInput : public XInputExt
 
 		bPollPending = bSendingHold = bEngineSendsHold = 0;
 		LastPoll = BlockUntil = 0;
+		bHadFocus = 1;
 		Pad = new CGamepad();
 		if (Pad->InitSdl())
 			Pad->Init(InViewport);
@@ -167,6 +202,7 @@ class UPadInput : public XInputExt
 			GOldProc = SetWindowLongW(W, GWL_WNDPROC, (long)&PadWndProc);
 			GLog->Logf(TEXT("DXCRev: branche sur la fenetre du jeu"));
 		}
+		PatchSaveIndex();
 		// Si quelque chose a recharge les liaisons du joueur, on remet celles du mod.
 		if (INT n = ApplyJoyBindings())
 			GLog->Logf(TEXT("DXCRev: %i liaisons manette remises (ecrasees entre-temps)"), n);
@@ -235,6 +271,25 @@ class UPadInput : public XInputExt
 			return;
 		if (DeltaSeconds > 0.1f) DeltaSeconds = 0.1f;
 		const UBOOL bFocus = GetForegroundWindow() == GHookWnd;
+
+		// Repris du lanceur de DXController : un Alt-Tab mange le relachement de Alt,
+		// qui reste "enfonce" pour le jeu (Echap ne marche plus dans les menus). Au retour
+		// du focus, on relache chaque touche Alt/Shift/Ctrl que Windows dit relachee.
+		if (bFocus && !bHadFocus)
+		{
+			static const struct { int Vk; EInputKey Key; } Mods[] =
+				{ { VK_MENU, IK_Alt }, { VK_SHIFT, IK_Shift }, { VK_CONTROL, IK_Ctrl } };
+			INT n = 0;
+			for (INT i = 0; i < 3; i++)
+				if ((GetAsyncKeyState(Mods[i].Vk) & 0x8000) == 0)
+				{
+					E->InputEvent(Viewport, Mods[i].Key, IST_Release);
+					n++;
+				}
+			GLog->Logf(TEXT("DXCRev: focus retrouve, %i touche(s) Alt/Shift/Ctrl relachee(s)"), n);
+		}
+		bHadFocus = bFocus;
+
 		Pad->Poll(E, Viewport, bFocus);
 
 		// IST_Hold pour les boutons manette tenus, si le pilote de fenetre ne le fait
@@ -249,6 +304,7 @@ class UPadInput : public XInputExt
 		}
 	}
 	unsigned long long LastPoll, BlockUntil;
+	UBOOL bHadFocus;
 
 	UBOOL Exec(const TCHAR* Cmd, FOutputDevice& Ar)
 	{

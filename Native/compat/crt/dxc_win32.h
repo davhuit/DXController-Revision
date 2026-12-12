@@ -22,6 +22,10 @@ WINIMP long  __stdcall CallWindowProcW(long, void*, unsigned, unsigned, long);
 WINIMP int   __stdcall PostMessageW(void*, unsigned, unsigned, long);
 WINIMP int   __stdcall IsWindow(void*);
 WINIMP void  __stdcall OutputDebugStringW(const wchar_t*);
+WINIMP short __stdcall GetAsyncKeyState(int);
+WINIMP int   __stdcall VirtualProtect(void*, unsigned long, unsigned long, unsigned long*);
+WINIMP int   __stdcall FlushInstructionCache(void*, const void*, unsigned long);
+WINIMP void* __stdcall GetCurrentProcess(void);
 WINIMP int __stdcall PathRemoveFileSpecW(wchar_t*);
 WINIMP int __stdcall PathAppendW(wchar_t*, const wchar_t*);
 WINIMP int __stdcall PathFileExistsW(const wchar_t*);
@@ -34,6 +38,10 @@ WINIMP int __stdcall PathFileExistsW(const wchar_t*);
 #define DLL_PROCESS_ATTACH 1
 #define GWL_WNDPROC (-4)
 #define WM_APP 0x8000
+#define VK_SHIFT 0x10
+#define VK_CONTROL 0x11
+#define VK_MENU 0x12
+#define PAGE_EXECUTE_READWRITE 0x40
 typedef int BOOL;
 typedef void* HMODULE;
 typedef void* HWND;

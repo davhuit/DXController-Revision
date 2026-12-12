@@ -204,7 +204,26 @@ Claude reads `UCC.log`.
 - Tested: analog walk/run and speed, keyboard unchanged, scoped aiming. Level change still
   to be tested.
 
-## 10. Additions beyond DXController
+## 10. Audit against DXController
+
+Every DXController edit to `DeusEx.u` and every launcher feature was compared with the port.
+Already covered or not applicable: the save-list sort fix (Revision's own load screen sorts
+by an integer key), the launcher-only fixes (GUI scaling, frame pacing, launcher dialogs...),
+which Revision's launcher replaces. Missing pieces added:
+
+- **Saves past the 1000th** (launcher `BytePatch`): `DeusEx.dll`'s save-index scan reads
+  only the last three digits of `SaveNNNN`, so after `Save1000` every new save overwrites
+  it. Revision ships the same `DeusEx.dll` (bytes checked), so `DXCRev.dll` applies the same
+  9-byte patch at startup, only on an exact fingerprint match (logged either way).
+- **Stuck Alt/Shift/Ctrl after Alt-Tab** (launcher): on focus regain, `DXCRev.dll` sends a
+  release for each modifier Windows reports as up.
+- **Leg animation rate follows stick speed** (`Human.uc` edit): `DXCPlayer.PlayWalking` /
+  `PlayRunning`; default rate when the stick is centered.
+- **`AddSkillPoints <n>` cheat** (`DeusExPlayer` edit): exec function in `ControllerConsole`.
+- **Physical Escape with the on-screen keyboard open** (`ComputerUIWindow` edit): closes
+  the keyboard only (caught in `ControllerConsole.KeyEvent`).
+
+## 11. Additions beyond DXController
 
 - R-stick click in game drops the item in hand (`DropItem`, like the Tab key). In
   DXController it does nothing outside menus; in the inventory it still drops the selected
@@ -219,7 +238,7 @@ Claude reads `UCC.log`.
 
   ![Y glyph first drawn left of the Hack button, over the frame](docs/screenshots/terminal-hack-glyph-left.jpg)
 
-## 11. Repository
+## 12. Repository
 
 - DXController's git history imported (merge with strategy `ours`, no file change), so
   its authors are credited in the repository's history and contributors list.
