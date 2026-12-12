@@ -41,7 +41,7 @@ To uninstall, put `Input=Extension.InputExt` back.
 | Right stick | Look |
 | A / B / X / Y | Jump / Reload / Use / Switch ammo |
 | RB | Fire (temporary, until the script part handles the triggers) |
-| Back / Start | Player menu / Main menu |
+| Back / Start | Inventory (temporary; player menu once the script part is ported) / Main menu |
 | D-pad | Belt slots 1-4 |
 
 Stick and button tuning uses the same ini sections as DXController

@@ -5,6 +5,9 @@
 #include "../crt/dxc_crt.h"
 #include <stdint.h>
 
+// Attention : les placements new passent toujours par static_cast<void*>. Sinon, pour un
+// tableau de wchar_t (= TCHAR ici), le compilateur prefere l'operator new(size, const TCHAR*)
+// d'Unreal, qui ALLOUE au lieu de construire en place.
 #ifndef __PLACEMENT_NEW_INLINE
 #define __PLACEMENT_NEW_INLINE
 inline void* operator new(size_t, void* p) noexcept { return p; }
@@ -78,7 +81,7 @@ template<class T> class vector
 		if (want <= m_cap) return;
 		size_t c = m_cap ? m_cap * 2 : 4; if (c < want) c = want;
 		T* np = (T*)::malloc(c * sizeof(T));
-		for (size_t i = 0; i < m_n; ++i) { new (np + i) T(std::move(m_p[i])); m_p[i].~T(); }
+		for (size_t i = 0; i < m_n; ++i) { ::new (static_cast<void*>(np + i)) T(std::move(m_p[i])); m_p[i].~T(); }
 		::free(m_p); m_p = np; m_cap = c;
 	}
 public:
@@ -94,10 +97,10 @@ public:
 	size_t size() const { return m_n; }
 	bool empty() const { return m_n == 0; }
 	void reserve(size_t n) { grow(n); }
-	void resize(size_t n) { grow(n); while (m_n < n) new (m_p + m_n++) T(); while (m_n > n) m_p[--m_n].~T(); }
+	void resize(size_t n) { grow(n); while (m_n < n) ::new (static_cast<void*>(m_p + m_n++)) T(); while (m_n > n) m_p[--m_n].~T(); }
 	void clear() { while (m_n) m_p[--m_n].~T(); }
-	void push_back(const T& v) { if (m_n == m_cap) { T tmp(v); grow(m_n + 1); new (m_p + m_n++) T(std::move(tmp)); } else new (m_p + m_n++) T(v); }
-	void push_back(T&& v) { if (m_n == m_cap) { T tmp(std::move(v)); grow(m_n + 1); new (m_p + m_n++) T(std::move(tmp)); } else new (m_p + m_n++) T(std::move(v)); }
+	void push_back(const T& v) { if (m_n == m_cap) { T tmp(v); grow(m_n + 1); ::new (static_cast<void*>(m_p + m_n++)) T(std::move(tmp)); } else ::new (static_cast<void*>(m_p + m_n++)) T(v); }
+	void push_back(T&& v) { if (m_n == m_cap) { T tmp(std::move(v)); grow(m_n + 1); ::new (static_cast<void*>(m_p + m_n++)) T(std::move(tmp)); } else ::new (static_cast<void*>(m_p + m_n++)) T(std::move(v)); }
 	template<class... A> T& emplace_back(A&&... a) { T tmp(std::forward<A>(a)...); push_back(std::move(tmp)); return back(); }
 	void pop_back() { m_p[--m_n].~T(); }
 	iterator erase(const_iterator it)

@@ -97,7 +97,6 @@ namespace
 
         wchar_t szDesc[224] = {};
         swprintf_s(szDesc, L"'%s' (guid %s, id %u)", szName, szGuid, static_cast<unsigned int>(iId));
-        GLog->Logf(L"DXCRev (diag): DescribePad -> %s", szDesc); //TEMP diagnostic
         return szDesc;
     }
 
@@ -289,7 +288,6 @@ bool CGamepad::Init(UViewport* const pViewport)
             if (pPad)
             {
                 m_OpenPads.push_back({ pIds[i], pPad, false, false, false, DescribePad(pIds[i], pPad) });
-                GLog->Logf(L"DXCRev (diag): sDesc size=%i ptr=%08X", (int)m_OpenPads.back().sDesc.size(), (unsigned)(size_t)m_OpenPads.back().sDesc.c_str()); //TEMP diagnostic
                 GLog->Logf(L"Gamepad: detected controller %s", m_OpenPads.back().sDesc.c_str());
                 ApplyPadSensors(m_OpenPads.back());
                 if (m_iActivePadId == 0)
