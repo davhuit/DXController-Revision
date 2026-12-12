@@ -101,6 +101,7 @@ class UPadInput : public XInputExt
 		}
 		return 0;
 	}
+	UBOOL bTempMenuNav; // vrai si la partie script du mod (DXController.u) n'est pas installee
 	XRootWindow* GetRoot()
 	{
 		AActor* A = Viewport ? Viewport->Actor : NULL;
@@ -116,6 +117,13 @@ class UPadInput : public XInputExt
 		LoadConfig(0, XInputExt::StaticClass());
 		XInputExt::Init(InViewport);
 		GLog->Logf(TEXT("DXCRev: %i liaisons manette mises"), ApplyJoyBindings());
+		{
+			// Partie script du mod presente ? (Root=DXController.ControllerRootWindow)
+			TCHAR RootClass[256] = TEXT("");
+			GConfig->GetString(TEXT("Engine.Engine"), TEXT("Root"), RootClass, ARRAY_COUNT(RootClass));
+			bTempMenuNav = appStrfind(RootClass, TEXT("DXController.")) == NULL;
+			GLog->Logf(TEXT("DXCRev: Root=%s -> navigation provisoire %s"), RootClass, bTempMenuNav ? TEXT("active") : TEXT("desactivee"));
+		}
 		appMemzero(MenuHeld, sizeof(MenuHeld));
 
 		bPollPending = bSendingHold = bEngineSendsHold = 0;
@@ -182,7 +190,9 @@ class UPadInput : public XInputExt
 			bEngineSendsHold = 1;
 			GLog->Logf(TEXT("DXCRev: le pilote envoie deja les IST_Hold manette, on arrete les notres"));
 		}
-		if (State == IST_Press || State == IST_Release)
+		// Navigation provisoire : seulement si la fenetre racine du mod n'est pas la
+		// (DXController.ControllerRootWindow gere elle-meme les boutons manette).
+		if (bTempMenuNav && (State == IST_Press || State == IST_Release))
 		{
 			if (State == IST_Press)
 			{

@@ -1,10 +1,12 @@
 # DXController-Revision
 Gamepad support for Deus Ex: Revision. Port of [DXController](https://github.com/dsgls/DXController)
 
-> **Work in progress.** Done: the gamepad backend of DXController (SDL3: analog sticks,
-> deadzones, response curves, button/axis remapping) and the first part of its console
-> (triggers, crouch, player menu). Not ported yet: weapon/aug wheels, on-screen keyboard,
-> full menu navigation, controller settings screen.
+> **Work in progress.** The gamepad backend (native DLL) and the whole script part of
+> DXController (console, root window, wheels, on-screen keyboard, menu navigation) are
+> ported and compile against Revision; in-game testing is ongoing. Known gaps: L-stick
+> walk/run threshold and speed scaling, scoped-aim fractional carry (need DeusExPlayer
+> overrides), Controller / Auto-save buttons in the Settings menu, cursor-mode gates in
+> conversations and terminals.
 
 ## Why a port is needed
 
@@ -24,16 +26,18 @@ handler (`Extension.InputExt`), selected with one ini line.
    ```
    Input=Extension.InputExt
    Console=Revision.RevConsole
+   Root=Revision.RevRootWindow
    ```
    with
    ```
    Input=DXCRev.PadInput
    Console=DXController.ControllerConsole
+   Root=DXController.ControllerRootWindow
    ```
 3. In Steam, disable Steam Input for Deus Ex (Properties → Controller), otherwise Steam
    translates the pad to keyboard/mouse on top of the mod.
 
-To uninstall, put the two original lines back.
+To uninstall, put the three original lines back.
 
 ## Default controls (same as DXController)
 
