@@ -13,7 +13,7 @@
 // No DeusEx-overlay or launcher changes.
 //=============================================================================
 class AutoSaveManager extends Object
-    config(DeusEx);
+    config;
 
 // --- User config (read via Default, then clamped) ---
 var config bool bEnabled;

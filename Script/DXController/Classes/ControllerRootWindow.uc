@@ -192,6 +192,7 @@ function RegisterNavControllers()
     RegisterNav(Class'DeusEx.ConWindow',           Class'ConversationNavController');
     RegisterNav(Class'DeusEx.ConWindowActive',     Class'ConversationNavController');
     RegisterNav(Class'DXController.ConWindowActive2', Class'ConversationNavController');
+    RegisterNav(Class'DXController.DXCConWindowActive', Class'ConversationNavController');
 
     // In-world network terminals. Phase 1: shell dispatch + Computer
     // pane sub-controllers (Login/Bulletins/Email/SpecialOptions/ATM*).
@@ -1083,6 +1084,15 @@ function bool IsAnyUIForeground()
         c = c.GetLowerSibling();
     }
     return false;
+}
+
+// Revision port: swap in our own subclasses of a few Revision windows, after
+// Revision's own swaps (RevRootWindow/RFRootWindow.MutateNewChild).
+event MutateNewChild(Window NewParent, out Class<Window> DesignatedClass)
+{
+    Super.MutateNewChild(NewParent, DesignatedClass);
+    if (DesignatedClass == Class'RF.RFConWindowActive')
+        DesignatedClass = Class'DXCConWindowActive';
 }
 
 function ControllerConsole GetControllerConsole()

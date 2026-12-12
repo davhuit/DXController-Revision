@@ -11,7 +11,7 @@
 // never per-event.
 //=============================================================================
 class DXControllerDebug extends Object
-    config(DeusEx)
+    config
     abstract;
 
 var config bool bGamepadDebugLog;

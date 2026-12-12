@@ -12,7 +12,7 @@
 // them on the script side would be a divergence trap.
 //=============================================================================
 class ControllerSettings extends Object
-    config(DeusEx)
+    config
     abstract;
 
 var config int    StickDeadzoneLeft, StickDeadzoneRight;
