@@ -218,7 +218,7 @@ which Revision's launcher replaces. Missing pieces added:
   release for each modifier Windows reports as up.
 - **Leg animation rate follows stick speed** (`Human.uc` edit): `DXCPlayer.PlayWalking` /
   `PlayRunning`; default rate when the stick is centered.
-- **`AddSkillPoints <n>` cheat** (`DeusExPlayer` edit): exec function in `ControllerConsole`.
+- **`AddSkillPoints <n>` cheat** (`DeusExPlayer` edit): exec function in `ControllerConsole`. Tested.
 - **Physical Escape with the on-screen keyboard open** (`ComputerUIWindow` edit): closes
   the keyboard only (caught in `ControllerConsole.KeyEvent`).
 
