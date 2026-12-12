@@ -215,7 +215,8 @@ which Revision's launcher replaces. Missing pieces added:
   it. Revision ships the same `DeusEx.dll` (bytes checked), so `DXCRev.dll` applies the same
   9-byte patch at startup, only on an exact fingerprint match (logged either way).
 - **Stuck Alt/Shift/Ctrl after Alt-Tab** (launcher): on focus regain, `DXCRev.dll` sends a
-  release for each modifier Windows reports as up.
+  release for each modifier Windows reports as up. Tested (log line present, Escape works
+  in menus after Alt-Tab); the save-index patch is confirmed applied in the log.
 - **Leg animation rate follows stick speed** (`Human.uc` edit): `DXCPlayer.PlayWalking` /
   `PlayRunning`; default rate when the stick is centered.
 - **`AddSkillPoints <n>` cheat** (`DeusExPlayer` edit): exec function in `ControllerConsole`. Tested.
