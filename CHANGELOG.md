@@ -222,6 +222,8 @@ which Revision's launcher replaces. Missing pieces added:
 - **Physical Escape with the on-screen keyboard open** (`ComputerUIWindow` edit): closes
   the keyboard only (caught in `ControllerConsole.KeyEvent`).
 
+- Skills screen: DXController had to fix B there in the original game (`PersonaScreenSkills`
+  dropped Escape); Revision's screen does not have the bug. Tested: B closes it.
 - **B did not close the credits** (found while testing): the credits window does not
   handle Escape itself, a real Escape bubbles up to the root window, which pops it. B sent
   Escape to the top window only; when that window does not handle it, B now falls back to
