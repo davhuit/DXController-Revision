@@ -59,6 +59,7 @@ To uninstall, put the original lines back.
 | A / B / X / Y | Jump / Reload / Use / Switch ammo |
 | RT / LT | Fire / Scope (hold) or laser (toggle) |
 | L-stick click | Crouch (hold) |
+| R-stick click | Drop the item in hand (in the inventory: drop the selected item) |
 | Back / Start | Player menu (toggle) / Main menu |
 | D-pad | Belt slots 1-4 |
 

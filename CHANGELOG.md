@@ -201,7 +201,13 @@ Claude reads `UCC.log`.
 - Tested: analog walk/run and speed, keyboard unchanged, scoped aiming. Level change still
   to be tested.
 
-## 10. Repository
+## 10. Additions beyond DXController
+
+- R-stick click in game drops the item in hand (`DropItem`, like the Tab key). In
+  DXController it does nothing outside menus; in the inventory it still drops the selected
+  item.
+
+## 11. Repository
 
 - DXController's git history imported (merge with strategy `ours`, no file change), so
   its authors are credited in the repository's history and contributors list.

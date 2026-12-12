@@ -58,7 +58,11 @@ class UPadInput : public XInputExt
 			// TogglePlayerMenuWindow : exec de DXController.ControllerConsole (dans le mod d'origine,
 			// de DeusExPlayer).
 			{IK_Joy7,TEXT("TogglePlayerMenuWindow")}, {IK_Joy8,TEXT("ShowMainMenu")},
-			{IK_Joy9,TEXT("")}, {IK_Joy10,TEXT("")}, {IK_Joy11,TEXT("")}, {IK_Joy12,TEXT("")},
+			{IK_Joy9,TEXT("")},
+			// Ajout du portage (pas dans DXController) : clic du stick droit en jeu = lacher
+			// l objet en main, comme la touche Tab. Dans les menus, le mod garde son usage
+			// (inventaire : jeter l objet selectionne).
+			{IK_Joy10,TEXT("DropItem")}, {IK_Joy11,TEXT("")}, {IK_Joy12,TEXT("")},
 			{IK_Joy13,TEXT("")}, {IK_Joy14,TEXT("")}, {IK_Joy15,TEXT("")}, {IK_Joy16,TEXT("")},
 			{IK_JoyPovUp,TEXT("ActivateBelt 1")}, {IK_JoyPovLeft,TEXT("ActivateBelt 2")},
 			{IK_JoyPovRight,TEXT("ActivateBelt 3")}, {IK_JoyPovDown,TEXT("ActivateBelt 4")},
