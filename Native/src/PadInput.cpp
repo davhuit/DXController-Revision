@@ -52,7 +52,9 @@ class UPadInput : public XInputExt
 		static const TCHAR* Joy[][2] =
 		{
 			{TEXT("Joy1"),TEXT("Jump")}, {TEXT("Joy2"),TEXT("ReloadWeapon")}, {TEXT("Joy3"),TEXT("ParseRightClick")},
-			{TEXT("Joy4"),TEXT("SwitchAmmo")}, {TEXT("Joy5"),TEXT("")}, {TEXT("Joy6"),TEXT("")},
+			{TEXT("Joy4"),TEXT("SwitchAmmo")}, {TEXT("Joy5"),TEXT("")},
+			// Provisoire, en attendant la partie script du mod (qui gere les gachettes) : RB = tir.
+			{TEXT("Joy6"),TEXT("ParseLeftClick|Fire")},
 			{TEXT("Joy7"),TEXT("TogglePlayerMenuWindow")}, {TEXT("Joy8"),TEXT("ShowMainMenu")},
 			{TEXT("Joy9"),TEXT("")}, {TEXT("Joy10"),TEXT("")}, {TEXT("Joy11"),TEXT("")}, {TEXT("Joy12"),TEXT("")},
 			{TEXT("Joy13"),TEXT("")}, {TEXT("Joy14"),TEXT("")}, {TEXT("Joy15"),TEXT("")}, {TEXT("Joy16"),TEXT("")},

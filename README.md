@@ -40,6 +40,7 @@ To uninstall, put `Input=Extension.InputExt` back.
 | Left stick | Move |
 | Right stick | Look |
 | A / B / X / Y | Jump / Reload / Use / Switch ammo |
+| RB | Fire (temporary, until the script part handles the triggers) |
 | Back / Start | Player menu / Main menu |
 | D-pad | Belt slots 1-4 |
 
