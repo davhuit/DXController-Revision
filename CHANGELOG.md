@@ -175,6 +175,11 @@ Claude reads `UCC.log`.
   yet; `ControllerRootWindow` now overrides `ClearWindowStack` to skip (and log) None
   entries. The same sequence no longer crashes.
 
+## 8. Repository
+
+- DXController's git history imported (merge with strategy `ours`, no file change), so
+  its authors are credited in the repository's history and contributors list.
+
 ## Known gaps
 
 - L-stick walk/run threshold and speed scaling, scoped-aim fractional carry (need
