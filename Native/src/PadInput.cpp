@@ -127,6 +127,7 @@ class UPadInput : public XInputExt
 		appMemzero(MenuHeld, sizeof(MenuHeld));
 
 		bPollPending = bSendingHold = bEngineSendsHold = 0;
+		LastPoll = 0;
 		Pad = new CGamepad();
 		if (Pad->InitSdl())
 			Pad->Init(InViewport);
@@ -170,16 +171,6 @@ class UPadInput : public XInputExt
 		if (GHookWnd && !bPollPending)
 			bPollPending = PostMessageW(GHookWnd, PAD_POLL_MSG, 0, 0) != 0;
 
-		// IST_Hold pour les boutons manette tenus, si le pilote de fenetre ne le fait pas.
-		if (!bEngineSendsHold && DeltaSeconds > 0.f && GetForegroundWindow() == GHookWnd)
-		{
-			UEngine* E = GetEngine();
-			bSendingHold = 1;
-			for (INT i = 0; E && i < IK_MAX; i++)
-				if (IsJoyKey(i) && KeyDownTable[i])
-					E->InputEvent(Viewport, (EInputKey)i, IST_Hold, DeltaSeconds);
-			bSendingHold = 0;
-		}
 		XInputExt::ReadInput(DeltaSeconds, Ar);
 	}
 
@@ -215,14 +206,34 @@ class UPadInput : public XInputExt
 		return XInputExt::Process(Ar, iKey, State, Delta);
 	}
 
-	// Appele depuis la boucle de messages, entre deux images.
+	// Appele depuis la boucle de messages, entre deux images (une fois par image).
 	void PollNow()
 	{
 		bPollPending = 0;
+		unsigned long long Now, Freq;
+		QueryPerformanceCounter(&Now); QueryPerformanceFrequency(&Freq);
+		FLOAT DeltaSeconds = (LastPoll && Freq) ? (FLOAT)(SQWORD)(Now - LastPoll) / (FLOAT)(SQWORD)Freq : 0.f;
+		if (DeltaSeconds > 0.25f) DeltaSeconds = 0.25f;
+		LastPoll = Now;
+
 		UEngine* E = GetEngine();
-		if (Pad && E && Viewport)
-			Pad->Poll(E, Viewport, GetForegroundWindow() == GHookWnd);
+		if (!Pad || !E || !Viewport || !Viewport->Actor)
+			return;
+		const UBOOL bFocus = GetForegroundWindow() == GHookWnd;
+		Pad->Poll(E, Viewport, bFocus);
+
+		// IST_Hold pour les boutons manette tenus, si le pilote de fenetre ne le fait
+		// pas. Envoye ici (hors de la mise a jour des acteurs), comme le reste.
+		if (!bEngineSendsHold && bFocus && DeltaSeconds > 0.f)
+		{
+			bSendingHold = 1;
+			for (INT i = 0; i < IK_MAX; i++)
+				if (IsJoyKey(i) && KeyDownTable[i])
+					E->InputEvent(Viewport, (EInputKey)i, IST_Hold, DeltaSeconds);
+			bSendingHold = 0;
+		}
 	}
+	unsigned long long LastPoll;
 
 	UBOOL Exec(const TCHAR* Cmd, FOutputDevice& Ar)
 	{

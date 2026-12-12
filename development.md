@@ -25,7 +25,9 @@ Native-only package (no `.u` yet), loaded by the engine because `Revision.ini`
   subclassed window proc polls when the message pump dispatches it. Injecting input events
   inside the level tick crashed Revision's UI (`XRootWindow::InitializeWindows`,
   `initCount == 0`).
-- Sends `IST_Hold` for held pad buttons (WinDrv only does it for real keyboard keys),
+- Sends `IST_Hold` for held pad buttons (WinDrv only does it for real keyboard keys), from
+  the message pump like the rest (sending it inside the level tick was suspected of a
+  `TickAllActors` crash after Revision's mission-start save),
   unless it detects the viewport already does.
 - Applies DXController's pad bindings in memory, and re-applies them every frame:
   Revision reloads its own `[Extension.InputExt]` pad bindings on level change.
