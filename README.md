@@ -79,9 +79,19 @@ that cross build.
 `Native/check-imports.py build/DXCRev.dll <Revision\System>` checks that every function
 the DLL imports exists in the game's DLLs.
 
-Script part: `Script/DXController/Classes`, compiled with UCC on Windows from
-`Revision\System` (`Script/DXCRev-make.bat`, sources in `Revision\DXController\Classes`,
-`DXCRevBuild.ini` = `Revision.ini` + `EditPackages=DXController`).
+Script part (`DXController.u`), compiled with UCC on Windows. From a fresh Revision install:
+
+1. Copy `UCC.exe`, `Editor.dll` and `Editor.int` into `Revision\System` (Revision does not
+   ship them; take them from the original Deus Ex SDK, or from the `System` folder of
+   [DeusEx-Buildtools-French](https://github.com/davhuit/DeusEx-Buildtools-French)).
+2. Copy the repository's `Script\DXController` folder (with `Classes` and `Textures`) into
+   `Revision\`, giving `Revision\DXController\Classes`.
+3. Copy `Script\DXCRev-make.bat` into `Revision\System` and run it. On first run it creates
+   `DXCRevBuild.ini` (= `Revision.ini` + `EditPackages=DXController`, Revision's own console)
+   and produces `Revision\System\DXController.u`; errors go to `UCC.log`.
+
+The DLL (`DXCRev.dll`) and `SDL3.dll` come from the native build above (or a release), then
+the ini lines from [Installation](#installation).
 
 ## Licence
 
