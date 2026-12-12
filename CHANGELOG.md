@@ -209,7 +209,9 @@ Claude reads `UCC.log`.
 - Y starts the hack directly on a hackable terminal (from any pane), like the dedicated
   hack button of later Deus Ex games. DXController's LB/RB (switch to the Hack pane) + A
   still works (tested). The terminal's button legend shows "Y Hack" while the hack is
-  available.
+  available (tested), and a Y glyph is also drawn right next to the terminal's own Hack
+  button (new generic `MenuNavController.GetInlineGlyph` hook, drawn by
+  `ControllerHintOverlay`).
 
 ## 11. Repository
 

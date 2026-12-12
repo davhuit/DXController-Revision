@@ -548,6 +548,30 @@ function bool GetFocusedRect(out float x, out float y, out float w, out float h)
     return false;
 }
 
+// Revision port addition: Y glyph just left of the Hack button while
+// hacking is possible (mirrors the "Y Hack" legend entry).
+function bool GetInlineGlyph(out float x, out float y, out string id)
+{
+    local NetworkTerminal nt;
+    local Window btn, rootWin;
+    local float bx, by;
+
+    nt = NetworkTerminal(screen);
+    if (nt == None || nt.winHack == None || nt.winHack.btnHack == None)
+        return false;
+    btn = nt.winHack.btnHack;
+    if (!btn.bIsSensitive || !btn.IsVisible())
+        return false;
+    rootWin = btn.GetRootWindow();
+    if (rootWin == None)
+        return false;
+    btn.ConvertCoordinates(btn, 0, 0, rootWin, bx, by);
+    x = bx - 16.0 - 4.0;
+    y = by + (btn.height - 16.0) * 0.5;
+    id = "y";
+    return true;
+}
+
 // LB/RB pane cycling is only meaningful when a Hack or HackAccounts
 // pane coexists with the always-present Computer pane. BuildHints runs
 // every frame, so the shoulder hints track live pane availability.

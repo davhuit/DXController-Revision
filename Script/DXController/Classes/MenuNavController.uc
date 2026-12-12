@@ -359,6 +359,15 @@ function BuildHints()
 {
 }
 
+// Revision port addition: optional button glyph drawn on the screen
+// itself, next to the widget it triggers (e.g. Y beside the terminal
+// Hack button). Return true with the glyph's top-left corner in root
+// coordinates and its ControllerButtonHint id. Default: none.
+function bool GetInlineGlyph(out float x, out float y, out string id)
+{
+    return false;
+}
+
 defaultproperties
 {
     bAllowRepeat=True

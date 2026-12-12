@@ -30,6 +30,10 @@ event DrawWindow(GC gc)
     local float totalW, startX, y;
     local float sx, sy, sw, sh;
     local float fx;
+    local float gx, gy;
+    local string gid;
+    local Texture gtex;
+    local Color white;
 
     Super.DrawWindow(gc);
 
@@ -44,6 +48,21 @@ event DrawWindow(GC gc)
     nav = root.activeNav;
     if (nav == None)
         return;
+
+    // Inline glyph next to a widget (independent of the legend strip).
+    if (nav.GetInlineGlyph(gx, gy, gid))
+    {
+        gtex = class'ControllerButtonHint'.static.GetButtonTexture(gid);
+        if (gtex != None)
+        {
+            white = MakeColor(255, 255, 255, 255);
+            gc.SetStyle(DSTY_Masked);
+            gc.SetTileColor(white);
+            // 16 = ControllerButtonHint.ICON_SIZE, 64 = ICON_SRC.
+            gc.DrawStretchedTexture(gx, gy, 16.0, 16.0,
+                0, 0, 64.0, 64.0, gtex);
+        }
+    }
 
     nav.ResetHints();
     nav.BuildHints();
