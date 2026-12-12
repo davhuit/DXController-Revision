@@ -89,7 +89,7 @@ change to `DeusEx.u`, one DLL plus one ini line.
 
 ## 4. Revision's script packages have no source
 
-- `ucc batchexport` (UCC copied from the BuildTools repo, `Editor.dll` from the stock game)
+- `ucc batchexport` (UCC and `Editor.dll` from the Deus Ex SDK, now in `Script/UCC/`)
   exports 0 classes for `Revision.u`, `RF.u`, `RevisionUI.u` and only 9 for Revision's
   `DeusEx.u`: Revision strips the source text.
 - Consequence: Revision's `DeusEx.u` cannot be rebuilt, so DXController's edits to it must
