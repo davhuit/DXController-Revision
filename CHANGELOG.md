@@ -194,8 +194,8 @@ Claude reads `UCC.log`.
   - speed scaled by deflection: `GroundSpeed` right after `ProcessMove` computes it (physics
     uses it later in the tick), `WaterSpeed` every swim tick;
   - DXController's `UpdateRotation` (fractional carry, small scoped moves no longer lost);
-  - `PreTravel` -> root window `PreTravelNotify`. Tested on a real level change (Liberty
-    Island -> boat -> next map): no crash; with the wheel held through the transition it
+  - `PreTravel` -> root window `PreTravelNotify`. Tested on a real level change (end of
+    level by boat -> next level): no crash; with the wheel held through the transition it
     stays on screen during the end-of-level sequence and is still usable once control is
     back; releasing the stick closes it as usual.
 - Trade-off: saves record the player class, so saves made with `DXCPlayer` need the mod.
