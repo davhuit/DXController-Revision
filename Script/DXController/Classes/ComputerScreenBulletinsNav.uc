@@ -135,6 +135,15 @@ function bool HandleActivate(byte button)
         return true;
     }
 
+    // Y — Revision's "Add to datavault" button (see ComputerScreenNavSub).
+    if (button == 203)
+    {
+        bScr = ComputerScreenBulletins(screen);
+        if (bScr != None && CanAddToDatavault(bScr.btnAddLog))
+            bScr.btnAddLog.PressButton();
+        return true;
+    }
+
     if (button != 200)
         return true;
 
@@ -213,6 +222,8 @@ function bool BuildHints(MenuNavController nav)
     bScr = ComputerScreenBulletins(screen);
     if (bScr != None && bScr.btnSpecial != None)
         nav.AddHint("x", "Special");
+    if (bScr != None && CanAddToDatavault(bScr.btnAddLog))
+        nav.AddHint("y", "Datavault");
     nav.AddHint("rs", "Scroll text");
     return false;   // fall through to dispatcher's default strip
 }

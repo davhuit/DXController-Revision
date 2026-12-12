@@ -201,6 +201,17 @@ function bool HandleDPad(int dx, int dy)
 
 function bool HandleActivate(byte button)
 {
+    local ComputerScreenEmail eScr;
+
+    // Y — Revision's "Add to datavault" button (see ComputerScreenNavSub).
+    if (button == 203)
+    {
+        eScr = ComputerScreenEmail(screen);
+        if (eScr != None && CanAddToDatavault(eScr.btnAddLog))
+            eScr.btnAddLog.PressButton();
+        return true;
+    }
+
     if (button != 200)
         return true;
 
@@ -269,6 +280,11 @@ function ClearAxisCache()
 
 function bool BuildHints(MenuNavController nav)
 {
+    local ComputerScreenEmail eScr;
+
+    eScr = ComputerScreenEmail(screen);
+    if (eScr != None && CanAddToDatavault(eScr.btnAddLog))
+        nav.AddHint("y", "Datavault");
     nav.AddHint("rs", "Scroll text");
     return false;   // fall through to dispatcher's default strip
 }

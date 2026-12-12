@@ -245,6 +245,13 @@ which Revision's launcher replaces. Missing pieces added:
 
   ![Y glyph first drawn left of the Hack button, over the frame](docs/screenshots/terminal-hack-glyph-left.jpg)
 
+- **"Add to datavault" on terminal Emails / Bulletins** (a Revision-only button, not in
+  the original game): the pad could not reach it (focus stays on the list, LB/RB switch
+  terminal panes), mouse only. Y now presses it while it is available, with a "Y Datavault"
+  legend; Y keeps priority for the hack shortcut while hacking is possible.
+
+  ![Revision's "Add to datavault" button on a bulletin screen](docs/screenshots/bulletins-add-to-datavault.jpg)
+
 ## 12. Repository
 
 - DXController's git history imported (merge with strategy `ours`, no file change), so
