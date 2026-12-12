@@ -548,7 +548,7 @@ function bool GetFocusedRect(out float x, out float y, out float w, out float h)
     return false;
 }
 
-// Revision port addition: Y glyph just left of the Hack button while
+// Revision port addition: Y glyph just right of the Hack button while
 // hacking is possible (mirrors the "Y Hack" legend entry).
 function bool GetInlineGlyph(out float x, out float y, out string id)
 {
@@ -566,7 +566,7 @@ function bool GetInlineGlyph(out float x, out float y, out string id)
     if (rootWin == None)
         return false;
     btn.ConvertCoordinates(btn, 0, 0, rootWin, bx, by);
-    x = bx - 16.0 - 4.0;
+    x = bx + btn.width + 4.0;
     y = by + (btn.height - 16.0) * 0.5;
     id = "y";
     return true;
