@@ -111,23 +111,27 @@ function bool BuildHints(MenuNavController nav)
 // called as a cross-class static here because ComputerScreenNavSub
 // doesn't inherit from MenuNavController.
 // Revision port addition: Revision's Email / Bulletins screens add an "Add to
-// datavault" button, which the list-first D-pad navigation cannot reach. Y
-// presses it, unless Y is taken by the hack shortcut (NetworkTerminalNav
-// handles Y first while hacking is possible).
-function bool CanHackNow()
-{
-    local NetworkTerminal nt;
-
-    if (screen == None)
-        return false;
-    nt = screen.winTerm;
-    return nt != None && nt.winHack != None && nt.winHack.btnHack != None
-        && nt.winHack.btnHack.bIsSensitive;
-}
-
+// datavault" button (not in the original game). A on the list presses it for
+// the message on display; the button bar is also reachable with D-pad down.
 function bool CanAddToDatavault(MenuUIActionButtonWindow btn)
 {
-    return btn != None && btn.bIsSensitive && !CanHackNow();
+    return btn != None && btn.bIsSensitive;
+}
+
+// Tail of a full terminal legend for subs that own the strip (BuildHints
+// returning true): LB/RB when another terminal pane exists, then B. The
+// terminal controller still appends "Y Hack" while hacking is possible.
+function AddTerminalTailHints(MenuNavController nav)
+{
+    local NetworkTerminalNavController tn;
+
+    tn = NetworkTerminalNavController(nav);
+    if (tn != None && (tn.IsPanePresent(1) || tn.IsPanePresent(2)))
+    {
+        nav.AddHint("lb", "Prev pane");
+        nav.AddHint("rb", "Next pane");
+    }
+    nav.AddHint("b", "Back");
 }
 
 function bool GetFocusedRect(out float x, out float y, out float w, out float h)

@@ -68,6 +68,22 @@ function OnEnter(ComputerUIWindow s)
     }
 }
 
+function MoveToActionBar()
+{
+    local ComputerScreenBulletins bScr;
+
+    bScr = ComputerScreenBulletins(screen);
+    if (bScr == None || bScr.winButtonBar == None)
+        return;
+    class'ComputerButtonBarNav'.static.CollectButtons(
+        bScr.winButtonBar, barBtns, barCount);
+    actionBarIndex = 0;   // leftmost: Add to datavault when present
+    rowIndex = ROW_ACTIONBAR;
+    focusIndex = ROW_ACTIONBAR;
+    if (actionBarIndex < barCount)
+        SetFocus(barBtns[actionBarIndex]);
+}
+
 function bool HandleDPad(int dx, int dy)
 {
     local ComputerScreenBulletins bScr;
@@ -105,19 +121,28 @@ function bool HandleDPad(int dx, int dy)
         newRowId = bScr.lstBulletins.GetFocusRow();
         if (newRowId == prevRowId)
         {
-            // At edge — wrap selection to the opposite end of the list.
+            // Revision port: down past the last row reaches the button bar
+            // (Add to datavault / Logout); up past the first row wraps.
             if (dy > 0)
-                newRowId = bScr.lstBulletins.IndexToRowId(0);
-            else
-                newRowId = bScr.lstBulletins.IndexToRowId(
-                    bScr.lstBulletins.GetNumRows() - 1);
+            {
+                MoveToActionBar();
+                return true;
+            }
+            newRowId = bScr.lstBulletins.IndexToRowId(
+                bScr.lstBulletins.GetNumRows() - 1);
             bScr.lstBulletins.SetRow(newRowId, True, True);
         }
         return true;
     }
 
-    // Action bar is focused only via the empty-list fallback; with no
-    // list rows to move to, vertical d-pad is a consumed no-op.
+    // Action bar: vertical d-pad goes back to the list (selection kept).
+    if (rowIndex == ROW_ACTIONBAR && bScr.lstBulletins != None
+        && bScr.lstBulletins.GetNumRows() > 0)
+    {
+        rowIndex = ROW_LIST;
+        focusIndex = 0;
+        focused = bScr.lstBulletins;
+    }
     return true;
 }
 
@@ -135,20 +160,17 @@ function bool HandleActivate(byte button)
         return true;
     }
 
-    // Y — Revision's "Add to datavault" button (see ComputerScreenNavSub).
-    if (button == 203)
+    if (button != 200)
+        return true;
+
+    // A on list row: Revision's "Add to datavault" for the bulletin shown.
+    if (rowIndex == ROW_LIST)
     {
         bScr = ComputerScreenBulletins(screen);
         if (bScr != None && CanAddToDatavault(bScr.btnAddLog))
             bScr.btnAddLog.PressButton();
         return true;
     }
-
-    if (button != 200)
-        return true;
-
-    if (rowIndex == ROW_LIST)
-        return true;  // A on list row consumed no-op
 
     if (rowIndex == ROW_ACTIONBAR
         && focused != None
@@ -220,10 +242,18 @@ function bool BuildHints(MenuNavController nav)
     local ComputerScreenBulletins bScr;
 
     bScr = ComputerScreenBulletins(screen);
+    if (rowIndex == ROW_LIST && bScr != None && CanAddToDatavault(bScr.btnAddLog))
+    {
+        // Own the strip so A reads "Datavault" instead of the default "Select".
+        nav.AddHint("a", "Datavault");
+        if (bScr.btnSpecial != None)
+            nav.AddHint("x", "Special");
+        nav.AddHint("rs", "Scroll text");
+        AddTerminalTailHints(nav);
+        return true;
+    }
     if (bScr != None && bScr.btnSpecial != None)
         nav.AddHint("x", "Special");
-    if (bScr != None && CanAddToDatavault(bScr.btnAddLog))
-        nav.AddHint("y", "Datavault");
     nav.AddHint("rs", "Scroll text");
     return false;   // fall through to dispatcher's default strip
 }

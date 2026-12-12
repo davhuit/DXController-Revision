@@ -247,8 +247,11 @@ which Revision's launcher replaces. Missing pieces added:
 
 - **"Add to datavault" on terminal Emails / Bulletins** (a Revision-only button, not in
   the original game): the pad could not reach it (focus stays on the list, LB/RB switch
-  terminal panes), mouse only. Y now presses it while it is available, with a "Y Datavault"
-  legend; Y keeps priority for the hack shortcut while hacking is possible.
+  terminal panes), mouse only. First mapped to Y; changed at Hiei-'s suggestion: **A on
+  the list** now adds the message on display (legend "A Datavault" while the button is
+  available), and D-pad down past the last row reaches the button bar on both screens.
+  Coming back up from the button bar keeps the selected email (it used to jump back to the
+  first one, so only the last email could be added by D-pad).
 
   ![Revision's "Add to datavault" button on a bulletin screen](docs/screenshots/bulletins-add-to-datavault.jpg)
 

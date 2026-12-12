@@ -93,8 +93,13 @@ function MoveToList()
     rowIndex = ROW_LIST;
     focusIndex = 0;
     focused = eScr.lstEmail;
-    firstRowId = eScr.lstEmail.IndexToRowId(0);
-    eScr.lstEmail.SetRow(firstRowId, True, True);
+    // Revision port: keep the email on display (returning from the button
+    // bar used to jump back to the first email).
+    if (eScr.lstEmail.GetFocusRow() == 0 || eScr.lstEmail.GetNumSelectedRows() == 0)
+    {
+        firstRowId = eScr.lstEmail.IndexToRowId(0);
+        eScr.lstEmail.SetRow(firstRowId, True, True);
+    }
 }
 
 function MoveToActionBar()
@@ -203,20 +208,17 @@ function bool HandleActivate(byte button)
 {
     local ComputerScreenEmail eScr;
 
-    // Y — Revision's "Add to datavault" button (see ComputerScreenNavSub).
-    if (button == 203)
+    if (button != 200)
+        return true;
+
+    // A on list row: Revision's "Add to datavault" for the email shown.
+    if (rowIndex == ROW_LIST)
     {
         eScr = ComputerScreenEmail(screen);
         if (eScr != None && CanAddToDatavault(eScr.btnAddLog))
             eScr.btnAddLog.PressButton();
         return true;
     }
-
-    if (button != 200)
-        return true;
-
-    if (rowIndex == ROW_LIST)
-        return true;  // list-row A: consumed no-op
 
     // Headers + action bar are both button rows: press whatever's focused.
     if (focused != None
@@ -283,8 +285,14 @@ function bool BuildHints(MenuNavController nav)
     local ComputerScreenEmail eScr;
 
     eScr = ComputerScreenEmail(screen);
-    if (eScr != None && CanAddToDatavault(eScr.btnAddLog))
-        nav.AddHint("y", "Datavault");
+    if (rowIndex == ROW_LIST && eScr != None && CanAddToDatavault(eScr.btnAddLog))
+    {
+        // Own the strip so A reads "Datavault" instead of the default "Select".
+        nav.AddHint("a", "Datavault");
+        nav.AddHint("rs", "Scroll text");
+        AddTerminalTailHints(nav);
+        return true;
+    }
     nav.AddHint("rs", "Scroll text");
     return false;   // fall through to dispatcher's default strip
 }
