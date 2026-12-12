@@ -1,0 +1,154 @@
+# Changelog
+
+History of the DXController port to Deus Ex: Revision, including the dead ends.
+Newest last. All testing was done in game by the project owner (Xbox One pad, French
+AZERTY keyboard); "crash", "works" etc. below are his reports.
+
+## 0. Starting point
+
+- [DXController](https://github.com/dsgls/DXController) adds Xbox gamepad support to the
+  original Deus Ex. Its gamepad backend (SDL3) lives in a custom `DeusEx.exe` launcher, and
+  it modifies `DeusEx.u` (about 550 lines, mostly in `DeusExPlayer`).
+- [DXController-French](https://github.com/davhuit/DXController-French) is the French
+  adaptation; [DeusEx-Buildtools-French](https://github.com/davhuit/DeusEx-Buildtools-French)
+  holds what is needed to rebuild it.
+- Question: can it run on Deus Ex: Revision?
+
+## 1. Feasibility study
+
+- Revision runs on its own closed `Revision.exe`, which also hosts a native class
+  (`RevisionInternal.LaunchSystem`). DXController's launcher cannot replace it.
+- Revision's `DeusEx.dll` and `WinDrv.dll` are byte-identical to the stock ones; its input
+  chain is the stock one (`Input=Extension.InputExt`, `UseJoystick=False`).
+- Idea: Unreal Engine 1 loads `<Package>.dll` by itself as soon as an ini line names a
+  class of that package (Revision already does this for `WinDrvLite`, `D3D9Drv`,
+  `SteamDrv`). So the gamepad code can live in a native package DLL, without any launcher.
+
+## 2. Prototype `DXCRev.dll` (XInput)
+
+Built from Linux with clang + lld-link against the UE1 headers/import libs shipped in the
+DXController repo (no Visual Studio available). Required small fixes so clang accepts the
+1999-era headers (missing `&` on a member-function pointer, `for` scope, friend default
+arguments, a case mismatch in an include) and a hand-written DLL entry point that runs the
+static constructors (class registration).
+
+`DXCRev.PadInput` subclasses `Extension.InputExt`; activated with
+`Input=DXCRev.PadInput` in `RevisionDefault.ini`. It reads the pad with XInput and sends
+keyboard/mouse events (WASD-like movement keys looked up in the player's bindings, so AZERTY
+works; right stick as mouse movement).
+
+- **v1**: pad worked in the main menu, then **crash** on entering the game:
+  `Assertion failed: initCount == 0` in `XRootWindow::InitializeWindows`
+  (`XRFRootWindowNatives::PostRender`). Unplugging the pad avoided it.
+  Cause: events were injected from `ReadInput`, i.e. in the middle of the level tick, while
+  Revision's UI was creating its windows.
+- **v2**: events moved to a Windows timer on the game window (message pump, between
+  frames, like real keyboard/mouse). No more crash. Right stick (camera) worked; left stick
+  did not move the player; A (jump) worked.
+- **v3** (wrong guess): assumed WinDrv's `GetKeyState` reconciliation released the fake
+  keys, and moved held actions to free `Joy*` slots. Movement still broken, and the D-pad
+  stopped working in menus. Reverted.
+- **v4**: the real cause was the missing `IST_Hold` event. The engine needs one every
+  frame for held keys (this is what moves the player); WinDrv generates it for real keys
+  only. The DLL now sends it. Player moves (slowly, since movement was digital) and
+  automatic fire works when the trigger is held.
+
+**Feasibility confirmed**: gamepad control of Revision with the stock `Revision.exe`, no
+change to `DeusEx.u`, one DLL plus one ini line.
+
+## 3. Step 1: DXController's real backend in the DLL
+
+- Repository `DXController-Revision` created (GPLv3, like DXController).
+- DXController's `CGamepad` (SDL3: analog sticks, radial deadzone, response curves,
+  button/axis remapping through `[DXController.GamepadButtonMap]` /
+  `[DXController.GamepadAxisMap]`) compiled unchanged into `DXCRev.dll`.
+- The cross build has no C++ standard library for this target, so `Native/compat/` provides
+  minimal `vector`/`wstring`/`function` and C runtime declarations (functions imported from
+  `msvcr120.dll`, which ships with Revision). `check-imports.py` verifies every imported
+  function exists in Revision's DLLs.
+- Polling: once per frame, outside the level tick (`ReadInput` posts a message to the game
+  window, the subclassed window procedure polls when the pump dispatches it).
+- First test: sticks fine, but **A fired, the camera was 6x too fast, Back/Start/menus did
+  nothing**. These were Revision's own old pad bindings (`Joy1=Fire`,
+  `JoyU=Axis aturn speed=5.9`...): DXController's bindings were not applied.
+- Fixes:
+  - bindings applied by key number and **re-applied every frame**; the log then showed that
+    Revision reloads its own pad bindings on every level change;
+  - temporary menu navigation: D-pad/A/B/Start offered to the UI as arrows/Space/Escape;
+  - **memory bug in the cross build**: the log showed a date, then a Windows path, instead
+    of the pad name. With `wchar_t` = `TCHAR` (`/Zc:wchar_t-`), placement `new` on a
+    `wchar_t` buffer picked Unreal's `operator new(size_t, const TCHAR*)`, which allocates
+    instead of constructing, so every string of the gamepad code was garbage. Fixed with
+    `static_cast<void*>`.
+  - Back temporarily bound to the inventory (`TogglePlayerMenuWindow` is a DXController
+    addition to `DeusExPlayer`).
+- Tested: all buttons, button remapping (A and Y swapped through the ini), Start skips the
+  intro, menu navigation, Back opens the inventory and B closes it.
+
+## 4. Revision's script packages have no source
+
+- `ucc batchexport` (UCC copied from the BuildTools repo, `Editor.dll` from the stock game)
+  exports 0 classes for `Revision.u`, `RF.u`, `RevisionUI.u` and only 9 for Revision's
+  `DeusEx.u`: Revision strips the source text.
+- Consequence: Revision's `DeusEx.u` cannot be rebuilt, so DXController's edits to it must
+  move into our own classes.
+- The project owner decompiled the packages with UE Explorer, as a private reference for
+  interoperability only (never committed). It showed the class chain
+  (`RevConsole` -> `RFConsole` -> `Console`, `RevRootWindow` -> `RFRootWindow` ->
+  `DeusExRootWindow`, `RevJCDentonMale` -> `RFPlayer` -> `Human`) and the
+  `MutateNewChild` hook Revision uses to swap stock windows for its own.
+
+## 5. Step 2: the script part (`DXController.u`)
+
+Compiled with UCC on Windows by the project owner (`DXCRev-make.bat` in `Revision\System`);
+Claude reads `UCC.log`.
+
+- First brick: `ControllerConsole` on top of `RevConsole` (RT fire, LT scope/laser,
+  L-stick click crouch, `TogglePlayerMenuWindow`). The gamepad state DXController kept on
+  `DeusExPlayer` is kept on the console instead. Compiled first try; RB no longer fires.
+- Then the **whole script part** (75 classes): `ControllerRootWindow` on `RevRootWindow`
+  (`Root=` in the ini), wheels, on-screen keyboard, settings screen, menu navigation. Ported
+  edits: DeusExPlayer state/handlers moved to the console; security-camera pan/zoom moved
+  into its nav controller; travel cleanup through the console's `PrePaintProgress` (no
+  `PreTravel` hook without a player subclass); textures regenerated with the mod's asset
+  scripts. Compile errors fixed: a function placed before `var` declarations, unnecessary
+  casts (UnrealScript rejects them).
+- First test: player, buttons and triggers fine, but **A and the D-pad did nothing in menus**
+  (B did), and Start no longer skipped the intro.
+  - Cause: Revision replaces most stock screens with subclasses (`MenuMain` ->
+    `RevMenuMain`, `PersonaScreenInventory` -> `RevPersonaScreenInventory`...), and
+    DXController looks up nav controllers by exact class. Now the most-derived registered
+    ancestor matches. Persona-tab lookup does the same (excluding medbot screens).
+  - Start: with no menu on screen (intro), it now reaches its binding (`ShowMainMenu`).
+  - The DLL's temporary menu navigation is disabled when the script part is installed.
+- Revision's own "Story" campaign screen (`RevMenuNewGame2`, not derived from a stock
+  screen): generic `MenuUIMenuWindow` navigation fallback added.
+- **A did not advance conversations**: Revision's `RFConWindowActive.VirtualKeyPressed`
+  returns true for every key it does not handle, so pad buttons never bubble up to the root
+  window. `DXCConWindowActive` lets them through and is swapped in through
+  `MutateNewChild`. Works.
+- Settings and debug flags were read from `DeusEx.ini` (`config(DeusEx)`); under Revision
+  the system ini is `Revision.ini`. Fixed (this also makes the settings screen and the DLL
+  share `[DXController.ControllerSettings]`).
+- Tested: persona menu navigation, LB/RB tab switching, reopening on the last tab.
+- **Wheels did not appear**: the travel cleanup called `Hide()` on the wheel, and
+  `PrePaintProgress` also fires on the first map load, so the wheel stayed hidden. Fixed.
+
+## 6. Crash after the mission-start autosave
+
+- Two reports of `General protection fault` in `TickAllActors <- ULevelPatch::Tick`, right
+  after Revision's automatic save on entering a map (the save reloads the level), when
+  jumping repeatedly with the pad. Not reproduced with the keyboard (Space). The log has no
+  native detail beyond the call chain.
+- First change: `IST_Hold` events moved from inside the level tick to the message pump.
+  Crash reproduced again by spamming jump during the save.
+- Current fix: no pad events during a save/load and for 0.5 s after it (game reports
+  `LevelAction != None`, or a frame longer than 0.15 s). To be confirmed in game.
+
+## Known gaps
+
+- L-stick walk/run threshold and speed scaling, scoped-aim fractional carry (need
+  `DeusExPlayer` function overrides, i.e. a player subclass).
+- Controller and Auto-save buttons in the Settings menu (DXController edits `MenuSettings`).
+- Cursor-mode gates in conversations and terminals, terminal Escape behaviour with the
+  on-screen keyboard (DXController edits to `ConWindowActive` / `ComputerUIWindow`).
