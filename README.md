@@ -81,9 +81,8 @@ the DLL imports exists in the game's DLLs.
 
 Script part (`DXController.u`), compiled with UCC on Windows. From a fresh Revision install:
 
-1. Copy `UCC.exe`, `Editor.dll` and `Editor.int` into `Revision\System` (Revision does not
-   ship them; take them from the original Deus Ex SDK, or from the `System` folder of
-   [DeusEx-Buildtools-French](https://github.com/davhuit/DeusEx-Buildtools-French)).
+1. Copy `Script\UCC\UCC.exe`, `Editor.dll` and `Editor.int` into `Revision\System`
+   (Revision does not ship them; same files as the original Deus Ex SDK).
 2. Copy the repository's `Script\DXController` folder (with `Classes` and `Textures`) into
    `Revision\`, giving `Revision\DXController\Classes`.
 3. Copy `Script\DXCRev-make.bat` into `Revision\System` and run it. On first run it creates
@@ -95,5 +94,6 @@ the ini lines from [Installation](#installation).
 
 ## Licence
 
-GPLv3, like DXController. The Unreal Engine 1 / Deus Ex SDK headers under `Native/sdk/`
+GPLv3, like DXController. `Script/UCC/` holds Deus Ex's own `UCC.exe` / `Editor.dll` /
+`Editor.int` (Ion Storm / Epic), included for convenience and not covered by this licence. The Unreal Engine 1 / Deus Ex SDK headers under `Native/sdk/`
 come from the DXController repository (with small fixes so that clang accepts them).
