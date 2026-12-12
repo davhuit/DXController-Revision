@@ -175,7 +175,16 @@ Claude reads `UCC.log`.
   yet; `ControllerRootWindow` now overrides `ClearWindowStack` to skip (and log) None
   entries. The same sequence no longer crashes.
 
-## 8. Repository
+## 8. Conversations and terminals
+
+- Mouse cursor in conversations: DXController gates the conversation window's
+  `ShowCursor(True)` calls in gamepad mode. `DXCConWindowActive` hides the cursor again
+  right after them instead (`AddButton`, `DestroyWindow`).
+- Terminals: with the on-screen keyboard open, B closes the keyboard instead of the
+  terminal screen (DXController's `ComputerUIWindow` gate, moved to the root window's B
+  handler).
+
+## 9. Repository
 
 - DXController's git history imported (merge with strategy `ours`, no file change), so
   its authors are credited in the repository's history and contributors list.
@@ -184,5 +193,3 @@ Claude reads `UCC.log`.
 
 - L-stick walk/run threshold and speed scaling, scoped-aim fractional carry (need
   `DeusExPlayer` function overrides, i.e. a player subclass).
-- Cursor-mode gates in conversations and terminals, terminal Escape behaviour with the
-  on-screen keyboard (DXController edits to `ConWindowActive` / `ComputerUIWindow`).

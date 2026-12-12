@@ -892,6 +892,12 @@ event bool VirtualKeyPressed(EInputKey key, bool bRepeat)
             return true;
         }
 
+        // Revision port: stands in for DXController's ComputerUIWindow gate
+        // (Revision's DeusEx.u cannot be rebuilt): with the on-screen keyboard
+        // open, B closes the keyboard instead of the terminal screen.
+        if (CloseGamepadKeyboard())
+            return true;
+
         top = GetTopWindow();
         if (top != None)
             top.VirtualKeyPressed(IK_Escape, false);

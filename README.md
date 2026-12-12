@@ -5,8 +5,7 @@ Gamepad support for Deus Ex: Revision. Port of [DXController](https://github.com
 > DXController (console, root window, wheels, on-screen keyboard, menu navigation) are
 > ported and compile against Revision; in-game testing is ongoing. Known gaps: L-stick
 > walk/run threshold and speed scaling, scoped-aim fractional carry (need DeusExPlayer
-> overrides), Controller / Auto-save buttons in the Settings menu, cursor-mode gates in
-> conversations and terminals.
+> overrides).
 
 ## Credits
 
