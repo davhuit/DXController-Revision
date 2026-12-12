@@ -60,6 +60,7 @@ To uninstall, put the original lines back.
 | RT / LT | Fire / Scope (hold) or laser (toggle) |
 | L-stick click | Crouch (hold) |
 | R-stick click | Drop the item in hand (in the inventory: drop the selected item) |
+| Y on a terminal | Hack (shortcut; LB/RB to the Hack pane + A also works) |
 | Back / Start | Player menu (toggle) / Main menu |
 | D-pad | Belt slots 1-4 |
 

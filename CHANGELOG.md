@@ -205,7 +205,10 @@ Claude reads `UCC.log`.
 
 - R-stick click in game drops the item in hand (`DropItem`, like the Tab key). In
   DXController it does nothing outside menus; in the inventory it still drops the selected
-  item.
+  item. Tested.
+- Y starts the hack directly on a hackable terminal (from any pane), like the dedicated
+  hack button of later Deus Ex games. DXController's LB/RB (switch to the Hack pane) + A
+  still works (tested).
 
 ## 11. Repository
 

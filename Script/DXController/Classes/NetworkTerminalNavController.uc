@@ -419,6 +419,21 @@ function bool HandleActivate(byte button)
         return true;
     }
 
+    // Revision port addition (not in DXController): Y (203) starts the hack
+    // directly from any pane while the Hack pane is present, like the
+    // dedicated hack button of later Deus Ex games. LB/RB + A still work.
+    if (button == 203)
+    {
+        nt = NetworkTerminal(screen);
+        if (nt != None && nt.winHack != None && nt.winHack.btnHack != None
+            && nt.winHack.btnHack.bIsSensitive)
+        {
+            class'DXControllerDebug'.static.NavLog("DXC-TERM HACK-PRESS via Y");
+            nt.winHack.btnHack.PressButton();
+            return true;
+        }
+    }
+
     // LB (204) = previous pane, RB (205) = next pane. Skips absent panes.
     if (button == 204)
     {
