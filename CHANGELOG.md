@@ -184,12 +184,26 @@ Claude reads `UCC.log`.
   terminal screen (DXController's `ComputerUIWindow` gate, moved to the root window's B
   handler).
 
-## 9. Repository
+## 9. Player subclass
+
+- `DXCPlayer` (subclass of `RevJCDentonMale`, selected in `RevisionUser.ini`
+  `[DefaultPlayer]`; Revision's `ApproveClass` accepts subclasses) brings back
+  DXController's `DeusExPlayer` edits without copying any of Revision's code: every hook
+  runs Revision's function first and adjusts afterwards.
+  - walk/run threshold from L-stick deflection (end of `HandleWalking`);
+  - speed scaled by deflection: `GroundSpeed` right after `ProcessMove` computes it (physics
+    uses it later in the tick), `WaterSpeed` every swim tick;
+  - DXController's `UpdateRotation` (fractional carry, small scoped moves no longer lost);
+  - `PreTravel` -> root window `PreTravelNotify`.
+- Trade-off: saves record the player class, so saves made with `DXCPlayer` need the mod.
+  The original mod avoids this by editing `DeusEx.u` itself, which Revision does not
+  allow. Planned: two release packages, with and without the player subclass.
+
+## 10. Repository
 
 - DXController's git history imported (merge with strategy `ours`, no file change), so
   its authors are credited in the repository's history and contributors list.
 
 ## Known gaps
 
-- L-stick walk/run threshold and speed scaling, scoped-aim fractional carry (need
-  `DeusExPlayer` function overrides, i.e. a player subclass).
+- None known; full playthrough testing pending.

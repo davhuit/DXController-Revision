@@ -3,9 +3,7 @@ Gamepad support for Deus Ex: Revision. Port of [DXController](https://github.com
 
 > **Work in progress.** The gamepad backend (native DLL) and the whole script part of
 > DXController (console, root window, wheels, on-screen keyboard, menu navigation) are
-> ported and compile against Revision; in-game testing is ongoing. Known gaps: L-stick
-> walk/run threshold and speed scaling, scoped-aim fractional carry (need DeusExPlayer
-> overrides).
+> ported and compile against Revision; in-game testing is ongoing.
 
 ## Credits
 
@@ -40,10 +38,17 @@ handler (`Extension.InputExt`), selected with one ini line.
    Console=DXController.ControllerConsole
    Root=DXController.ControllerRootWindow
    ```
-3. In Steam, disable Steam Input for Deus Ex (Properties → Controller), otherwise Steam
+3. Optional but recommended: in `Deus Ex\Revision\System\RevisionUser.ini`, section
+   `[DefaultPlayer]`, replace `Class=Revision.RevJCDentonMale` with
+   `Class=DXController.DXCPlayer`. This player subclass adds DXController's player-side
+   behaviour: walk/run and speed follow the L-stick deflection, and small right-stick
+   moves are no longer lost while scoped. Keyboard/mouse play is unchanged.
+   **Saves made this way need the mod to load** (they record the player class). Skip this
+   step, or undo it before uninstalling, if your saves must stay loadable without the mod.
+4. In Steam, disable Steam Input for Deus Ex (Properties → Controller), otherwise Steam
    translates the pad to keyboard/mouse on top of the mod.
 
-To uninstall, put the three original lines back.
+To uninstall, put the original lines back.
 
 ## Default controls (same as DXController)
 
