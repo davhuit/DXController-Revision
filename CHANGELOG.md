@@ -228,7 +228,7 @@ which Revision's launcher replaces. Missing pieces added:
 - **B did not close the credits** (found while testing): the credits window does not
   handle Escape itself, a real Escape bubbles up to the root window, which pops it. B sent
   Escape to the top window only; when that window does not handle it, B now falls back to
-  the root window's own Escape handler, like a real key press. Tested.
+  the root window's own Escape handler, like a real key press. Tested; B still goes back one screen at a time elsewhere.
 
 ## 11. Additions beyond DXController
 
