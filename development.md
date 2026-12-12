@@ -29,6 +29,9 @@ Native-only package (no `.u` yet), loaded by the engine because `Revision.ini`
   the message pump like the rest (sending it inside the level tick was suspected of a
   `TickAllActors` crash after Revision's mission-start save),
   unless it detects the viewport already does.
+- No pad events during a save/load or right after it (LevelAction != None, or a frame
+  longer than 0.15 s, blocks the pad for 0.5 s): spamming jump during Revision's
+  mission-start autosave (which reloads the level) crashed `TickAllActors`.
 - Applies DXController's pad bindings in memory, and re-applies them every frame:
   Revision reloads its own `[Extension.InputExt]` pad bindings on level change.
 - Temporary menu navigation until the script part exists: D-pad / A / B / Start are first

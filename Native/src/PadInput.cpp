@@ -127,7 +127,7 @@ class UPadInput : public XInputExt
 		appMemzero(MenuHeld, sizeof(MenuHeld));
 
 		bPollPending = bSendingHold = bEngineSendsHold = 0;
-		LastPoll = 0;
+		LastPoll = BlockUntil = 0;
 		Pad = new CGamepad();
 		if (Pad->InitSdl())
 			Pad->Init(InViewport);
@@ -213,12 +213,23 @@ class UPadInput : public XInputExt
 		unsigned long long Now, Freq;
 		QueryPerformanceCounter(&Now); QueryPerformanceFrequency(&Freq);
 		FLOAT DeltaSeconds = (LastPoll && Freq) ? (FLOAT)(SQWORD)(Now - LastPoll) / (FLOAT)(SQWORD)Freq : 0.f;
-		if (DeltaSeconds > 0.25f) DeltaSeconds = 0.25f;
 		LastPoll = Now;
 
 		UEngine* E = GetEngine();
 		if (!Pad || !E || !Viewport || !Viewport->Actor)
 			return;
+
+		// Pas d'evenement manette pendant une sauvegarde / un chargement, ni juste apres.
+		// Revision sauvegarde automatiquement en debut de mission (et recharge le niveau
+		// au passage) : injecter un saut a ce moment faisait planter TickAllActors.
+		// Signes : LevelAction != None, ou une image anormalement longue (la sauvegarde
+		// bloque le jeu ~0,2 s). On bloque alors la manette 0,5 s.
+		ALevelInfo* Lvl = Viewport->Actor->Level;
+		if ((Lvl && Lvl->LevelAction != LEVACT_None) || DeltaSeconds > 0.15f)
+			BlockUntil = Now + Freq / 2;
+		if (Now < BlockUntil)
+			return;
+		if (DeltaSeconds > 0.1f) DeltaSeconds = 0.1f;
 		const UBOOL bFocus = GetForegroundWindow() == GHookWnd;
 		Pad->Poll(E, Viewport, bFocus);
 
@@ -233,7 +244,7 @@ class UPadInput : public XInputExt
 			bSendingHold = 0;
 		}
 	}
-	unsigned long long LastPoll;
+	unsigned long long LastPoll, BlockUntil;
 
 	UBOOL Exec(const TCHAR* Cmd, FOutputDevice& Ar)
 	{
