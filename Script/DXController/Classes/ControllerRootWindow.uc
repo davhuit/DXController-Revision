@@ -1093,6 +1093,8 @@ event MutateNewChild(Window NewParent, out Class<Window> DesignatedClass)
     Super.MutateNewChild(NewParent, DesignatedClass);
     if (DesignatedClass == Class'RF.RFConWindowActive')
         DesignatedClass = Class'DXCConWindowActive';
+    else if (DesignatedClass == Class'Revision.RevMenuSettings')
+        DesignatedClass = Class'DXCMenuSettings';
 }
 
 function ControllerConsole GetControllerConsole()

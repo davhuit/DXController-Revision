@@ -144,12 +144,18 @@ Claude reads `UCC.log`.
 - First change: `IST_Hold` events moved from inside the level tick to the message pump.
   Crash reproduced again by spamming jump during the save.
 - Current fix: no pad events during a save/load and for 0.5 s after it (game reports
-  `LevelAction != None`, or a frame longer than 0.15 s). To be confirmed in game.
+  `LevelAction != None`, or a frame longer than 0.15 s). Spamming A during the save no
+  longer crashes, and the pad does not feel disabled.
+
+## 7. Settings menu
+
+- `DXCMenuSettings` (subclass of Revision's `RevMenuSettings`, swapped in through
+  `MutateNewChild`) inserts DXController's "Controller" and "Autosave" buttons before
+  "Previous Menu".
 
 ## Known gaps
 
 - L-stick walk/run threshold and speed scaling, scoped-aim fractional carry (need
   `DeusExPlayer` function overrides, i.e. a player subclass).
-- Controller and Auto-save buttons in the Settings menu (DXController edits `MenuSettings`).
 - Cursor-mode gates in conversations and terminals, terminal Escape behaviour with the
   on-screen keyboard (DXController edits to `ConWindowActive` / `ComputerUIWindow`).
