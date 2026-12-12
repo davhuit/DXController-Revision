@@ -398,8 +398,10 @@ function DropActorRefsForTravel()
 {
     local int i;
 
+    // No Hide(): the wheel is a persistent, always-shown child that draws
+    // nothing while closed (DrawWindow checks bOpen). Hiding it here left it
+    // hidden for good -- PrePaintProgress also fires on the first map load.
     bOpen = false;
-    Hide();
     for (i = 0; i < 10; i++)
         augSlots[i] = None;
     sourceItem = None;
