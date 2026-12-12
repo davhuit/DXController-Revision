@@ -233,13 +233,27 @@ function MenuNavController GetOrCreateNav(int idx)
 
 function int FindNavIndex(Class screenClass)
 {
-    local int i;
+    local int i, best;
     for (i = 0; i < navCount; i++)
     {
         if (navScreenKeys[i] == screenClass)
             return i;
     }
-    return -1;
+    // Revision port: Revision replaces most stock screens with its own subclasses
+    // (MenuMain -> RevMenuMain, PersonaScreenInventory -> RevPersonaScreenInventory...,
+    // see RevRootWindow/RFRootWindow.MutateNewChild). No exact match: take the
+    // registered stock class the screen derives from.
+    // Most-derived registered ancestor wins (a Revision subclass of a medbot screen
+    // must map to the medbot controller, not to the persona tab it also derives from).
+    best = -1;
+    if (screenClass != None)
+        for (i = 0; i < navCount; i++)
+        {
+            if (navScreenKeys[i] != None && ClassIsChildOf(screenClass, navScreenKeys[i])
+                && (best < 0 || ClassIsChildOf(navScreenKeys[i], navScreenKeys[best])))
+                best = i;
+        }
+    return best;
 }
 
 // Walk root's direct children (top-of-z-stack first) and stop at the
@@ -922,6 +936,10 @@ event bool VirtualKeyPressed(EInputKey key, bool bRepeat)
                 "DXC-NAV BLOCK-MENU-TOGGLE key=Joy8");
             return true;
         }
+        // Revision port: with no menu screen at all on the stack (e.g. the intro
+        // cutscene), let Start reach its binding (ShowMainMenu), which skips the intro.
+        if (GetTopWindow() == None)
+            return false;
         if (GetControllerConsole() != None)
             GetControllerConsole().TogglePlayerMenuWindow();
         return true;
@@ -1001,6 +1019,16 @@ function int FindPersonaScreenIndex(Class<PersonaScreenBaseWindow> c)
     for (i = 0; i < ArrayCount(PersonaScreens); i++)
     {
         if (PersonaScreens[i] == c)
+            return i;
+    }
+    // Revision port: accept Revision's subclasses of the persona tabs, but not the
+    // medbot screens (themselves persona-screen subclasses, not valid tab targets).
+    if (ClassIsChildOf(c, Class'DeusEx.HUDMedBotAddAugsScreen')
+        || ClassIsChildOf(c, Class'DeusEx.HUDMedBotHealthScreen'))
+        return -1;
+    for (i = 0; i < ArrayCount(PersonaScreens); i++)
+    {
+        if (ClassIsChildOf(c, PersonaScreens[i]))
             return i;
     }
     return -1;
