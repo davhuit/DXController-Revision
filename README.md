@@ -8,6 +8,13 @@ Gamepad support for Deus Ex: Revision. Port of [DXController](https://github.com
 > overrides), Controller / Auto-save buttons in the Settings menu, cursor-mode gates in
 > conversations and terminals.
 
+## Credits
+
+- [DXController](https://github.com/dsgls/DXController) by dsgls: the original mod, whose
+  gamepad backend and script part this port reuses.
+- This port was written entirely by Claude (Anthropic's AI assistant). Hiei- had the
+  original idea, made suggestions, and did all the compiling and in-game testing.
+
 ## Why a port is needed
 
 DXController ships its gamepad backend inside a custom `DeusEx.exe` launcher. Revision

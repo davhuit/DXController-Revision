@@ -1,8 +1,12 @@
 # Changelog
 
 History of the DXController port to Deus Ex: Revision, including the dead ends.
-Newest last. All testing was done in game by the project owner (Xbox One pad, French
-AZERTY keyboard); "crash", "works" etc. below are his reports.
+Newest last.
+
+All code, analysis and fixes in this port were done by Claude (Anthropic's AI assistant).
+Hiei- had the original idea, made suggestions, compiled the script part (UCC on Windows)
+and did all the in-game testing (Xbox One pad, French AZERTY keyboard); "crash", "works"
+etc. below are his reports.
 
 ## 0. Starting point
 
@@ -151,7 +155,16 @@ Claude reads `UCC.log`.
 
 - `DXCMenuSettings` (subclass of Revision's `RevMenuSettings`, swapped in through
   `MutateNewChild`) inserts DXController's "Controller" and "Autosave" buttons before
-  "Previous Menu".
+  "Previous Menu". First version: wrong spacing (took the double gap before "Previous
+  Menu" as the step) and a ghost "Previous Menu" at the top: Revision's
+  `CreateMenuButtons` loops over 12 slots while `NewButtonNames` has 11, so a full list
+  reads past the end. Fixed with a fixed 36 px step and a bounded `CreateMenuButtons`.
+  The Controller settings screen works (values changed with the D-pad).
+- **Runaway loop when quitting** (main menu -> Quit -> Yes):
+  `DeusExRootWindow.ClearWindowStack` only decrements `winCount` when the top entry is not
+  None, so a None left on the window stack loops forever. Origin of the None not found
+  yet; `ControllerRootWindow` now overrides `ClearWindowStack` to skip (and log) None
+  entries.
 
 ## Known gaps
 

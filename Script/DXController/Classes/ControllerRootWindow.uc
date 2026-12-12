@@ -1086,6 +1086,24 @@ function bool IsAnyUIForeground()
     return false;
 }
 
+// Revision port: DeusExRootWindow.ClearWindowStack only decrements winCount when
+// the top entry is not None, so a None left on the stack makes it loop forever
+// (seen as "Runaway loop detected" when quitting from the main menu). Same job,
+// but None entries are skipped, and logged so their origin can be traced.
+function ClearWindowStack()
+{
+    while (winCount > 0)
+    {
+        if (winStack[winCount - 1] != None)
+            winStack[winCount - 1].Destroy();
+        else
+            Log("DXC-NAV ClearWindowStack: None entry at index " $ string(winCount - 1));
+        winStack[winCount - 1] = None;
+        winCount--;
+    }
+    UnPauseGame();
+}
+
 // Revision port: swap in our own subclasses of a few Revision windows, after
 // Revision's own swaps (RevRootWindow/RFRootWindow.MutateNewChild).
 event MutateNewChild(Window NewParent, out Class<Window> DesignatedClass)
