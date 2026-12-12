@@ -212,7 +212,7 @@ Claude reads `UCC.log`.
   available (tested), and a Y glyph is also drawn just right of the terminal's own Hack
   button (new generic `MenuNavController.GetInlineGlyph` hook, drawn by
   `ControllerHintOverlay`). First placed on the left of the button, where it overlapped
-  the panel frame, so it was moved to the right:
+  the panel frame, so it was moved to the right (tested OK):
 
   ![Y glyph first drawn left of the Hack button, over the frame](docs/screenshots/terminal-hack-glyph-left.jpg)
 
