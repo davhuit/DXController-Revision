@@ -553,15 +553,29 @@ function bool GetFocusedRect(out float x, out float y, out float w, out float h)
 // every frame, so the shoulder hints track live pane availability.
 function BuildHints()
 {
+    local NetworkTerminal nt;
+    local bool bCanHack;
+
+    // Revision port addition: Y = hack shortcut, shown while it is usable.
+    nt = NetworkTerminal(screen);
+    bCanHack = nt != None && nt.winHack != None && nt.winHack.btnHack != None
+        && nt.winHack.btnHack.bIsSensitive;
+
     // Let the active Computer-pane sub supply a screen-specific legend
     // (the Security sub overrides BuildHints and owns the whole strip).
     // Other subs use the no-op base and fall through to the generic
     // legend below.
     if (activePane == PANE_COMPUTER && activeSub != None
         && activeSub.BuildHints(Self))
+    {
+        if (bCanHack)
+            AddHint("y", "Hack");
         return;
+    }
 
     AddHint("a", "Select");
+    if (bCanHack)
+        AddHint("y", "Hack");
     if (IsPanePresent(PANE_HACK) || IsPanePresent(PANE_HACKACCOUNTS))
     {
         AddHint("lb", "Prev pane");
