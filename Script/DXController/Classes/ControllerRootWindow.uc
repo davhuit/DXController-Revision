@@ -898,9 +898,12 @@ event bool VirtualKeyPressed(EInputKey key, bool bRepeat)
         if (CloseGamepadKeyboard())
             return true;
 
+        // A window that does not handle Escape itself (e.g. the credits,
+        // CreditsScrollWindow) lets a real Escape bubble up to the root,
+        // whose DeusExRootWindow handler pops it; do the same for B.
         top = GetTopWindow();
-        if (top != None)
-            top.VirtualKeyPressed(IK_Escape, false);
+        if (top != None && !top.VirtualKeyPressed(IK_Escape, false))
+            Super.VirtualKeyPressed(IK_Escape, false);
         return true;
     }
 
