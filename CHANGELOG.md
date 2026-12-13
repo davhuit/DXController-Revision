@@ -287,9 +287,10 @@ which Revision's launcher replaces. Missing pieces added:
   field with B felt unintuitive. Not shown in the keyboard legend (Start is the natural
   "done" button).
 - **Login fields chain on Start** (Hiei-'s suggestion): on a computer login, Start in the
-  keyboard after the user name goes straight to the password with the keyboard open; Start
-  after the password lands on the Login button. Same on ATMs (account -> PIN -> Login).
-  B still just closes the keyboard.
+  keyboard after the user name closes it and moves to the password; Start after the
+  password lands on the Login button. Same on ATMs (account -> PIN -> Login). B still just
+  closes the keyboard. (First version reopened the keyboard on the password at once; it
+  looked as if Start did nothing, so the keyboard now closes and A reopens it.)
 
 ## 12. Repository
 

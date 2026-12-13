@@ -133,7 +133,6 @@ function KeyboardClosed(string reason)
     if (rowIndex == ROW_USERNAME)
     {
         MoveToRow(ROW_PASSWORD);
-        OpenKeyboardFor(ComputerScreenLogin(screen).editPassword, "ENTER PASSWORD");
     }
     else if (rowIndex == ROW_PASSWORD)
         MoveToRow(ROW_ACTIONBAR);

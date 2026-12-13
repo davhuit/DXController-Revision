@@ -134,7 +134,6 @@ function KeyboardClosed(string reason)
     if (rowIndex == ROW_ACCOUNT)
     {
         MoveToRow(ROW_PIN);
-        OpenKeyboardFor(ComputerScreenATM(screen).editPIN, "ENTER PIN");
     }
     else if (rowIndex == ROW_PIN)
         MoveToRow(ROW_ACTIONBAR);
