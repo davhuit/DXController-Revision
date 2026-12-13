@@ -181,11 +181,18 @@ function bool StepNote(int dy)
     return true;
 }
 
+function bool IsUserNote(PersonaNotesEditWindow w)
+{
+    return w != None && w.GetNote() != None && w.GetNote().bUserNote;
+}
+
 function EditNote(PersonaNotesEditWindow w)
 {
     local ControllerRootWindow root;
 
-    if (w == None || screen == None)
+    // Only the player's own notes are editable (game notes, emails,
+    // datacubes... are read-only in Revision too).
+    if (w == None || screen == None || !IsUserNote(w))
         return;
     root = ControllerRootWindow(screen.GetRootWindow());
     if (root == None)
@@ -557,7 +564,7 @@ function BuildHints()
     }
     else if (focusIndex == 2)
     {
-        if (selNote != None)
+        if (IsUserNote(selNote))
             AddHint("a", "Edit note");
         AddHint("x", "New note");
         if (selNote != None)
