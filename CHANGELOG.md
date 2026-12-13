@@ -270,6 +270,11 @@ which Revision's launcher replaces. Missing pieces added:
 
   ![Revision's "Add to datavault" button on a bulletin screen](docs/screenshots/bulletins-add-to-datavault.jpg)
 
+- **Note filters on the Goals screen** (Revision-only): Revision adds Other / Emails /
+  Literature / Datacubes buttons under the notes (that is where "Add to datavault" lands:
+  Emails). The pad could not reach them. They are now a 4th D-pad stop on the Goals screen:
+  left/right picks a filter, A shows it.
+
 ## 12. Repository
 
 - DXController's git history imported (merge with strategy `ours`, no file change), so

@@ -16,9 +16,13 @@
 // `focused` becomes non-None, the base Attach / Tick deferred-init logic
 // sets bFocusInitDone automatically; this controller does not set it.
 //
-// Note action buttons (btnAddNote / btnDeleteNote) and the
-// confirm-deletion checkbox are skipped — note editing needs text entry
-// the gamepad has no path for.
+//   focusIndex 3 — Revision port: the note filter buttons Revision adds
+//                  under the notes (Other / Emails / Literature /
+//                  Datacubes). D-pad left/right picks one, A shows it.
+//
+// Note action buttons (btnAddNote / btnDeleteNote), the search box and the
+// fullscreen button are skipped — note editing needs text entry the
+// gamepad has no path for.
 //
 // Scroll path: TileWindow.GetParent().GetParent() -> PersonaScrollAreaWindow.
 // MoveThumb direction: MOVETHUMB_StepUp = scroll content up; positive ry
@@ -34,6 +38,9 @@ const ScrollDeadzone  = 10.0;    // raw axis units; ignore small deflections
 const ScrollThreshold = 500.0;   // accumulated units before one MoveThumb step
 
 var float scrollAccum;
+var int filterIndex;   // 0..3 = Other, Emails, Literature, Datacubes
+
+const NUM_TARGETS = 4;
 
 // ----------------------------------------------------------------------
 // TargetWindow — the Window for a focusIndex: the scroll area for the
@@ -63,6 +70,26 @@ function Window TargetWindow(int idx)
             return None;
         return s.winNotes.GetParent().GetParent();    // PersonaScrollAreaWindow
     }
+    if (idx == 3)
+        return FilterButton(filterIndex);
+    return None;
+}
+
+// Revision's note filter buttons, left to right.
+function PersonaActionButtonWindow FilterButton(int i)
+{
+    local PersonaScreenGoals s;
+
+    s = PersonaScreenGoals(screen);
+    if (s == None)
+        return None;
+    switch (i)
+    {
+        case 0: return s.btnOther;
+        case 1: return s.btnEmails;
+        case 2: return s.btnLiterature;
+        case 3: return s.btnDatacubes;
+    }
     return None;
 }
 
@@ -90,16 +117,37 @@ function bool HandleDPad(int dx, int dy)
     local Window w;
 
     if (dy == 0)
+    {
+        // Left/right only matter on the filter button row.
+        if (focusIndex == 3 && dx != 0)
+        {
+            filterIndex = (filterIndex + dx + 4) % 4;
+            w = FilterButton(filterIndex);
+            if (w != None)
+                SetFocus(w);
+        }
         return true;
+    }
 
-    // Three targets, wrap-around. UScript % keeps the sign of the
-    // dividend, so add 3 before the mod to handle dy = -1.
-    focusIndex = (focusIndex + dy + 3) % 3;
+    // Targets wrap around. UScript % keeps the sign of the dividend, so
+    // add NUM_TARGETS before the mod to handle dy = -1.
+    focusIndex = (focusIndex + dy + NUM_TARGETS) % NUM_TARGETS;
     scrollAccum = 0.0;   // reset accumulator when switching targets
 
     w = TargetWindow(focusIndex);
     if (w != None)
-        focused = w;
+    {
+        // Buttons take engine focus (stock highlight); the text areas and
+        // the checkbox keep the overlay frame as before.
+        if (focusIndex == 3)
+            SetFocus(w);
+        else
+        {
+            if (screen != None)
+                screen.SetFocusWindow(screen);
+            focused = w;
+        }
+    }
     // else: target window not in the tree yet — focusIndex advanced but
     // `focused` is left on the previous target. TargetWindow returns None
     // only before the screen is fully built; PersonaScreenGoals populates
@@ -176,6 +224,12 @@ function bool HandleActivate(byte button)
 {
     local PersonaScreenGoals s;
 
+    if (button == 200 && focusIndex == 3)
+    {
+        if (FilterButton(filterIndex) != None && FilterButton(filterIndex).bIsSensitive)
+            FilterButton(filterIndex).PressButton();
+        return true;
+    }
     if (button == 200 && focusIndex == 1)
     {
         s = PersonaScreenGoals(screen);
@@ -195,6 +249,8 @@ function BuildHints()
     AddHint("dpad", "Switch area");
     if (focusIndex == 1)
         AddHint("a", "Toggle");
+    else if (focusIndex == 3)
+        AddHint("a", "Show notes");
     else
         AddHint("rs", "Scroll");
     AddHint("lb", "Prev tab");
