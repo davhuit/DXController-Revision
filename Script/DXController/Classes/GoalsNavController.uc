@@ -135,15 +135,16 @@ function SelectNote(PersonaNotesEditWindow w)
 
 // Keep engine focus OFF the note edit fields (they swallow every pad key,
 // so the on-screen keyboard got no input and could not even be closed).
-// Parked on the Add Note button: buttons let pad keys through.
+// Parked on the screen itself (no visible cue). Only if the screen refuses
+// it, on the Add Note button (buttons let pad keys through, but its white
+// "focused" text then shows while you are in the notes).
 function ParkFocus(PersonaScreenGoals s)
 {
     if (s == None)
         return;
-    if (s.btnAddNote != None)
+    s.SetFocusWindow(s);
+    if (PersonaNotesEditWindow(s.GetFocusWindow()) != None && s.btnAddNote != None)
         s.SetFocusWindow(s.btnAddNote);
-    else
-        s.SetFocusWindow(s);
 }
 
 // Back to the notes area as a whole (no note selected).

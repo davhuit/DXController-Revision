@@ -281,8 +281,13 @@ which Revision's launcher replaces. Missing pieces added:
   the Add Note / Delete Note buttons are also on the D-pad button row (Delete Note acts on
   the last selected note), so both ways work. The keyboard opened by X got no input at all (could not
   even be closed): Revision's Add Note gives the new note field engine focus, and a focused
-  note field swallows every pad key. Engine focus is now parked on the Add Note button
-  (re-checked every frame while the pad drives the notes). Game notes (emails, datacubes...) are read-only: the
+  note field swallows every pad key. Engine focus is now parked away from the note fields
+  (re-checked every frame while the pad drives the notes). First parked on the Add Note
+  button, which then showed its white "focused" text while browsing the notes, so reaching
+  it later looked like no change; now parked on the screen itself, Add Note only as a
+  fallback:
+
+  ![Add Note already white while a note is selected](docs/screenshots/notes-addnote-white.jpg) Game notes (emails, datacubes...) are read-only: the
   "A Edit note" legend only shows on the player's own notes. Tested: notes created and typed with the pad,
   deleted with Y, Add Note / Delete Note reached with the D-pad; the note survives closing
   the screen and a save / reload. The note is saved
