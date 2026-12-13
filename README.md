@@ -82,7 +82,7 @@ DXController's controls, plus the additions of this port (marked *port*).
 | LB (hold) | Weapon / item wheel |
 | RB (hold) | Augmentation wheel |
 | L-stick click | Crouch (hold) |
-| R-stick click | Drop the item in hand (*port*) |
+| R-stick click | Drop the item in hand; in the inventory, the selected item (*port*) |
 | D-pad | Belt slots 1-4 |
 | Back / Start | Player menu (toggle, reopens the last tab) / Main menu |
 
