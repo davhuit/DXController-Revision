@@ -43,11 +43,25 @@ handler (`Extension.InputExt`), selected with one ini line.
      subclass carries DXController's player-side behaviour: walk/run and speed follow the
      L-stick deflection, small right-stick moves are no longer lost while scoped, and the
      wheels are closed safely on level changes. Keyboard/mouse play is unchanged.
-     **Saves made this way need the mod to load** (they record the player class).
+     **Saves made this way need the mod to load** (see [Saves](#saves)).
 3. In Steam, disable Steam Input for Deus Ex (Properties → Controller), otherwise Steam
    translates the pad to keyboard/mouse on top of the mod.
 
 To uninstall, put the original lines back.
+
+## Saves
+
+- **Saves made with the mod** record the mod's player class (`DXController.DXCPlayer`), so
+  they need `DXController.u` to load. To stop using the mod but keep these saves, leave
+  `DXController.u` in `Revision\System` and only remove the ini lines from step 2: the
+  game then plays exactly like plain Revision.
+- **Saves made without the mod** (or before installing it) load fine with the mod, and the
+  whole gamepad support works, except the player-side features, which only come with a
+  new game started with the mod:
+  - walk/run and speed following the L-stick deflection (and the matching leg animation),
+  - small right-stick moves kept while scoped,
+  - wheels closed by the player on level changes (the console still drops them during the
+    loading screen).
 
 ## Default controls (same as DXController)
 
