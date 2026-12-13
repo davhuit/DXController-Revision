@@ -329,3 +329,10 @@ which Revision's launcher replaces. Missing pieces added:
 ## Known gaps
 
 - None known; longer playthrough testing pending.
+
+## Release v1.0.0
+
+First release, [revision-v1.0.0](https://github.com/davhuit/DXController-Revision/releases/tag/revision-v1.0.0):
+one package with `DXCRev.dll`, `SDL3.dll` and `DXController.u` (the player subclass is
+required), checked with a clean Steam reinstall of Deus Ex and Revision following
+`README.txt` as a new player would.
