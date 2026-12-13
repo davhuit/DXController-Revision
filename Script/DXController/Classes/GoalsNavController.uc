@@ -43,7 +43,7 @@ const ScrollThreshold = 500.0;   // accumulated units before one MoveThumb step
 var float scrollAccum;
 var int filterIndex;   // 0..3 = Other, Emails, Literature, Datacubes
 var PersonaNotesEditWindow selNote;   // note selected in the notes area
-var PersonaNotesEditWindow editNote;  // note open in the on-screen keyboard
+var PersonaNotesEditWindow kbdNote;  // note open in the on-screen keyboard
 var PersonaNotesEditWindow noteWins[64];  // CollectNotes result
 var int numNotes;
 
@@ -166,7 +166,7 @@ function EditNote(PersonaNotesEditWindow w)
     root = ControllerRootWindow(screen.GetRootWindow());
     if (root == None)
         return;
-    editNote = w;
+    kbdNote = w;
     root.OpenKeyboard(w, screen, "EDIT NOTE", "", true);   // lower case allowed
 }
 
@@ -223,9 +223,9 @@ function KeyboardClosed()
     local PersonaScreenGoals s;
 
     s = PersonaScreenGoals(screen);
-    if (s != None && editNote != None && IsDescendantOf(s, editNote))
-        s.SaveNote(editNote);
-    editNote = None;
+    if (s != None && kbdNote != None && IsDescendantOf(s, kbdNote))
+        s.SaveNote(kbdNote);
+    kbdNote = None;
 }
 
 // A deleted note window goes away under us (after the confirmation box,
@@ -273,7 +273,7 @@ function InitFocus()
 {
     scrollAccum = 0.0;
     selNote = None;
-    editNote = None;
+    kbdNote = None;
     focusIndex = 0;
     focused = TargetWindow(0);
 }
