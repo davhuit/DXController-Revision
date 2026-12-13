@@ -51,8 +51,9 @@ To uninstall, put the original lines back.
 
 ## Saves
 
-**Only saves from a new game started with the mod are supported.** Bug reports involving
-other saves will not be looked at.
+> [!IMPORTANT]
+> **Only saves from a new game started with the mod are supported.** Bug reports involving
+> other saves will not be looked at.
 
 Saves made with the mod record the mod's player class (`DXController.DXCPlayer`), so they
 need `DXController.u` to load.
