@@ -31,7 +31,8 @@ handler (`Extension.InputExt`), selected with one ini line.
 
 1. Copy `DXCRev.dll`, `SDL3.dll` and `DXController.u` into `Deus Ex\Revision\System\`.
 2. With the game closed, edit the ini files in `Deus Ex\Revision\System\`:
-   - `Revision.ini` (and `RevisionDefault.ini`), section `[Engine.Engine]`, replace
+   - **Both** `Revision.ini` **and** `RevisionDefault.ini` (the game rebuilds `Revision.ini`
+     from it after a settings reset), section `[Engine.Engine]`, replace
      ```
      Input=Extension.InputExt
      Console=Revision.RevConsole
