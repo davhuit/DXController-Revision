@@ -138,8 +138,9 @@ function SelectNote(PersonaNotesEditWindow w)
 // so the on-screen keyboard got no input and could not even be closed) and
 // off the buttons when the pad is elsewhere (their white "focused" text
 // stayed on after leaving the button row). The screen itself refuses focus
-// (not selectable), so focus goes to an invisible, selectable, empty child
-// window created for that. Add Note only as a last resort.
+// (not selectable), so focus goes to an invisible, selectable, 1-pixel
+// child window created for that (verified in game). Add Note only as a
+// logged last resort.
 function ParkFocus(PersonaScreenGoals s)
 {
     if (s == None)
@@ -160,14 +161,6 @@ function ParkFocus(PersonaScreenGoals s)
     }
     if (focusSink != None && s.SetFocusWindow(focusSink))
         return;
-    // Second choice: the goals text list (a plain TileWindow, no focus cue,
-    // handles no keys) made selectable.
-    if (s.winGoals != None)
-    {
-        s.winGoals.SetSelectability(true);
-        if (s.SetFocusWindow(s.winGoals))
-            return;
-    }
     class'DXControllerDebug'.static.NavLog("DXC-NAV goals: focus park fell back to Add Note");
     if (s.btnAddNote != None)
         s.SetFocusWindow(s.btnAddNote);
