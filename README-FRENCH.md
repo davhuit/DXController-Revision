@@ -1,0 +1,168 @@
+# DXController-Revision
+Support manette pour Deus Ex: Revision. Portage de [DXController](https://github.com/dsgls/DXController)
+
+[English version](README.md) · [Historique (CHANGELOG en français)](CHANGELOG-FRENCH.md)
+
+**Téléchargement :** [dernière version](https://github.com/davhuit/DXController-Revision/releases/latest)
+(`DXCRev.dll`, `SDL3.dll`, `DXController.u`), puis suivez l'[installation](#installation)
+ou le [guide Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3855382507).
+
+**Version prise en charge :** Deus Ex: Revision **1.7.5** (Steam, 13 octobre 2026), la dernière
+version au moment de la sortie. Les autres versions ne sont pas prises en charge.
+
+**Traductions :** rapidement testé avec le patch de traduction française de Revision, et tout
+semble fonctionner (le patch n'ajoute que des fichiers de traduction et ne touche pas aux
+paquets de code du jeu). Les écrans et les aides propres au mod restent en anglais.
+**Les rapports de bugs ne sont acceptés que pour la version anglaise du jeu.**
+
+## Crédits
+
+- [DXController](https://github.com/dsgls/DXController) par dsgls : le mod d'origine, dont ce
+  portage reprend la gestion de la manette et toute la partie script.
+- Ce portage a été entièrement écrit par Claude (l'assistant IA d'Anthropic). Hiei- a eu
+  l'idée de départ, a fait des suggestions, et s'est chargé de toute la compilation et de
+  tous les tests en jeu.
+
+## Pourquoi un portage
+
+DXController fournit la gestion de la manette dans un lanceur `DeusEx.exe` modifié. Revision
+utilise son propre `Revision.exe`, dont le code n'est pas public et qui ne peut pas être
+remplacé.
+
+Ce portage déplace cette gestion dans une **DLL de paquet native** (`DXCRev.dll`). L'Unreal
+Engine 1 charge tout seul la DLL d'un paquet dès qu'une ligne d'ini nomme une de ses classes,
+donc aucun lanceur n'est nécessaire : la DLL fournit `DXCRev.PadInput`, une sous-classe du
+gestionnaire d'entrées de Revision (`Extension.InputExt`), choisie par une ligne d'ini.
+
+## Installation
+
+> [!NOTE]
+> Revision doit avoir été lancé au moins une fois (jusqu'au menu principal) avant
+> d'installer le mod : le premier lancement crée `Revision.ini` et `RevisionUser.ini`. Avec
+> Steam Cloud, `RevisionUser.ini` peut déjà exister depuis une installation précédente.
+
+1. Copiez `DXCRev.dll`, `SDL3.dll` et `DXController.u` dans `Deus Ex\Revision\System\`.
+2. Jeu fermé, modifiez les fichiers ini de `Deus Ex\Revision\System\` :
+   - **À la fois** `Revision.ini` **et** `RevisionDefault.ini` (le jeu reconstruit
+     `Revision.ini` à partir de ce dernier après une réinitialisation des réglages), section
+     `[Engine.Engine]`, remplacez
+     ```
+     Input=Extension.InputExt
+     Console=Revision.RevConsole
+     Root=Revision.RevRootWindow
+     ```
+     par
+     ```
+     Input=DXCRev.PadInput
+     Console=DXController.ControllerConsole
+     Root=DXController.ControllerRootWindow
+     ```
+   - `RevisionUser.ini`, section `[DefaultPlayer]`, remplacez
+     `Class=Revision.RevJCDentonMale` par `Class=DXController.DXCPlayer`. Cette sous-classe du
+     joueur apporte le comportement de DXController côté joueur : la marche, la course et la
+     vitesse suivent l'inclinaison du stick gauche, les petits mouvements du stick droit ne
+     sont plus perdus à la lunette, et les roues sont fermées proprement aux changements de
+     niveau. Le jeu au clavier et à la souris ne change pas.
+     **Les sauvegardes faites ainsi ont besoin du mod pour se charger** (voir
+     [Sauvegardes](#sauvegardes)).
+3. Dans Steam, désactivez Steam Input pour Deus Ex (Propriétés → Manette), sinon Steam
+   traduit la manette en clavier/souris en plus du mod.
+
+Pour désinstaller, remettez les lignes d'origine.
+
+## Sauvegardes
+
+> [!IMPORTANT]
+> **Seules les sauvegardes d'une nouvelle partie lancée avec le mod sont prises en charge.**
+> Les rapports de bugs concernant d'autres sauvegardes ne seront pas traités.
+
+Les sauvegardes faites avec le mod enregistrent la classe du joueur du mod
+(`DXController.DXCPlayer`) : elles ont donc besoin de `DXController.u` pour se charger.
+
+Tout le reste est expérimental, déconseillé et non testé :
+
+- Charger une sauvegarde faite sans le mod : le support manette devrait fonctionner, sans
+  les fonctions côté joueur (vitesse et animation des jambes qui suivent le stick gauche,
+  petits mouvements du stick droit conservés à la lunette, roues fermées par le joueur aux
+  changements de niveau), qui n'arrivent qu'avec une nouvelle partie.
+- Arrêter le mod en gardant ses sauvegardes : laisser `DXController.u` dans
+  `Revision\System` et retirer seulement les lignes d'ini de l'étape 2 devrait redonner un
+  jeu identique à Revision sans mod.
+
+**Désinstallation :** remettez les lignes d'ini d'origine (dans `RevisionUser.ini` :
+`Class=Revision.RevJCDentonMale`) avant de supprimer les fichiers du mod. Steam Cloud peut
+synchroniser `RevisionUser.ini` entre plusieurs PC : sur un autre PC sans le mod, remettez
+aussi cette ligne.
+
+## Rapports de bugs
+
+Signalez les bugs dans les [issues GitHub](https://github.com/davhuit/DXController-Revision/issues)
+de ce dépôt (pas sur le projet DXController d'origine), en indiquant ce que vous avez fait,
+ce qui s'est passé, une capture d'écran si utile, et le fichier
+`Revision\System\Revision.log`. Seules les sauvegardes d'une nouvelle partie lancée avec le
+mod, sur la version anglaise du jeu, sont prises en charge (voir [Sauvegardes](#sauvegardes)).
+
+## Commandes par défaut
+
+Les commandes de DXController, plus les ajouts de ce portage (marqués *portage*).
+
+**En jeu**
+
+| Manette | Action |
+|---|---|
+| Stick gauche | Se déplacer (la vitesse suit l'inclinaison : marche, puis course) |
+| Stick droit | Regarder |
+| A / B / X / Y | Sauter / Recharger / Utiliser / Changer de munitions |
+| RT / LT | Tirer / Lunette (maintenir) ou laser (bascule) |
+| LB (maintenir) | Roue des armes et objets |
+| RB (maintenir) | Roue des augmentations |
+| Clic stick gauche | S'accroupir (maintenir) |
+| Clic stick droit | Lâcher l'objet en main ; dans l'inventaire, l'objet sélectionné (*portage*) |
+| Croix directionnelle | Emplacements 1 à 4 de la ceinture |
+| Back / Start | Menu du personnage (bascule, rouvre le dernier onglet) / Menu principal |
+
+**Dans les menus et les écrans** (une aide en bas de l'écran indique les boutons disponibles)
+
+| Manette | Action |
+|---|---|
+| Croix directionnelle | Déplacer la sélection |
+| A / B | Valider / Retour |
+| LB / RB | Onglet précédent / suivant (menu du personnage), panneau (terminaux) |
+| Stick droit | Faire défiler le texte |
+| Y sur un terminal | Pirater (*portage* ; LB/RB vers le panneau Hack + A marche aussi) |
+| A sur les Emails / Bulletins d'un terminal | Ajouter au datavault (*portage*, bouton propre à Revision) |
+| Écran Goals | Croix jusqu'aux filtres de notes et à Add / Delete Note ; sur une note : A modifier, X nouvelle, Y effacer (*portage*) |
+| Clavier virtuel | A taper, X effacer, Y minuscules (notes), Start valider / fermer, B fermer (*portage* : Start, minuscules) |
+
+## Compilation
+
+`Native/build.sh` compile la DLL depuis Linux avec clang + lld-link (pas besoin de Visual
+Studio). Il faut `clang`, `lld`, `llvm-dlltool` et les bibliothèques d'import mingw-w64
+(`mingw-w64-i686-dev` sous Debian/Ubuntu) ; SDL3 est téléchargé par
+`Native/fetch-sdl3.sh`. `Native/compat/` contient les en-têtes C/C++ minimaux utilisés par
+cette compilation croisée.
+
+`Native/check-imports.py build/DXCRev.dll <Revision\System>` vérifie que chaque fonction
+importée par la DLL existe dans les DLL du jeu.
+
+Partie script (`DXController.u`), compilée avec UCC sous Windows. À partir d'une installation
+neuve de Revision :
+
+1. Copiez `Script\UCC\UCC.exe`, `Editor.dll` et `Editor.int` dans `Revision\System`
+   (Revision ne les fournit pas ; ce sont les fichiers du SDK de Deus Ex d'origine).
+2. Copiez le dossier `Script\DXController` du dépôt (avec `Classes` et `Textures`) dans
+   `Revision\`, pour obtenir `Revision\DXController\Classes`.
+3. Copiez `Script\DXCRev-make.bat` dans `Revision\System` et lancez-le. Au premier lancement,
+   il crée `DXCRevBuild.ini` (= `Revision.ini` + `EditPackages=DXController`, avec la console
+   de Revision) et produit `Revision\System\DXController.u` ; les erreurs vont dans
+   `UCC.log`.
+
+La DLL (`DXCRev.dll`) et `SDL3.dll` viennent de la compilation native ci-dessus (ou d'une
+release), puis il reste les lignes d'ini de l'[installation](#installation).
+
+## Licence
+
+GPLv3, comme DXController. `Script/UCC/` contient les fichiers `UCC.exe` / `Editor.dll` /
+`Editor.int` de Deus Ex (Ion Storm / Epic), fournis par commodité et non couverts par cette
+licence. Les en-têtes de l'Unreal Engine 1 / du SDK de Deus Ex dans `Native/sdk/` viennent du
+dépôt DXController (avec de petites corrections pour que clang les accepte).

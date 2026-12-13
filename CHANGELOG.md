@@ -1,5 +1,7 @@
 # Changelog
 
+[Version française](CHANGELOG-FRENCH.md) · [README](README.md)
+
 History of the DXController port to Deus Ex: Revision, including the dead ends.
 Newest last.
 
@@ -235,7 +237,7 @@ which Revision's launcher replaces. Missing pieces added:
   game, legs almost never visible).
 - **`AddSkillPoints <n>` cheat** (`DeusExPlayer` edit): exec function in `ControllerConsole` (e.g. `AddSkillPoints 5000`). Tested.
 - **Physical Escape with the on-screen keyboard open** (`ComputerUIWindow` edit): closes
-  the keyboard only (caught in `ControllerConsole.KeyEvent`).
+  the keyboard only (caught in `ControllerConsole.KeyEvent`). Tested.
 
 - Skills screen: DXController had to fix B there in the original game (`PersonaScreenSkills`
   dropped Escape); Revision's screen does not have the bug. Tested: B closes it.
@@ -281,35 +283,37 @@ which Revision's launcher replaces. Missing pieces added:
   mod's on-screen keyboard, X adds a note (keyboard opens on it, placeholder cleared),
   Y deletes the selected note (Revision's confirmation box if enabled). At Hiei-'s request
   the Add Note / Delete Note buttons are also on the D-pad button row (Delete Note acts on
-  the last selected note), so both ways work. The keyboard opened by X got no input at all (could not
-  even be closed): Revision's Add Note gives the new note field engine focus, and a focused
-  note field swallows every pad key. Engine focus is now parked away from the note fields
-  (re-checked every frame while the pad drives the notes). First parked on the Add Note
-  button, which then showed its white "focused" text while browsing the notes, so reaching
-  it later looked like no change. The screen itself refuses focus (not selectable), so
-  leaving the button row also left its last button white. Focus is now parked on an
-  invisible 1-pixel selectable child window (a 0-size one was refused), Add Note only as a
-  logged last resort. A second fallback (the goals text list) was tried, then removed once
-  the log showed the sink window is always the one used. Tested: buttons only light up
-  when the D-pad is on the row:
+  the last selected note), so both ways work. The note is saved when the keyboard closes.
+  For notes only, the keyboard has a lower-case mode (Y toggles); terminal fields keep the
+  upper-case-only keyboard (their codes ignore case). Game notes (emails, datacubes...) are
+  read-only: the "A Edit note" legend only shows on the player's own notes.
+  - First version gave the selected note engine focus: the note's edit field then
+    swallowed every pad key and the screen locked up (Escape only). Notes are now selected
+    without engine focus; the keyboard writes into the note directly.
+  - The frame of a note below the visible part of the list was drawn off the panel; the
+    list now scrolls to the selected note and the frame is cut to the visible part:
 
-  ![Add Note already white while a note is selected](docs/screenshots/notes-addnote-white.jpg) Game notes (emails, datacubes...) are read-only: the
-  "A Edit note" legend only shows on the player's own notes. Tested: notes created and typed with the pad,
-  deleted with Y, Add Note / Delete Note reached with the D-pad; the note survives closing
-  the screen and a save / reload. The note is saved
-  when the keyboard closes. For notes only, the keyboard has a lower-case mode (Y toggles);
-  terminal fields keep the upper-case-only keyboard (their codes ignore case).
-  First version gave the selected note engine focus: the note's edit field then swallowed
-  every pad key and the screen locked up (Escape only). Notes are now selected without
-  engine focus; the keyboard writes into the note directly and saves it on close. Then the
-  frame of a note below the visible part of the list was drawn off the panel; the list now
-  scrolls to the selected note and the frame is cut to the visible part:
+    ![Note frame drawn below the notes panel](docs/screenshots/notes-frame-offscreen.jpg)
 
-  ![Note frame drawn below the notes panel](docs/screenshots/notes-frame-offscreen.jpg)
+    Fixed (tested: the list scrolls note by note, the frame stays inside):
 
-  Fixed (tested: the list scrolls note by note, the frame stays inside):
+    ![Selected note framed inside the list](docs/screenshots/notes-selection.jpg)
 
-  ![Selected note framed inside the list](docs/screenshots/notes-selection.jpg)
+  - The keyboard opened by X got no input at all (could not even be closed): Revision's
+    Add Note gives the new note field engine focus. Engine focus is now kept away from the
+    note fields (re-checked every frame while the pad drives the notes). First parked on
+    the Add Note button, which then showed its white "focused" text while browsing the
+    notes, so reaching it later looked like no change. The screen itself refuses focus, so
+    leaving the button row also left its last button white. Focus is now parked on an
+    invisible 1-pixel selectable child window (a 0-size one was refused), Add Note only as
+    a logged last resort. A second fallback (the goals text list) was tried, then removed
+    once the log showed the sink window is always the one used. Tested: buttons only light
+    up when the D-pad is on the row.
+
+    ![Add Note already white while a note is selected](docs/screenshots/notes-addnote-white.jpg)
+
+  - Tested: notes created and typed with the pad, deleted with Y, Add Note / Delete Note
+    reached with the D-pad; the note survives closing the screen and a save / reload.
 - **Start closes the on-screen keyboard** (Hiei-'s suggestion), like B: finishing a login
   field with B felt unintuitive. Keyboard legend: on login / ATM fields, where Start moves
   on to the next field, "Start Confirm" and "B Close" separately; elsewhere (notes...)
@@ -337,3 +341,7 @@ one package with `DXCRev.dll`, `SDL3.dll` and `DXController.u` (the player subcl
 required), for Revision 1.7.5 (October 13, 2026, the latest version), checked with a clean Steam reinstall
 of Deus Ex and Revision following
 `README.txt` as a new player would.
+
+Quickly tested with the French translation patch for Revision: everything seems to work
+without change (the patch only adds localization files). The mod's screens stay in
+English, and bug reports are only accepted for the English version of the game.
