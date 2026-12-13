@@ -112,14 +112,23 @@ function int NoteIndex(PersonaNotesEditWindow w)
     return -1;
 }
 
-// Select a note: engine focus on it (the screen tracks it as the current
-// note for Delete), overlay frame around it.
+// Select a note: overlay frame around it, and the screen's current note
+// (for Delete). NO engine focus: a focused note edit field swallows every
+// pad key (D-pad, B...), which locked the screen. The on-screen keyboard
+// writes into the note without it, and KeyboardClosed saves it.
 function SelectNote(PersonaNotesEditWindow w)
 {
+    local PersonaScreenGoals s;
+
     selNote = w;
     focused = w;
-    if (screen != None)
-        screen.SetFocusWindow(w);
+    s = PersonaScreenGoals(screen);
+    if (s != None)
+    {
+        s.currentNoteWindow = w;
+        s.EnableButtons();
+        s.SetFocusWindow(s);
+    }
 }
 
 // Back to the notes area as a whole (no note selected).
@@ -185,6 +194,7 @@ function AddNoteAndEdit()
     for (i = 0; i < nb; i++)
         before[i] = noteWins[i];
     s.btnAddNote.PressButton();
+    s.SetFocusWindow(s);   // stock AddNote focuses the new note (see SelectNote)
     CollectNotes();
     // The new note is the one window that was not there before.
     for (i = 0; i < numNotes; i++)
