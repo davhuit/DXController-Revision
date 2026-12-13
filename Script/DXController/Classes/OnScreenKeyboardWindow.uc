@@ -25,7 +25,10 @@ class OnScreenKeyboardWindow extends HUDBaseWindow;
 
 // ---- open state ----
 var bool             bOpen;
-var MenuUIEditWindow target;        // field being edited; None when closed
+var EditWindow       target;        // field being edited; None when closed
+                                    // (any EditWindow: terminal fields,
+                                    // Revision port: persona notes too)
+var bool             bLowerCase;    // Revision port: Y toggles letter case
 var Window           targetScreen;  // screen owning `target`; None when closed
 var string           promptLabel;  // caller-supplied; drawn at panel top
 
@@ -79,7 +82,7 @@ const FOOTER_H  = 20.0;
 // Open / close
 // ---------------------------------------------------------------------------
 
-function Open(MenuUIEditWindow t, Window ownerScreen, string label,
+function Open(EditWindow t, Window ownerScreen, string label,
               optional string allowed)
 {
     if (t == None)
@@ -91,6 +94,7 @@ function Open(MenuUIEditWindow t, Window ownerScreen, string label,
     allowedChars = allowed;
     bOpen       = true;
     focusRow    = 1;   // home cell = 'Q'
+    bLowerCase  = false;
     focusCol    = 0;
 
     // Insertion point to end of any existing text so typing appends.
@@ -165,6 +169,7 @@ function HandleKey(EInputKey key, bool bRepeat)
     {
         if (key == IK_Joy1)   { ActivateFocusedKey(); return; }   // A
         if (key == IK_Joy3)   { DoBackspace();        return; }   // X
+        if (key == IK_Joy4)   { bLowerCase = !bLowerCase; return; } // Y: case
         if (key == IK_Joy2)   { CloseKbd("B");        return; }   // B
         if (key == IK_Escape) { CloseKbd("Esc");      return; }
     }
@@ -208,7 +213,15 @@ function ActivateFocusedKey()
             InsertChar(" ");
         return;
     }
-    InsertChar(Mid(kbRows[focusRow], focusCol, 1));
+    InsertChar(KeyChar(focusRow, focusCol));
+}
+
+// Character of a grid cell in the current case (letters only change).
+function string KeyChar(int r, int c)
+{
+    if (bLowerCase)
+        return Locs(Mid(kbRows[r], c, 1));
+    return Mid(kbRows[r], c, 1);
 }
 
 function InsertChar(string ch)
@@ -379,7 +392,7 @@ function DrawCharGrid(GC gc, float x, float y, Color textCol)
         {
             cellX = x + c * (KEY_W + KEY_GAP);
             DrawKey(gc, cellX, cellY, KEY_W, KEY_H,
-                    Mid(kbRows[r], c, 1), textCol,
+                    KeyChar(r, c), textCol,
                     (focusRow == r && focusCol == c));
         }
     }
@@ -428,6 +441,11 @@ function DrawFooter(GC gc, float x, float y)
     fx = class'ControllerButtonHint'.static.DrawHint(gc, fx, y, "a", "Select");
     fx += 20.0;
     fx = class'ControllerButtonHint'.static.DrawHint(gc, fx, y, "x", "Backspace");
+    fx += 20.0;
+    if (bLowerCase)
+        fx = class'ControllerButtonHint'.static.DrawHint(gc, fx, y, "y", "ABC");
+    else
+        fx = class'ControllerButtonHint'.static.DrawHint(gc, fx, y, "y", "abc");
     fx += 20.0;
     class'ControllerButtonHint'.static.DrawHint(gc, fx, y, "b", "Close");
 }

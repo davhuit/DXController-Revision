@@ -20,9 +20,12 @@
 //                  under the notes (Other / Emails / Literature /
 //                  Datacubes). D-pad left/right picks one, A shows it.
 //
-// Note action buttons (btnAddNote / btnDeleteNote), the search box and the
-// fullscreen button are skipped — note editing needs text entry the
-// gamepad has no path for.
+// Revision port: notes can be edited with the mod's on-screen keyboard.
+// In the notes area, D-pad up/down steps through the notes (leaving the
+// area past the first / last one); A edits the selected note, X adds a
+// note and opens the keyboard on it, Y deletes the selected note (the
+// stock confirmation box, if enabled, works with the pad). The search box
+// and the fullscreen button are still skipped.
 //
 // Scroll path: TileWindow.GetParent().GetParent() -> PersonaScrollAreaWindow.
 // MoveThumb direction: MOVETHUMB_StepUp = scroll content up; positive ry
@@ -39,6 +42,10 @@ const ScrollThreshold = 500.0;   // accumulated units before one MoveThumb step
 
 var float scrollAccum;
 var int filterIndex;   // 0..3 = Other, Emails, Literature, Datacubes
+var PersonaNotesEditWindow selNote;   // note selected in the notes area
+var PersonaNotesEditWindow editNote;  // note open in the on-screen keyboard
+var PersonaNotesEditWindow noteWins[64];  // CollectNotes result
+var int numNotes;
 
 const NUM_TARGETS = 4;
 
@@ -75,6 +82,167 @@ function Window TargetWindow(int idx)
     return None;
 }
 
+// ----------------------------------------------------------------------
+// Notes (Revision port)
+// ----------------------------------------------------------------------
+
+// The note windows shown in winNotes, in display order (creation order),
+// into noteWins / numNotes.
+function CollectNotes()
+{
+    local PersonaScreenGoals s;
+    local Window w;
+
+    numNotes = 0;
+    s = PersonaScreenGoals(screen);
+    if (s == None || s.winNotes == None)
+        return;
+    for (w = s.winNotes.GetBottomChild(); w != None && numNotes < 64; w = w.GetHigherSibling())
+        if (PersonaNotesEditWindow(w) != None)
+            noteWins[numNotes++] = PersonaNotesEditWindow(w);
+}
+
+function int NoteIndex(PersonaNotesEditWindow w)
+{
+    local int i;
+
+    for (i = 0; i < numNotes; i++)
+        if (noteWins[i] == w)
+            return i;
+    return -1;
+}
+
+// Select a note: engine focus on it (the screen tracks it as the current
+// note for Delete), overlay frame around it.
+function SelectNote(PersonaNotesEditWindow w)
+{
+    selNote = w;
+    focused = w;
+    if (screen != None)
+        screen.SetFocusWindow(w);
+}
+
+// Back to the notes area as a whole (no note selected).
+function SelectNotesArea()
+{
+    selNote = None;
+    if (screen != None)
+        screen.SetFocusWindow(screen);
+    focused = TargetWindow(2);
+}
+
+// D-pad up/down inside the notes area. Returns false at the edge (the
+// caller then leaves the area).
+function bool StepNote(int dy)
+{
+    local int i;
+
+    CollectNotes();
+    if (numNotes == 0)
+        return false;
+    i = NoteIndex(selNote);
+    if (i < 0)
+    {
+        // Entering the list: first note going down, last going up.
+        if (dy > 0)
+            SelectNote(noteWins[0]);
+        else
+            SelectNote(noteWins[numNotes - 1]);
+        return true;
+    }
+    i += dy;
+    if (i < 0 || i >= numNotes)
+        return false;
+    SelectNote(noteWins[i]);
+    return true;
+}
+
+function EditNote(PersonaNotesEditWindow w)
+{
+    local ControllerRootWindow root;
+
+    if (w == None || screen == None)
+        return;
+    root = ControllerRootWindow(screen.GetRootWindow());
+    if (root == None)
+        return;
+    editNote = w;
+    root.OpenKeyboard(w, screen, "EDIT NOTE");
+}
+
+function AddNoteAndEdit()
+{
+    local PersonaScreenGoals s;
+    local PersonaNotesEditWindow before[64];
+    local int nb, i, j;
+    local bool bOld;
+
+    s = PersonaScreenGoals(screen);
+    if (s == None || s.btnAddNote == None || !s.btnAddNote.bIsSensitive)
+        return;
+    CollectNotes();
+    nb = numNotes;
+    for (i = 0; i < nb; i++)
+        before[i] = noteWins[i];
+    s.btnAddNote.PressButton();
+    CollectNotes();
+    // The new note is the one window that was not there before.
+    for (i = 0; i < numNotes; i++)
+    {
+        bOld = false;
+        for (j = 0; j < nb; j++)
+            if (before[j] == noteWins[i])
+                bOld = true;
+        if (!bOld)
+        {
+            SelectNote(noteWins[i]);
+            noteWins[i].SetText("");   // stock "New Note" placeholder
+            EditNote(noteWins[i]);
+            return;
+        }
+    }
+}
+
+function DeleteSelectedNote()
+{
+    local PersonaScreenGoals s;
+
+    s = PersonaScreenGoals(screen);
+    if (s == None || selNote == None || s.btnDeleteNote == None)
+        return;
+    // Delete acts on the screen's current note (set by engine focus).
+    s.currentNoteWindow = selNote;
+    if (s.btnDeleteNote.bIsSensitive)
+        s.btnDeleteNote.PressButton();
+}
+
+// The keyboard closed on a note: save it now (the screen otherwise saves
+// when focus leaves the note).
+function KeyboardClosed()
+{
+    local PersonaScreenGoals s;
+
+    s = PersonaScreenGoals(screen);
+    if (s != None && editNote != None && IsDescendantOf(s, editNote))
+        s.SaveNote(editNote);
+    editNote = None;
+}
+
+// A deleted note window goes away under us (after the confirmation box,
+// too): fall back to the notes area.
+function NavTick(float deltaSeconds)
+{
+    local PersonaScreenGoals s;
+
+    s = PersonaScreenGoals(screen);
+    if (s != None && selNote != None && !IsDescendantOf(s, selNote))
+    {
+        selNote = None;
+        if (focusIndex == 2)
+            focused = TargetWindow(2);
+    }
+}
+
 // Revision's note filter buttons, left to right.
 function PersonaActionButtonWindow FilterButton(int i)
 {
@@ -104,6 +272,8 @@ function PersonaActionButtonWindow FilterButton(int i)
 function InitFocus()
 {
     scrollAccum = 0.0;
+    selNote = None;
+    editNote = None;
     focusIndex = 0;
     focused = TargetWindow(0);
 }
@@ -129,10 +299,20 @@ function bool HandleDPad(int dx, int dy)
         return true;
     }
 
+    // Notes area: step through the notes first, leave past the edges.
+    if (focusIndex == 2 && StepNote(dy))
+        return true;
+    if (focusIndex == 2)
+        SelectNotesArea();
+
     // Targets wrap around. UScript % keeps the sign of the dividend, so
     // add NUM_TARGETS before the mod to handle dy = -1.
     focusIndex = (focusIndex + dy + NUM_TARGETS) % NUM_TARGETS;
     scrollAccum = 0.0;   // reset accumulator when switching targets
+
+    // Entering the notes area selects the nearest note directly.
+    if (focusIndex == 2 && StepNote(dy))
+        return true;
 
     w = TargetWindow(focusIndex);
     if (w != None)
@@ -224,6 +404,16 @@ function bool HandleActivate(byte button)
 {
     local PersonaScreenGoals s;
 
+    if (focusIndex == 2)
+    {
+        if (button == 200)        // A: edit the selected note
+            EditNote(selNote);
+        else if (button == 202)   // X: new note
+            AddNoteAndEdit();
+        else if (button == 203)   // Y: delete the selected note
+            DeleteSelectedNote();
+        return true;
+    }
     if (button == 200 && focusIndex == 3)
     {
         if (FilterButton(filterIndex) != None && FilterButton(filterIndex).bIsSensitive)
@@ -251,6 +441,15 @@ function BuildHints()
         AddHint("a", "Toggle");
     else if (focusIndex == 3)
         AddHint("a", "Show notes");
+    else if (focusIndex == 2)
+    {
+        if (selNote != None)
+            AddHint("a", "Edit note");
+        AddHint("x", "New note");
+        if (selNote != None)
+            AddHint("y", "Delete note");
+        AddHint("rs", "Scroll");
+    }
     else
         AddHint("rs", "Scroll");
     AddHint("lb", "Prev tab");

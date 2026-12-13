@@ -372,7 +372,7 @@ function SwitchActiveNav(MenuNavController desired, Window desiredScreen)
 // `allowedChars`, when non-empty, restricts which keys insert (see
 // OnScreenKeyboardWindow.allowedChars).
 // Invoked by nav controllers from their A-on-text-field handlers.
-function OpenKeyboard(MenuUIEditWindow target, Window ownerScreen, string label,
+function OpenKeyboard(EditWindow target, Window ownerScreen, string label,
                       optional string allowedChars)
 {
     if (keyboard == None || target == None)

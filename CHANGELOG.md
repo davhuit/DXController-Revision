@@ -274,6 +274,12 @@ which Revision's launcher replaces. Missing pieces added:
   Literature / Datacubes buttons under the notes (that is where "Add to datavault" lands:
   Emails). The pad could not reach them. They are now a 4th D-pad stop on the Goals screen:
   left/right picks a filter, A shows it.
+- **Notes with the on-screen keyboard** (Hiei-'s idea; the original mod skips note
+  editing): in the Goals notes area, D-pad up/down selects a note, A edits it with the
+  mod's on-screen keyboard, X adds a note (keyboard opens on it, placeholder cleared),
+  Y deletes the selected note (Revision's confirmation box if enabled). The note is saved
+  when the keyboard closes. The keyboard gained a lower-case mode (Y toggles), useful for
+  notes; terminal fields ignore case anyway.
 
 ## 12. Repository
 
