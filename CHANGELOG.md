@@ -228,7 +228,9 @@ which Revision's launcher replaces. Missing pieces added:
   only scaled after Revision's `ProcessMove`, so when the animation restarts it reads full
   speed and the walk formula (fraction / 0.5) gave double rate. The rate now comes from the
   stick deflection itself (walk = 2 x deflection, run = deflection, same curve as
-  DXController intends).
+  DXController intends). Tested: the legs speed up with the stick; at the very smallest
+  deflection the slowed walk cycle looks like a side-to-side shuffle, accepted (first-person
+  game, legs almost never visible).
 - **`AddSkillPoints <n>` cheat** (`DeusExPlayer` edit): exec function in `ControllerConsole`. Tested.
 - **Physical Escape with the on-screen keyboard open** (`ComputerUIWindow` edit): closes
   the keyboard only (caught in `ControllerConsole.KeyEvent`).
