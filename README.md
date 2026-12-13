@@ -67,23 +67,37 @@ Anything else is experimental, not recommended and untested:
   and removing only the ini lines from step 2 should make the game play like plain
   Revision.
 
-## Default controls (same as DXController)
+## Default controls
+
+DXController's controls, plus the additions of this port (marked *port*).
+
+**In game**
 
 | Pad | Action |
 |---|---|
-| Left stick | Move |
+| Left stick | Move (speed follows the deflection: walk, then run) |
 | Right stick | Look |
 | A / B / X / Y | Jump / Reload / Use / Switch ammo |
 | RT / LT | Fire / Scope (hold) or laser (toggle) |
+| LB (hold) | Weapon / item wheel |
+| RB (hold) | Augmentation wheel |
 | L-stick click | Crouch (hold) |
-| R-stick click | Drop the item in hand (in the inventory: drop the selected item) |
-| Y on a terminal | Hack (shortcut; LB/RB to the Hack pane + A also works) |
-| Back / Start | Player menu (toggle) / Main menu |
+| R-stick click | Drop the item in hand (*port*) |
 | D-pad | Belt slots 1-4 |
+| Back / Start | Player menu (toggle, reopens the last tab) / Main menu |
 
-Stick and button tuning uses the same ini sections as DXController
-(`[DXController.ControllerSettings]`, `[DXController.GamepadButtonMap]`,
-`[DXController.GamepadAxisMap]`).
+**In menus and screens** (a legend at the bottom shows the buttons available)
+
+| Pad | Action |
+|---|---|
+| D-pad | Move the selection |
+| A / B | Select / Back |
+| LB / RB | Previous / next tab (player menu), pane (terminals) |
+| Right stick | Scroll text |
+| Y on a terminal | Hack (*port*; LB/RB to the Hack pane + A also works) |
+| A on terminal Emails / Bulletins | Add to datavault (*port*, Revision-only button) |
+| Goals screen | D-pad to the note filters and Add / Delete Note; on a note: A edit, X new, Y delete (*port*) |
+| On-screen keyboard | A type, X backspace, Y lower case (notes), Start confirm / close, B close (*port*: Start, lower case) |
 
 ## Building
 
