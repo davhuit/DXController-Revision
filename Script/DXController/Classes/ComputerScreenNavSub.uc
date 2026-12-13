@@ -36,7 +36,10 @@ function OnLeave()
 // Open the gamepad on-screen keyboard for a text field on this screen.
 // Called from sub-controllers' A-on-text-field handlers; `label` is the
 // keyboard panel's prompt text (e.g. "ENTER USERNAME").
-function OpenKeyboardFor(MenuUIEditWindow field, string label)
+// startLabel (Revision port): when set, the keyboard legend shows Start
+// on its own with that label (login fields: "Confirm", Start moves on).
+function OpenKeyboardFor(MenuUIEditWindow field, string label,
+                         optional string startLabel)
 {
     local ControllerRootWindow root;
 
@@ -44,7 +47,7 @@ function OpenKeyboardFor(MenuUIEditWindow field, string label)
         return;
     root = ControllerRootWindow(screen.GetRootWindow());
     if (root != None)
-        root.OpenKeyboard(field, screen, label);
+        root.OpenKeyboard(field, screen, label, "", false, startLabel);
 }
 
 // dx/dy in {-1, 0, +1}. Return true to consume.

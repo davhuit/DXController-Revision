@@ -373,11 +373,13 @@ function SwitchActiveNav(MenuNavController desired, Window desiredScreen)
 // OnScreenKeyboardWindow.allowedChars).
 // Invoked by nav controllers from their A-on-text-field handlers.
 function OpenKeyboard(EditWindow target, Window ownerScreen, string label,
-                      optional string allowedChars, optional bool bAllowLowerCase)
+                      optional string allowedChars, optional bool bAllowLowerCase,
+                      optional string startLabel)
 {
     if (keyboard == None || target == None)
         return;
-    keyboard.Open(target, ownerScreen, label, allowedChars, bAllowLowerCase);
+    keyboard.Open(target, ownerScreen, label, allowedChars, bAllowLowerCase,
+                  startLabel);
 }
 
 // Override of the DeusExRootWindow.GamepadNavLog hook: forwards DeusEx-side

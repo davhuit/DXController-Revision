@@ -182,12 +182,12 @@ function bool HandleActivate(byte button)
     // A on a text field: open the gamepad on-screen keyboard.
     if (rowIndex == ROW_USERNAME)
     {
-        OpenKeyboardFor(ComputerScreenLogin(screen).editUserName, "ENTER USERNAME");
+        OpenKeyboardFor(ComputerScreenLogin(screen).editUserName, "ENTER USERNAME", "Confirm");
         return true;
     }
     if (rowIndex == ROW_PASSWORD)
     {
-        OpenKeyboardFor(ComputerScreenLogin(screen).editPassword, "ENTER PASSWORD");
+        OpenKeyboardFor(ComputerScreenLogin(screen).editPassword, "ENTER PASSWORD", "Confirm");
         return true;
     }
 

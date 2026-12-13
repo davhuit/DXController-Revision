@@ -30,7 +30,8 @@ var EditWindow       target;        // field being edited; None when closed
                                     // Revision port: persona notes too)
 var bool             bLowerCase;    // Revision port: Y toggles letter case
 var string           lastCloseReason; // "B" / "Start" / "Esc"... of the last close
-var bool             bCaseToggle;   // ...only where the caller allows it (notes)
+var bool             bCaseToggle;
+var string           startLabel;    // legend for Start when it does more than close ("Confirm")   // ...only where the caller allows it (notes)
 var Window           targetScreen;  // screen owning `target`; None when closed
 var string           promptLabel;  // caller-supplied; drawn at panel top
 
@@ -85,7 +86,8 @@ const FOOTER_H  = 20.0;
 // ---------------------------------------------------------------------------
 
 function Open(EditWindow t, Window ownerScreen, string label,
-              optional string allowed, optional bool bAllowLowerCase)
+              optional string allowed, optional bool bAllowLowerCase,
+              optional string startText)
 {
     if (t == None)
         return;
@@ -98,6 +100,7 @@ function Open(EditWindow t, Window ownerScreen, string label,
     focusRow    = 1;   // home cell = 'Q'
     bLowerCase  = false;
     bCaseToggle = bAllowLowerCase;
+    startLabel  = startText;
     focusCol    = 0;
 
     // Insertion point to end of any existing text so typing appends.
@@ -444,25 +447,38 @@ function DrawKey(GC gc, float x, float y, float w, float h, string label,
 
 function DrawFooter(GC gc, float x, float y)
 {
-    local float fx;
+    local float fx, gap;
 
-    // Start also closes the keyboard (Revision port): shown next to B as
-    // "[B] [Start] Close" to keep the strip inside the panel.
+    // Start also closes the keyboard (Revision port). On login fields it
+    // moves on to the next field: shown as its own "Start Confirm" hint;
+    // elsewhere it is shown with B as "[B] [Start] Close".
+    gap = 20.0;
+    if (startLabel != "")
+        gap = 14.0;   // four hints: keep the strip inside the panel
     fx = x;
     fx = class'ControllerButtonHint'.static.DrawHint(gc, fx, y, "a", "Select");
-    fx += 20.0;
+    fx += gap;
     fx = class'ControllerButtonHint'.static.DrawHint(gc, fx, y, "x", "Backspace");
-    fx += 20.0;
+    fx += gap;
     if (bCaseToggle)
     {
         if (bLowerCase)
             fx = class'ControllerButtonHint'.static.DrawHint(gc, fx, y, "y", "ABC");
         else
             fx = class'ControllerButtonHint'.static.DrawHint(gc, fx, y, "y", "abc");
-        fx += 20.0;
+        fx += gap;
     }
-    fx = class'ControllerButtonHint'.static.DrawHint(gc, fx, y, "b", "");
-    class'ControllerButtonHint'.static.DrawHint(gc, fx, y, "start", "Close");
+    if (startLabel != "")
+    {
+        fx = class'ControllerButtonHint'.static.DrawHint(gc, fx, y, "start", startLabel);
+        fx += gap;
+        class'ControllerButtonHint'.static.DrawHint(gc, fx, y, "b", "Close");
+    }
+    else
+    {
+        fx = class'ControllerButtonHint'.static.DrawHint(gc, fx, y, "b", "");
+        class'ControllerButtonHint'.static.DrawHint(gc, fx, y, "start", "Close");
+    }
 }
 
 function Color MakeColor(int r, int g, int b, int a)
