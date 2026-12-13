@@ -237,23 +237,53 @@ function ClearAxisCache()
     scrollAccum = 0.0;
 }
 
+// RB: list -> button bar; LB: button bar -> list. Otherwise pass on (panes).
+function bool HandleShoulder(int dir)
+{
+    local ComputerScreenBulletins bScr;
+
+    bScr = ComputerScreenBulletins(screen);
+    if (bScr == None)
+        return false;
+    if (dir > 0 && rowIndex == ROW_LIST)
+    {
+        MoveToActionBar();
+        return true;
+    }
+    if (dir < 0 && rowIndex == ROW_ACTIONBAR && bScr.lstBulletins != None
+        && bScr.lstBulletins.GetNumRows() > 0)
+    {
+        rowIndex = ROW_LIST;
+        focusIndex = 0;
+        focused = bScr.lstBulletins;
+        return true;
+    }
+    return false;
+}
+
+// Owns the whole strip (A label and LB/RB depend on the focused row).
 function bool BuildHints(MenuNavController nav)
 {
     local ComputerScreenBulletins bScr;
 
     bScr = ComputerScreenBulletins(screen);
-    if (rowIndex == ROW_LIST && bScr != None && CanAddToDatavault(bScr.btnAddLog))
+    if (rowIndex == ROW_LIST)
     {
-        // Own the strip so A reads "Datavault" instead of the default "Select".
-        nav.AddHint("a", "Datavault");
-        if (bScr.btnSpecial != None)
+        if (bScr != None && CanAddToDatavault(bScr.btnAddLog))
+            nav.AddHint("a", "Datavault");
+        if (bScr != None && bScr.btnSpecial != None)
             nav.AddHint("x", "Special");
         nav.AddHint("rs", "Scroll text");
-        AddTerminalTailHints(nav);
+        AddTerminalTailHints(nav, "", "Buttons");
         return true;
     }
+    nav.AddHint("a", "Select");
     if (bScr != None && bScr.btnSpecial != None)
         nav.AddHint("x", "Special");
     nav.AddHint("rs", "Scroll text");
-    return false;   // fall through to dispatcher's default strip
+    if (bScr != None && bScr.lstBulletins != None && bScr.lstBulletins.GetNumRows() > 0)
+        AddTerminalTailHints(nav, "List", "");
+    else
+        AddTerminalTailHints(nav, "", "");
+    return true;
 }

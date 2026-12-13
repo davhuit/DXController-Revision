@@ -118,19 +118,33 @@ function bool CanAddToDatavault(MenuUIActionButtonWindow btn)
     return btn != None && btn.bIsSensitive;
 }
 
+// LB (dir -1) / RB (dir +1) on the Computer pane: a sub may use them first
+// (return true); otherwise the terminal switches panes as before.
+function bool HandleShoulder(int dir)
+{
+    return false;
+}
+
 // Tail of a full terminal legend for subs that own the strip (BuildHints
-// returning true): LB/RB when another terminal pane exists, then B. The
-// terminal controller still appends "Y Hack" while hacking is possible.
-function AddTerminalTailHints(MenuNavController nav)
+// returning true). lbLabel / rbLabel: the sub's own use of LB / RB, or ""
+// when it passes them on (then the pane-switch label, if another terminal
+// pane exists). Ends with B. The terminal controller still appends
+// "Y Hack" while hacking is possible.
+function AddTerminalTailHints(MenuNavController nav, string lbLabel, string rbLabel)
 {
     local NetworkTerminalNavController tn;
+    local bool bPanes;
 
     tn = NetworkTerminalNavController(nav);
-    if (tn != None && (tn.IsPanePresent(1) || tn.IsPanePresent(2)))
-    {
+    bPanes = tn != None && (tn.IsPanePresent(1) || tn.IsPanePresent(2));
+    if (lbLabel != "")
+        nav.AddHint("lb", lbLabel);
+    else if (bPanes)
         nav.AddHint("lb", "Prev pane");
+    if (rbLabel != "")
+        nav.AddHint("rb", rbLabel);
+    else if (bPanes)
         nav.AddHint("rb", "Next pane");
-    }
     nav.AddHint("b", "Back");
 }
 

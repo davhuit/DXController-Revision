@@ -280,17 +280,42 @@ function ClearAxisCache()
     scrollAccum = 0.0;
 }
 
+// RB: list -> button bar; LB: button bar -> list (selection kept).
+// Otherwise pass on (terminal panes).
+function bool HandleShoulder(int dir)
+{
+    if (dir > 0 && rowIndex == ROW_LIST)
+    {
+        MoveToActionBar();
+        return true;
+    }
+    if (dir < 0 && rowIndex == ROW_ACTIONBAR)
+    {
+        MoveToList();
+        return rowIndex == ROW_LIST;
+    }
+    return false;
+}
+
 function bool BuildHints(MenuNavController nav)
 {
     local ComputerScreenEmail eScr;
 
     eScr = ComputerScreenEmail(screen);
-    if (rowIndex == ROW_LIST && eScr != None && CanAddToDatavault(eScr.btnAddLog))
+    if (rowIndex == ROW_LIST)
     {
-        // Own the strip so A reads "Datavault" instead of the default "Select".
-        nav.AddHint("a", "Datavault");
+        // Own the strip: A reads "Datavault", RB goes to the buttons.
+        if (eScr != None && CanAddToDatavault(eScr.btnAddLog))
+            nav.AddHint("a", "Datavault");
         nav.AddHint("rs", "Scroll text");
-        AddTerminalTailHints(nav);
+        AddTerminalTailHints(nav, "", "Buttons");
+        return true;
+    }
+    if (rowIndex == ROW_ACTIONBAR)
+    {
+        nav.AddHint("a", "Select");
+        nav.AddHint("rs", "Scroll text");
+        AddTerminalTailHints(nav, "List", "");
         return true;
     }
     nav.AddHint("rs", "Scroll text");

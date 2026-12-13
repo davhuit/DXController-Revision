@@ -249,7 +249,9 @@ which Revision's launcher replaces. Missing pieces added:
   the original game): the pad could not reach it (focus stays on the list, LB/RB switch
   terminal panes), mouse only. First mapped to Y; changed at Hiei-'s suggestion: **A on
   the list** now adds the message on display (legend "A Datavault" while the button is
-  available), and D-pad down past the last row reaches the button bar on both screens.
+  available), and D-pad down past the last row reaches the button bar on both screens. RB
+  also goes from the list to the buttons and LB back (when the focus is not on the list /
+  buttons, LB/RB still switch terminal panes, e.g. to the hacked accounts).
   Coming back up from the button bar keeps the selected email (it used to jump back to the
   first one, so only the last email could be added by D-pad).
 

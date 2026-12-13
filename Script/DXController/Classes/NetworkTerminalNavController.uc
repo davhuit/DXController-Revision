@@ -435,13 +435,21 @@ function bool HandleActivate(byte button)
     }
 
     // LB (204) = previous pane, RB (205) = next pane. Skips absent panes.
+    // Revision port: on the Computer pane the active sub may use LB/RB
+    // first (Email / Bulletins: list <-> button bar).
     if (button == 204)
     {
+        if (activePane == PANE_COMPUTER && activeSub != None
+            && activeSub.HandleShoulder(-1))
+            return true;
         SwitchPane(CyclePane(activePane, -1));
         return true;
     }
     if (button == 205)
     {
+        if (activePane == PANE_COMPUTER && activeSub != None
+            && activeSub.HandleShoulder(+1))
+            return true;
         SwitchPane(CyclePane(activePane, +1));
         return true;
     }
