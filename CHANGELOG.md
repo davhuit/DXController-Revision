@@ -218,7 +218,10 @@ which Revision's launcher replaces. Missing pieces added:
   release for each modifier Windows reports as up. Tested (log line present, Escape works
   in menus after Alt-Tab); the save-index patch is confirmed applied in the log.
 - **Leg animation rate follows stick speed** (`Human.uc` edit): `DXCPlayer.PlayWalking` /
-  `PlayRunning`; default rate when the stick is centered.
+  `PlayRunning`; default rate when the stick is centered. Checked in-game in a reflective
+  ceiling, the only place the first-person player's legs show:
+
+  ![Player legs seen in a reflective ceiling](docs/screenshots/leg-animation-reflection.jpg)
 - **`AddSkillPoints <n>` cheat** (`DeusExPlayer` edit): exec function in `ControllerConsole`. Tested.
 - **Physical Escape with the on-screen keyboard open** (`ComputerUIWindow` edit): closes
   the keyboard only (caught in `ControllerConsole.KeyEvent`).
