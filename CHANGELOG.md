@@ -284,7 +284,8 @@ which Revision's launcher replaces. Missing pieces added:
   note field swallows every pad key. Engine focus is now parked on the Add Note button
   (re-checked every frame while the pad drives the notes). Game notes (emails, datacubes...) are read-only: the
   "A Edit note" legend only shows on the player's own notes. Tested: notes created and typed with the pad,
-  deleted with Y. The note is saved
+  deleted with Y, Add Note / Delete Note reached with the D-pad; the note survives closing
+  the screen and a save / reload. The note is saved
   when the keyboard closes. For notes only, the keyboard has a lower-case mode (Y toggles);
   terminal fields keep the upper-case-only keyboard (their codes ignore case).
   First version gave the selected note engine focus: the note's edit field then swallowed
