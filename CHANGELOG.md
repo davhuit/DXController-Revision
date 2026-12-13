@@ -277,7 +277,9 @@ which Revision's launcher replaces. Missing pieces added:
 - **Notes with the on-screen keyboard** (Hiei-'s idea; the original mod skips note
   editing): in the Goals notes area, D-pad up/down selects a note, A edits it with the
   mod's on-screen keyboard, X adds a note (keyboard opens on it, placeholder cleared),
-  Y deletes the selected note (Revision's confirmation box if enabled). The note is saved
+  Y deletes the selected note (Revision's confirmation box if enabled). At Hiei-'s request
+  the Add Note / Delete Note buttons are also on the D-pad button row (Delete Note acts on
+  the last selected note), so both ways work. The note is saved
   when the keyboard closes. For notes only, the keyboard has a lower-case mode (Y toggles);
   terminal fields keep the upper-case-only keyboard (their codes ignore case).
   First version gave the selected note engine focus: the note's edit field then swallowed

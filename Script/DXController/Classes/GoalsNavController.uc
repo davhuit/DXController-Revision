@@ -16,8 +16,10 @@
 // `focused` becomes non-None, the base Attach / Tick deferred-init logic
 // sets bFocusInitDone automatically; this controller does not set it.
 //
-//   focusIndex 3 — Revision port: the note filter buttons Revision adds
-//                  under the notes (Other / Emails / Literature /
+//   focusIndex 3 — Revision port: the button row under the notes, left
+//                  to right Delete Note / Add Note / Datacubes /
+//                  Literature / Emails / Other (the last four are the note
+//                  filters Revision adds; 
 //                  Datacubes). D-pad left/right picks one, A shows it.
 //
 // Revision port: notes can be edited with the mod's on-screen keyboard.
@@ -41,7 +43,7 @@ const ScrollDeadzone  = 10.0;    // raw axis units; ignore small deflections
 const ScrollThreshold = 500.0;   // accumulated units before one MoveThumb step
 
 var float scrollAccum;
-var int filterIndex;   // 0..3 = Other, Emails, Literature, Datacubes
+var int filterIndex;   // 0..5 = Delete Note, Add Note, Datacubes, Literature, Emails, Other (screen order)
 var PersonaNotesEditWindow selNote;   // note selected in the notes area
 var PersonaNotesEditWindow kbdNote;  // note open in the on-screen keyboard
 var PersonaNotesEditWindow noteWins[64];  // CollectNotes result
@@ -329,10 +331,12 @@ function PersonaActionButtonWindow FilterButton(int i)
         return None;
     switch (i)
     {
-        case 0: return s.btnOther;
-        case 1: return s.btnEmails;
-        case 2: return s.btnLiterature;
-        case 3: return s.btnDatacubes;
+        case 0: return s.btnDeleteNote;
+        case 1: return s.btnAddNote;
+        case 2: return s.btnDatacubes;
+        case 3: return s.btnLiterature;
+        case 4: return s.btnEmails;
+        case 5: return s.btnOther;
     }
     return None;
 }
@@ -348,6 +352,7 @@ function PersonaActionButtonWindow FilterButton(int i)
 function InitFocus()
 {
     scrollAccum = 0.0;
+    filterIndex = 1;   // button row starts on Add Note
     selNote = None;
     kbdNote = None;
     focusIndex = 0;
@@ -367,7 +372,7 @@ function bool HandleDPad(int dx, int dy)
         // Left/right only matter on the filter button row.
         if (focusIndex == 3 && dx != 0)
         {
-            filterIndex = (filterIndex + dx + 4) % 4;
+            filterIndex = (filterIndex + dx + 6) % 6;
             w = FilterButton(filterIndex);
             if (w != None)
                 SetFocus(w);
@@ -492,7 +497,12 @@ function bool HandleActivate(byte button)
     }
     if (button == 200 && focusIndex == 3)
     {
-        if (FilterButton(filterIndex) != None && FilterButton(filterIndex).bIsSensitive)
+        // Add Note: create it and open the keyboard on it (as X does).
+        // Delete Note acts on the last selected note (the screen's current
+        // note); the filters just press.
+        if (filterIndex == 1)
+            AddNoteAndEdit();
+        else if (FilterButton(filterIndex) != None && FilterButton(filterIndex).bIsSensitive)
             FilterButton(filterIndex).PressButton();
         return true;
     }
@@ -516,7 +526,14 @@ function BuildHints()
     if (focusIndex == 1)
         AddHint("a", "Toggle");
     else if (focusIndex == 3)
-        AddHint("a", "Show notes");
+    {
+        if (filterIndex == 0)
+            AddHint("a", "Delete note");
+        else if (filterIndex == 1)
+            AddHint("a", "New note");
+        else
+            AddHint("a", "Show notes");
+    }
     else if (focusIndex == 2)
     {
         if (selNote != None)
