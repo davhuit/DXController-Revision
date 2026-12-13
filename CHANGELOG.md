@@ -251,7 +251,8 @@ which Revision's launcher replaces. Missing pieces added:
   the list** now adds the message on display (legend "A Datavault" while the button is
   available), and D-pad down past the last row reaches the button bar on both screens. RB
   also goes from the list to the buttons and LB back (when the focus is not on the list /
-  buttons, LB/RB still switch terminal panes, e.g. to the hacked accounts).
+  buttons, LB/RB still switch terminal panes, e.g. to the hacked accounts). Tested on a
+  bulletin terminal (UNATCO HQ, near JC's office).
   Coming back up from the button bar keeps the selected email (it used to jump back to the
   first one, so only the last email could be added by D-pad).
 
