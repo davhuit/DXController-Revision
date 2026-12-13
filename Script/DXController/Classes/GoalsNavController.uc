@@ -167,7 +167,7 @@ function EditNote(PersonaNotesEditWindow w)
     if (root == None)
         return;
     editNote = w;
-    root.OpenKeyboard(w, screen, "EDIT NOTE");
+    root.OpenKeyboard(w, screen, "EDIT NOTE", "", true);   // lower case allowed
 }
 
 function AddNoteAndEdit()

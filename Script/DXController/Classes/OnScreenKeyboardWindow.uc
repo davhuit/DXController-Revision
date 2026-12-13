@@ -29,6 +29,7 @@ var EditWindow       target;        // field being edited; None when closed
                                     // (any EditWindow: terminal fields,
                                     // Revision port: persona notes too)
 var bool             bLowerCase;    // Revision port: Y toggles letter case
+var bool             bCaseToggle;   // ...only where the caller allows it (notes)
 var Window           targetScreen;  // screen owning `target`; None when closed
 var string           promptLabel;  // caller-supplied; drawn at panel top
 
@@ -83,7 +84,7 @@ const FOOTER_H  = 20.0;
 // ---------------------------------------------------------------------------
 
 function Open(EditWindow t, Window ownerScreen, string label,
-              optional string allowed)
+              optional string allowed, optional bool bAllowLowerCase)
 {
     if (t == None)
         return;
@@ -95,6 +96,7 @@ function Open(EditWindow t, Window ownerScreen, string label,
     bOpen       = true;
     focusRow    = 1;   // home cell = 'Q'
     bLowerCase  = false;
+    bCaseToggle = bAllowLowerCase;
     focusCol    = 0;
 
     // Insertion point to end of any existing text so typing appends.
@@ -169,7 +171,7 @@ function HandleKey(EInputKey key, bool bRepeat)
     {
         if (key == IK_Joy1)   { ActivateFocusedKey(); return; }   // A
         if (key == IK_Joy3)   { DoBackspace();        return; }   // X
-        if (key == IK_Joy4)   { bLowerCase = !bLowerCase; return; } // Y: case
+        if (key == IK_Joy4)   { if (bCaseToggle) bLowerCase = !bLowerCase; return; } // Y: case (notes)
         if (key == IK_Joy2)   { CloseKbd("B");        return; }   // B
         if (key == IK_Escape) { CloseKbd("Esc");      return; }
     }
@@ -442,11 +444,14 @@ function DrawFooter(GC gc, float x, float y)
     fx += 20.0;
     fx = class'ControllerButtonHint'.static.DrawHint(gc, fx, y, "x", "Backspace");
     fx += 20.0;
-    if (bLowerCase)
-        fx = class'ControllerButtonHint'.static.DrawHint(gc, fx, y, "y", "ABC");
-    else
-        fx = class'ControllerButtonHint'.static.DrawHint(gc, fx, y, "y", "abc");
-    fx += 20.0;
+    if (bCaseToggle)
+    {
+        if (bLowerCase)
+            fx = class'ControllerButtonHint'.static.DrawHint(gc, fx, y, "y", "ABC");
+        else
+            fx = class'ControllerButtonHint'.static.DrawHint(gc, fx, y, "y", "abc");
+        fx += 20.0;
+    }
     class'ControllerButtonHint'.static.DrawHint(gc, fx, y, "b", "Close");
 }
 

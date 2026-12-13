@@ -278,8 +278,8 @@ which Revision's launcher replaces. Missing pieces added:
   editing): in the Goals notes area, D-pad up/down selects a note, A edits it with the
   mod's on-screen keyboard, X adds a note (keyboard opens on it, placeholder cleared),
   Y deletes the selected note (Revision's confirmation box if enabled). The note is saved
-  when the keyboard closes. The keyboard gained a lower-case mode (Y toggles), useful for
-  notes; terminal fields ignore case anyway.
+  when the keyboard closes. For notes only, the keyboard has a lower-case mode (Y toggles);
+  terminal fields keep the upper-case-only keyboard (their codes ignore case).
 
 ## 12. Repository
 
