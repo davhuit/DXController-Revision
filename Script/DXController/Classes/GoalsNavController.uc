@@ -305,6 +305,15 @@ function bool GetFocusedRect(out float x, out float y, out float w, out float h)
     local PersonaScreenGoals s;
     local float cx, cy, cw, ch, x2, y2;
 
+    // Filter buttons: their stock focus cue (white text) looks the same as
+    // their normal state, so draw the overlay frame around them too.
+    if (focusIndex == 3 && focused != None && IsFocusedLive())
+    {
+        focused.ConvertCoordinates(focused, 0, 0, focused.GetRootWindow(), x, y);
+        w = focused.width;
+        h = focused.height;
+        return true;
+    }
     if (focusIndex != 2 || selNote == None || focused != selNote)
         return Super.GetFocusedRect(x, y, w, h);
     s = PersonaScreenGoals(screen);
