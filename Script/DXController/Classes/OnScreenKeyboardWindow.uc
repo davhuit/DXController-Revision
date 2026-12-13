@@ -440,23 +440,21 @@ function DrawFooter(GC gc, float x, float y)
 {
     local float fx;
 
-    // Revision port: Start (Done) and, for notes, Y (case) added; tighter
-    // gaps and "Erase" so the strip still fits the panel width.
+    // Start also closes the keyboard (Revision port) but is left out of
+    // the legend on purpose: it is the natural "done" button.
     fx = x;
     fx = class'ControllerButtonHint'.static.DrawHint(gc, fx, y, "a", "Select");
-    fx += 10.0;
-    fx = class'ControllerButtonHint'.static.DrawHint(gc, fx, y, "x", "Erase");
-    fx += 10.0;
+    fx += 20.0;
+    fx = class'ControllerButtonHint'.static.DrawHint(gc, fx, y, "x", "Backspace");
+    fx += 20.0;
     if (bCaseToggle)
     {
         if (bLowerCase)
             fx = class'ControllerButtonHint'.static.DrawHint(gc, fx, y, "y", "ABC");
         else
             fx = class'ControllerButtonHint'.static.DrawHint(gc, fx, y, "y", "abc");
-        fx += 10.0;
+        fx += 20.0;
     }
-    fx = class'ControllerButtonHint'.static.DrawHint(gc, fx, y, "start", "Done");
-    fx += 10.0;
     class'ControllerButtonHint'.static.DrawHint(gc, fx, y, "b", "Close");
 }
 

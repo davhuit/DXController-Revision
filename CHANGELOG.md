@@ -281,8 +281,8 @@ which Revision's launcher replaces. Missing pieces added:
   when the keyboard closes. For notes only, the keyboard has a lower-case mode (Y toggles);
   terminal fields keep the upper-case-only keyboard (their codes ignore case).
 - **Start closes the on-screen keyboard** (Hiei-'s suggestion), like B: finishing a login
-  field with B felt unintuitive. Keyboard legend: A Select, X Erase, (Y abc for notes),
-  Start Done, B Close.
+  field with B felt unintuitive. Not shown in the keyboard legend (Start is the natural
+  "done" button).
 
 ## 12. Repository
 
