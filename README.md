@@ -5,7 +5,7 @@ Gamepad support for Deus Ex: Revision. Port of [DXController](https://github.com
 (`DXCRev.dll`, `SDL3.dll`, `DXController.u`), then follow [Installation](#installation)
 or the [Steam guide](https://steamcommunity.com/sharedfiles/filedetails/?id=3855382507).
 
-**Supported version:** Deus Ex: Revision **1.7.5** (Steam), the latest version at the time
+**Supported version:** Deus Ex: Revision **1.7.5** (Steam, October 13, 2026), the latest version at the time
 of release. Other versions are not supported.
 
 ## Credits

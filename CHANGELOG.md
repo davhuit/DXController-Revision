@@ -334,6 +334,6 @@ which Revision's launcher replaces. Missing pieces added:
 
 First release, [revision-v1.0.0](https://github.com/davhuit/DXController-Revision/releases/tag/revision-v1.0.0):
 one package with `DXCRev.dll`, `SDL3.dll` and `DXController.u` (the player subclass is
-required), for Revision 1.7.5 (the latest version), checked with a clean Steam reinstall
+required), for Revision 1.7.5 (October 13, 2026, the latest version), checked with a clean Steam reinstall
 of Deus Ex and Revision following
 `README.txt` as a new player would.
