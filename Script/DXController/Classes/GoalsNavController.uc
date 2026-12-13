@@ -129,8 +129,21 @@ function SelectNote(PersonaNotesEditWindow w)
     {
         s.currentNoteWindow = w;
         s.EnableButtons();
-        s.SetFocusWindow(s);
+        ParkFocus(s);
     }
+}
+
+// Keep engine focus OFF the note edit fields (they swallow every pad key,
+// so the on-screen keyboard got no input and could not even be closed).
+// Parked on the Add Note button: buttons let pad keys through.
+function ParkFocus(PersonaScreenGoals s)
+{
+    if (s == None)
+        return;
+    if (s.btnAddNote != None)
+        s.SetFocusWindow(s.btnAddNote);
+    else
+        s.SetFocusWindow(s);
 }
 
 // Back to the notes area as a whole (no note selected).
@@ -178,6 +191,7 @@ function EditNote(PersonaNotesEditWindow w)
     if (root == None)
         return;
     kbdNote = w;
+    ParkFocus(PersonaScreenGoals(screen));
     root.OpenKeyboard(w, screen, "EDIT NOTE", "", true);   // lower case allowed
 }
 
@@ -196,7 +210,7 @@ function AddNoteAndEdit()
     for (i = 0; i < nb; i++)
         before[i] = noteWins[i];
     s.btnAddNote.PressButton();
-    s.SetFocusWindow(s);   // stock AddNote focuses the new note (see SelectNote)
+    ParkFocus(s);   // stock AddNote focuses the new note (see SelectNote)
     CollectNotes();
     // The new note is the one window that was not there before.
     for (i = 0; i < numNotes; i++)
@@ -255,6 +269,13 @@ function NavTick(float deltaSeconds)
     }
     if (s != None && selNote != None && focusIndex == 2)
         ScrollNoteIntoView(s);
+
+    // While the pad drives the notes (a note selected or in the keyboard),
+    // never leave engine focus on a note field (stock code focuses notes,
+    // e.g. a new one, possibly after our own call).
+    if (s != None && (selNote != None || kbdNote != None)
+        && PersonaNotesEditWindow(s.GetFocusWindow()) != None)
+        ParkFocus(s);
 }
 
 // Visible part of the notes list (the scroll area's clip window), in root
