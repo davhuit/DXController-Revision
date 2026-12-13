@@ -1,9 +1,8 @@
 # DXController-Revision
 Gamepad support for Deus Ex: Revision. Port of [DXController](https://github.com/dsgls/DXController)
 
-> **Work in progress.** The gamepad backend (native DLL) and the whole script part of
-> DXController (console, root window, wheels, on-screen keyboard, menu navigation) are
-> ported and compile against Revision; in-game testing is ongoing.
+**Download:** [latest release](https://github.com/davhuit/DXController-Revision/releases/latest)
+(`DXCRev.dll`, `SDL3.dll`, `DXController.u`), then follow [Installation](#installation).
 
 ## Credits
 
