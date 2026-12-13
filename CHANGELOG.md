@@ -311,7 +311,7 @@ which Revision's launcher replaces. Missing pieces added:
 - **Start closes the on-screen keyboard** (Hiei-'s suggestion), like B: finishing a login
   field with B felt unintuitive. Keyboard legend: on login / ATM fields, where Start moves
   on to the next field, "Start Confirm" and "B Close" separately; elsewhere (notes...)
-  "[B] [Start] Close".
+  "[B] [Start] Close". Tested on a computer and an ATM.
 - **Login fields chain on Start** (Hiei-'s suggestion): on a computer login, Start in the
   keyboard after the user name closes it and moves to the password; Start after the
   password lands on the Login button. Same on ATMs (account -> PIN -> Login). B still just
