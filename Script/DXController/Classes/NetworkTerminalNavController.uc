@@ -556,6 +556,21 @@ function bool GetFocusedRect(out float x, out float y, out float w, out float h)
     return false;
 }
 
+// Revision port: pass keyboard close (with its reason) to the active sub,
+// so login screens can chain fields on Start.
+function KeyboardClosed()
+{
+    local ControllerRootWindow root;
+    local string reason;
+
+    if (activeSub == None || screen == None)
+        return;
+    root = ControllerRootWindow(screen.GetRootWindow());
+    if (root != None && root.keyboard != None)
+        reason = root.keyboard.lastCloseReason;
+    activeSub.KeyboardClosed(reason);
+}
+
 // Revision port addition: Y glyph just right of the Hack button while
 // hacking is possible (mirrors the "Y Hack" legend entry).
 function bool GetInlineGlyph(out float x, out float y, out string id)

@@ -29,6 +29,7 @@ var EditWindow       target;        // field being edited; None when closed
                                     // (any EditWindow: terminal fields,
                                     // Revision port: persona notes too)
 var bool             bLowerCase;    // Revision port: Y toggles letter case
+var string           lastCloseReason; // "B" / "Start" / "Esc"... of the last close
 var bool             bCaseToggle;   // ...only where the caller allows it (notes)
 var Window           targetScreen;  // screen owning `target`; None when closed
 var string           promptLabel;  // caller-supplied; drawn at panel top
@@ -125,6 +126,7 @@ function CloseKbd(string reason)
     target = None;
     targetScreen = None;
     allowedChars = "";
+    lastCloseReason = reason;
 
     class'DXControllerDebug'.static.NavLog("DXC-KBD CLOSE reason=" $ reason);
 }

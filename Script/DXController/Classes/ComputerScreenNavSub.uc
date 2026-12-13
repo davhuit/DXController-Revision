@@ -48,6 +48,12 @@ function OpenKeyboardFor(MenuUIEditWindow field, string label)
 }
 
 // dx/dy in {-1, 0, +1}. Return true to consume.
+// Revision port: the on-screen keyboard closed on this screen; reason is
+// "B", "Start", "Esc"... Default: nothing.
+function KeyboardClosed(string reason)
+{
+}
+
 function bool HandleDPad(int dx, int dy)
 {
     return false;

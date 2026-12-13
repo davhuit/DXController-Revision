@@ -122,6 +122,24 @@ function MoveToRow(int newRow)
         $ " row=" $ string(newRow) $ " barIdx=" $ string(actionBarIndex));
 }
 
+// ---- Keyboard chaining (Revision port) ------------------------------------
+
+// Start in the keyboard = "done with this field": from the first field go
+// straight to the second one with the keyboard open, from the second one
+// land on the Login button. B just closes, as before.
+function KeyboardClosed(string reason)
+{
+    if (reason != "Start" || screen == None)
+        return;
+    if (rowIndex == ROW_ACCOUNT)
+    {
+        MoveToRow(ROW_PIN);
+        OpenKeyboardFor(ComputerScreenATM(screen).editPIN, "ENTER PIN");
+    }
+    else if (rowIndex == ROW_PIN)
+        MoveToRow(ROW_ACTIONBAR);
+}
+
 // ---- D-pad -----------------------------------------------------------------
 
 function bool HandleDPad(int dx, int dy)
