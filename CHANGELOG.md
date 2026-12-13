@@ -290,7 +290,8 @@ which Revision's launcher replaces. Missing pieces added:
   keyboard after the user name closes it and moves to the password; Start after the
   password lands on the Login button. Same on ATMs (account -> PIN -> Login). B still just
   closes the keyboard. (First version reopened the keyboard on the password at once; it
-  looked as if Start did nothing, so the keyboard now closes and A reopens it.)
+  looked as if Start did nothing, so the keyboard now closes and A reopens it.) Tested on
+  a computer and an ATM.
 
 ## 12. Repository
 
