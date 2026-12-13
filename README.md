@@ -51,17 +51,21 @@ To uninstall, put the original lines back.
 
 ## Saves
 
-- **Saves made with the mod** record the mod's player class (`DXController.DXCPlayer`), so
-  they need `DXController.u` to load. To stop using the mod but keep these saves, leave
-  `DXController.u` in `Revision\System` and only remove the ini lines from step 2: the
-  game then plays exactly like plain Revision.
-- **Saves made without the mod** (or before installing it) load fine with the mod, and the
-  whole gamepad support works, except the player-side features, which only come with a
-  new game started with the mod:
-  - walk/run and speed following the L-stick deflection (and the matching leg animation),
-  - small right-stick moves kept while scoped,
-  - wheels closed by the player on level changes (the console still drops them during the
-    loading screen).
+**Only saves from a new game started with the mod are supported.** Bug reports involving
+other saves will not be looked at.
+
+Saves made with the mod record the mod's player class (`DXController.DXCPlayer`), so they
+need `DXController.u` to load.
+
+Anything else is experimental, not recommended and untested:
+
+- Loading a save made without the mod: the gamepad support should work, minus the
+  player-side features (speed and leg animation following the L-stick, small right-stick
+  moves kept while scoped, wheels closed by the player on level changes), which only come
+  with a new game.
+- Stopping the mod while keeping its saves: leaving `DXController.u` in `Revision\System`
+  and removing only the ini lines from step 2 should make the game play like plain
+  Revision.
 
 ## Default controls (same as DXController)
 
