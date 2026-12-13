@@ -446,8 +446,8 @@ function DrawFooter(GC gc, float x, float y)
 {
     local float fx;
 
-    // Start also closes the keyboard (Revision port) but is left out of
-    // the legend on purpose: it is the natural "done" button.
+    // Start also closes the keyboard (Revision port): shown next to B as
+    // "[B] [Start] Close" to keep the strip inside the panel.
     fx = x;
     fx = class'ControllerButtonHint'.static.DrawHint(gc, fx, y, "a", "Select");
     fx += 20.0;
@@ -461,7 +461,8 @@ function DrawFooter(GC gc, float x, float y)
             fx = class'ControllerButtonHint'.static.DrawHint(gc, fx, y, "y", "abc");
         fx += 20.0;
     }
-    class'ControllerButtonHint'.static.DrawHint(gc, fx, y, "b", "Close");
+    fx = class'ControllerButtonHint'.static.DrawHint(gc, fx, y, "b", "");
+    class'ControllerButtonHint'.static.DrawHint(gc, fx, y, "start", "Close");
 }
 
 function Color MakeColor(int r, int g, int b, int a)

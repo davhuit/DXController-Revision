@@ -309,8 +309,7 @@ which Revision's launcher replaces. Missing pieces added:
 
   ![Selected note framed inside the list](docs/screenshots/notes-selection.jpg)
 - **Start closes the on-screen keyboard** (Hiei-'s suggestion), like B: finishing a login
-  field with B felt unintuitive. Not shown in the keyboard legend (Start is the natural
-  "done" button).
+  field with B felt unintuitive. Shown in the keyboard legend next to B ("B Start Close").
 - **Login fields chain on Start** (Hiei-'s suggestion): on a computer login, Start in the
   keyboard after the user name closes it and moves to the password; Start after the
   password lands on the Login button. Same on ATMs (account -> PIN -> Login). B still just
