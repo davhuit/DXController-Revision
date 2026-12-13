@@ -148,10 +148,27 @@ function ParkFocus(PersonaScreenGoals s)
     {
         focusSink = s.NewChild(class'Window');
         if (focusSink != None)
+        {
+            // A zero-size window may be refused focus: give it one pixel
+            // in the top-left corner (draws nothing).
+            focusSink.SetPos(0, 0);
+            focusSink.SetSize(1, 1);
+            focusSink.SetSensitivity(true);
             focusSink.SetSelectability(true);
+            focusSink.Show();
+        }
     }
     if (focusSink != None && s.SetFocusWindow(focusSink))
         return;
+    // Second choice: the goals text list (a plain TileWindow, no focus cue,
+    // handles no keys) made selectable.
+    if (s.winGoals != None)
+    {
+        s.winGoals.SetSelectability(true);
+        if (s.SetFocusWindow(s.winGoals))
+            return;
+    }
+    class'DXControllerDebug'.static.NavLog("DXC-NAV goals: focus park fell back to Add Note");
     if (s.btnAddNote != None)
         s.SetFocusWindow(s.btnAddNote);
 }
