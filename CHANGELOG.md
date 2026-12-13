@@ -200,7 +200,9 @@ Claude reads `UCC.log`.
     back; releasing the stick closes it as usual.
 - Trade-off: saves record the player class, so saves made with `DXCPlayer` need the mod.
   The original mod avoids this by editing `DeusEx.u` itself, which Revision does not
-  allow. Planned: two release packages, with and without the player subclass.
+  allow. Two release packages (with / without the player subclass) were planned; in the
+  end a single one, with `DXCPlayer` required: only saves from a new game started with the
+  mod are supported (README, Saves).
 - Tested: analog walk/run and speed, keyboard unchanged, scoped aiming, level change.
 
 ## 10. Audit against DXController
