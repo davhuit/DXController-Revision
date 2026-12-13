@@ -222,6 +222,13 @@ which Revision's launcher replaces. Missing pieces added:
   ceiling, the only place the first-person player's legs show:
 
   ![Player legs seen in a reflective ceiling](docs/screenshots/leg-animation-reflection.jpg)
+
+  First version was backwards: small steps animated very fast, big strides slower.
+  DXController derives the rate from `GroundSpeed / default`, but here `GroundSpeed` is
+  only scaled after Revision's `ProcessMove`, so when the animation restarts it reads full
+  speed and the walk formula (fraction / 0.5) gave double rate. The rate now comes from the
+  stick deflection itself (walk = 2 x deflection, run = deflection, same curve as
+  DXController intends).
 - **`AddSkillPoints <n>` cheat** (`DeusExPlayer` edit): exec function in `ControllerConsole`. Tested.
 - **Physical Escape with the on-screen keyboard open** (`ComputerUIWindow` edit): closes
   the keyboard only (caught in `ControllerConsole.KeyEvent`).

@@ -74,23 +74,24 @@ function HandleWalking()
     }
 }
 
-// Leg animation rate follows the L-stick speed (DXController's Human.uc edit):
-// walk anim assumed authored at ~half run pace. Back to the default rate when
-// the stick is centered (keyboard play; standalone never changes it otherwise).
-final function float CurrentSpeedFraction()
-{
-    if (Default.GroundSpeed <= 0)
-        return 1.0;
-    return FClamp(GroundSpeed / Default.GroundSpeed, 0.0, 1.5);
-}
-
+// Leg animation rate follows the L-stick deflection (DXController's Human.uc
+// edit): walk anim assumed authored at ~half run pace, so walk rate = 2 x mag,
+// run rate = mag. DXController derived this from GroundSpeed / default; here
+// GroundSpeed is scaled after Revision's ProcessMove and is back to full speed
+// whenever the animation restarts, which made small steps play at double
+// rate. The stick deflection is what the speed is scaled by, so use it
+// directly. Back to the default rate when the stick is centered (keyboard
+// play; standalone never changes it otherwise).
 function PlayWalking()
 {
+    local float mag;
+
     if (Level.NetMode == NM_Standalone)
     {
-        if (GetGamepadStickMag() > 0.0)
+        mag = GetGamepadStickMag();
+        if (mag > 0.0)
             humanAnimRate = FClamp(Default.humanAnimRate
-                * (CurrentSpeedFraction() / GamepadWalkAnimSpeedFraction), 0.25, 2.0);
+                * (mag / GamepadWalkAnimSpeedFraction), 0.25, 2.0);
         else
             humanAnimRate = Default.humanAnimRate;
     }
@@ -99,10 +100,13 @@ function PlayWalking()
 
 function PlayRunning()
 {
+    local float mag;
+
     if (Level.NetMode == NM_Standalone)
     {
-        if (GetGamepadStickMag() > 0.0)
-            humanAnimRate = FClamp(Default.humanAnimRate * CurrentSpeedFraction(), 0.50, 2.0);
+        mag = GetGamepadStickMag();
+        if (mag > 0.0)
+            humanAnimRate = FClamp(Default.humanAnimRate * mag, 0.50, 2.0);
         else
             humanAnimRate = Default.humanAnimRate;
     }
