@@ -8,6 +8,10 @@ or the [Steam guide](https://steamcommunity.com/sharedfiles/filedetails/?id=3855
 **Supported version:** Deus Ex: Revision **1.7.5** (Steam, October 13, 2026), the latest version at the time
 of release. Other versions are not supported.
 
+**Translations:** works as is with the French translation patch for Revision (tested: it
+only adds localization files and does not touch the game's code packages). The mod's own
+screens and button hints stay in English.
+
 ## Credits
 
 - [DXController](https://github.com/dsgls/DXController) by dsgls: the original mod, whose
