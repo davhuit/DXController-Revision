@@ -282,7 +282,11 @@ which Revision's launcher replaces. Missing pieces added:
   terminal fields keep the upper-case-only keyboard (their codes ignore case).
   First version gave the selected note engine focus: the note's edit field then swallowed
   every pad key and the screen locked up (Escape only). Notes are now selected without
-  engine focus; the keyboard writes into the note directly and saves it on close.
+  engine focus; the keyboard writes into the note directly and saves it on close. Then the
+  frame of a note below the visible part of the list was drawn off the panel; the list now
+  scrolls to the selected note and the frame is cut to the visible part:
+
+  ![Note frame drawn below the notes panel](docs/screenshots/notes-frame-offscreen.jpg)
 - **Start closes the on-screen keyboard** (Hiei-'s suggestion), like B: finishing a login
   field with B felt unintuitive. Not shown in the keyboard legend (Start is the natural
   "done" button).

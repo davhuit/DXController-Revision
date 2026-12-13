@@ -251,6 +251,72 @@ function NavTick(float deltaSeconds)
         if (focusIndex == 2)
             focused = TargetWindow(2);
     }
+    if (s != None && selNote != None && focusIndex == 2)
+        ScrollNoteIntoView(s);
+}
+
+// Visible part of the notes list (the scroll area's clip window), in root
+// coordinates.
+function bool NotesClipRect(PersonaScreenGoals s, out float x, out float y,
+                            out float w, out float h)
+{
+    local Window clip;
+
+    if (s == None || s.winNotes == None)
+        return false;
+    clip = s.winNotes.GetParent();
+    if (clip == None)
+        return false;
+    clip.ConvertCoordinates(clip, 0, 0, clip.GetRootWindow(), x, y);
+    w = clip.width;
+    h = clip.height;
+    return true;
+}
+
+// Bring the selected note's top into the visible part of the list, a few
+// scroll steps per frame (the list may not re-layout instantly).
+function ScrollNoteIntoView(PersonaScreenGoals s)
+{
+    local PersonaScrollAreaWindow winScroll;
+    local float cx, cy, cw, ch, nx, ny;
+    local int i;
+
+    winScroll = PersonaScrollAreaWindow(TargetWindow(2));
+    if (winScroll == None || winScroll.vScale == None)
+        return;
+    for (i = 0; i < 8; i++)
+    {
+        if (!NotesClipRect(s, cx, cy, cw, ch))
+            return;
+        selNote.ConvertCoordinates(selNote, 0, 0, selNote.GetRootWindow(), nx, ny);
+        if (ny < cy)
+            winScroll.vScale.MoveThumb(MOVETHUMB_StepUp);
+        else if (ny + 12.0 > cy + ch)   // at least the first line visible
+            winScroll.vScale.MoveThumb(MOVETHUMB_StepDown);
+        else
+            return;
+    }
+}
+
+// Frame around the selected note, cut to the visible part of the list
+// (a long note, e.g. an email, is much taller than the list).
+function bool GetFocusedRect(out float x, out float y, out float w, out float h)
+{
+    local PersonaScreenGoals s;
+    local float cx, cy, cw, ch, x2, y2;
+
+    if (focusIndex != 2 || selNote == None || focused != selNote)
+        return Super.GetFocusedRect(x, y, w, h);
+    s = PersonaScreenGoals(screen);
+    if (!Super.GetFocusedRect(x, y, w, h) || !NotesClipRect(s, cx, cy, cw, ch))
+        return false;
+    x2 = FMin(x + w, cx + cw);
+    y2 = FMin(y + h, cy + ch);
+    x = FMax(x, cx);
+    y = FMax(y, cy);
+    w = x2 - x;
+    h = y2 - y;
+    return w > 2 && h > 2;
 }
 
 // Revision's note filter buttons, left to right.
