@@ -8,9 +8,10 @@ or the [Steam guide](https://steamcommunity.com/sharedfiles/filedetails/?id=3855
 **Supported version:** Deus Ex: Revision **1.7.5** (Steam, October 13, 2026), the latest version at the time
 of release. Other versions are not supported.
 
-**Translations:** works as is with the French translation patch for Revision (tested: it
-only adds localization files and does not touch the game's code packages). The mod's own
-screens and button hints stay in English.
+**Translations:** quickly tested with the French translation patch for Revision, and
+everything seems fine (the patch only adds localization files and does not touch the
+game's code packages). The mod's own screens and button hints stay in English.
+**Bug reports are only accepted for the English version of the game.**
 
 ## Credits
 
@@ -90,7 +91,8 @@ Anything else is experimental, not recommended and untested:
 Please report bugs in the [GitHub issues](https://github.com/davhuit/DXController-Revision/issues)
 of this repository (not on the original DXController project), with what you did, what
 happened, a screenshot if useful, and `Revision\System\Revision.log`. Only saves from a new
-game started with the mod are supported (see [Saves](#saves)).
+game started with the mod, on the English version of the game, are supported (see
+[Saves](#saves)).
 
 ## Default controls
 
