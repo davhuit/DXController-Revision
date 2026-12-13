@@ -218,10 +218,10 @@ which Revision's launcher replaces. Missing pieces added:
   release for each modifier Windows reports as up. Tested (log line present, Escape works
   in menus after Alt-Tab); the save-index patch is confirmed applied in the log.
 - **Leg animation rate follows stick speed** (`Human.uc` edit): `DXCPlayer.PlayWalking` /
-  `PlayRunning`; default rate when the stick is centered. Checked in-game in a reflective
-  ceiling, the only place the first-person player's legs show:
+  `PlayRunning`; default rate when the stick is centered. Checked in-game on the reflective floor
+  of Paul's office, about the only place the first-person player's legs show:
 
-  ![Player legs seen in a reflective ceiling](docs/screenshots/leg-animation-reflection.jpg)
+  ![Player legs reflected in the floor of Paul's office](docs/screenshots/leg-animation-reflection.jpg)
 
   First version was backwards: small steps animated very fast, big strides slower.
   DXController derives the rate from `GroundSpeed / default`, but here `GroundSpeed` is
