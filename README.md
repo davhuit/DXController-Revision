@@ -70,6 +70,10 @@ Anything else is experimental, not recommended and untested:
   and removing only the ini lines from step 2 should make the game play like plain
   Revision.
 
+**Uninstalling:** put back the original ini lines (in `RevisionUser.ini`:
+`Class=Revision.RevJCDentonMale`) before removing the mod's files. Steam Cloud may sync
+`RevisionUser.ini` between PCs: on another PC without the mod, put that line back too.
+
 ## Bug reports
 
 Please report bugs in the [GitHub issues](https://github.com/davhuit/DXController-Revision/issues)
