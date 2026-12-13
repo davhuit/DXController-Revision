@@ -48,6 +48,7 @@ var PersonaNotesEditWindow selNote;   // note selected in the notes area
 var PersonaNotesEditWindow kbdNote;  // note open in the on-screen keyboard
 var PersonaNotesEditWindow noteWins[64];  // CollectNotes result
 var int numNotes;
+var Window focusSink;   // invisible focus parking spot (see ParkFocus)
 
 const NUM_TARGETS = 4;
 
@@ -134,16 +135,24 @@ function SelectNote(PersonaNotesEditWindow w)
 }
 
 // Keep engine focus OFF the note edit fields (they swallow every pad key,
-// so the on-screen keyboard got no input and could not even be closed).
-// Parked on the screen itself (no visible cue). Only if the screen refuses
-// it, on the Add Note button (buttons let pad keys through, but its white
-// "focused" text then shows while you are in the notes).
+// so the on-screen keyboard got no input and could not even be closed) and
+// off the buttons when the pad is elsewhere (their white "focused" text
+// stayed on after leaving the button row). The screen itself refuses focus
+// (not selectable), so focus goes to an invisible, selectable, empty child
+// window created for that. Add Note only as a last resort.
 function ParkFocus(PersonaScreenGoals s)
 {
     if (s == None)
         return;
-    s.SetFocusWindow(s);
-    if (PersonaNotesEditWindow(s.GetFocusWindow()) != None && s.btnAddNote != None)
+    if (focusSink == None || !IsDescendantOf(s, focusSink))
+    {
+        focusSink = s.NewChild(class'Window');
+        if (focusSink != None)
+            focusSink.SetSelectability(true);
+    }
+    if (focusSink != None && s.SetFocusWindow(focusSink))
+        return;
+    if (s.btnAddNote != None)
         s.SetFocusWindow(s.btnAddNote);
 }
 
@@ -151,8 +160,7 @@ function ParkFocus(PersonaScreenGoals s)
 function SelectNotesArea()
 {
     selNote = None;
-    if (screen != None)
-        screen.SetFocusWindow(screen);
+    ParkFocus(PersonaScreenGoals(screen));
     focused = TargetWindow(2);
 }
 
@@ -433,8 +441,7 @@ function bool HandleDPad(int dx, int dy)
             SetFocus(w);
         else
         {
-            if (screen != None)
-                screen.SetFocusWindow(screen);
+            ParkFocus(PersonaScreenGoals(screen));
             focused = w;
         }
     }

@@ -284,8 +284,9 @@ which Revision's launcher replaces. Missing pieces added:
   note field swallows every pad key. Engine focus is now parked away from the note fields
   (re-checked every frame while the pad drives the notes). First parked on the Add Note
   button, which then showed its white "focused" text while browsing the notes, so reaching
-  it later looked like no change; now parked on the screen itself, Add Note only as a
-  fallback:
+  it later looked like no change. The screen itself refuses focus (not selectable), so
+  leaving the button row also left its last button white; focus is now parked on an
+  invisible, selectable, empty child window, Add Note only as a last resort:
 
   ![Add Note already white while a note is selected](docs/screenshots/notes-addnote-white.jpg) Game notes (emails, datacubes...) are read-only: the
   "A Edit note" legend only shows on the player's own notes. Tested: notes created and typed with the pad,
