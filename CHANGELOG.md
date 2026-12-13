@@ -285,8 +285,10 @@ which Revision's launcher replaces. Missing pieces added:
   (re-checked every frame while the pad drives the notes). First parked on the Add Note
   button, which then showed its white "focused" text while browsing the notes, so reaching
   it later looked like no change. The screen itself refuses focus (not selectable), so
-  leaving the button row also left its last button white; focus is now parked on an
-  invisible, selectable, empty child window, Add Note only as a last resort:
+  leaving the button row also left its last button white. Focus is now parked on an
+  invisible 1-pixel selectable child window (a 0-size one was refused), with the goals
+  text list made selectable as second choice and Add Note only as a logged last resort.
+  Tested: buttons only light up when the D-pad is on the row:
 
   ![Add Note already white while a note is selected](docs/screenshots/notes-addnote-white.jpg) Game notes (emails, datacubes...) are read-only: the
   "A Edit note" legend only shows on the player's own notes. Tested: notes created and typed with the pad,
