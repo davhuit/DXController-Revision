@@ -222,11 +222,15 @@ function ActivateFocusedKey()
 }
 
 // Character of a grid cell in the current case (letters only change).
+// (Deus Ex's UnrealScript has Caps() but no Locs(): lower by hand.)
 function string KeyChar(int r, int c)
 {
-    if (bLowerCase)
-        return Locs(Mid(kbRows[r], c, 1));
-    return Mid(kbRows[r], c, 1);
+    local string ch;
+
+    ch = Mid(kbRows[r], c, 1);
+    if (bLowerCase && Asc(ch) >= 65 && Asc(ch) <= 90)
+        ch = Chr(Asc(ch) + 32);
+    return ch;
 }
 
 function InsertChar(string ch)
