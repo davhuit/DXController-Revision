@@ -173,6 +173,7 @@ function HandleKey(EInputKey key, bool bRepeat)
         if (key == IK_Joy3)   { DoBackspace();        return; }   // X
         if (key == IK_Joy4)   { if (bCaseToggle) bLowerCase = !bLowerCase; return; } // Y: case (notes)
         if (key == IK_Joy2)   { CloseKbd("B");        return; }   // B
+        if (key == IK_Joy8)   { CloseKbd("Start");    return; }   // Start: done
         if (key == IK_Escape) { CloseKbd("Esc");      return; }
     }
 }
@@ -439,19 +440,23 @@ function DrawFooter(GC gc, float x, float y)
 {
     local float fx;
 
+    // Revision port: Start (Done) and, for notes, Y (case) added; tighter
+    // gaps and "Erase" so the strip still fits the panel width.
     fx = x;
     fx = class'ControllerButtonHint'.static.DrawHint(gc, fx, y, "a", "Select");
-    fx += 20.0;
-    fx = class'ControllerButtonHint'.static.DrawHint(gc, fx, y, "x", "Backspace");
-    fx += 20.0;
+    fx += 10.0;
+    fx = class'ControllerButtonHint'.static.DrawHint(gc, fx, y, "x", "Erase");
+    fx += 10.0;
     if (bCaseToggle)
     {
         if (bLowerCase)
             fx = class'ControllerButtonHint'.static.DrawHint(gc, fx, y, "y", "ABC");
         else
             fx = class'ControllerButtonHint'.static.DrawHint(gc, fx, y, "y", "abc");
-        fx += 20.0;
+        fx += 10.0;
     }
+    fx = class'ControllerButtonHint'.static.DrawHint(gc, fx, y, "start", "Done");
+    fx += 10.0;
     class'ControllerButtonHint'.static.DrawHint(gc, fx, y, "b", "Close");
 }
 
