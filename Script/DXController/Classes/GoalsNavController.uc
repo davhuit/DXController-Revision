@@ -46,8 +46,6 @@ var PersonaNotesEditWindow selNote;   // note selected in the notes area
 var PersonaNotesEditWindow kbdNote;  // note open in the on-screen keyboard
 var PersonaNotesEditWindow noteWins[64];  // CollectNotes result
 var int numNotes;
-var PersonaActionButtonWindow tintedBtn;   // filter button drawn in yellow
-var Color tintSaved[2];                    // its own colText[0..1]
 
 const NUM_TARGETS = 4;
 
@@ -255,36 +253,6 @@ function NavTick(float deltaSeconds)
     }
     if (s != None && selNote != None && focusIndex == 2)
         ScrollNoteIntoView(s);
-
-    // Selected filter button in yellow text (its stock focus cue is white,
-    // the same as its normal text); the others back to their own colours.
-    if (focusIndex == 3)
-        TintFilter(FilterButton(filterIndex));
-    else
-        TintFilter(None);
-}
-
-function TintFilter(PersonaActionButtonWindow b)
-{
-    local Color yellow;
-
-    if (b == tintedBtn)
-        return;
-    if (tintedBtn != None && screen != None && IsDescendantOf(screen, tintedBtn))
-    {
-        tintedBtn.colText[0] = tintSaved[0];
-        tintedBtn.colText[1] = tintSaved[1];
-    }
-    tintedBtn = b;
-    if (b == None)
-        return;
-    tintSaved[0] = b.colText[0];
-    tintSaved[1] = b.colText[1];
-    yellow.R = 255;
-    yellow.G = 255;
-    yellow.B = 0;
-    b.colText[0] = yellow;
-    b.colText[1] = yellow;
 }
 
 // Visible part of the notes list (the scroll area's clip window), in root
@@ -380,7 +348,6 @@ function PersonaActionButtonWindow FilterButton(int i)
 function InitFocus()
 {
     scrollAccum = 0.0;
-    tintedBtn = None;
     selNote = None;
     kbdNote = None;
     focusIndex = 0;
@@ -426,8 +393,8 @@ function bool HandleDPad(int dx, int dy)
     w = TargetWindow(focusIndex);
     if (w != None)
     {
-        // Buttons take engine focus (and yellow text, see TintFilter); the
-        // text areas and the checkbox keep the overlay frame as before.
+        // Buttons take engine focus (stock highlight); the text areas and
+        // the checkbox keep the overlay frame as before.
         if (focusIndex == 3)
             SetFocus(w);
         else

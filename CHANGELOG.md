@@ -291,10 +291,6 @@ which Revision's launcher replaces. Missing pieces added:
   Fixed (tested: the list scrolls note by note, the frame stays inside):
 
   ![Selected note framed inside the list](docs/screenshots/notes-selection.jpg)
-
-  The filter buttons' stock focus cue (white text) looked like their normal state. The
-  selected one now has yellow text (Hiei-'s choice over a frame), back to normal when the
-  selection moves on.
 - **Start closes the on-screen keyboard** (Hiei-'s suggestion), like B: finishing a login
   field with B felt unintuitive. Not shown in the keyboard legend (Start is the natural
   "done" button).
