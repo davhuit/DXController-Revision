@@ -68,6 +68,13 @@ Anything else is experimental, not recommended and untested:
   and removing only the ini lines from step 2 should make the game play like plain
   Revision.
 
+## Bug reports
+
+Please report bugs in the [GitHub issues](https://github.com/davhuit/DXController-Revision/issues)
+of this repository (not on the original DXController project), with what you did, what
+happened, a screenshot if useful, and `Revision\System\Revision.log`. Only saves from a new
+game started with the mod are supported (see [Saves](#saves)).
+
 ## Default controls
 
 DXController's controls, plus the additions of this port (marked *port*).
