@@ -25,7 +25,9 @@ handler (`Extension.InputExt`), selected with one ini line.
 ## Installation
 
 1. Copy `DXCRev.dll`, `SDL3.dll` and `DXController.u` into `Deus Ex\Revision\System\`.
-2. Edit the ini files in `Deus Ex\Revision\System\`:
+2. On a fresh Revision install, launch the game once up to the main menu and quit, so
+   that `Revision.ini` and `RevisionUser.ini` are created. Then, with the game closed,
+   edit the ini files in `Deus Ex\Revision\System\`:
    - `Revision.ini` (and `RevisionDefault.ini`), section `[Engine.Engine]`, replace
      ```
      Input=Extension.InputExt
