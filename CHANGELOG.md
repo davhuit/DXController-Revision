@@ -231,7 +231,7 @@ which Revision's launcher replaces. Missing pieces added:
   DXController intends). Tested: the legs speed up with the stick; at the very smallest
   deflection the slowed walk cycle looks like a side-to-side shuffle, accepted (first-person
   game, legs almost never visible).
-- **`AddSkillPoints <n>` cheat** (`DeusExPlayer` edit): exec function in `ControllerConsole`. Tested with 5000.
+- **`AddSkillPoints <n>` cheat** (`DeusExPlayer` edit): exec function in `ControllerConsole`. Tested with 1000, 5000 and 10000.
 - **Physical Escape with the on-screen keyboard open** (`ComputerUIWindow` edit): closes
   the keyboard only (caught in `ControllerConsole.KeyEvent`).
 
