@@ -101,6 +101,9 @@ public:
     // case the release step is skipped and only the in-memory settings/map
     // are refreshed.
     void Reload(UEngine* pEngine, UViewport* pViewport);
+    //Revision port: back to the constructor defaults for [DXController.ControllerSettings]
+    //(section emptied, defaults written back by LoadSettings), then Reload.
+    void ResetSettingsToDefaults(UEngine* pEngine, UViewport* pViewport);
 
     // Samples the current stick curve at iCount evenly spaced points across
     // the full normalized input range [0, 1] and writes a CSV of normalized

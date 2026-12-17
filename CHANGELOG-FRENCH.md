@@ -394,6 +394,11 @@ connaît.
 - Testé : Game Options, HDTP Options, réglages Revision (les deux pages) et les écrans Stats.
 - LB / RB changent de page sur les écrans d'options à plusieurs pages (suggestion de Hiei-),
   via les boutons Back Page / Next Page de l'écran ; aide « LB Prev page / RB Next page ». Testé.
+- Bouton « Reset to Defaults » ajouté aux écrans Controller et Autosave (suggestion de
+  Hiei- ; le mod d'origine n'en a pas). Controller : nouvelle commande
+  `GamepadResetDefaults` dans `DXCRev.dll` (les valeurs par défaut sont celles du code de la
+  manette : section vidée, valeurs réécrites, configuration côté script relue). Autosave :
+  retour à désactivé / 300 s / 40 sauvegardes.
 - Settings → Keyboard/Mouse est laissé de côté volontairement : réaffecter les touches depuis
   la manette pourrait casser les liaisons de la manette elle-même ; il reste utilisable au
   clavier et à la souris.

@@ -348,6 +348,10 @@ not derive from the stock screens DXController knows.
 - Tested: Game Options, HDTP Options, Revision settings (both pages) and the Stats screens.
 - LB / RB turn the page on the multi-page option screens (Hiei-'s suggestion), through the
   screen's own Back Page / Next Page buttons; legend "LB Prev page / RB Next page". Tested.
+- "Reset to Defaults" added to the Controller and Autosave screens (Hiei-'s suggestion; the
+  original mod has none there). Controller: new `GamepadResetDefaults` command in
+  `DXCRev.dll` (the defaults are those of the gamepad code: section emptied, defaults
+  written back, script-side config re-read). Autosave: back to off / 300 s / 40 saves.
 - Settings → Keyboard/Mouse is left out on purpose: rebinding keys from the pad could break
   the pad's own bindings; it stays usable with keyboard and mouse.
 - Still missing: the multiplayer screens (a navigation for them was proposed upstream in

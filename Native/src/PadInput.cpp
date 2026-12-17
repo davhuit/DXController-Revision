@@ -316,6 +316,18 @@ class UPadInput : public XInputExt
 				Ar.Logf(TEXT("Gamepad: settings reloaded from [DXController.ControllerSettings], [DXController.GamepadButtonMap] and [DXController.GamepadAxisMap]; pad sensors re-applied"));
 				return 1;
 			}
+			if (ParseCommand(&Cmd, TEXT("GamepadResetDefaults")))
+			{
+				// Revision port: Controller screen "Restore Defaults".
+				Pad->ResetSettingsToDefaults(GetEngine(), Viewport);
+				// The script side (ControllerSettings, var config) caches the ini:
+				// re-read it so the menu shows the defaults.
+				UClass* C = FindObject<UClass>(ANY_PACKAGE, TEXT("ControllerSettings"));
+				if (C)
+					C->GetDefaultObject()->LoadConfig();
+				Ar.Logf(TEXT("Gamepad: [DXController.ControllerSettings] reset to defaults"));
+				return 1;
+			}
 			if (ParseCommand(&Cmd, TEXT("GamepadSampleCurve")))
 			{
 				TCHAR Side[8];

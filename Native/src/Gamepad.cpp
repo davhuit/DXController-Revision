@@ -769,6 +769,30 @@ void CGamepad::Reload(UEngine* const pEngine, UViewport* const pViewport)
     ApplyPadSensors();
 }
 
+//Revision port: "Restore Defaults" on the Controller settings screen. The defaults
+//are the constructor's initializer list (kept in sync by hand: same values).
+void CGamepad::ResetSettingsToDefaults(UEngine* const pEngine, UViewport* const pViewport)
+{
+    const CGamepad::SStickCurve LeftDefault  = { EStickCurveType::Power,   2.0f, 0.60f, 6.0f, 0.60f, 0.60f };
+    const CGamepad::SStickCurve RightDefault = { EStickCurveType::Sigmoid, 2.0f, 0.60f, 8.0f, 0.70f, 0.90f };
+    m_iLeftStickDeadzone  = 3500;
+    m_iRightStickDeadzone = 3500;
+    m_iTriggerThreshold   = 30;
+    m_iMouseActivityPx    = 4;
+    m_iPadActiveGraceMs   = 500;
+    m_LeftStickCurve      = LeftDefault;
+    m_RightStickCurve     = RightDefault;
+    m_fRightStickScale    = 0.4f;
+    m_bInvertLookY        = 0;
+    //Every key now missing: LoadSettings() keeps the values above and writes them back.
+    GConfig->EmptySection(L"DXController.ControllerSettings", NULL);
+    Reload(pEngine, pViewport);
+    if (!m_bInitialized)
+    {
+        LoadSettings();
+    }
+}
+
 void CGamepad::SampleCurve(const EStick eStick, int iCount, FOutputDevice& Ar) const
 {
     //Clamp to [2, 256]: 2 to have well-defined endpoints, 256 well above any

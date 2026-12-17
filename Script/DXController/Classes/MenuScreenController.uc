@@ -187,6 +187,24 @@ function SelectBackground(int rowCount)
 // live-applied value change. Deadzone changes don't move the curve plot
 // — only the deadzone bar — and DrawWindow already reads the current
 // deadzone every frame, so no Refresh is needed there.
+// Revision port: "Reset to Defaults" action button. The defaults live in
+// DXCRev.dll (CGamepad's constructor), which empties
+// [DXController.ControllerSettings], writes the defaults back and re-reads
+// the script-side config; then every row (hidden ones too) reloads.
+function ResetToDefaults()
+{
+    local Window c;
+
+    if (player != None)
+        player.ConsoleCommand("GamepadResetDefaults");
+    for (c = winClient.GetBottomChild(False); c != None; c = c.GetHigherSibling(False))
+        if (MenuUIChoice(c) != None)
+            MenuUIChoice(c).LoadSetting();
+    RepackLayout();
+    vizLeft.Refresh();
+    vizRight.Refresh();
+}
+
 function OnDeadzoneChanged(byte stickIdx)
 {
 }
@@ -254,7 +272,8 @@ event bool VirtualKeyPressed(EInputKey key, bool bRepeat)
 
 defaultproperties
 {
-    actionButtons(0)=(Align=HALIGN_Right,Action=AB_OK)
+    actionButtons(0)=(Action=AB_Reset)
+    actionButtons(1)=(Align=HALIGN_Right,Action=AB_OK)
     Title="Controller"
     ClientWidth=720
     ClientHeight=480

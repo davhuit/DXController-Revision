@@ -36,13 +36,29 @@ event bool VirtualKeyPressed(EInputKey key, bool bRepeat)
     return Super.VirtualKeyPressed(key, bRepeat);
 }
 
+// Revision port: "Reset to Defaults" action button (AutoSaveManager's own
+// defaultproperties values: off, 300 s, 40 saves).
+function ResetToDefaults()
+{
+    local Window c;
+
+    Class'AutoSaveManager'.Default.bEnabled = False;
+    Class'AutoSaveManager'.Default.IntervalSeconds = 300;
+    Class'AutoSaveManager'.Default.MaxSaves = 40;
+    Class'AutoSaveManager'.static.StaticSaveConfig();
+    for (c = winClient.GetBottomChild(False); c != None; c = c.GetHigherSibling(False))
+        if (MenuUIChoice(c) != None)
+            MenuUIChoice(c).LoadSetting();
+}
+
 defaultproperties
 {
     Title="Autosave"
     ClientWidth=400
     ClientHeight=200
     helpPosY=160
-    actionButtons(0)=(Align=HALIGN_Right,Action=AB_OK)
+    actionButtons(0)=(Action=AB_Reset)
+    actionButtons(1)=(Align=HALIGN_Right,Action=AB_OK)
     choices(0)=Class'DXController.MenuChoice_AutoSaveEnabled'
     choices(1)=Class'DXController.MenuChoice_AutoSaveInterval'
     choices(2)=Class'DXController.MenuChoice_AutoSaveMaxSaves'
