@@ -289,9 +289,35 @@ function bool EnterActionBar()
     return true;
 }
 
+// The screen's page button (action key NEXTPAGE / BACKPAGE), if any.
+function MenuUIActionButtonWindow PageButton(bool bNext)
+{
+    if (bNext)
+        return class'ActionBarNav'.static.FindByKey(MenuUIWindow(screen), "NEXTPAGE");
+    return class'ActionBarNav'.static.FindByKey(MenuUIWindow(screen), "BACKPAGE");
+}
+
+function PressPageButton(bool bNext)
+{
+    local MenuUIActionButtonWindow b;
+
+    b = PageButton(bNext);
+    if (b != None && b.bIsSensitive)
+        b.PressButton();
+}
+
 function bool HandleActivate(byte button)
 {
     local MenuUIChoice focusedChoice;
+
+    // Revision port: LB / RB (204 / 205) turn the page on Revision's
+    // multi-page option screens (HDTP, Revision, game modes...), through
+    // their own "Back Page" / "Next Page" action buttons.
+    if (button == 204 || button == 205)
+    {
+        PressPageButton(button == 205);
+        return true;
+    }
 
     // Only the A button activates. X / Y / R-stick consume no-op.
     // IK_Joy1 (A) = 0xC8 = 200. EInputKey isn't reachable from Object scope.
@@ -351,6 +377,10 @@ function Detach()
 function BuildHints()
 {
     AddHint("a", "Select");
+    if (PageButton(false) != None)
+        AddHint("lb", "Prev page");
+    if (PageButton(true) != None)
+        AddHint("rb", "Next page");
     AddHint("b", "Back");
 }
 
