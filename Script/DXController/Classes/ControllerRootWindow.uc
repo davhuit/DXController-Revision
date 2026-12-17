@@ -56,13 +56,13 @@ var AutoSaveToastWindow autoSaveToast;
 // Nav controller registry. Keyed by screen class via parallel arrays.
 // Entries populated in InitWindow. Concrete classes are instantiated
 // lazily on first attach.
-// Size 48: 8 persona + ~19 main-menu/modal + 3 conversation + 5
-// network-terminal slots = 35 in use, plus headroom. RegisterNav
+// Size 64 (Revision port: 48 was too small once Revision's own screens
+// were added). RegisterNav
 // silently drops any call past ArrayCount, so this MUST stay >= the
 // number of RegisterNav calls in RegisterNavControllers.
-var Class<MenuNavController> navClasses[48];
-var Class<Window>            navScreenKeys[48];
-var MenuNavController        navInstances[48];
+var Class<MenuNavController> navClasses[64];
+var Class<Window>            navScreenKeys[64];
+var MenuNavController        navInstances[64];
 var int                      navCount;
 
 // Active nav controller (the one whose screen is currently on top).
@@ -158,7 +158,27 @@ function RegisterNavControllers()
     RegisterNav(Class'DeusEx.MenuScreenBrightness',   Class'OptionsNavController');
     RegisterNav(Class'MenuScreenController',          Class'OptionsNavController');
     RegisterNav(Class'MenuScreenAutoSave',            Class'OptionsNavController');
-    // Omitted: MenuScreenCustomizeKeys — list-based key binding UI.
+    // Revision port: Revision's own option screens use the same choices[]
+    // pattern (several have Next / Previous page action buttons, reached
+    // through the action bar). Subclasses (HDTP pages 3-5, Revision page 2,
+    // custom difficulty 2-4, game modes 2-7) match through their parent.
+    RegisterNav(Class'Revision.RevMenuScreenOptions',          Class'OptionsNavController');
+    RegisterNav(Class'DeusEx.MenuScreenHDTP',                  Class'OptionsNavController');
+    RegisterNav(Class'DeusEx.MenuScreenHDTPPage2',             Class'OptionsNavController');
+    RegisterNav(Class'DeusEx.MenuScreenHDTPPage6',             Class'OptionsNavController');
+    RegisterNav(Class'Revision.RevMenuScreenRevision',         Class'OptionsNavController');
+    RegisterNav(Class'Revision.RevMenuScreenBiomodShifter',    Class'OptionsNavController');
+    RegisterNav(Class'Revision.RevMenuScreenCustomDifficulty1', Class'OptionsNavController');
+    RegisterNav(Class'Revision.RevMenuScreenGameModes',        Class'OptionsNavController');
+    // Revision port: Revision's stats screens (list + category arrows).
+    RegisterNav(Class'Revision.RevStatsMenu',        Class'StatsNavController');
+    RegisterNav(Class'Revision.RevGlobalStatsMenu',  Class'StatsNavController');
+    RegisterNav(Class'Revision.RevAchievementsMenu', Class'StatsNavController');
+    RegisterNav(Class'Revision.RevChallengeMenu',    Class'StatsNavController');
+    // Omitted on purpose: MenuScreenCustomizeKeys (Keyboard/Mouse). Rebinding
+    // keys from the pad could break the pad's own bindings; it stays usable
+    // with keyboard and mouse. Not yet: Revision's list screens reached from
+    // its settings (item refusal, LayD) and the Modifiers screen.
 
     // New Game screen — Real Name field + portrait + skills list +
     // action bar. A on the name field opens the on-screen keyboard.

@@ -375,6 +375,29 @@ du lanceur…), que le lanceur de Revision remplace. Éléments manquants ajout�
   changement de fichier), pour que ses auteurs soient crédités dans l'historique et la liste
   des contributeurs du dépôt.
 
+## 13. Menus oubliés (après la v1.0.0)
+
+Hiei- a trouvé que plusieurs menus propres à Revision ne réagissaient pas à la manette (on
+pouvait seulement y entrer avec A et en sortir avec B), en version anglaise comme française :
+ce sont des classes de Revision qui ne dérivent pas des écrans d'origine que DXController
+connaît.
+
+- Écrans d'options avec la liste de réglages habituelle, maintenant sur la navigation des
+  options de DXController : Settings → Game Options (`RevMenuScreenOptions`), HDTP Options
+  (`MenuScreenHDTP`, toutes les pages), Revision (`RevMenuScreenRevision`, les deux pages),
+  plus les écrans Biomod/Shifter, difficulté personnalisée et modes de jeu de même forme. On
+  change de page avec les boutons de la barre d'action.
+- Statistiques (menu principal → Stats, ses pages Achievements / Global, et la liste des
+  défis) : nouveau `StatsNavController`. Croix haut/bas pour parcourir la liste (vers le bas
+  après la fin, on arrive à la barre d'action), croix gauche/droite ou LB/RB pour changer de
+  catégorie (les flèches de l'écran), stick droit pour faire défiler.
+- Settings → Keyboard/Mouse est laissé de côté volontairement : réaffecter les touches depuis
+  la manette pourrait casser les liaisons de la manette elle-même ; il reste utilisable au
+  clavier et à la souris.
+- Encore manquants : les écrans multijoueur (une navigation a été proposée dans la PR #9 de
+  DXController, à porter), les écrans à listes de Revision (refus d'objets, LayD) et l'écran
+  Modifiers.
+
 ## Limites connues
 
 - Aucune connue ; des tests sur une partie plus longue restent à faire.

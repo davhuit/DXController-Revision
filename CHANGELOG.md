@@ -330,6 +330,27 @@ which Revision's launcher replaces. Missing pieces added:
 - DXController's git history imported (merge with strategy `ours`, no file change), so
   its authors are credited in the repository's history and contributors list.
 
+## 13. Missed menus (after v1.0.0)
+
+Hiei- found that several of Revision's own menus did nothing with the pad (A to enter and B
+to leave only), in the English and French versions alike: they are Revision classes that do
+not derive from the stock screens DXController knows.
+
+- Option screens with the usual choices list, now on DXController's options navigation:
+  Settings → Game Options (`RevMenuScreenOptions`), HDTP Options (`MenuScreenHDTP`, all
+  pages), Revision (`RevMenuScreenRevision`, both pages), plus the Biomod/Shifter, custom
+  difficulty and game mode screens of the same shape. Pages are changed with the action bar
+  buttons.
+- Stats (main menu → Stats, its Achievements / Global pages, and the challenge list):
+  new `StatsNavController`. D-pad up/down walks the list (down past the end reaches the
+  action bar), D-pad left/right or LB/RB switch the category (the screen's arrows), right
+  stick scrolls.
+- Settings → Keyboard/Mouse is left out on purpose: rebinding keys from the pad could break
+  the pad's own bindings; it stays usable with keyboard and mouse.
+- Still missing: the multiplayer screens (a navigation for them was proposed upstream in
+  DXController PR #9, to be ported), Revision's item refusal / LayD list screens and the
+  Modifiers screen.
+
 ## Known gaps
 
 - None known; longer playthrough testing pending.
