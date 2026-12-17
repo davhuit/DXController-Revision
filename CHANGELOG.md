@@ -347,7 +347,7 @@ not derive from the stock screens DXController knows.
   stick scrolls.
 - Tested: Game Options, HDTP Options, Revision settings (both pages) and the Stats screens.
 - LB / RB turn the page on the multi-page option screens (Hiei-'s suggestion), through the
-  screen's own Back Page / Next Page buttons; legend "LB Prev page / RB Next page".
+  screen's own Back Page / Next Page buttons; legend "LB Prev page / RB Next page". Tested.
 - Settings → Keyboard/Mouse is left out on purpose: rebinding keys from the pad could break
   the pad's own bindings; it stays usable with keyboard and mouse.
 - Still missing: the multiplayer screens (a navigation for them was proposed upstream in
