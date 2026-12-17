@@ -94,6 +94,13 @@ Tout le reste est expérimental, déconseillé et non testé :
 synchroniser `RevisionUser.ini` entre plusieurs PC : sur un autre PC sans le mod, remettez
 aussi cette ligne.
 
+## Bug de Revision corrigé par le mod
+
+Rien à voir avec la manette : dans Revision, « Reset to Defaults » sur les écrans de réglages
+met la sensibilité de la souris à 8 (un bug du réglage de sensibilité de Revision). Avec le
+mod, elle revient à 3, la valeur d'une installation neuve de Revision. Les fichiers de
+Revision ne sont pas modifiés.
+
 ## Rapports de bugs
 
 Signalez les bugs dans les [issues GitHub](https://github.com/davhuit/DXController-Revision/issues)

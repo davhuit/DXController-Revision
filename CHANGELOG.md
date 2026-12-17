@@ -352,6 +352,14 @@ not derive from the stock screens DXController knows.
   original mod has none there). Controller: new `GamepadResetDefaults` command in
   `DXCRev.dll` (the defaults are those of the gamepad code: section emptied, defaults
   written back, script-side config re-read). Autosave: back to off / 300 s / 40 saves.
+  Tested.
+- **Revision bug fixed by the mod** (not a gamepad issue): Revision's "Reset to Defaults"
+  set the mouse sensitivity to 8. Its sensitivity row resets to 1, then moves the slider with
+  a value where a slider position is expected, and the slider lands on 8. Hiei- noticed it
+  after a reset on an options screen. New `DXCMenuChoice_MouseSensitivity`, swapped in by
+  `ControllerRootWindow.MutateNewChild`: the reset now gives 3, the value of a fresh Revision
+  install (and of the original Deus Ex), with the slider on the right position. Revision's
+  own files are not touched; without the mod, Revision's behaviour comes back. Tested.
 - Settings → Keyboard/Mouse is left out on purpose: rebinding keys from the pad could break
   the pad's own bindings; it stays usable with keyboard and mouse.
 - Still missing: the multiplayer screens (a navigation for them was proposed upstream in

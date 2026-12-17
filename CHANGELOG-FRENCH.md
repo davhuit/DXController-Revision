@@ -398,7 +398,15 @@ connaît.
   Hiei- ; le mod d'origine n'en a pas). Controller : nouvelle commande
   `GamepadResetDefaults` dans `DXCRev.dll` (les valeurs par défaut sont celles du code de la
   manette : section vidée, valeurs réécrites, configuration côté script relue). Autosave :
-  retour à désactivé / 300 s / 40 sauvegardes.
+  retour à désactivé / 300 s / 40 sauvegardes. Testé.
+- **Bug de Revision corrigé par le mod** (rien à voir avec la manette) : le « Reset to
+  Defaults » de Revision mettait la sensibilité de la souris à 8. Son réglage de sensibilité
+  revient à 1, puis déplace le curseur avec une valeur là où il attend une position, et le
+  curseur tombe sur 8. Hiei- l'a remarqué après un Reset sur un écran d'options. Nouveau
+  `DXCMenuChoice_MouseSensitivity`, mis à la place par `ControllerRootWindow.MutateNewChild` :
+  le Reset donne maintenant 3, la valeur d'une installation neuve de Revision (et du Deus Ex
+  d'origine), avec le curseur à la bonne position. Les fichiers de Revision ne sont pas
+  touchés ; sans le mod, le comportement de Revision revient. Testé.
 - Settings → Keyboard/Mouse est laissé de côté volontairement : réaffecter les touches depuis
   la manette pourrait casser les liaisons de la manette elle-même ; il reste utilisable au
   clavier et à la souris.

@@ -88,6 +88,12 @@ Anything else is experimental, not recommended and untested:
 `Class=Revision.RevJCDentonMale`) before removing the mod's files. Steam Cloud may sync
 `RevisionUser.ini` between PCs: on another PC without the mod, put that line back too.
 
+## Revision bug fixed by the mod
+
+Not related to the gamepad: in Revision, "Reset to Defaults" on the settings screens sets the
+mouse sensitivity to 8 (a bug in Revision's sensitivity setting). With the mod, it is reset to
+3, the value of a fresh Revision install. Revision's files are not modified.
+
 ## Bug reports
 
 Please report bugs in the [GitHub issues](https://github.com/davhuit/DXController-Revision/issues)

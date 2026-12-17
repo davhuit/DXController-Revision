@@ -1144,6 +1144,9 @@ event MutateNewChild(Window NewParent, out Class<Window> DesignatedClass)
         DesignatedClass = Class'DXCConWindowActive';
     else if (DesignatedClass == Class'Revision.RevMenuSettings')
         DesignatedClass = Class'DXCMenuSettings';
+    // Revision bug fix: its mouse sensitivity reset gave 8 instead of 3.
+    else if (DesignatedClass == Class'RF.RFMenuChoice_MouseSensitivity')
+        DesignatedClass = Class'DXCMenuChoice_MouseSensitivity';
 }
 
 function ControllerConsole GetControllerConsole()
