@@ -391,6 +391,7 @@ connaît.
   défis) : nouveau `StatsNavController`. Croix haut/bas pour parcourir la liste (vers le bas
   après la fin, on arrive à la barre d'action), croix gauche/droite ou LB/RB pour changer de
   catégorie (les flèches de l'écran), stick droit pour faire défiler.
+- Testé : Game Options, HDTP Options, réglages Revision (les deux pages) et les écrans Stats.
 - Settings → Keyboard/Mouse est laissé de côté volontairement : réaffecter les touches depuis
   la manette pourrait casser les liaisons de la manette elle-même ; il reste utilisable au
   clavier et à la souris.

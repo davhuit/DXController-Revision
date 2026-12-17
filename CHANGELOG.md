@@ -345,6 +345,7 @@ not derive from the stock screens DXController knows.
   new `StatsNavController`. D-pad up/down walks the list (down past the end reaches the
   action bar), D-pad left/right or LB/RB switch the category (the screen's arrows), right
   stick scrolls.
+- Tested: Game Options, HDTP Options, Revision settings (both pages) and the Stats screens.
 - Settings → Keyboard/Mouse is left out on purpose: rebinding keys from the pad could break
   the pad's own bindings; it stays usable with keyboard and mouse.
 - Still missing: the multiplayer screens (a navigation for them was proposed upstream in
