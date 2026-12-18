@@ -595,4 +595,5 @@ n'active ce style. Fait sur une branche à part, fusionnée une fois testée.
 - Pas un bug : en Vanilla, une capsule d'augmentation créée avec `summon` est vide. Les autres styles
   y tirent des augmentations au sort, pas Vanilla. Celles placées dans les niveaux ne sont pas
   concernées.
-- Testé en Vanilla par Hiei-.
+- Testé en Vanilla par Hiei-, puis les filtres de notes et « Add to datavault » à nouveau dans le
+  style Normal.

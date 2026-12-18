@@ -534,4 +534,4 @@ branch, merged once tested.
   nothing is missing in any style.
 - Not a bug: in Vanilla, an augmentation cannister made with `summon` is empty. The other styles
   pick random augmentations for it; Vanilla does not. The ones placed in the levels are not affected.
-- Tested in Vanilla by Hiei-.
+- Tested in Vanilla by Hiei-, then the note filters and "Add to datavault" again in the Normal style.
