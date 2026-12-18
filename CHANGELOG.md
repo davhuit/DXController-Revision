@@ -412,7 +412,7 @@ English, and bug reports are only accepted for the English version of the game.
 ## v1.1 (no release)
 
 Everything in section 13, for Revision 1.7.5. Released as part of
-v1.5.0. The multiplayer screens are still to be done.
+v1.5.0, without the multiplayer screens (see the last section).
 
 ## v1.2 (no release): BioMod, medical bot tabs
 
@@ -567,3 +567,21 @@ not have this difficulty.
 
 Second public release, [revision-v1.5.0](https://github.com/davhuit/DXController-Revision/releases/tag/revision-v1.5.0): everything from v1.1 to
 v1.5, in one package with the same three files as v1.0.0. The ini lines do not change.
+
+## Multiplayer: tried, then dropped
+
+Tested after v1.5.0 on two PCs over a local network (LAN Game, Deathmatch), to see what supporting
+multiplayer would take. The two games find each other and the map loads, but:
+
+- **Player with the mod, server without it**: disconnected on arrival, back to the main menu. The log
+  says "Invalid RootWindow class, forcing disconnect". The server compares the player's interface
+  (root window) and console classes with its own, and the mod replaces both. This is Revision's
+  protection against modified clients, so the mod will not try to get around it.
+- **The mod on both sides**: that check passes, then the host crashes with "Failed to load player
+  class". The joining player asks for the mod's own player class, which a network game does not
+  accept. Switching to Revision's class in multiplayer might solve this one; not tried.
+- Unrelated to the mod: New Vision must be off on both PCs, otherwise joining fails with a "version
+  mismatch" on a texture package.
+
+At best, only players who all have the mod could have played together, for a lot of work. Hiei- decided
+to keep the mod single player only. To play online, put the original ini lines back.

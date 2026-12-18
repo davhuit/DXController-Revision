@@ -13,7 +13,9 @@ version au moment de la sortie. Les autres versions ne sont pas prises en charge
 **Styles de jeu :** les cinq sont pris en charge (Normal, BioMod, Shifter, HumanRev et Vanilla). Le mod
 a été adapté à chacun quand il le fallait, puis testé en jeu (voir le [journal](CHANGELOG-FRENCH.md)).
 
-**Non testé :** les écrans multijoueur, qui n'ont pas encore de navigation à la manette.
+**Solo uniquement :** le multijoueur n'est pas pris en charge. Les serveurs de Revision vérifient
+l'interface de chaque joueur et déconnectent ceux dont elle est modifiée, ce que fait ce mod. Pour jouer
+en ligne, remettez d'abord les lignes ini d'origine (voir [Installation](#installation)).
 
 **Traductions :** rapidement testé avec le patch de traduction française de Revision, et tout
 semble fonctionner (le patch n'ajoute que des fichiers de traduction et ne touche pas aux

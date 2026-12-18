@@ -463,7 +463,7 @@ anglaise du jeu.
 ## v1.1 (sans release)
 
 Tout ce qui est dans la section 13, pour Revision 1.7.5. Publié avec la
-v1.5.0. Les écrans multijoueur restent à faire.
+v1.5.0, sans les écrans multijoueur (voir la dernière section).
 
 ## v1.2 (sans release) : BioMod, onglets du robot médical
 
@@ -631,3 +631,23 @@ autres n'ont pas cette difficulté.
 Deuxième version publique, [revision-v1.5.0](https://github.com/davhuit/DXController-Revision/releases/tag/revision-v1.5.0) :
 tout ce qui va de la v1.1 à la v1.5, dans un seul paquet avec les trois mêmes fichiers que la v1.0.0.
 Les lignes des fichiers ini ne changent pas.
+
+## Multijoueur : essayé, puis abandonné
+
+Testé après la v1.5.0 sur deux PC en réseau local (LAN Game, Deathmatch), pour voir ce que demanderait
+la prise en charge du multijoueur. Les deux jeux se trouvent et la carte se charge, mais :
+
+- **Joueur avec le mod, serveur sans** : déconnecté dès l'arrivée, retour au menu principal. Le journal
+  indique « Invalid RootWindow class, forcing disconnect ». Le serveur compare les classes de
+  l'interface (root window) et de la console du joueur avec les siennes, et le mod remplace les deux.
+  C'est la protection de Revision contre les clients modifiés : le mod n'essaiera donc pas de la
+  contourner.
+- **Le mod des deux côtés** : cette vérification passe, puis l'hôte plante avec « Failed to load player
+  class ». Le joueur qui arrive demande la classe de joueur du mod, qu'une partie en réseau n'accepte
+  pas. Revenir à la classe de Revision en multijoueur réglerait peut-être ce point ; pas essayé.
+- Sans rapport avec le mod : New Vision doit être désactivé sur les deux PC, sinon la connexion échoue
+  avec un « version mismatch » sur un paquet de textures.
+
+Au mieux, seuls des joueurs ayant tous le mod auraient pu jouer ensemble, pour beaucoup de travail.
+Hiei- a décidé de garder le mod en solo uniquement. Pour jouer en ligne, remettez les lignes ini
+d'origine.
