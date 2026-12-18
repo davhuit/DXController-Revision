@@ -141,6 +141,7 @@ DXController's controls, plus the additions of this port (marked *port*).
 | Options screens with several pages | LB / RB previous / next page (*port*) |
 | Stats screens | LB / RB category, LT / RT page up / down, Y bottom buttons and back (*port*) |
 | Modifiers, Item Refusal, Lay-D Denton | A switch, X sort by value / name, LT / RT page up / down, Y bottom buttons and back (*port*) |
+| Medical bot | LB / RB other tab; D-pad left / right Health, Augmentations, Exit (*port*) |
 | Y on a terminal | Hack (*port*; LB/RB to the Hack pane + A also works) |
 | A on terminal Emails / Bulletins | Add to datavault (*port*, Revision-only button) |
 | Goals screen | D-pad to the note filters and Add / Delete Note; on a note: A edit, X new, Y delete (*port*) |

@@ -414,9 +414,7 @@ English, and bug reports are only accepted for the English version of the game.
 Everything in section 13, for Revision 1.7.5. It will be part of the next release; until then
 the download is still v1.0.0. The multiplayer screens are still to be done.
 
-## v1.2 (no release): BioMod
-
-No code change: the v1.1 files are the ones tested here.
+## v1.2 (no release): BioMod, medical bot tabs
 
 Revision's gameplay styles (Settings → Game Options → Gameplay Style) each load their own
 `DeusEx.u`, while the mod is compiled against the one of the Normal style. Hiei- went through
@@ -431,6 +429,19 @@ Revision's gameplay styles (Settings → Game Options → Gameplay Style) each l
 - The Biomod/Shifter settings screen (Game Options, bottom buttons), which can only be opened
   in these styles.
 
-Everything works. BioMod's own code was also compared with the Normal style's. One thing is not
-covered: its separate challenge list, which seems to open only with the console command
-`challenges`, has no pad navigation beyond B.
+Everything works, apart from the medical bot's tabs (below). BioMod's own code was also
+compared with the Normal style's. One thing is not covered: its separate challenge list,
+which seems to open only with the console command `challenges`, has no pad navigation
+beyond B.
+
+**Medical bot: from one tab to the other** (found by Hiei-, same in every gameplay style). The
+medical bot opens on Health, or on Augmentations when the player carries an augmentation
+cannister. The mouse could then switch between the two, the pad could not.
+
+- LB / RB open the other tab, through the window's own tab buttons. Added to the legend.
+- D-pad left / right follows the bar at the top, Health - Augmentations - Exit (Hiei-'s
+  suggestion). With a cannister, it first picks one of its two augmentations, then goes on. On
+  Exit, A closes the window; B still closes it from anywhere.
+- First try: Exit seemed out of reach. It was selected, but Revision draws the buttons of this
+  bar the same way with or without the focus. They now get the mod's selection frame.
+- Tested in the Normal style and in BioMod.

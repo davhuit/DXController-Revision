@@ -147,6 +147,7 @@ Les commandes de DXController, plus les ajouts de ce portage (marqués *portage*
 | Écrans d'options à plusieurs pages | LB / RB page précédente / suivante (*portage*) |
 | Écrans Stats | LB / RB catégorie, LT / RT page vers le haut / le bas, Y boutons du bas et retour (*portage*) |
 | Modifiers, Item Refusal, Lay-D Denton | A changer, X trier par valeur / nom, LT / RT page vers le haut / le bas, Y boutons du bas et retour (*portage*) |
+| Robot médical | LB / RB autre onglet ; croix gauche / droite Health, Augmentations, Exit (*portage*) |
 | Y sur un terminal | Pirater (*portage* ; LB/RB vers le panneau Hack + A marche aussi) |
 | A sur les Emails / Bulletins d'un terminal | Ajouter au datavault (*portage*, bouton propre à Revision) |
 | Écran Goals | Croix jusqu'aux filtres de notes et à Add / Delete Note ; sur une note : A modifier, X nouvelle, Y effacer (*portage*) |

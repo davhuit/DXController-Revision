@@ -465,9 +465,7 @@ anglaise du jeu.
 Tout ce qui est dans la section 13, pour Revision 1.7.5. Cela fera partie de la prochaine
 release ; d'ici là, le téléchargement reste la v1.0.0. Les écrans multijoueur restent à faire.
 
-## v1.2 (sans release) : BioMod
-
-Aucun changement de code : les fichiers testés ici sont ceux de la v1.1.
+## v1.2 (sans release) : BioMod, onglets du robot médical
 
 Les styles de jeu de Revision (Settings → Game Options → Gameplay Style) chargent chacun leur
 propre `DeusEx.u`, alors que le mod est compilé avec celui du style Normal. Hiei- a parcouru
@@ -483,6 +481,20 @@ propre `DeusEx.u`, alors que le mod est compilé avec celui du style Normal. Hie
 - L'écran de réglages Biomod/Shifter (Game Options, boutons du bas), qui ne s'ouvre que dans ces
   styles.
 
-Tout fonctionne. Le code propre à BioMod a aussi été comparé à celui du style Normal. Une seule
-chose n'est pas couverte : sa liste de défis séparée, qui semble ne s'ouvrir qu'avec la commande
-console `challenges`, n'a pas de navigation à la manette en dehors de B.
+Tout fonctionne, sauf les onglets du robot médical (ci-dessous). Le code propre à BioMod a
+aussi été comparé à celui du style Normal. Une seule chose n'est pas couverte : sa liste de
+défis séparée, qui semble ne s'ouvrir qu'avec la commande console `challenges`, n'a pas de
+navigation à la manette en dehors de B.
+
+**Robot médical : passer d'un onglet à l'autre** (trouvé par Hiei-, pareil dans tous les styles
+de jeu). Le robot médical s'ouvre sur Health, ou sur Augmentations si le joueur a une cartouche
+d'augmentation. On pouvait ensuite passer de l'un à l'autre à la souris, mais pas à la manette.
+
+- LB / RB ouvrent l'autre onglet, via les boutons de la fenêtre. Ajouté à la légende.
+- Croix gauche / droite : suit la barre du haut, Health - Augmentations - Exit (suggestion de
+  Hiei-). Avec une cartouche, elle choisit d'abord l'une de ses deux augmentations, puis
+  continue. Sur Exit, A ferme la fenêtre ; B la ferme toujours depuis n'importe où.
+- Premier essai : Exit semblait hors d'atteinte. Il était bien sélectionné, mais Revision
+  dessine les boutons de cette barre de la même façon avec ou sans le focus. Ils ont maintenant
+  le cadre de sélection du mod.
+- Testé dans le style Normal et en BioMod.

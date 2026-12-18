@@ -11,7 +11,8 @@
 //                   SelectAugmentation, so the focused canister is always
 //                   the one Install would commit. Wraps within rowCount.
 //   D-pad left/right : switch column (left = col 0, right = col 1) within
-//                   the current row. No wrap (only two slots per row).
+//                   the current row. Further left: the Health tab. Further
+//                   right: the Exit button (Revision port).
 //   A             : press the Install button (if sensitive) to install the
 //                   focused aug. Matches the heal screen, where A also
 //                   commits the screen's single action.
@@ -69,6 +70,29 @@ var int focusCol;
 // While set, augRow1/augRow2 and focused must not be dereferenced;
 // RefreshIfDirty re-collects and clears it.
 var bool bListDirty;
+
+// Revision port: true while the focus is on the Exit button of the bar at
+// the top of the window (Health - Augmentations - Exit).
+var bool bOnExit;
+
+function EnterExit()
+{
+    if (MedBotExitButton() == None)
+        return;
+    bOnExit = true;
+    // With no cannister nothing was focused yet, and the root's Tick would
+    // run InitFocus again and drop this focus.
+    bFocusInitDone = true;
+    SetFocus(MedBotExitButton());
+}
+
+// Back from Exit to the augmentation that was focused, if any.
+function LeaveExit()
+{
+    bOnExit = false;
+    ClearFocus();
+    focused = ColButton(focusRow, focusCol);
+}
 
 // ---- Attach / InitFocus ----------------------------------------------------
 
@@ -260,6 +284,7 @@ function InitFocus()
     focusRow = -1;
     focusCol = 0;
     focused  = None;
+    bOnExit  = false;
 
     if (rowCount == 0)
         return;
@@ -285,8 +310,21 @@ function bool HandleDPad(int dx, int dy)
     local HUDMedBotAugItemButton btn;
 
     RefreshIfDirty();
-    if (rowCount == 0)
+    if (bOnExit)
+    {
+        if (dx < 0)
+            LeaveExit();
         return true;
+    }
+    if (rowCount == 0)
+    {
+        // Revision port: no cannister, only the bar at the top.
+        if (dx < 0)
+            SwitchMedBotTab();
+        else if (dx > 0)
+            EnterExit();
+        return true;
+    }
 
     if (dy != 0)
     {
@@ -309,16 +347,30 @@ function bool HandleDPad(int dx, int dy)
     else if (dx != 0)
     {
         // Left/right: pick the column directly. No wrap (only two slots).
+        // Revision port: pushing further on the same side follows the bar at
+        // the top: Health on the left, Exit on the right.
         if (dx > 0)
             newCol = 1;
         else
             newCol = 0;
         newRow = focusRow;
         if (newCol == focusCol)
-            return true;        // already on that side
+        {
+            // already on that side
+            if (dx < 0)
+                SwitchMedBotTab();
+            else
+                EnterExit();
+            return true;
+        }
         btn = ColButton(newRow, newCol);
         if (btn == None)
-            return true;        // target column empty (defensive)
+        {
+            // target column empty (defensive)
+            if (dx > 0)
+                EnterExit();
+            return true;
+        }
     }
     else
     {
@@ -352,6 +404,13 @@ function bool HandleActivate(byte button)
     // A (IK_Joy1 = 0xC8 = 200): install the focused aug. D-pad already
     // pre-selected it via SelectAugmentation, so btnInstall is sensitive
     // whenever the focused canister is installable.
+    if (button == 200 && bOnExit)
+    {
+        // Revision port: closes the window.
+        if (MedBotExitButton() != None)
+            MedBotExitButton().PressButton();
+        return true;
+    }
     if (button == 200)
     {
         if (s.btnInstall != None && s.btnInstall.bIsSensitive)
@@ -369,7 +428,11 @@ function bool HandleActivate(byte button)
 
 function BuildHints()
 {
-    AddHint("a", "Install");
+    if (bOnExit)
+        AddHint("a", "Exit");
+    else
+        AddHint("a", "Install");
+    AddMedBotTabHints();
     AddHint("b", "Close");
 }
 

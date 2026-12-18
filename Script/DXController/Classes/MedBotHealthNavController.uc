@@ -3,8 +3,9 @@
 //
 // HUDMedBotHealthScreen extends PersonaScreenHealth and sets
 // bShowHealButtons=False, so the six body-region buttons are display-
-// only on this screen. Only btnHealAll is interactable, so we focus it
-// and ignore D-pad. AllowsMenuToggle stays true (inherited): the
+// only on this screen. Only btnHealAll is interactable, so we focus it;
+// D-pad right opens the Augmentations tab (Revision port).
+// AllowsMenuToggle stays true (inherited): the
 // screen inherits PersonaScreenBaseWindow's Escape→CancelScreen path,
 // so B routes through the root's standard Escape-synthesis to close.
 //
@@ -30,7 +31,23 @@ function InitFocus()
 
 function bool HandleDPad(int dx, int dy)
 {
-    return true;   // consumed no-op: only one interactable on this screen
+    local HUDMedBotHealthScreen s;
+
+    // Revision port: left / right follows the bar at the top of the window,
+    // Health - Augmentations - Exit. Without an Augmentations tab (HumanRev
+    // gameplay style), right goes straight to Exit and left comes back.
+    if (dx > 0)
+    {
+        if (!SwitchMedBotTab() && MedBotExitButton() != None)
+            SetFocus(MedBotExitButton());
+    }
+    else if (dx < 0 && focused != None && focused == MedBotExitButton())
+    {
+        s = HUDMedBotHealthScreen(screen);
+        if (s != None && s.btnHealAll != None)
+            SetFocus(s.btnHealAll);
+    }
+    return true;
 }
 
 function bool HandleActivate(byte button)
@@ -46,7 +63,11 @@ function bool HandleActivate(byte button)
 
 function BuildHints()
 {
-    AddHint("a", "Heal");
+    if (focused != None && focused == MedBotExitButton())
+        AddHint("a", "Exit");
+    else
+        AddHint("a", "Heal");
+    AddMedBotTabHints();
     AddHint("b", "Close");
 }
 

@@ -293,7 +293,9 @@ static function bool HasStockFocusCue(Window w)
     if (w == None)
         return false;
     return MenuUIBorderButtonWindow(w) != None
-        || PersonaBorderButtonWindow(w) != None
+        // Revision port: not the tab bar buttons (Exit...): their focused text
+        // color is the same as the normal one, so they need the frame.
+        || (PersonaBorderButtonWindow(w) != None && PersonaNavButtonWindow(w) == None)
         || PersonaSkillButtonWindow(w) != None
         || PersonaInventoryItemButton(w) != None
         || PersonaAugmentationItemButton(w) != None
@@ -357,6 +359,69 @@ function AddHint(string id, string label)
 // draws nothing).
 function BuildHints()
 {
+}
+
+// Revision port addition: on the two medical bot screens (Health and
+// Augmentations), the tab button at the top of the window that opens the
+// other one. None on any other screen, or when there is no such tab
+// (the HumanRev gameplay style has no Augmentations tab there).
+// The current screen's own button is insensitive, so only the other one
+// can match.
+function PersonaNavButtonWindow OtherMedBotTab()
+{
+    local PersonaScreenBaseWindow s;
+    local HUDMedBotNavBarWindow bar;
+
+    s = PersonaScreenBaseWindow(screen);
+    if (s == None)
+        return None;
+    bar = HUDMedBotNavBarWindow(s.winNavBar);
+    if (bar == None)
+        return None;
+    if (HUDMedBotHealthScreen(s) != None)
+    {
+        if (bar.btnAugs != None && bar.btnAugs.bIsSensitive)
+            return bar.btnAugs;
+    }
+    else if (HUDMedBotAddAugsScreen(s) != None)
+    {
+        if (bar.btnHealth != None && bar.btnHealth.bIsSensitive)
+            return bar.btnHealth;
+    }
+    return None;
+}
+
+// Open the other medical bot screen, like a click on its tab. The current
+// screen is destroyed on the way: callers must return right after.
+function bool SwitchMedBotTab()
+{
+    local PersonaNavButtonWindow tab;
+
+    tab = OtherMedBotTab();
+    if (tab == None)
+        return false;
+    tab.PressButton();
+    return true;
+}
+
+// The Exit button at the right end of the medical bot's tab bar.
+function PersonaNavButtonWindow MedBotExitButton()
+{
+    local PersonaScreenBaseWindow s;
+
+    s = PersonaScreenBaseWindow(screen);
+    if (s == None || HUDMedBotNavBarWindow(s.winNavBar) == None)
+        return None;
+    return s.winNavBar.btnExit;
+}
+
+// Legend of the two medical bot screens' tabs.
+function AddMedBotTabHints()
+{
+    if (OtherMedBotTab() == None)
+        return;
+    AddHint("lb", "Prev tab");
+    AddHint("rb", "Next tab");
 }
 
 // Revision port addition: optional button glyph drawn on the screen

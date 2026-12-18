@@ -1082,6 +1082,16 @@ function ShowAdjacentPersonaScreen(int direction)
     if (top == None)
         return;
 
+    // Revision port: the medical bot has its own two tabs (Health and
+    // Augmentations). Press the other one's button, like a mouse click; with
+    // two tabs, LB and RB do the same thing.
+    if (HUDMedBotHealthScreen(top) != None || HUDMedBotAddAugsScreen(top) != None)
+    {
+        if (activeNav != None && activeNav.screen == top)
+            activeNav.SwitchMedBotTab();
+        return;
+    }
+
     idx = FindPersonaScreenIndex(top.Class);
     if (idx < 0)
         return;
