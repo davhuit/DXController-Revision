@@ -411,8 +411,8 @@ English, and bug reports are only accepted for the English version of the game.
 
 ## v1.1 (no release)
 
-Everything in section 13, for Revision 1.7.5. It will be part of the next release; until then
-the download is still v1.0.0. The multiplayer screens are still to be done.
+Everything in section 13, for Revision 1.7.5. Released as part of
+v1.5.0. The multiplayer screens are still to be done.
 
 ## v1.2 (no release): BioMod, medical bot tabs
 
@@ -562,3 +562,8 @@ does the same with the pad, and the legend shows it. Tested in all five styles; 
 not have this difficulty.
 
 **Not tested:** the multiplayer screens, which have no pad navigation yet.
+
+## Release v1.5.0
+
+Second release, [revision-v1.5.0](https://github.com/davhuit/DXController-Revision/releases/tag/revision-v1.5.0): everything from v1.1 to
+v1.5, in one package with the same three files as v1.0.0. The ini lines do not change.

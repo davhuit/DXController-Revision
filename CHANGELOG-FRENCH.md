@@ -462,8 +462,8 @@ anglaise du jeu.
 
 ## v1.1 (sans release)
 
-Tout ce qui est dans la section 13, pour Revision 1.7.5. Cela fera partie de la prochaine
-release ; d'ici là, le téléchargement reste la v1.0.0. Les écrans multijoueur restent à faire.
+Tout ce qui est dans la section 13, pour Revision 1.7.5. Publié avec la
+v1.5.0. Les écrans multijoueur restent à faire.
 
 ## v1.2 (sans release) : BioMod, onglets du robot médical
 
@@ -625,3 +625,9 @@ Realistic. X fait pareil à la manette, et la légende l'indique. Testé dans le
 autres n'ont pas cette difficulté.
 
 **Non testé :** les écrans multijoueur, qui n'ont pas encore de navigation à la manette.
+
+## Version v1.5.0
+
+Deuxième version, [revision-v1.5.0](https://github.com/davhuit/DXController-Revision/releases/tag/revision-v1.5.0) :
+tout ce qui va de la v1.1 à la v1.5, dans un seul paquet avec les trois mêmes fichiers que la v1.0.0.
+Les lignes des fichiers ini ne changent pas.
