@@ -10,7 +10,8 @@ or the [Steam guide](https://steamcommunity.com/sharedfiles/filedetails/?id=3855
 **Supported version:** Deus Ex: Revision **1.7.5** (Steam, October 13, 2026), the latest version at the time
 of release. Other versions are not supported.
 
-**Gameplay styles:** tested with all five (Normal, BioMod, Shifter, HumanRev and Vanilla) (see the [changelog](CHANGELOG.md)).
+**Gameplay styles:** all five are supported (Normal, BioMod, Shifter, HumanRev and Vanilla). The mod was
+adapted to each where needed, then tested in game (see the [changelog](CHANGELOG.md)).
 
 **Not tested:** the multiplayer screens, which have no gamepad navigation yet.
 

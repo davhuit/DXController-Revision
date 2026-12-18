@@ -10,7 +10,8 @@ ou le [guide Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=38553
 **Version prise en charge :** Deus Ex: Revision **1.7.5** (Steam, 13 octobre 2026), la dernière
 version au moment de la sortie. Les autres versions ne sont pas prises en charge.
 
-**Styles de jeu :** testé avec les cinq (Normal, BioMod, Shifter, HumanRev et Vanilla) (voir le [journal](CHANGELOG-FRENCH.md)).
+**Styles de jeu :** les cinq sont pris en charge (Normal, BioMod, Shifter, HumanRev et Vanilla). Le mod
+a été adapté à chacun quand il le fallait, puis testé en jeu (voir le [journal](CHANGELOG-FRENCH.md)).
 
 **Non testé :** les écrans multijoueur, qui n'ont pas encore de navigation à la manette.
 
