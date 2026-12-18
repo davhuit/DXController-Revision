@@ -476,3 +476,17 @@ and no inventory, while the I key worked.
 - Back and Start no longer do anything on the medical bot's screens: B and Exit close them, as the
   legend says (Hiei-'s request).
 - Back tested in Shifter, BioMod and the Normal style.
+
+**"Critical Error" when the game closes** (found by Hiei-): after choosing Restart to change the
+gameplay style, or when quitting, a "General protection fault" window could show up. Nothing was
+wrong in the game itself: the instance being closed crashed while the new one was starting.
+
+![The error window](docs/screenshots/critical-error-on-exit.jpg)
+
+- Cause, read from the window's call history: the choice is confirmed with A, and the game closes
+  while the button is still down. On its way out, `DXCRev.dll` released the held buttons, which
+  sent a key event to a console that was already destroyed.
+- The DLL no longer sends anything while closing. Same code in v1.0.0, so it has the bug too.
+- Tested by keeping A held down on purpose while quitting, and by changing style as
+  before: no more error. This one is in
+  `DXCRev.dll`, not in the script part.

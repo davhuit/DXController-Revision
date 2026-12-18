@@ -531,3 +531,19 @@ de l'affichage, et pas d'inventaire, alors que la touche I marchait.
 - Back et Start ne font plus rien sur les écrans du robot médical : B et Exit les ferment, comme
   l'indique la légende (demande de Hiei-).
 - Back testé en Shifter, en BioMod et dans le style Normal.
+
+**« Critical Error » à la fermeture du jeu** (trouvé par Hiei-) : après avoir choisi Restart pour
+changer de style de jeu, ou en quittant, une fenêtre « General protection fault » pouvait
+apparaître. Rien d'anormal dans le jeu lui-même : c'est l'instance en train de se fermer qui
+plantait, pendant que la nouvelle démarrait.
+
+![La fenêtre d'erreur](docs/screenshots/critical-error-on-exit.jpg)
+
+- Cause, lue dans l'historique affiché par la fenêtre : on valide avec A, et le jeu se ferme alors
+  que le bouton est encore enfoncé. En partant, `DXCRev.dll` relâchait les boutons tenus, ce qui
+  envoyait une touche à une console déjà détruite.
+- La DLL n'envoie plus rien pendant la fermeture. Le code est le même dans la v1.0.0, qui a donc
+  aussi ce bug.
+- Testé en gardant volontairement A enfoncé en quittant, et en changeant de style
+  comme avant : plus d'erreur. Ce correctif est dans
+  `DXCRev.dll`, pas dans la partie script.

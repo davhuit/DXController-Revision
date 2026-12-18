@@ -185,7 +185,9 @@ class UPadInput : public XInputExt
 		if (GPad == this) { Unhook(); GPad = NULL; }
 		if (Pad)
 		{
-			if (UEngine* E = GetEngine()) Pad->Poll(E, Viewport, false); // relache tout
+			// Ne plus relacher les boutons ici : le jeu se ferme et la console est peut-etre
+			// deja detruite. Avec un bouton tenu (A sur Restart), l'evenement faisait planter
+			// la fermeture (General protection fault, ControllerConsole.KeyEvent).
 			delete Pad; Pad = NULL;
 		}
 		XInputExt::Destroy();
