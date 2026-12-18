@@ -514,7 +514,7 @@ more than the other styles. Made on a separate branch first (Hiei-'s suggestion)
 - Tested in HumanRev, with hacking and the medical bot (Health only, no Augmentations tab), then
   the augmentations screen, wheel, tabs and New Game again in the Normal style.
 
-## v1.5: Vanilla
+## v1.5: Vanilla, Survival and Challenges
 
 **Vanilla** is the closest to the original Deus Ex, and its interface lacks a few things Revision
 added to the other styles. The mod would probably not have loaded there at all: it named six buttons
@@ -535,3 +535,25 @@ branch, merged once tested.
 - Not a bug: in Vanilla, an augmentation cannister made with `summon` is empty. The other styles
   pick random augmentations for it; Vanilla does not. The ones placed in the levels are not affected.
 - Tested in Vanilla by Hiei-, then the note filters and "Add to datavault" again in the Normal style.
+
+**Survival and Challenges** only open once the game has been finished, so they had not been tried
+yet. Revision just checks a setting, which the console can turn on:
+`set Human bGameCompleted true` (`false` locks them again).
+
+- Survival: **Wave Select** had no pad navigation at all. It has now.
+- **Revision bugs fixed by the mod** on that screen: Restore Defaults did nothing, with the mouse
+  either (found by Hiei-); the slider always showed 0 when the screen was opened again, whatever the
+  wave chosen; and Cancel kept the new wave. The slider also raises the combat difficulty from wave
+  150 up and never lowered it: Restore Defaults and Cancel now put it back.
+- **Sorting with the pad** (Hiei-'s request) on the challenge list and the three stats screens
+  (Stats, Global, Achievements), where it took a click on a column header: X sorts by the next
+  column, a click of the right stick reverses the order.
+
+  ![The challenge list, sorted by score](docs/screenshots/challenges-sort.jpg)
+
+- Found while adding it: in a sorted challenge list, changing the difficulty highlighted another
+  challenge than the one Start would launch. With the pad, the two match.
+- In game, these modes use the same screens as the story. Tested.
+
+**Not tested:** the multiplayer screens, which have no pad navigation yet, and the Nightmare modifier,
+which only shows up after finishing the game five times.

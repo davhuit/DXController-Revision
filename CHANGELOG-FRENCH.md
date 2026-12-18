@@ -574,7 +574,7 @@ part (suggestion de Hiei-), puis fusionné.
   Augmentations), puis l'écran Augmentations, la roue, les onglets et la nouvelle partie à nouveau
   dans le style Normal.
 
-## v1.5 : Vanilla
+## v1.5 : Vanilla, Survival et Challenges
 
 **Vanilla** est le style le plus proche du Deus Ex d'origine, et il manque à son interface quelques
 éléments que Revision a ajoutés aux autres styles. Le mod ne s'y serait sans doute pas chargé du tout :
@@ -597,3 +597,26 @@ n'active ce style. Fait sur une branche à part, fusionnée une fois testée.
   concernées.
 - Testé en Vanilla par Hiei-, puis les filtres de notes et « Add to datavault » à nouveau dans le
   style Normal.
+
+**Survival et Challenges** ne s'ouvrent qu'une fois le jeu terminé : ils n'avaient donc pas encore été
+essayés. Revision vérifie seulement un réglage, que la console peut activer :
+`set Human bGameCompleted true` (`false` les reverrouille).
+
+- Survival : **Wave Select** n'avait aucune navigation à la manette. C'est fait.
+- **Bugs de Revision corrigés par le mod** sur cet écran : Restore Defaults ne faisait rien, même à la
+  souris (trouvé par Hiei-) ; le curseur affichait toujours 0 à la réouverture, quelle que soit la
+  vague choisie ; et Cancel gardait la nouvelle vague. Ce curseur augmente aussi la difficulté des
+  combats à partir de la vague 150 et ne la rebaissait jamais : Restore Defaults et Cancel la
+  remettent maintenant comme avant.
+- **Tri à la manette** (demande de Hiei-) dans la liste des défis et les trois écrans de statistiques
+  (Stats, Global, Achievements), où il fallait cliquer sur un titre de colonne : X trie par la colonne
+  suivante, un clic du stick droit inverse l'ordre.
+
+  ![La liste des défis, triée par score](docs/screenshots/challenges-sort.jpg)
+
+- Trouvé en l'ajoutant : dans une liste de défis triée, changer de difficulté surlignait un autre défi
+  que celui que Start allait lancer. À la manette, les deux correspondent.
+- En jeu, ces modes utilisent les mêmes écrans que l'histoire. Testé.
+
+**Non testé :** les écrans multijoueur, qui n'ont pas encore de navigation à la manette, et le
+modificateur Nightmare, qui n'apparaît qu'après avoir fini le jeu cinq fois.

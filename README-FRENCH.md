@@ -12,6 +12,9 @@ version au moment de la sortie. Les autres versions ne sont pas prises en charge
 
 **Styles de jeu :** testé avec les cinq (Normal, BioMod, Shifter, HumanRev et Vanilla) (voir le [journal](CHANGELOG-FRENCH.md)).
 
+**Non testé :** les écrans multijoueur, qui n'ont pas encore de navigation à la manette, et le
+modificateur Nightmare (il n'apparaît qu'après avoir fini le jeu cinq fois).
+
 **Traductions :** rapidement testé avec le patch de traduction française de Revision, et tout
 semble fonctionner (le patch n'ajoute que des fichiers de traduction et ne touche pas aux
 paquets de code du jeu). Les écrans et les aides propres au mod restent en anglais.
@@ -108,6 +111,8 @@ Rien à voir avec la manette ; les fichiers de Revision ne sont pas modifiés.
   valeur d'une installation neuve de Revision.
 - Gameplay Modifiers s'ouvrait avec la description de « Trenchcoat » au lieu de celle de la
   ligne surlignée. Avec le mod, les deux correspondent.
+- Wave Select du mode Survival : Restore Defaults ne faisait rien, Cancel gardait la nouvelle
+  vague, et le curseur affichait toujours 0 à la réouverture. Les trois marchent avec le mod.
 
 ## Rapports de bugs
 
@@ -145,7 +150,7 @@ Les commandes de DXController, plus les ajouts de ce portage (marqués *portage*
 | LB / RB | Onglet précédent / suivant (menu du personnage), panneau (terminaux) |
 | Stick droit | Faire défiler le texte |
 | Écrans d'options à plusieurs pages | LB / RB page précédente / suivante (*portage*) |
-| Écrans Stats | LB / RB catégorie, LT / RT page vers le haut / le bas, Y boutons du bas et retour (*portage*) |
+| Écrans Stats, Challenges | LB / RB catégorie ou difficulté, X trier par la colonne suivante, clic du stick droit inverser l'ordre, LT / RT page vers le haut / le bas, Y boutons du bas et retour (*portage*) |
 | Modifiers, Item Refusal, Lay-D Denton | A changer, X trier par valeur / nom, LT / RT page vers le haut / le bas, Y boutons du bas et retour (*portage*) |
 | Robot médical | LB / RB autre onglet ; croix gauche / droite Health, Augmentations, Exit ; si l'emplacement est pris, croix puis A pour choisir l'augmentation à remplacer (*portage*) |
 | Augmentations (HumanRev) | Croix et A pour ouvrir une catégorie ; sur sa page, A activer, X améliorer, B retour (*portage*) |

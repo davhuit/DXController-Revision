@@ -12,6 +12,9 @@ of release. Other versions are not supported.
 
 **Gameplay styles:** tested with all five (Normal, BioMod, Shifter, HumanRev and Vanilla) (see the [changelog](CHANGELOG.md)).
 
+**Not tested:** the multiplayer screens, which have no gamepad navigation yet, and the Nightmare
+modifier (it only shows up after finishing the game five times).
+
 **Translations:** quickly tested with the French translation patch for Revision, and
 everything seems fine (the patch only adds localization files and does not touch the
 game's code packages). The mod's own screens and button hints stay in English.
@@ -102,6 +105,8 @@ Not related to the gamepad; Revision's files are not modified.
   to 3, the value of a fresh Revision install.
 - Gameplay Modifiers opened with the description of "Trenchcoat" instead of the highlighted
   row's. With the mod, the two match.
+- Survival's Wave Select: Restore Defaults did nothing, Cancel kept the new wave, and the slider
+  always showed 0 when opened again. All three work with the mod.
 
 ## Bug reports
 
@@ -139,7 +144,7 @@ DXController's controls, plus the additions of this port (marked *port*).
 | LB / RB | Previous / next tab (player menu), pane (terminals) |
 | Right stick | Scroll text |
 | Options screens with several pages | LB / RB previous / next page (*port*) |
-| Stats screens | LB / RB category, LT / RT page up / down, Y bottom buttons and back (*port*) |
+| Stats screens, Challenges | LB / RB category or difficulty, X sort by the next column, right stick click reverse the order, LT / RT page up / down, Y bottom buttons and back (*port*) |
 | Modifiers, Item Refusal, Lay-D Denton | A switch, X sort by value / name, LT / RT page up / down, Y bottom buttons and back (*port*) |
 | Medical bot | LB / RB other tab; D-pad left / right Health, Augmentations, Exit; when the slot is taken, D-pad, then A, to pick the augmentation to replace (*port*) |
 | Augmentations (HumanRev) | D-pad and A to open a category; on its page, A toggle, X upgrade, B back (*port*) |
