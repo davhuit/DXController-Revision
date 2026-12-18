@@ -586,6 +586,9 @@ n'active ce style. Fait sur une branche à part, fusionnée une fois testée.
   fait rien sur la liste, et la légende ne le propose pas.
 - **Goals** : les filtres de notes (Datacubes, Literature, Emails, Other) sont trouvés de la même
   façon. Vanilla n'a que Delete Note et Add Note : la croix ne passe donc que par ces deux-là.
+
+  ![L'écran Goals en Vanilla : pas de filtres sous les notes](docs/screenshots/vanilla-goals.jpg)
+
 - Un petit script lit maintenant tout ce que `DXController.u` utilise et le cherche dans les paquets
   des cinq styles. Avant la correction, il listait exactement ces six boutons, tous en Vanilla ;
   après, il ne manque rien dans aucun style.

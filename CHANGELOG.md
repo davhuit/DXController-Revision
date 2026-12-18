@@ -526,6 +526,9 @@ branch, merged once tested.
   and the legend does not offer it.
 - **Goals**: the note filters (Datacubes, Literature, Emails, Other) are found the same way. Vanilla
   only has Delete Note and Add Note, so the D-pad only goes through these two.
+
+  ![The Goals screen in Vanilla: no filters under the notes](docs/screenshots/vanilla-goals.jpg)
+
 - A small script now reads everything `DXController.u` refers to and looks it up in the five
   styles' packages. Before the fix it listed exactly these six buttons, all in Vanilla; after it,
   nothing is missing in any style.
