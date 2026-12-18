@@ -565,5 +565,5 @@ not have this difficulty.
 
 ## Release v1.5.0
 
-Second release, [revision-v1.5.0](https://github.com/davhuit/DXController-Revision/releases/tag/revision-v1.5.0): everything from v1.1 to
+Second public release, [revision-v1.5.0](https://github.com/davhuit/DXController-Revision/releases/tag/revision-v1.5.0): everything from v1.1 to
 v1.5, in one package with the same three files as v1.0.0. The ini lines do not change.

@@ -628,6 +628,6 @@ autres n'ont pas cette difficulté.
 
 ## Version v1.5.0
 
-Deuxième version, [revision-v1.5.0](https://github.com/davhuit/DXController-Revision/releases/tag/revision-v1.5.0) :
+Deuxième version publique, [revision-v1.5.0](https://github.com/davhuit/DXController-Revision/releases/tag/revision-v1.5.0) :
 tout ce qui va de la v1.1 à la v1.5, dans un seul paquet avec les trois mêmes fichiers que la v1.0.0.
 Les lignes des fichiers ini ne changent pas.
