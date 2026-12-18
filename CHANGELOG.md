@@ -554,6 +554,7 @@ yet. Revision just checks a setting, which the console can turn on:
 - Found while adding it: in a sorted challenge list, changing the difficulty highlighted another
   challenge than the one Start would launch. With the pad, the two match.
 - In game, these modes use the same screens as the story. Tested.
+- The **Nightmare** modifier only shows up after finishing the game five times. Unlocked the same way
+  (`set Human LifeTimeWins 5`, then back to 0 after the test) and tested.
 
-**Not tested:** the multiplayer screens, which have no pad navigation yet, and the Nightmare modifier,
-which only shows up after finishing the game five times.
+**Not tested:** the multiplayer screens, which have no pad navigation yet.

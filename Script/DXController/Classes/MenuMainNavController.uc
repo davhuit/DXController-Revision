@@ -169,7 +169,9 @@ function BuildHints()
     m = UnrealisticMenu();
     if (m != None)
     {
-        if (m.buttonDefaults[3].key == "UNREALISTIC")
+        // ButtonNames[7] is "Unrealistic". Not buttonDefaults[3].key: that
+        // struct array trips UCC's 255-byte context limit.
+        if (m.winButtons[3].buttonText == m.ButtonNames[7])
             AddHint("x", "Realistic");
         else
             AddHint("x", "Unrealistic");

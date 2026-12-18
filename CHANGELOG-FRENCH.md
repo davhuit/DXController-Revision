@@ -617,6 +617,7 @@ essayés. Revision vérifie seulement un réglage, que la console peut activer :
 - Trouvé en l'ajoutant : dans une liste de défis triée, changer de difficulté surlignait un autre défi
   que celui que Start allait lancer. À la manette, les deux correspondent.
 - En jeu, ces modes utilisent les mêmes écrans que l'histoire. Testé.
+- Le modificateur **Nightmare** n'apparaît qu'après avoir fini le jeu cinq fois. Débloqué de la même
+  façon (`set Human LifeTimeWins 5`, puis retour à 0 après le test) et testé.
 
-**Non testé :** les écrans multijoueur, qui n'ont pas encore de navigation à la manette, et le
-modificateur Nightmare, qui n'apparaît qu'après avoir fini le jeu cinq fois.
+**Non testé :** les écrans multijoueur, qui n'ont pas encore de navigation à la manette.

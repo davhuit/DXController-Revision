@@ -12,8 +12,7 @@ version au moment de la sortie. Les autres versions ne sont pas prises en charge
 
 **Styles de jeu :** testé avec les cinq (Normal, BioMod, Shifter, HumanRev et Vanilla) (voir le [journal](CHANGELOG-FRENCH.md)).
 
-**Non testé :** les écrans multijoueur, qui n'ont pas encore de navigation à la manette, et le
-modificateur Nightmare (il n'apparaît qu'après avoir fini le jeu cinq fois).
+**Non testé :** les écrans multijoueur, qui n'ont pas encore de navigation à la manette.
 
 **Traductions :** rapidement testé avec le patch de traduction française de Revision, et tout
 semble fonctionner (le patch n'ajoute que des fichiers de traduction et ne touche pas aux

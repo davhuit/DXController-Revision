@@ -12,8 +12,7 @@ of release. Other versions are not supported.
 
 **Gameplay styles:** tested with all five (Normal, BioMod, Shifter, HumanRev and Vanilla) (see the [changelog](CHANGELOG.md)).
 
-**Not tested:** the multiplayer screens, which have no gamepad navigation yet, and the Nightmare
-modifier (it only shows up after finishing the game five times).
+**Not tested:** the multiplayer screens, which have no gamepad navigation yet.
 
 **Translations:** quickly tested with the French translation patch for Revision, and
 everything seems fine (the patch only adds localization files and does not touch the
