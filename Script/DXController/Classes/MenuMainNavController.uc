@@ -13,7 +13,9 @@
 // D-pad up/down: moves focus to the next sensitive winButtons[i] slot,
 //                wrapping at edges.
 // D-pad L/R:     consumed, no-op (MenuUIMenuButtonWindow has no cycle).
-// X / Y / R-stick: consumed, no-op.
+// X:             Realistic <-> Unrealistic, on the difficulty menu of the
+//                BioMod and Shifter gameplay styles (Revision port).
+// Y / R-stick:   consumed, no-op.
 //
 // SetFocus on each focus update drives the vanilla yellow-text cue on
 // the focused MenuUIMenuButtonWindow (engine-focus-driven via
@@ -116,13 +118,38 @@ function bool HandleDPad(int dx, int dy)
     return true;            // no sensitive slot found — consume anyway
 }
 
+// Revision port: in the BioMod and Shifter gameplay styles, a right click on
+// Realistic turns it into Unrealistic, and back. Returns the menu when that
+// button is the focused one, else None.
+function RevMenuNewGame2 UnrealisticMenu()
+{
+    local RevMenuNewGame2 m;
+
+    m = RevMenuNewGame2(screen);
+    if (m == None || !m.bHasUnrealistic || m.winButtons[3] == None
+        || !m.winButtons[3].IsFocusWindow())
+        return None;
+    return m;
+}
+
 function bool HandleActivate(byte button)
 {
+    local RevMenuNewGame2 m;
+
+    // X (IK_Joy3 = 202): same as the right click.
+    if (button == 202)
+    {
+        m = UnrealisticMenu();
+        if (m != None)
+            m.ButtonActivatedRight(m.winButtons[3]);
+        return true;
+    }
+
     // A button — IK_Joy1 = 0xC8 = 200. EInputKey is not reachable from
     // Object scope, so compare against the literal byte value. See
     // CLAUDE.md "EInputKey is not in scope from controllers".
     if (button != 200)
-        return true;        // consume X/Y/R-stick
+        return true;        // consume Y/R-stick
 
     if (focused == None || !focused.bIsSensitive)
         return true;
@@ -136,7 +163,17 @@ function bool HandleActivate(byte button)
 
 function BuildHints()
 {
+    local RevMenuNewGame2 m;
+
     AddHint("a", "Select");
+    m = UnrealisticMenu();
+    if (m != None)
+    {
+        if (m.buttonDefaults[3].key == "UNREALISTIC")
+            AddHint("x", "Realistic");
+        else
+            AddHint("x", "Unrealistic");
+    }
     AddHint("b", "Back");
 }
 
