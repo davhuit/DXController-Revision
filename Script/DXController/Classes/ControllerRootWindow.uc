@@ -170,6 +170,7 @@ function RegisterNavControllers()
     RegisterNav(Class'Revision.RevMenuScreenBiomodShifter',    Class'OptionsNavController');
     RegisterNav(Class'Revision.RevMenuScreenCustomDifficulty1', Class'OptionsNavController');
     RegisterNav(Class'Revision.RevMenuScreenGameModes',        Class'OptionsNavController');
+    RegisterNav(Class'Revision.RevMenuScreenSurvivalWave',     Class'OptionsNavController');
     // Revision port: Revision's stats screens (list + category arrows).
     RegisterNav(Class'Revision.RevStatsMenu',        Class'StatsNavController');
     RegisterNav(Class'Revision.RevGlobalStatsMenu',  Class'StatsNavController');
@@ -1190,6 +1191,9 @@ event MutateNewChild(Window NewParent, out Class<Window> DesignatedClass)
     // Revision bug fix: its mouse sensitivity reset gave 8 instead of 3.
     else if (DesignatedClass == Class'RF.RFMenuChoice_MouseSensitivity')
         DesignatedClass = Class'DXCMenuChoice_MouseSensitivity';
+    // Revision bug fix: Wave Select's Restore Defaults and Cancel did nothing.
+    else if (DesignatedClass == Class'Revision.RevMenuChoice_SurvivalStart')
+        DesignatedClass = Class'DXCMenuChoice_SurvivalStart';
 }
 
 function ControllerConsole GetControllerConsole()
