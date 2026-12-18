@@ -27,7 +27,7 @@ La v1.0.0 était faite pour le style Normal seulement. Chacun des autres styles 
 - Bugs de Revision corrigés par le mod (les fichiers de Revision ne sont pas modifiés) : sensibilité de la souris remise à 8, mauvaise description à l'ouverture de Gameplay Modifiers, et Restore Defaults / Cancel de Wave Select.
 
 ### Non pris en charge
-- **Multijoueur** : ce mod est pour le solo uniquement. Les serveurs de Revision vérifient l'interface de chaque joueur et déconnectent ceux dont elle est modifiée, ce que fait ce mod. Pour jouer en ligne, remettez d'abord les lignes ini d'origine (voir [Installation](README-FRENCH.md#installation)).
+- **Multijoueur** : ce mod est pour le solo uniquement. Les serveurs de Revision vérifient l'interface de chaque joueur et déconnectent ceux dont elle est modifiée, ce que fait ce mod. Pour la même raison, la navigation à la manette ne sera pas ajoutée à ses menus. Pour jouer en ligne, remettez d'abord les lignes ini d'origine (voir [Installation](README-FRENCH.md#installation)).
 - **Settings → Keyboard/Mouse** reste au clavier et à la souris : changer les touches à la manette pourrait casser les réglages de la manette elle-même.
 
 ### Mise à jour depuis la v1.0.0

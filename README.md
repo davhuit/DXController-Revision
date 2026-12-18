@@ -14,8 +14,8 @@ of release. Other versions are not supported.
 adapted to each where needed, then tested in game (see the [changelog](CHANGELOG.md)).
 
 **Single player only:** multiplayer is not supported. Revision's servers check each player's interface
-and disconnect anyone whose interface is modified, as this mod does. To play online, put the original
-ini lines back first (see [Installation](#installation)).
+and disconnect anyone whose interface is modified, as this mod does. For the same reason, the
+multiplayer menus will not get gamepad navigation. To play online, put the original ini lines back first (see [Installation](#installation)).
 
 **Translations:** quickly tested with the French translation patch for Revision, and
 everything seems fine (the patch only adds localization files and does not touch the

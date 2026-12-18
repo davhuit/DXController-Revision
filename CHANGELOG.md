@@ -391,7 +391,7 @@ not derive from the stock screens DXController knows.
 - Settings → Keyboard/Mouse is left out on purpose: rebinding keys from the pad could break
   the pad's own bindings; it stays usable with keyboard and mouse.
 - Still missing: the multiplayer screens (a navigation for them was proposed upstream in
-  DXController PR #9, to be ported).
+  DXController PR #9). Dropped since: see the last section.
 
 ## Known gaps
 
@@ -584,4 +584,5 @@ multiplayer would take. The two games find each other and the map loads, but:
   mismatch" on a texture package.
 
 At best, only players who all have the mod could have played together, for a lot of work. Hiei- decided
-to keep the mod single player only. To play online, put the original ini lines back.
+to keep the mod single player only: gamepad navigation will not be added to the multiplayer menus
+either. To play online, put the original ini lines back.

@@ -441,7 +441,7 @@ connaît.
   la manette pourrait casser les liaisons de la manette elle-même ; il reste utilisable au
   clavier et à la souris.
 - Encore manquants : les écrans multijoueur (une navigation a été proposée dans la PR #9 de
-  DXController, à porter).
+  DXController). Abandonné depuis : voir la dernière section.
 
 ## Limites connues
 
@@ -649,5 +649,6 @@ la prise en charge du multijoueur. Les deux jeux se trouvent et la carte se char
   avec un « version mismatch » sur un paquet de textures.
 
 Au mieux, seuls des joueurs ayant tous le mod auraient pu jouer ensemble, pour beaucoup de travail.
-Hiei- a décidé de garder le mod en solo uniquement. Pour jouer en ligne, remettez les lignes ini
+Hiei- a décidé de garder le mod en solo uniquement : la navigation à la manette ne sera donc pas
+ajoutée non plus aux menus multijoueur. Pour jouer en ligne, remettez les lignes ini
 d'origine.
