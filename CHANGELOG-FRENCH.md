@@ -460,16 +460,14 @@ fonctionner sans modification (le patch n'ajoute que des fichiers de traduction)
 du mod restent en anglais, et les rapports de bugs ne sont acceptés que pour la version
 anglaise du jeu.
 
-## Version v1.1.0
+## v1.1 (sans release)
 
-[revision-v1.1.0](https://github.com/davhuit/DXController-Revision/releases/tag/revision-v1.1.0) : tout ce qui est dans la section 13, pour Revision 1.7.5. Même paquet
-que la v1.0.0 ; pour mettre à jour, remplacer les trois fichiers (les lignes ini ne changent
-pas). Les écrans multijoueur restent à faire.
+Tout ce qui est dans la section 13, pour Revision 1.7.5. Cela fera partie de la prochaine
+release ; d'ici là, le téléchargement reste la v1.0.0. Les écrans multijoueur restent à faire.
 
 ## v1.2 (sans release) : BioMod
 
-Aucun changement de code, donc pas de nouveau paquet : les fichiers testés ici sont ceux de la
-v1.1.0.
+Aucun changement de code : les fichiers testés ici sont ceux de la v1.1.
 
 Les styles de jeu de Revision (Settings → Game Options → Gameplay Style) chargent chacun leur
 propre `DeusEx.u`, alors que le mod est compilé avec celui du style Normal. Hiei- a parcouru

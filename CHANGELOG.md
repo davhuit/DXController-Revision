@@ -409,15 +409,14 @@ Quickly tested with the French translation patch for Revision: everything seems 
 without change (the patch only adds localization files). The mod's screens stay in
 English, and bug reports are only accepted for the English version of the game.
 
-## Release v1.1.0
+## v1.1 (no release)
 
-[revision-v1.1.0](https://github.com/davhuit/DXController-Revision/releases/tag/revision-v1.1.0): everything in section 13, for Revision 1.7.5. Same package as v1.0.0;
-to update, replace the three files (the ini lines do not change). The multiplayer screens are
-still to be done.
+Everything in section 13, for Revision 1.7.5. It will be part of the next release; until then
+the download is still v1.0.0. The multiplayer screens are still to be done.
 
 ## v1.2 (no release): BioMod
 
-No code change, so no new package: the v1.1.0 files are the ones tested here.
+No code change: the v1.1 files are the ones tested here.
 
 Revision's gameplay styles (Settings → Game Options → Gameplay Style) each load their own
 `DeusEx.u`, while the mod is compiled against the one of the Normal style. Hiei- went through
