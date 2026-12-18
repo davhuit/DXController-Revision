@@ -513,3 +513,22 @@ more than the other styles. Made on a separate branch first (Hiei-'s suggestion)
   That is the style's own rule: without it there is no Hack window.
 - Tested in HumanRev, with hacking and the medical bot (Health only, no Augmentations tab), then
   the augmentations screen, wheel, tabs and New Game again in the Normal style.
+
+## v1.5: Vanilla
+
+**Vanilla** is the closest to the original Deus Ex, and its interface lacks a few things Revision
+added to the other styles. The mod would probably not have loaded there at all: it named six buttons
+that do not exist in Vanilla's `DeusEx.u`. Spotted before anyone switched to it. Made on a separate
+branch, merged once tested.
+
+- **Terminals**: the "Add to datavault" button of the Emails and Bulletins screens is now found in
+  the button bar instead of by name. Vanilla has no such button: A does nothing on the list there,
+  and the legend does not offer it.
+- **Goals**: the note filters (Datacubes, Literature, Emails, Other) are found the same way. Vanilla
+  only has Delete Note and Add Note, so the D-pad only goes through these two.
+- A small script now reads everything `DXController.u` refers to and looks it up in the five
+  styles' packages. Before the fix it listed exactly these six buttons, all in Vanilla; after it,
+  nothing is missing in any style.
+- Not a bug: in Vanilla, an augmentation cannister made with `summon` is empty. The other styles
+  pick random augmentations for it; Vanilla does not. The ones placed in the levels are not affected.
+- Tested in Vanilla by Hiei-.

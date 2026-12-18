@@ -573,3 +573,23 @@ part (suggestion de Hiei-), puis fusionné.
 - Testé en HumanRev, avec le piratage et le robot médical (Health seulement, pas d'onglet
   Augmentations), puis l'écran Augmentations, la roue, les onglets et la nouvelle partie à nouveau
   dans le style Normal.
+
+## v1.5 : Vanilla
+
+**Vanilla** est le style le plus proche du Deus Ex d'origine, et il manque à son interface quelques
+éléments que Revision a ajoutés aux autres styles. Le mod ne s'y serait sans doute pas chargé du tout :
+il citait six boutons qui n'existent pas dans le `DeusEx.u` de Vanilla. Repéré avant que quelqu'un
+n'active ce style. Fait sur une branche à part, fusionnée une fois testée.
+
+- **Terminaux** : le bouton « Add to datavault » des écrans Emails et Bulletins est maintenant
+  cherché dans la barre de boutons au lieu d'être cité par son nom. Vanilla n'a pas ce bouton : A n'y
+  fait rien sur la liste, et la légende ne le propose pas.
+- **Goals** : les filtres de notes (Datacubes, Literature, Emails, Other) sont trouvés de la même
+  façon. Vanilla n'a que Delete Note et Add Note : la croix ne passe donc que par ces deux-là.
+- Un petit script lit maintenant tout ce que `DXController.u` utilise et le cherche dans les paquets
+  des cinq styles. Avant la correction, il listait exactement ces six boutons, tous en Vanilla ;
+  après, il ne manque rien dans aucun style.
+- Pas un bug : en Vanilla, une capsule d'augmentation créée avec `summon` est vide. Les autres styles
+  y tirent des augmentations au sort, pas Vanilla. Celles placées dans les niveaux ne sont pas
+  concernées.
+- Testé en Vanilla par Hiei-.

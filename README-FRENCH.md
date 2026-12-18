@@ -10,7 +10,7 @@ ou le [guide Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=38553
 **Version prise en charge :** Deus Ex: Revision **1.7.5** (Steam, 13 octobre 2026), la dernière
 version au moment de la sortie. Les autres versions ne sont pas prises en charge.
 
-**Styles de jeu :** testé avec Normal, BioMod, Shifter et HumanRev (voir le [journal](CHANGELOG-FRENCH.md)).
+**Styles de jeu :** testé avec les cinq (Normal, BioMod, Shifter, HumanRev et Vanilla) (voir le [journal](CHANGELOG-FRENCH.md)).
 
 **Traductions :** rapidement testé avec le patch de traduction française de Revision, et tout
 semble fonctionner (le patch n'ajoute que des fichiers de traduction et ne touche pas aux
@@ -150,8 +150,8 @@ Les commandes de DXController, plus les ajouts de ce portage (marqués *portage*
 | Robot médical | LB / RB autre onglet ; croix gauche / droite Health, Augmentations, Exit ; si l'emplacement est pris, croix puis A pour choisir l'augmentation à remplacer (*portage*) |
 | Augmentations (HumanRev) | Croix et A pour ouvrir une catégorie ; sur sa page, A activer, X améliorer, B retour (*portage*) |
 | Y sur un terminal | Pirater (*portage* ; LB/RB vers le panneau Hack + A marche aussi) |
-| A sur les Emails / Bulletins d'un terminal | Ajouter au datavault (*portage*, bouton propre à Revision) |
-| Écran Goals | Croix jusqu'aux filtres de notes et à Add / Delete Note ; sur une note : A modifier, X nouvelle, Y effacer (*portage*) |
+| A sur les Emails / Bulletins d'un terminal | Ajouter au datavault (*portage*, bouton propre à Revision, absent en Vanilla) |
+| Écran Goals | Croix jusqu'aux filtres de notes (absents en Vanilla) et à Add / Delete Note ; sur une note : A modifier, X nouvelle, Y effacer (*portage*) |
 | Clavier virtuel | A taper, X effacer, Y minuscules (notes), Start valider / fermer, B fermer (*portage* : Start, minuscules) |
 
 ## Compilation
