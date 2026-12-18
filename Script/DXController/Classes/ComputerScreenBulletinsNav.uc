@@ -68,6 +68,17 @@ function OnEnter(ComputerUIWindow s)
     }
 }
 
+// "Add to datavault", or None (Vanilla gameplay style).
+function MenuUIActionButtonWindow DatavaultButton()
+{
+    local ComputerScreenBulletins bScr;
+
+    bScr = ComputerScreenBulletins(screen);
+    if (bScr == None)
+        return None;
+    return OtherBarButton(bScr.winButtonBar, bScr.btnLogout, bScr.btnSpecial);
+}
+
 function MoveToActionBar()
 {
     local ComputerScreenBulletins bScr;
@@ -166,9 +177,8 @@ function bool HandleActivate(byte button)
     // A on list row: Revision's "Add to datavault" for the bulletin shown.
     if (rowIndex == ROW_LIST)
     {
-        bScr = ComputerScreenBulletins(screen);
-        if (bScr != None && CanAddToDatavault(bScr.btnAddLog))
-            bScr.btnAddLog.PressButton();
+        if (CanAddToDatavault(DatavaultButton()))
+            DatavaultButton().PressButton();
         return true;
     }
 
@@ -269,7 +279,7 @@ function bool BuildHints(MenuNavController nav)
     bScr = ComputerScreenBulletins(screen);
     if (rowIndex == ROW_LIST)
     {
-        if (bScr != None && CanAddToDatavault(bScr.btnAddLog))
+        if (CanAddToDatavault(DatavaultButton()))
             nav.AddHint("a", "Datavault");
         if (bScr != None && bScr.btnSpecial != None)
             nav.AddHint("x", "Special");

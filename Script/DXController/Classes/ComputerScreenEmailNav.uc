@@ -68,6 +68,18 @@ function OnEnter(ComputerUIWindow s)
     }
 }
 
+// "Add to datavault", or None (Vanilla gameplay style, or a terminal hacked
+// with a low Computer skill).
+function MenuUIActionButtonWindow DatavaultButton()
+{
+    local ComputerScreenEmail eScr;
+
+    eScr = ComputerScreenEmail(screen);
+    if (eScr == None)
+        return None;
+    return OtherBarButton(eScr.winButtonBar, eScr.btnLogout, eScr.btnSpecial);
+}
+
 function MoveToHeaders()
 {
     local ComputerScreenEmail eScr;
@@ -206,17 +218,14 @@ function bool HandleDPad(int dx, int dy)
 
 function bool HandleActivate(byte button)
 {
-    local ComputerScreenEmail eScr;
-
     if (button != 200)
         return true;
 
     // A on list row: Revision's "Add to datavault" for the email shown.
     if (rowIndex == ROW_LIST)
     {
-        eScr = ComputerScreenEmail(screen);
-        if (eScr != None && CanAddToDatavault(eScr.btnAddLog))
-            eScr.btnAddLog.PressButton();
+        if (CanAddToDatavault(DatavaultButton()))
+            DatavaultButton().PressButton();
         return true;
     }
 
@@ -299,13 +308,10 @@ function bool HandleShoulder(int dir)
 
 function bool BuildHints(MenuNavController nav)
 {
-    local ComputerScreenEmail eScr;
-
-    eScr = ComputerScreenEmail(screen);
     if (rowIndex == ROW_LIST)
     {
         // Own the strip: A reads "Datavault", RB goes to the buttons.
-        if (eScr != None && CanAddToDatavault(eScr.btnAddLog))
+        if (CanAddToDatavault(DatavaultButton()))
             nav.AddHint("a", "Datavault");
         nav.AddHint("rs", "Scroll text");
         AddTerminalTailHints(nav, "", "Buttons");

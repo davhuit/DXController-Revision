@@ -127,6 +127,30 @@ function bool CanAddToDatavault(MenuUIActionButtonWindow btn)
     return btn != None && btn.bIsSensitive;
 }
 
+// The button of the bar that is neither a nor b: "Add to datavault" on the
+// Email / Bulletins screens, whose other buttons are Logout and Special
+// Options. The screens' own btnAddLog must not be named: the Vanilla gameplay
+// style's DeusEx.u has no such property, and a direct reference would keep
+// this package from loading there.
+function MenuUIActionButtonWindow OtherBarButton(
+    MenuUIActionButtonBarWindow bar,
+    MenuUIActionButtonWindow a,
+    MenuUIActionButtonWindow b)
+{
+    local int i;
+    local MenuUIActionButtonWindow btn;
+
+    if (bar == None)
+        return None;
+    for (i = 0; i < ArrayCount(bar.actionButtons); i++)
+    {
+        btn = bar.actionButtons[i].btn;
+        if (btn != None && btn != a && btn != b)
+            return btn;
+    }
+    return None;
+}
+
 // LB (dir -1) / RB (dir +1) on the Computer pane: a sub may use them first
 // (return true); otherwise the terminal switches panes as before.
 function bool HandleShoulder(int dir)

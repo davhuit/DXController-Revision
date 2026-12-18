@@ -19,8 +19,8 @@
 //   focusIndex 3 — Revision port: the button row under the notes, left
 //                  to right Delete Note / Add Note / Datacubes /
 //                  Literature / Emails / Other (the last four are the note
-//                  filters Revision adds; 
-//                  Datacubes). D-pad left/right picks one, A shows it.
+//                  filters Revision adds; the Vanilla gameplay style only
+//                  has the first two). D-pad left/right picks one.
 //
 // Revision port: notes can be edited with the mod's on-screen keyboard.
 // In the notes area, D-pad up/down steps through the notes (leaving the
@@ -368,24 +368,48 @@ function bool GetFocusedRect(out float x, out float y, out float w, out float h)
     return w > 2 && h > 2;
 }
 
-// Revision's note filter buttons, left to right.
+// The button row, left to right: Delete Note, Add Note, then Revision's note
+// filters. The filters are found in the button bar (which lays its children
+// out from the top one down) instead of by name: the Vanilla gameplay style's
+// DeusEx.u has no such properties, and a direct reference would keep this
+// package from loading there.
 function PersonaActionButtonWindow FilterButton(int i)
 {
     local PersonaScreenGoals s;
+    local Window w;
+    local int n;
 
     s = PersonaScreenGoals(screen);
     if (s == None)
         return None;
-    switch (i)
+    if (i == 0)
+        return s.btnDeleteNote;
+    if (i == 1)
+        return s.btnAddNote;
+    if (s.btnAddNote == None || s.btnAddNote.GetParent() == None)
+        return None;
+    n = 2;
+    for (w = s.btnAddNote.GetParent().GetTopChild(); w != None; w = w.GetLowerSibling())
     {
-        case 0: return s.btnDeleteNote;
-        case 1: return s.btnAddNote;
-        case 2: return s.btnDatacubes;
-        case 3: return s.btnLiterature;
-        case 4: return s.btnEmails;
-        case 5: return s.btnOther;
+        if (PersonaActionButtonWindow(w) == None
+            || w == s.btnDeleteNote || w == s.btnAddNote)
+            continue;
+        if (n == i)
+            return PersonaActionButtonWindow(w);
+        n++;
     }
     return None;
+}
+
+// Buttons in the row: 6, or 2 in the Vanilla gameplay style.
+function int NumFilterButtons()
+{
+    local int n;
+
+    n = 2;
+    while (n < 6 && FilterButton(n) != None)
+        n++;
+    return n;
 }
 
 // ----------------------------------------------------------------------
@@ -413,13 +437,15 @@ function InitFocus()
 function bool HandleDPad(int dx, int dy)
 {
     local Window w;
+    local int n;
 
     if (dy == 0)
     {
         // Left/right only matter on the filter button row.
         if (focusIndex == 3 && dx != 0)
         {
-            filterIndex = (filterIndex + dx + 6) % 6;
+            n = NumFilterButtons();
+            filterIndex = (filterIndex + dx + n) % n;
             w = FilterButton(filterIndex);
             if (w != None)
                 SetFocus(w);
