@@ -10,6 +10,8 @@ or the [Steam guide](https://steamcommunity.com/sharedfiles/filedetails/?id=3855
 **Supported version:** Deus Ex: Revision **1.7.5** (Steam, October 13, 2026), the latest version at the time
 of release. Other versions are not supported.
 
+**Gameplay styles:** tested with Normal and, since v1.2, BioMod (same files as v1.1.0).
+
 **Translations:** quickly tested with the French translation patch for Revision, and
 everything seems fine (the patch only adds localization files and does not touch the
 game's code packages). The mod's own screens and button hints stay in English.

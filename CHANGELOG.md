@@ -414,3 +414,24 @@ English, and bug reports are only accepted for the English version of the game.
 [revision-v1.1.0](https://github.com/davhuit/DXController-Revision/releases/tag/revision-v1.1.0): everything in section 13, for Revision 1.7.5. Same package as v1.0.0;
 to update, replace the three files (the ini lines do not change). The multiplayer screens are
 still to be done.
+
+## v1.2 (no release): BioMod
+
+No code change, so no new package: the v1.1.0 files are the ones tested here.
+
+Revision's gameplay styles (Settings → Game Options → Gameplay Style) each load their own
+`DeusEx.u`, while the mod is compiled against the one of the Normal style. Hiei- went through
+**BioMod** with the pad:
+
+- Movement, shooting, reload (B). B seemed not to reload at first: there were simply no spare
+  bullets at the start of the game.
+- Terminals, with hacking on Y (the Hack window needs the Computer skill at Trained, as in the
+  Normal style), and keypads.
+- Augmentations screen: A toggles, X upgrades with a canister, Y uses a bioelectric cell.
+- Medkits (one body part or everything), medical bot and installing an augmentation.
+- The Biomod/Shifter settings screen (Game Options, bottom buttons), which can only be opened
+  in these styles.
+
+Everything works. BioMod's own code was also compared with the Normal style's. One thing is not
+covered: its separate challenge list, which seems to open only with the console command
+`challenges`, has no pad navigation beyond B.

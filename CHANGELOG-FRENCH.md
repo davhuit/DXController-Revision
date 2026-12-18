@@ -465,3 +465,26 @@ anglaise du jeu.
 [revision-v1.1.0](https://github.com/davhuit/DXController-Revision/releases/tag/revision-v1.1.0) : tout ce qui est dans la section 13, pour Revision 1.7.5. Même paquet
 que la v1.0.0 ; pour mettre à jour, remplacer les trois fichiers (les lignes ini ne changent
 pas). Les écrans multijoueur restent à faire.
+
+## v1.2 (sans release) : BioMod
+
+Aucun changement de code, donc pas de nouveau paquet : les fichiers testés ici sont ceux de la
+v1.1.0.
+
+Les styles de jeu de Revision (Settings → Game Options → Gameplay Style) chargent chacun leur
+propre `DeusEx.u`, alors que le mod est compilé avec celui du style Normal. Hiei- a parcouru
+**BioMod** à la manette :
+
+- Déplacement, tir, rechargement (B). B semblait d'abord ne pas recharger : il n'y avait
+  simplement pas de balles en réserve en début de partie.
+- Terminaux, avec le piratage sur Y (la fenêtre Hack demande la compétence Computer au niveau
+  Trained, comme dans le style Normal), et digicodes.
+- Écran Augmentations : A active, X améliore avec une cartouche, Y utilise une cellule
+  bioélectrique.
+- Medkits (une partie du corps ou tout), robot médical et installation d'une augmentation.
+- L'écran de réglages Biomod/Shifter (Game Options, boutons du bas), qui ne s'ouvre que dans ces
+  styles.
+
+Tout fonctionne. Le code propre à BioMod a aussi été comparé à celui du style Normal. Une seule
+chose n'est pas couverte : sa liste de défis séparée, qui semble ne s'ouvrir qu'avec la commande
+console `challenges`, n'a pas de navigation à la manette en dehors de B.
