@@ -106,10 +106,12 @@ function InitFocus()
     {
         // Degenerate fallback if the screen genuinely has 0 rows: park
         // on portrait. (Won't happen in vanilla; defensive only.)
+        // Revision port: it does happen in the HumanRev style, which has no
+        // skills at all.
         if (s.btnPortrait != None)
         {
-            region = REGION_Portrait;
-            focused = s.btnPortrait;
+            EnterPortrait(s);
+            ClearNameSelection(s);
         }
         return;
     }
@@ -172,7 +174,7 @@ function bool HandleDPad(int dx, int dy)
     {
         if (region == REGION_Name)
         {
-            if (dx > 0)
+            if (dx > 0 && HasSkills(s))
                 EnterSkillsTop(s);
             // left from the left column: consume no-op.
             return true;
@@ -256,7 +258,7 @@ function bool HandleDPad(int dx, int dy)
 
         if (region == REGION_ActionBar)
         {
-            if (actionBtnIdx == AB_RESET_IDX)
+            if (actionBtnIdx == AB_RESET_IDX || !HasSkills(s))
             {
                 if (dy > 0)
                     EnterName(s);
@@ -275,6 +277,12 @@ function bool HandleDPad(int dx, int dy)
     }
 
     return true;
+}
+
+// False in the HumanRev style (Revision port): the skills list is not created.
+function bool HasSkills(MenuScreenNewGame s)
+{
+    return s != None && s.lstSkills != None && s.lstSkills.GetNumRows() > 0;
 }
 
 // Transition to the Real Name field. Engine focus goes onto editName so
@@ -562,8 +570,13 @@ function Detach()
 // (Skills region only); the static label is accepted per the spec.
 function BuildHints()
 {
-    AddHint("a", "Upgrade / Select");
-    AddHint("x", "Downgrade");
+    if (HasSkills(MenuScreenNewGame(screen)))
+    {
+        AddHint("a", "Upgrade / Select");
+        AddHint("x", "Downgrade");
+    }
+    else
+        AddHint("a", "Select");
     AddHint("start", "Start Game");
     AddHint("b", "Back");
 }

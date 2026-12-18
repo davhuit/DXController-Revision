@@ -923,6 +923,11 @@ event bool VirtualKeyPressed(EInputKey key, bool bRepeat)
         if (CloseGamepadKeyboard())
             return true;
 
+        // Revision port: a sub-page (HumanRev's augmentation pages) goes back
+        // to its parent page first.
+        if (activeNav != None && activeNav.HandleBack())
+            return true;
+
         // A window that does not handle Escape itself (e.g. the credits,
         // CreditsScrollWindow) lets a real Escape bubble up to the root,
         // whose DeusExRootWindow handler pops it; do the same for B.
@@ -1080,6 +1085,17 @@ function int FindPersonaScreenIndex(Class<PersonaScreenBaseWindow> c)
     return -1;
 }
 
+// Revision port: true in the HumanRev gameplay style. Its classes do not exist
+// in the other styles, so they can only be tested by name.
+function bool IsHumanRev()
+{
+    local DeusExPlayer p;
+
+    p = DeusExPlayer(parentPawn);
+    return p != None && p.AugmentationSystem != None
+        && p.AugmentationSystem.IsA('HRAugmentationManager');
+}
+
 function ShowAdjacentPersonaScreen(int direction)
 {
     local PersonaScreenBaseWindow top;
@@ -1106,6 +1122,9 @@ function ShowAdjacentPersonaScreen(int direction)
     // UScript's % keeps the sign of the dividend, so add ArrayCount
     // before the modulus to handle direction = -1 cleanly.
     idx = (idx + direction + ArrayCount(PersonaScreens)) % ArrayCount(PersonaScreens);
+    // Revision port: the HumanRev style has no Skills tab.
+    if (PersonaScreens[idx] == Class'DeusEx.PersonaScreenSkills' && IsHumanRev())
+        idx = (idx + direction + ArrayCount(PersonaScreens)) % ArrayCount(PersonaScreens);
 
     // Mirror PersonaNavBarWindow.ButtonActivated: persist current screen
     // state, then invoke the next one. InvokeUIScreen pops the existing

@@ -98,6 +98,13 @@ function bool HandleActivate(byte button)
     return false;
 }
 
+// Revision port: B goes back one page inside the screen. Return true when it
+// did; otherwise B closes the screen as usual.
+function bool HandleBack()
+{
+    return false;
+}
+
 // R-stick Y-axis scroll. ry is the raw axis value, -1000..1000.
 // Return true to consume.
 function bool HandleScroll(float ry)

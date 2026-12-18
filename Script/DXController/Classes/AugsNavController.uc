@@ -26,29 +26,112 @@ const ScrollThreshold = 500.0;   // accumulated units before one MoveThumb step
 
 var float scrollAccum;
 
+// ---- HumanRev (Revision port) -----------------------------------------------
+// In the HumanRev gameplay style this screen shows eight category buttons
+// (PersonaAugmentationButton) around the body, plus the light. Each category
+// opens a page of its own (PersonaScreenAugmentationsGeneric subclasses) with
+// up to 20 augmentations. None of these classes exist in the other styles, so
+// they are only tested by name.
+
+var Window targets[32];     // focusable buttons, refilled by CollectTargets
+var int    targetCount;
+var int    lastCategory;    // category to focus when coming back from its page
+
+function bool IsCategory(Window w)
+{
+    return w != None && w.IsA('PersonaAugmentationButton');
+}
+
+function bool IsCategoryPage()
+{
+    return screen != None && screen.IsA('PersonaScreenAugmentationsGeneric');
+}
+
+function AddTarget(Window w)
+{
+    if (w == None || targetCount >= ArrayCount(targets))
+        return;
+    targets[targetCount] = w;
+    targetCount++;
+}
+
+// Every focusable button of the screen: the augmentations, then the HumanRev
+// categories.
+function CollectTargets(PersonaScreenAugmentations s)
+{
+    local Window w;
+    local int i, n;
+
+    targetCount = 0;
+
+    // ArrayCount is fixed when the mod is compiled (Normal style: 12), while
+    // HumanRev has 20 entries. Its first page only uses one.
+    n = ArrayCount(s.augItems);
+    if (IsCategoryPage())
+        n = 20;
+    for (i = 0; i < n; i++)
+        AddTarget(s.augItems[i]);
+
+    if (s.winClient == None)
+        return;
+    w = s.winClient.GetBottomChild();
+    while (w != None)
+    {
+        if (IsCategory(w))
+            AddTarget(w);
+        w = w.GetHigherSibling();
+    }
+}
+
+// Focus a button. An augmentation also gets selected, as with a click; a
+// category has nothing to select, so the previous selection is dropped.
+function FocusTarget(PersonaScreenAugmentations s, Window w)
+{
+    focused = w;
+    if (PersonaAugmentationItemButton(w) != None)
+        s.SelectAugmentation(PersonaAugmentationItemButton(w));
+    else if (s.selectedAugButton != None)
+    {
+        s.selectedAugButton.SelectButton(False);
+        s.selectedAugButton = None;
+        s.selectedAug = None;
+        if (s.winInfo != None)
+            s.winInfo.Clear();
+        s.EnableButtons();
+    }
+}
+
 // ---- InitFocus -------------------------------------------------------------
 
 function InitFocus()
 {
     local PersonaScreenAugmentations s;
-    local PersonaAugmentationItemButton btn;
-    local int i;
+    local int i, category, first;
 
     scrollAccum = 0.0;
     s = PersonaScreenAugmentations(screen);
     if (s == None)
         return;
 
-    for (i = 0; i < arrayCount(s.augItems); i++)
+    CollectTargets(s);
+    if (targetCount == 0)
+        return;
+
+    // HumanRev's first page: the category last opened.
+    first = -1;
+    category = 0;
+    for (i = 0; i < targetCount; i++)
     {
-        btn = s.augItems[i];
-        if (btn != None)
+        if (IsCategory(targets[i]))
         {
-            focused = btn;
-            s.SelectAugmentation(btn);
-            return;
+            if (first < 0 || category == lastCategory)
+                first = i;
+            category++;
         }
     }
+    if (first < 0)
+        first = 0;
+    FocusTarget(s, targets[first]);
 }
 
 // ---- D-pad navigation (spatial nearest-neighbor, no wrap) ------------------
@@ -56,10 +139,9 @@ function InitFocus()
 function bool HandleDPad(int dx, int dy)
 {
     local PersonaScreenAugmentations s;
-    local Window root;
-    local PersonaAugmentationItemButton btn, bestBtn;
+    local Window root, btn, best;
     local float fx, fy, cx, cy, bx, by;
-    local float distance, bestDist;
+    local float distance, bestDist, weightX, weightY;
     local bool bSkip;
     local int i;
 
@@ -74,14 +156,28 @@ function bool HandleDPad(int dx, int dy)
     fx = fx + focused.width  * 0.5;
     fy = fy + focused.height * 0.5;
 
-    bestDist = 100000000.0;
-    bestBtn = None;
-
-    for (i = 0; i < arrayCount(s.augItems); i++)
+    // Revision port: HumanRev's pages are grids with gaps. Favour the buttons
+    // in line with the D-pad there; with the plain distance, most of the Legs
+    // page cannot be reached.
+    weightX = 1.0;
+    weightY = 1.0;
+    if (IsCategoryPage() || ControllerRootWindow(root).IsHumanRev())
     {
-        btn = s.augItems[i];
-        bSkip = false;
-        if (btn != None && btn != PersonaAugmentationItemButton(focused))
+        if (dx != 0)
+            weightY = 4.0;
+        else
+            weightX = 4.0;
+    }
+
+    bestDist = 100000000.0;
+    best = None;
+
+    CollectTargets(s);
+    for (i = 0; i < targetCount; i++)
+    {
+        btn = targets[i];
+        bSkip = (btn == focused);
+        if (!bSkip)
         {
             btn.ConvertCoordinates(btn, 0, 0, root, bx, by);
             cx = bx + btn.width  * 0.5;
@@ -95,22 +191,56 @@ function bool HandleDPad(int dx, int dy)
 
             if (!bSkip)
             {
-                distance = (cx - fx) * (cx - fx) + (cy - fy) * (cy - fy);
+                distance = (cx - fx) * (cx - fx) * weightX
+                    + (cy - fy) * (cy - fy) * weightY;
                 if (distance < bestDist)
                 {
                     bestDist = distance;
-                    bestBtn = btn;
+                    best = btn;
                 }
             }
         }
     }
 
-    if (bestBtn != None)
+    if (best != None)
     {
-        focused = bestBtn;
-        s.SelectAugmentation(bestBtn);
-        class'DXControllerDebug'.static.NavLog("DXC-NAV FOCUS aug=" $ string(bestBtn));
+        FocusTarget(s, best);
+        class'DXControllerDebug'.static.NavLog("DXC-NAV FOCUS aug=" $ string(best));
     }
+    return true;
+}
+
+// ---- HumanRev: open a category, go back ------------------------------------
+
+// The screen is replaced by the category's page: return right after.
+function OpenCategory(PersonaScreenAugmentations s)
+{
+    local int i, category;
+
+    CollectTargets(s);
+    for (i = 0; i < targetCount; i++)
+    {
+        if (IsCategory(targets[i]))
+        {
+            if (targets[i] == focused)
+                lastCategory = category;
+            category++;
+        }
+    }
+    ButtonWindow(focused).PressButton();
+}
+
+// B on a category's page: back to the first page, like its Back button.
+function bool HandleBack()
+{
+    local DeusExRootWindow root;
+
+    if (!IsCategoryPage())
+        return false;
+    root = DeusExRootWindow(screen.GetRootWindow());
+    if (root == None)
+        return false;
+    root.InvokeUIScreen(Class'DeusEx.PersonaScreenAugmentations');
     return true;
 }
 
@@ -126,6 +256,11 @@ function bool HandleActivate(byte button)
 
     if (button == 200)   // A: toggle focused aug via btnActivate.
     {
+        if (IsCategory(focused))
+        {
+            OpenCategory(s);
+            return true;
+        }
         if (s.btnActivate != None && s.btnActivate.bIsSensitive)
             s.btnActivate.PressButton();
         return true;
@@ -193,13 +328,24 @@ function bool HandleScroll(float ry)
 
 function BuildHints()
 {
-    AddHint("a", "Toggle");
-    AddHint("x", "Upgrade");
+    local PersonaScreenAugmentations s;
+
+    s = PersonaScreenAugmentations(screen);
+    if (IsCategory(focused))
+        AddHint("a", "Open");
+    else
+        AddHint("a", "Toggle");
+    if (s != None && s.btnUpgrade != None)
+        AddHint("x", "Upgrade");
     AddHint("y", "Use Cell");
-    AddHint("rs", "Scroll info");
+    if (!IsCategory(focused))
+        AddHint("rs", "Scroll info");
     AddHint("lb", "Prev tab");
     AddHint("rb", "Next tab");
-    AddHint("b", "Close");
+    if (IsCategoryPage())
+        AddHint("b", "Back");
+    else
+        AddHint("b", "Close");
 }
 
 defaultproperties

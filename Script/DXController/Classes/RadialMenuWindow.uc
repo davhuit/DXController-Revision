@@ -148,6 +148,23 @@ function PopulateAugSlots()
     // are the activatable range (AugmentationManager.ActivateAugByKey
     // rejects keyNum outside 0..9). Anything outside that range is
     // silently dropped — a missing hotkey leaves a labelled-but-empty gap.
+    // Revision port: the HumanRev style replaces the AugmentationManager with
+    // its own class, laid out differently: FirstAug must not be read there
+    // (it would return garbage). Walk the augmentation actors instead.
+    if (player.AugmentationSystem.IsA('HRAugmentationManager'))
+    {
+        foreach player.AllActors(class'Augmentation', aug)
+        {
+            if (aug.Player == player && aug.bHasIt && !aug.bAlwaysActive)
+            {
+                idx = aug.HotKeyNum - 3;
+                if (idx >= 0 && idx < 10)
+                    augSlots[idx] = aug;
+            }
+        }
+        return;
+    }
+
     aug = player.AugmentationSystem.FirstAug;
     while (aug != None)
     {
