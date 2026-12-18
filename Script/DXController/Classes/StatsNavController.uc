@@ -13,6 +13,8 @@
 //   LT / RT         page up / page down (hold to keep going).
 //   Y               jump straight to the action bar (the lists are long).
 //   Right stick     scroll the list.
+//   X               sort by the next column (the column headers).
+//   Right stick click   reverse the order.
 // Action bar:
 //   D-pad left/right walks the buttons, A presses, D-pad up or Y back to
 //   the list, on the row it was left on.
@@ -39,6 +41,146 @@ var int                      actionBtnIdx;
 var float                    scrollAccum;
 var int                      pageDir;       // -1 = LT held, +1 = RT held, 0 = none
 var float                    pageTimer;     // time left before the next page
+
+// Column headers of the list, left to right, and the current sort.
+var MenuUIListHeaderButtonWindow headers[3];
+var int                          headerCount;
+var int                          sortHeader;    // -1 = the screen's own order
+var bool                         bSortReversed;
+
+function AddHeader(MenuUIListHeaderButtonWindow btn)
+{
+    if (btn == None || headerCount >= ArrayCount(headers))
+        return;
+    headers[headerCount] = btn;
+    headerCount++;
+}
+
+// Headers of the current screen. They all start sorted by the first one,
+// except Global stats, which has no header for its own order.
+function FindHeaders()
+{
+    headerCount = 0;
+    sortHeader = 0;
+    bSortReversed = false;
+    if (RevStatsMenu(screen) != None)
+    {
+        AddHeader(RevStatsMenu(screen).btnHeaderNumber);
+        AddHeader(RevStatsMenu(screen).btnHeaderTitle);
+        AddHeader(RevStatsMenu(screen).btnHeaderHighScore);
+    }
+    else if (RevGlobalStatsMenu(screen) != None)
+    {
+        sortHeader = -1;
+        AddHeader(RevGlobalStatsMenu(screen).btnHeaderTitle);
+        AddHeader(RevGlobalStatsMenu(screen).btnHeaderHighScore);
+    }
+    else if (RevAchievementsMenu(screen) != None)
+    {
+        AddHeader(RevAchievementsMenu(screen).btnHeaderCategory);
+        AddHeader(RevAchievementsMenu(screen).btnHeaderTitle);
+        AddHeader(RevAchievementsMenu(screen).btnHeaderStatus);
+    }
+    else if (RevChallengeMenu(screen) != None)
+    {
+        AddHeader(RevChallengeMenu(screen).btnHeaderNumber);
+        AddHeader(RevChallengeMenu(screen).btnHeaderTitle);
+        AddHeader(RevChallengeMenu(screen).btnHeaderHighScore);
+    }
+}
+
+// Pressing a header flips the screen's order flag for that column, then
+// sorts. Preset the flag so the press always gives the order wanted.
+function PresetOrder(bool bFlag)
+{
+    local Window h;
+
+    h = headers[sortHeader];
+    if (RevStatsMenu(screen) != None)
+    {
+        if (h == RevStatsMenu(screen).btnHeaderNumber)
+            RevStatsMenu(screen).bNumberSortOrder = bFlag;
+        else if (h == RevStatsMenu(screen).btnHeaderTitle)
+            RevStatsMenu(screen).bTitleSortOrder = bFlag;
+        else
+            RevStatsMenu(screen).bCompletedSortOrder = bFlag;
+    }
+    else if (RevGlobalStatsMenu(screen) != None)
+    {
+        if (h == RevGlobalStatsMenu(screen).btnHeaderTitle)
+            RevGlobalStatsMenu(screen).bTitleSortOrder = bFlag;
+        else
+            RevGlobalStatsMenu(screen).bCompletedSortOrder = bFlag;
+    }
+    else if (RevAchievementsMenu(screen) != None)
+    {
+        if (h == RevAchievementsMenu(screen).btnHeaderCategory)
+            RevAchievementsMenu(screen).bNumberSortOrder = bFlag;
+        else if (h == RevAchievementsMenu(screen).btnHeaderTitle)
+            RevAchievementsMenu(screen).bTitleSortOrder = bFlag;
+        else
+            RevAchievementsMenu(screen).bCompletedSortOrder = bFlag;
+    }
+    else if (RevChallengeMenu(screen) != None)
+    {
+        if (h == RevChallengeMenu(screen).btnHeaderNumber)
+            RevChallengeMenu(screen).bNumberSortOrder = bFlag;
+        else if (h == RevChallengeMenu(screen).btnHeaderTitle)
+            RevChallengeMenu(screen).bTitleSortOrder = bFlag;
+        else
+            RevChallengeMenu(screen).bCompletedSortOrder = bFlag;
+    }
+}
+
+// Sort, then show the first row: the point of sorting is to see the top.
+function ApplySort()
+{
+    if (lst == None || sortHeader < 0 || sortHeader >= headerCount)
+        return;
+    PresetOrder(!bSortReversed);
+    headers[sortHeader].PressButton();
+    if (lst.GetNumRows() > 0)
+        lst.SetRow(lst.IndexToRowId(0), True, True);
+}
+
+function NextSort()
+{
+    if (headerCount == 0)
+        return;
+    sortHeader = (sortHeader + 1) % headerCount;
+    bSortReversed = false;
+    ApplySort();
+}
+
+function ReverseSort()
+{
+    if (sortHeader < 0)
+        return;
+    bSortReversed = !bSortReversed;
+    ApplySort();
+}
+
+// Changing the difficulty refills the challenge list and highlights a row by
+// its position, as if the list were never sorted: the highlighted challenge
+// was then not the one Play starts. Highlight the right one.
+function SyncChallenge()
+{
+    local RevChallengeMenu c;
+    local int i, rowId;
+
+    c = RevChallengeMenu(screen);
+    if (c == None || lst == None)
+        return;
+    for (i = 0; i < lst.GetNumRows(); i++)
+    {
+        rowId = lst.IndexToRowId(i);
+        if (int(lst.GetField(rowId, 3)) == c.selectedRowId + 1)
+        {
+            lst.SetRow(rowId, True, True);
+            return;
+        }
+    }
+}
 
 // The screen's own fields, by class (they are not on a common parent).
 function FindWidgets()
@@ -78,6 +220,7 @@ function InitFocus()
     scrollAccum = 0.0;
     pageDir = 0;
     FindWidgets();
+    FindHeaders();
     if (lst == None)
         return;     // widgets not built yet — Tick retries
     if (lst.GetNumRows() > 0 && lst.GetFocusRow() < 0)
@@ -91,6 +234,7 @@ function PressArrow(int dir)
         arrowLeft.PressButton();
     else if (dir > 0 && arrowRight != None && arrowRight.bIsSensitive)
         arrowRight.PressButton();
+    SyncChallenge();
 }
 
 function bool EnterActionBar()
@@ -210,8 +354,16 @@ function bool HandleDPad(int dx, int dy)
 
 function bool HandleActivate(byte button)
 {
-    // 200 = A, 203 = Y, 204 = LB, 205 = RB (literal bytes: EInputKey is
-    // not in scope from controllers).
+    // 200 = A, 202 = X, 203 = Y, 204 = LB, 205 = RB, 209 = right stick
+    // click (literal bytes: EInputKey is not in scope from controllers).
+    if (button == 202 || button == 209)
+    {
+        if (!bInActionBar && button == 202)
+            NextSort();
+        else if (!bInActionBar)
+            ReverseSort();
+        return true;
+    }
     if (button == 203)
     {
         if (!bInActionBar)
@@ -281,6 +433,13 @@ function BuildHints()
         {
             AddHint("lb", "Prev category");
             AddHint("rb", "Next category");
+        }
+        if (headerCount > 0)
+        {
+            AddHint("x", "Sort by "
+                $ headers[(sortHeader + 1) % headerCount].buttonText);
+            if (sortHeader >= 0)
+                AddHint("rs", "Click: reverse");
         }
         AddHint("lt", "Page up");
         AddHint("rt", "Page down");
