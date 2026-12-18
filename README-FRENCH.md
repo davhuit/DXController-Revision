@@ -70,6 +70,9 @@ gestionnaire d'entrées de Revision (`Extension.InputExt`), choisie par une lign
 
 Pour désinstaller, remettez les lignes d'origine.
 
+**Mettre à jour depuis la v1.0.0 :** jeu fermé, remplacez les trois fichiers de l'étape 1 ; les
+lignes ini ne changent pas.
+
 ## Sauvegardes
 
 > [!IMPORTANT]
