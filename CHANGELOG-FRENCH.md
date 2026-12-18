@@ -407,6 +407,14 @@ connaît.
   le Reset donne maintenant 3, la valeur d'une installation neuve de Revision (et du Deus Ex
   d'origine), avec le curseur à la bonne position. Les fichiers de Revision ne sont pas
   touchés ; sans le mod, le comportement de Revision revient. Testé.
+- Écrans Stats, raccourcis : Hiei- a remarqué que les boutons du bas (Global, Achievements,
+  Cancel) étaient pratiquement hors d'atteinte, car la liste « All » est très longue et il
+  fallait la descendre ligne par ligne jusqu'au bout. Y va maintenant directement aux boutons
+  du bas, puis revient à la liste sur la ligne où on l'avait laissée ; LT / RT avancent d'une
+  page vers le haut / le bas, en continu si on reste appuyé. LB / RB changent toujours de
+  catégorie. La légende affiche les nouveaux boutons ; « RS Scroll » en a été retiré pour
+  qu'elle reste courte (le stick droit fait toujours défiler). Pareil sur Stats, Global,
+  Achievements et la liste des défis. Testé.
 - Settings → Keyboard/Mouse est laissé de côté volontairement : réaffecter les touches depuis
   la manette pourrait casser les liaisons de la manette elle-même ; il reste utilisable au
   clavier et à la souris.

@@ -360,6 +360,13 @@ not derive from the stock screens DXController knows.
   `ControllerRootWindow.MutateNewChild`: the reset now gives 3, the value of a fresh Revision
   install (and of the original Deus Ex), with the slider on the right position. Revision's
   own files are not touched; without the mod, Revision's behaviour comes back. Tested.
+- Stats screens, shortcuts: Hiei- found that the buttons at the bottom (Global, Achievements,
+  Cancel) were practically out of reach, since the "All" list is very long and had to be
+  walked row by row down to its end. Y now jumps straight to the bottom buttons, and back to
+  the list on the row it was left on; LT / RT move one page up / down, and repeat while held.
+  LB / RB still switch the category. The legend shows the new buttons; "RS Scroll" was taken
+  out of it to keep it short (the right stick still scrolls). Same on Stats, Global,
+  Achievements and the challenge list. Tested.
 - Settings → Keyboard/Mouse is left out on purpose: rebinding keys from the pad could break
   the pad's own bindings; it stays usable with keyboard and mouse.
 - Still missing: the multiplayer screens (a navigation for them was proposed upstream in

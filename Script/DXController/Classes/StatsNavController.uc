@@ -10,14 +10,23 @@
 // List (default state):
 //   D-pad up/down   walk the rows; down past the last row enters the bar.
 //   D-pad left/right, LB/RB   previous / next category (the arrows).
+//   LT / RT         page up / page down (hold to keep going).
+//   Y               jump straight to the action bar (the lists are long).
 //   Right stick     scroll the list.
 // Action bar:
-//   D-pad left/right walks the buttons, A presses, D-pad up back to list.
+//   D-pad left/right walks the buttons, A presses, D-pad up or Y back to
+//   the list, on the row it was left on.
 //=============================================================================
 class StatsNavController extends MenuNavController;
 
 const ScrollDeadzone  = 10.0;
 const ScrollThreshold = 500.0;
+
+// Triggers (0..1000): pressed above On, released below Off.
+const TriggerOn       = 500.0;
+const TriggerOff      = 300.0;
+const PageFirstDelay  = 0.4;    // seconds before a held trigger repeats
+const PageRepeatDelay = 0.15;   // seconds between repeats
 
 var MenuUIListWindow lst;
 var ButtonWindow     arrowLeft;
@@ -28,6 +37,8 @@ var MenuUIActionButtonWindow actionBtns[5];
 var int                      actionBtnCount;
 var int                      actionBtnIdx;
 var float                    scrollAccum;
+var int                      pageDir;       // -1 = LT held, +1 = RT held, 0 = none
+var float                    pageTimer;     // time left before the next page
 
 // The screen's own fields, by class (they are not on a common parent).
 function FindWidgets()
@@ -65,6 +76,7 @@ function InitFocus()
 {
     bInActionBar = false;
     scrollAccum = 0.0;
+    pageDir = 0;
     FindWidgets();
     if (lst == None)
         return;     // widgets not built yet — Tick retries
@@ -104,6 +116,51 @@ function LeaveActionBar()
     bInActionBar = false;
     ClearFocus();
     focused = lst;
+}
+
+function MovePage(int dir)
+{
+    if (lst == None || bInActionBar || lst.GetNumRows() <= 0)
+        return;
+    if (dir < 0)
+        lst.MoveRow(MOVELIST_PageUp, True, True);
+    else
+        lst.MoveRow(MOVELIST_PageDown, True, True);
+}
+
+// LT = page up, RT = page down. Always returns false, so the console still
+// zeroes the gameplay trigger as it does on every other menu.
+function bool HandleTrigger(int side, float value)
+{
+    local int dir;
+
+    if (side == 0)
+        dir = -1;
+    else
+        dir = 1;
+
+    if (value >= TriggerOn && pageDir != dir)
+    {
+        pageDir = dir;
+        pageTimer = PageFirstDelay;
+        MovePage(dir);
+    }
+    else if (value < TriggerOff && pageDir == dir)
+        pageDir = 0;
+    return false;
+}
+
+// Held trigger: keep paging.
+function NavTick(float deltaSeconds)
+{
+    if (pageDir == 0)
+        return;
+    pageTimer -= deltaSeconds;
+    if (pageTimer <= 0.0)
+    {
+        pageTimer = PageRepeatDelay;
+        MovePage(pageDir);
+    }
 }
 
 function bool HandleDPad(int dx, int dy)
@@ -153,8 +210,16 @@ function bool HandleDPad(int dx, int dy)
 
 function bool HandleActivate(byte button)
 {
-    // 200 = A, 204 = LB, 205 = RB (literal bytes: EInputKey is not in
-    // scope from controllers).
+    // 200 = A, 203 = Y, 204 = LB, 205 = RB (literal bytes: EInputKey is
+    // not in scope from controllers).
+    if (button == 203)
+    {
+        if (!bInActionBar)
+            EnterActionBar();
+        else if (lst != None)
+            LeaveActionBar();
+        return true;
+    }
     if (button == 204 || button == 205)
     {
         if (!bInActionBar && button == 204)
@@ -205,7 +270,10 @@ function bool GetFocusedRect(out float x, out float y, out float w, out float h)
 function BuildHints()
 {
     if (bInActionBar)
+    {
         AddHint("a", "Select");
+        AddHint("y", "Back to list");
+    }
     else
     {
         AddHint("dpad", "Browse");
@@ -214,7 +282,9 @@ function BuildHints()
             AddHint("lb", "Prev category");
             AddHint("rb", "Next category");
         }
-        AddHint("rs", "Scroll");
+        AddHint("lt", "Page up");
+        AddHint("rt", "Page down");
+        AddHint("y", "Buttons");
     }
     AddHint("b", "Back");
 }
