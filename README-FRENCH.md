@@ -94,12 +94,15 @@ Tout le reste est expérimental, déconseillé et non testé :
 synchroniser `RevisionUser.ini` entre plusieurs PC : sur un autre PC sans le mod, remettez
 aussi cette ligne.
 
-## Bug de Revision corrigé par le mod
+## Bugs de Revision corrigés par le mod
 
-Rien à voir avec la manette : dans Revision, « Reset to Defaults » sur les écrans de réglages
-met la sensibilité de la souris à 8 (un bug du réglage de sensibilité de Revision). Avec le
-mod, elle revient à 3, la valeur d'une installation neuve de Revision. Les fichiers de
-Revision ne sont pas modifiés.
+Rien à voir avec la manette ; les fichiers de Revision ne sont pas modifiés.
+
+- Dans Revision, « Reset to Defaults » sur les écrans de réglages met la sensibilité de la
+  souris à 8 (un bug du réglage de sensibilité de Revision). Avec le mod, elle revient à 3, la
+  valeur d'une installation neuve de Revision.
+- Gameplay Modifiers s'ouvrait avec la description de « Trenchcoat » au lieu de celle de la
+  ligne surlignée. Avec le mod, les deux correspondent.
 
 ## Rapports de bugs
 
@@ -136,6 +139,9 @@ Les commandes de DXController, plus les ajouts de ce portage (marqués *portage*
 | A / B | Valider / Retour |
 | LB / RB | Onglet précédent / suivant (menu du personnage), panneau (terminaux) |
 | Stick droit | Faire défiler le texte |
+| Écrans d'options à plusieurs pages | LB / RB page précédente / suivante (*portage*) |
+| Écrans Stats | LB / RB catégorie, LT / RT page vers le haut / le bas, Y boutons du bas et retour (*portage*) |
+| Modifiers, Item Refusal, Lay-D Denton | A changer, X trier par valeur / nom, LT / RT page vers le haut / le bas, Y boutons du bas et retour (*portage*) |
 | Y sur un terminal | Pirater (*portage* ; LB/RB vers le panneau Hack + A marche aussi) |
 | A sur les Emails / Bulletins d'un terminal | Ajouter au datavault (*portage*, bouton propre à Revision) |
 | Écran Goals | Croix jusqu'aux filtres de notes et à Add / Delete Note ; sur une note : A modifier, X nouvelle, Y effacer (*portage*) |

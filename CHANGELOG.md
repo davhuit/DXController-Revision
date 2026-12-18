@@ -408,3 +408,9 @@ of Deus Ex and Revision following
 Quickly tested with the French translation patch for Revision: everything seems to work
 without change (the patch only adds localization files). The mod's screens stay in
 English, and bug reports are only accepted for the English version of the game.
+
+## Release v1.1.0
+
+[revision-v1.1.0](https://github.com/davhuit/DXController-Revision/releases/tag/revision-v1.1.0): everything in section 13, for Revision 1.7.5. Same package as v1.0.0;
+to update, replace the three files (the ini lines do not change). The multiplayer screens are
+still to be done.

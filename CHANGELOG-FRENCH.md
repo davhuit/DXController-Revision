@@ -459,3 +459,9 @@ Rapidement testé avec le patch de traduction française de Revision : tout semb
 fonctionner sans modification (le patch n'ajoute que des fichiers de traduction). Les écrans
 du mod restent en anglais, et les rapports de bugs ne sont acceptés que pour la version
 anglaise du jeu.
+
+## Version v1.1.0
+
+[revision-v1.1.0](https://github.com/davhuit/DXController-Revision/releases/tag/revision-v1.1.0) : tout ce qui est dans la section 13, pour Revision 1.7.5. Même paquet
+que la v1.0.0 ; pour mettre à jour, remplacer les trois fichiers (les lignes ini ne changent
+pas). Les écrans multijoueur restent à faire.

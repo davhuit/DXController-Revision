@@ -65,6 +65,9 @@ handler (`Extension.InputExt`), selected with one ini line.
 
 To uninstall, put the original lines back.
 
+**Updating from v1.0.0:** with the game closed, replace the three files of step 1; the ini
+lines do not change.
+
 ## Saves
 
 > [!IMPORTANT]
@@ -88,11 +91,15 @@ Anything else is experimental, not recommended and untested:
 `Class=Revision.RevJCDentonMale`) before removing the mod's files. Steam Cloud may sync
 `RevisionUser.ini` between PCs: on another PC without the mod, put that line back too.
 
-## Revision bug fixed by the mod
+## Revision bugs fixed by the mod
 
-Not related to the gamepad: in Revision, "Reset to Defaults" on the settings screens sets the
-mouse sensitivity to 8 (a bug in Revision's sensitivity setting). With the mod, it is reset to
-3, the value of a fresh Revision install. Revision's files are not modified.
+Not related to the gamepad; Revision's files are not modified.
+
+- In Revision, "Reset to Defaults" on the settings screens sets the
+  mouse sensitivity to 8 (a bug in Revision's sensitivity setting). With the mod, it is reset
+  to 3, the value of a fresh Revision install.
+- Gameplay Modifiers opened with the description of "Trenchcoat" instead of the highlighted
+  row's. With the mod, the two match.
 
 ## Bug reports
 
@@ -129,6 +136,9 @@ DXController's controls, plus the additions of this port (marked *port*).
 | A / B | Select / Back |
 | LB / RB | Previous / next tab (player menu), pane (terminals) |
 | Right stick | Scroll text |
+| Options screens with several pages | LB / RB previous / next page (*port*) |
+| Stats screens | LB / RB category, LT / RT page up / down, Y bottom buttons and back (*port*) |
+| Modifiers, Item Refusal, Lay-D Denton | A switch, X sort by value / name, LT / RT page up / down, Y bottom buttons and back (*port*) |
 | Y on a terminal | Hack (*port*; LB/RB to the Hack pane + A also works) |
 | A on terminal Emails / Bulletins | Add to datavault (*port*, Revision-only button) |
 | Goals screen | D-pad to the note filters and Add / Delete Note; on a note: A edit, X new, Y delete (*port*) |
