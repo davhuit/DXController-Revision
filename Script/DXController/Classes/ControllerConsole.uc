@@ -419,7 +419,7 @@ function PersonaScreenBaseWindow FindTopPersonaScreen(DeusExPlayer p)
 }
 
 // Back-button target. Opens at LastPersonaScreen (defaulting to Inventory);
-// if a persona screen is already on top, remembers it and closes the menu stack.
+// if a persona screen is already on top, closes the menu stack.
 exec function TogglePlayerMenuWindow()
 {
     local DeusExPlayer p;
@@ -437,7 +437,10 @@ exec function TogglePlayerMenuWindow()
     topPersona = FindTopPersonaScreen(p);
     if (topPersona != None)
     {
-        LastPersonaScreen = topPersona.Class;
+        // Revision port: LastPersonaScreen is not set here, the root window's
+        // DescendantAdded already does it for the real tabs. Closing a medical
+        // bot screen with Back used to store that screen: the next Back opened
+        // it without a bot, and it closed itself at once.
         root.ClearWindowStack();
         return;
     }

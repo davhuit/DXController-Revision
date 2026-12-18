@@ -932,6 +932,13 @@ event bool VirtualKeyPressed(EInputKey key, bool bRepeat)
         return true;
     }
 
+    // Revision port: the medical bot screens close with B or their Exit
+    // button only, as their legend says; Back and Start do nothing there.
+    if ((key == IK_Joy7 || key == IK_Joy8)
+        && (HUDMedBotHealthScreen(GetTopWindow()) != None
+            || HUDMedBotAddAugsScreen(GetTopWindow()) != None))
+        return true;
+
     // Back (Joy7): close menu (panic exit, ignores sub-dialogs).
     // Gated by activeNav.AllowsMenuToggle() so an in-world modal
     // (conversation, future keypad / computer) can suppress the

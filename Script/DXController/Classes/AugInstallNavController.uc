@@ -75,6 +75,89 @@ var bool bListDirty;
 // the top of the window (Health - Augmentations - Exit).
 var bool bOnExit;
 
+// ---- Replacing an installed augmentation (Revision port) -------------------
+// Installing over a full slot (Shifter and BioMod gameplay styles, or the
+// matching modifier in the Normal style) only arms the screen's
+// bInstallPending flag: the installed augmentation to give up must then be
+// clicked on the body picture. While the flag is set, subDialogActive is
+// 'Replace' and the D-pad walks those buttons: A replaces, B cancels.
+//
+// The flag is read and written by name: the HumanRev style's DeusEx.u has no
+// such property, and a direct reference would keep this package from loading.
+var int replaceIdx;     // index in the screen's augItems[]
+
+function bool InstallPending()
+{
+    return screen != None
+        && screen.GetPropertyText("bInstallPending") ~= "True";
+}
+
+// augItems[i] if it can be given up for the selected augmentation.
+function PersonaAugmentationItemButton ReplaceButton(int i)
+{
+    local HUDMedBotAddAugsScreen s;
+    local PersonaAugmentationItemButton btn;
+    local Augmentation anAug;
+
+    s = HUDMedBotAddAugsScreen(screen);
+    if (s == None || s.selectedAug == None || i < 0 || i >= ArrayCount(s.augItems))
+        return None;
+    btn = s.augItems[i];
+    // The screen does not clear the entries of the buttons it destroys.
+    if (btn == None || !IsDescendantOf(screen, btn))
+        return None;
+    anAug = Augmentation(btn.GetClientObject());
+    if (anAug == None || !anAug.bHasIt
+        || anAug.AugmentationLocation != s.selectedAug.AugmentationLocation)
+        return None;
+    return btn;
+}
+
+// Next candidate from replaceIdx in the given direction, wrapping.
+function StepReplace(int step)
+{
+    local HUDMedBotAddAugsScreen s;
+    local int i, n, count;
+
+    s = HUDMedBotAddAugsScreen(screen);
+    if (s == None)
+        return;
+    count = ArrayCount(s.augItems);
+    n = replaceIdx;
+    for (i = 0; i < count; i++)
+    {
+        n = (n + step + count) % count;
+        if (ReplaceButton(n) != None)
+        {
+            replaceIdx = n;
+            // Not SelectAugmentation: it would drop the cannister's choice.
+            focused = ReplaceButton(n);
+            return;
+        }
+    }
+}
+
+function BeginReplace()
+{
+    replaceIdx = -1;
+    StepReplace(+1);
+    if (replaceIdx < 0)
+        return;
+    subDialogActive = 'Replace';
+    class'DXControllerDebug'.static.NavLog(
+        "DXC-NAV AugInstall replace begin idx=" $ string(replaceIdx));
+}
+
+function EndReplace()
+{
+    subDialogActive = '';
+    // After a replacement the cannister list was rebuilt and RefreshIfDirty
+    // has already focused it again; after a cancel, go back to it here.
+    if (focused == None || HUDMedBotAugItemButton(focused) == None)
+        focused = ColButton(focusRow, focusCol);
+    class'DXControllerDebug'.static.NavLog("DXC-NAV AugInstall replace end");
+}
+
 function EnterExit()
 {
     if (MedBotExitButton() == None)
@@ -237,6 +320,13 @@ function RefreshIfDirty()
 function NavTick(float deltaSeconds)
 {
     RefreshIfDirty();
+    if (subDialogActive == 'Replace')
+    {
+        if (!InstallPending())
+            EndReplace();
+    }
+    else if (InstallPending())
+        BeginReplace();
 }
 
 // Override the base policy when the vanilla cue isn't painted. The
@@ -310,6 +400,14 @@ function bool HandleDPad(int dx, int dy)
     local HUDMedBotAugItemButton btn;
 
     RefreshIfDirty();
+    if (subDialogActive == 'Replace')
+    {
+        if (dx > 0 || dy > 0)
+            StepReplace(+1);
+        else if (dx < 0 || dy < 0)
+            StepReplace(-1);
+        return true;
+    }
     if (bOnExit)
     {
         if (dx < 0)
@@ -404,6 +502,16 @@ function bool HandleActivate(byte button)
     // A (IK_Joy1 = 0xC8 = 200): install the focused aug. D-pad already
     // pre-selected it via SelectAugmentation, so btnInstall is sensitive
     // whenever the focused canister is installable.
+    if (subDialogActive == 'Replace')
+    {
+        // A: give up the focused augmentation, like a click on it.
+        // B (IK_Joy2 = 201): cancel. NavTick ends the mode in both cases.
+        if (button == 200 && ReplaceButton(replaceIdx) != None)
+            ReplaceButton(replaceIdx).PressButton();
+        else if (button == 201)
+            s.SetPropertyText("bInstallPending", "False");
+        return true;
+    }
     if (button == 200 && bOnExit)
     {
         // Revision port: closes the window.
@@ -428,6 +536,13 @@ function bool HandleActivate(byte button)
 
 function BuildHints()
 {
+    if (subDialogActive == 'Replace')
+    {
+        AddHint("dpad", "Choose");
+        AddHint("a", "Replace");
+        AddHint("b", "Cancel");
+        return;
+    }
     if (bOnExit)
         AddHint("a", "Select");
     else

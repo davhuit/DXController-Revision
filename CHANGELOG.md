@@ -445,3 +445,34 @@ cannister. The mouse could then switch between the two, the pad could not.
 - First try: Exit seemed out of reach. It was selected, but Revision draws the buttons of this
   bar the same way with or without the focus. They now get the mod's selection frame.
 - Tested in the Normal style and in BioMod.
+
+## v1.3 (no release): Shifter, replacing an augmentation
+
+**Shifter** tested with the pad by Hiei-: weapons (railgun, precision rifle, boomstick) with the
+wheel, inventory, scope, ammo change and reload, and the Biomod/Shifter settings screen, where
+the greyed No-Scope option is skipped by the D-pad. The rest is shared with the Normal and BioMod
+styles and was not gone through again.
+
+**Medical bot: replacing an installed augmentation.** In Shifter and BioMod (and in the Normal
+style with the matching modifier), installing an augmentation whose slot is taken makes the game
+wait for a click on the one to give up, on the body picture. The pad could not go there.
+
+- After Install, the D-pad now picks one of the augmentations in that slot, A replaces it and B
+  cancels. The legend follows.
+- The "waiting for a choice" flag (`bInstallPending`) is read by name: HumanRev's `DeusEx.u` does
+  not have it, and a direct reference would keep the mod from loading there.
+- Testing depended on luck at first, as cannisters hold random augmentations. The console can
+  set the first one: `set AugmentationCannister AddAugs AugRadarTrans`.
+- Tested in Shifter, with two augmentations to choose from.
+
+**Back sometimes failed to open the player menu** (found by Hiei-): a sound, a flicker of the HUD,
+and no inventory, while the I key worked.
+
+- Most likely cause, from the code (not reproduced on purpose): Back and Start close any menu, and
+  that also stored the screen being closed as the last tab, even a medical bot screen. The next
+  Back reopened it without a bot, and the game closed it at once. Opening a tab any other way
+  cleared the problem. The code had been there since the start of the port.
+- Only the real tabs are remembered now.
+- Back and Start no longer do anything on the medical bot's screens: B and Exit close them, as the
+  legend says (Hiei-'s request).
+- Back tested in Shifter, BioMod and the Normal style.

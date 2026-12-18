@@ -498,3 +498,36 @@ d'augmentation. On pouvait ensuite passer de l'un à l'autre à la souris, mais 
   dessine les boutons de cette barre de la même façon avec ou sans le focus. Ils ont maintenant
   le cadre de sélection du mod.
 - Testé dans le style Normal et en BioMod.
+
+## v1.3 (sans release) : Shifter, remplacer une augmentation
+
+**Shifter** testé à la manette par Hiei- : armes (railgun, fusil de précision, boomstick) avec la
+roue, l'inventaire, la lunette, le changement de munitions et le rechargement, et l'écran de
+réglages Biomod/Shifter, où l'option No-Scope grisée est sautée par la croix. Le reste est commun
+aux styles Normal et BioMod et n'a pas été reparcouru.
+
+**Robot médical : remplacer une augmentation installée.** En Shifter et en BioMod (et dans le style
+Normal avec le modificateur correspondant), installer une augmentation dont l'emplacement est pris
+fait attendre au jeu un clic sur celle à abandonner, sur le dessin du corps. La manette ne pouvait
+pas y aller.
+
+- Après Install, la croix choisit maintenant l'une des augmentations de cet emplacement, A la
+  remplace et B annule. La légende suit.
+- L'indicateur « en attente d'un choix » (`bInstallPending`) est lu par son nom : le `DeusEx.u` de
+  HumanRev ne l'a pas, et une référence directe empêcherait le mod de s'y charger.
+- Les essais dépendaient d'abord de la chance, car les cartouches contiennent des augmentations au
+  hasard. La console permet de fixer la première :
+  `set AugmentationCannister AddAugs AugRadarTrans`.
+- Testé en Shifter, avec deux augmentations au choix.
+
+**Back n'ouvrait parfois plus le menu du personnage** (trouvé par Hiei-) : un bruit, un clignotement
+de l'affichage, et pas d'inventaire, alors que la touche I marchait.
+
+- Cause la plus probable, d'après le code (pas reproduite volontairement) : Back et Start ferment
+  n'importe quel menu, et l'écran fermé était alors retenu comme dernier onglet, même un écran du
+  robot médical. Le Back suivant le rouvrait sans robot, et le jeu le refermait aussitôt. Ouvrir un
+  onglet autrement faisait disparaître le problème. Ce code était là depuis le début du portage.
+- Seuls les vrais onglets sont retenus maintenant.
+- Back et Start ne font plus rien sur les écrans du robot médical : B et Exit les ferment, comme
+  l'indique la légende (demande de Hiei-).
+- Back testé en Shifter, en BioMod et dans le style Normal.
