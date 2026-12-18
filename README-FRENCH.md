@@ -1,7 +1,7 @@
 # DXController-Revision
 Support manette pour Deus Ex: Revision. Portage de [DXController](https://github.com/dsgls/DXController)
 
-[English version](README.md) · [Historique (CHANGELOG en français)](CHANGELOG-FRENCH.md)
+[English version](README.md) · [Notes de version](RELEASES-FRENCH.md) · [Historique (CHANGELOG en français)](CHANGELOG-FRENCH.md)
 
 **Téléchargement :** [dernière version](https://github.com/davhuit/DXController-Revision/releases/latest)
 (`DXCRev.dll`, `SDL3.dll`, `DXController.u`), puis suivez l'[installation](#installation)
