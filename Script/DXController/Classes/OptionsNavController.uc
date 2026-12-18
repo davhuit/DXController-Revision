@@ -289,9 +289,58 @@ function bool EnterActionBar()
     return true;
 }
 
+// Custom Difficulty: four pages in a ring, with a single button that opens
+// the next one, named after its content ("AI", "AI (2)", "Objects", "Player").
+// Returns that button, None on any other screen.
+function MenuUIActionButtonWindow DifficultyNextButton()
+{
+    local MenuUIActionButtonWindow b;
+    local MenuUIWindow s;
+
+    if (RevMenuScreenCustomDifficulty1(screen) == None)
+        return None;
+    s = MenuUIWindow(screen);
+    b = class'ActionBarNav'.static.FindByKey(s, "AIPAGE");
+    if (b == None)
+        b = class'ActionBarNav'.static.FindByKey(s, "AIPAGE2");
+    if (b == None)
+        b = class'ActionBarNav'.static.FindByKey(s, "OBJECTSPAGE");
+    if (b == None)
+        b = class'ActionBarNav'.static.FindByKey(s, "PLAYERPAGE");
+    return b;
+}
+
+// These pages have no button to go back: save and open the previous page,
+// the way the screen itself opens the next one.
+function OpenPreviousDifficultyPage()
+{
+    local RevMenuScreenCustomDifficulty1 s;
+    local class<DeusExBaseWindow> prevPage;
+
+    s = RevMenuScreenCustomDifficulty1(screen);
+    if (s == None)
+        return;
+    if (RevMenuScreenCustomDifficulty2(s) != None)
+        prevPage = class'RevMenuScreenCustomDifficulty1';
+    else if (RevMenuScreenCustomDifficulty3(s) != None)
+        prevPage = class'RevMenuScreenCustomDifficulty2';
+    else if (RevMenuScreenCustomDifficulty4(s) != None)
+        prevPage = class'RevMenuScreenCustomDifficulty3';
+    else
+        prevPage = class'RevMenuScreenCustomDifficulty4';
+    s.SaveSettings();
+    s.root.InvokeMenuScreen(prevPage);
+}
+
 // The screen's page button (action key NEXTPAGE / BACKPAGE), if any.
 function MenuUIActionButtonWindow PageButton(bool bNext)
 {
+    if (RevMenuScreenCustomDifficulty1(screen) != None)
+    {
+        if (bNext)
+            return DifficultyNextButton();
+        return None;
+    }
     if (bNext)
         return class'ActionBarNav'.static.FindByKey(MenuUIWindow(screen), "NEXTPAGE");
     return class'ActionBarNav'.static.FindByKey(MenuUIWindow(screen), "BACKPAGE");
@@ -301,6 +350,11 @@ function PressPageButton(bool bNext)
 {
     local MenuUIActionButtonWindow b;
 
+    if (!bNext && RevMenuScreenCustomDifficulty1(screen) != None)
+    {
+        OpenPreviousDifficultyPage();
+        return;
+    }
     b = PageButton(bNext);
     if (b != None && b.bIsSensitive)
         b.PressButton();
@@ -377,7 +431,7 @@ function Detach()
 function BuildHints()
 {
     AddHint("a", "Select");
-    if (PageButton(false) != None)
+    if (PageButton(false) != None || RevMenuScreenCustomDifficulty1(screen) != None)
         AddHint("lb", "Prev page");
     if (PageButton(true) != None)
         AddHint("rb", "Next page");

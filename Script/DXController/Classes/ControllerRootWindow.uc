@@ -175,10 +175,13 @@ function RegisterNavControllers()
     RegisterNav(Class'Revision.RevGlobalStatsMenu',  Class'StatsNavController');
     RegisterNav(Class'Revision.RevAchievementsMenu', Class'StatsNavController');
     RegisterNav(Class'Revision.RevChallengeMenu',    Class'StatsNavController');
+    // Revision port: Revision's On/Off lists (modifiers, item refusal, Lay-D).
+    RegisterNav(Class'Revision.RevMenuCustomOptionsBase', Class'ToggleListNavController');
+    RegisterNav(Class'Revision.RevMenuScreenItemRefusal', Class'ToggleListNavController');
+    RegisterNav(Class'Revision.RevMenuScreenLayD',        Class'ToggleListNavController');
     // Omitted on purpose: MenuScreenCustomizeKeys (Keyboard/Mouse). Rebinding
     // keys from the pad could break the pad's own bindings; it stays usable
-    // with keyboard and mouse. Not yet: Revision's list screens reached from
-    // its settings (item refusal, LayD) and the Modifiers screen.
+    // with keyboard and mouse.
 
     // New Game screen — Real Name field + portrait + skills list +
     // action bar. A on the name field opens the on-screen keyboard.
@@ -1144,6 +1147,10 @@ event MutateNewChild(Window NewParent, out Class<Window> DesignatedClass)
         DesignatedClass = Class'DXCConWindowActive';
     else if (DesignatedClass == Class'Revision.RevMenuSettings')
         DesignatedClass = Class'DXCMenuSettings';
+    else if (DesignatedClass == Class'Revision.RevMenuModifiers')
+        DesignatedClass = Class'DXCMenuModifiers';
+    else if (DesignatedClass == Class'Revision.RevMenuScreenLayD')
+        DesignatedClass = Class'DXCMenuScreenLayD';
     // Revision bug fix: its mouse sensitivity reset gave 8 instead of 3.
     else if (DesignatedClass == Class'RF.RFMenuChoice_MouseSensitivity')
         DesignatedClass = Class'DXCMenuChoice_MouseSensitivity';

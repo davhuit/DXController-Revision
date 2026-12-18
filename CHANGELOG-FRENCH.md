@@ -415,12 +415,33 @@ connaît.
   catégorie. La légende affiche les nouveaux boutons ; « RS Scroll » en a été retiré pour
   qu'elle reste courte (le stick droit fait toujours défiler). Pareil sur Stats, Global,
   Achievements et la liste des défis. Testé.
+- Listes On/Off de Revision : Gameplay Modifiers (New Game → Modifiers), Item Refusal
+  (Settings → Revision, page 1, aussi dans Controls) et Lay-D Denton Settings (Revision,
+  page 2). Nouveau `ToggleListNavController`, basé sur celui des Stats : la croix parcourt la
+  liste, A change la ligne (le bouton Switch de l'écran), LT / RT avancent par page, Y va aux
+  boutons du bas et en revient. X trie par valeur, puis de nouveau par nom : les modes sur
+  ON, ou les lignes sur False, passent en premier. Testé.
+- **Bug de Revision corrigé par le mod** : Gameplay Modifiers s'ouvrait avec la description
+  de « Trenchcoat », la première entrée avant le tri de la liste, et non celle de la ligne
+  surlignée ; Switch semblait donc ne rien faire. La description et la ligne surlignée
+  correspondent maintenant (`DXCMenuModifiers`). Testé.
+- « Reset to Defaults » sur deux de ces listes (suggestion de Hiei- ; Revision n'en a pas) :
+  - Gameplay Modifiers : tout revient sur OFF (`DXCMenuModifiers`).
+  - Lay-D Denton Settings : les réglages d'origine de Revision, tout sur True sauf Morpheus
+    (« Everett's AI »), désactivé d'origine ; « All True » n'est donc pas une remise à zéro
+    (`DXCMenuScreenLayD`).
+  - Pas sur Item Refusal, volontairement : tout y est sur True d'origine, donc le bouton
+    « All True » de Revision fait déjà exactement ça.
+  Testé.
+- Custom Difficulty (New Game → Custom) : LB / RB changent aussi ses quatre pages
+  (suggestion de Hiei-). Revision n'a qu'un bouton pour la page suivante, donc LB ouvre
+  directement la précédente ; les pages tournent en boucle et les valeurs sont enregistrées
+  au passage. Testé.
 - Settings → Keyboard/Mouse est laissé de côté volontairement : réaffecter les touches depuis
   la manette pourrait casser les liaisons de la manette elle-même ; il reste utilisable au
   clavier et à la souris.
 - Encore manquants : les écrans multijoueur (une navigation a été proposée dans la PR #9 de
-  DXController, à porter), les écrans à listes de Revision (refus d'objets, LayD) et l'écran
-  Modifiers.
+  DXController, à porter).
 
 ## Limites connues
 

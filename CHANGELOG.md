@@ -367,11 +367,31 @@ not derive from the stock screens DXController knows.
   LB / RB still switch the category. The legend shows the new buttons; "RS Scroll" was taken
   out of it to keep it short (the right stick still scrolls). Same on Stats, Global,
   Achievements and the challenge list. Tested.
+- Revision's On/Off lists: Gameplay Modifiers (New Game → Modifiers), Item Refusal
+  (Settings → Revision, page 1, also in Controls) and Lay-D Denton Settings (Revision,
+  page 2). New `ToggleListNavController`, built on the Stats one: D-pad walks the list, A
+  switches the row (the screen's own Switch button), LT / RT move by page, Y goes to the
+  bottom buttons and back. X sorts by value and back to names: modifiers that are ON, or
+  entries set to False, come first. Tested.
+- **Revision bug fixed by the mod**: Gameplay Modifiers opened with the description of
+  "Trenchcoat", the first entry before the list is sorted, and not the one of the
+  highlighted row, so Switch seemed to do nothing. Description and highlighted row now match
+  (`DXCMenuModifiers`). Tested.
+- "Reset to Defaults" on two of these lists (Hiei-'s suggestion; Revision has none there):
+  - Gameplay Modifiers: everything back to OFF (`DXCMenuModifiers`).
+  - Lay-D Denton Settings: Revision's defaults, everything True except Morpheus ("Everett's
+    AI"), which Revision ships disabled; "All True" is therefore not a reset
+    (`DXCMenuScreenLayD`).
+  - Not on Item Refusal, on purpose: everything is True by default there, so Revision's own
+    "All True" button already does exactly that.
+  Tested.
+- Custom Difficulty (New Game → Custom): LB / RB turn its four pages too (Hiei-'s
+  suggestion). Revision only has a button for the next page, so LB opens the previous one
+  directly; the pages go round in a loop and the values are saved on the way. Tested.
 - Settings → Keyboard/Mouse is left out on purpose: rebinding keys from the pad could break
   the pad's own bindings; it stays usable with keyboard and mouse.
 - Still missing: the multiplayer screens (a navigation for them was proposed upstream in
-  DXController PR #9, to be ported), Revision's item refusal / LayD list screens and the
-  Modifiers screen.
+  DXController PR #9, to be ported).
 
 ## Known gaps
 
