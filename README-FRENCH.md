@@ -5,7 +5,7 @@ Support manette pour Deus Ex: Revision. Portage de [DXController](https://github
 
 **Téléchargement :** [dernière version](https://github.com/davhuit/DXController-Revision/releases/latest)
 (`DXCRev.dll`, `SDL3.dll`, `DXController.u`), puis suivez l'[installation](#installation)
-ou le [guide Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3855382507).
+ou le [guide Steam en français](https://steamcommunity.com/sharedfiles/filedetails/?id=3855717726).
 
 **Version prise en charge :** Deus Ex: Revision **1.7.5** (Steam, 13 octobre 2026), la dernière
 version au moment de la sortie. Les autres versions ne sont pas prises en charge.
