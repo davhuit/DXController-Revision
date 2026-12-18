@@ -429,7 +429,7 @@ function bool HandleActivate(byte button)
 function BuildHints()
 {
     if (bOnExit)
-        AddHint("a", "Exit");
+        AddHint("a", "Select");
     else
         AddHint("a", "Install");
     AddMedBotTabHints();

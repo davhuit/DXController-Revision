@@ -64,7 +64,7 @@ function bool HandleActivate(byte button)
 function BuildHints()
 {
     if (focused != None && focused == MedBotExitButton())
-        AddHint("a", "Exit");
+        AddHint("a", "Select");
     else
         AddHint("a", "Heal");
     AddMedBotTabHints();
