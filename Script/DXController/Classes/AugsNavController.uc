@@ -157,8 +157,8 @@ function bool HandleDPad(int dx, int dy)
     fy = fy + focused.height * 0.5;
 
     // Revision port: HumanRev's pages are grids with gaps. Favour the buttons
-    // in line with the D-pad there; with the plain distance, most of the Legs
-    // page cannot be reached.
+    // in line with the D-pad there; with the plain distance, the last button of
+    // the Legs page cannot be reached.
     weightX = 1.0;
     weightY = 1.0;
     if (IsCategoryPage() || ControllerRootWindow(root).IsHumanRev())

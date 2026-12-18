@@ -490,3 +490,26 @@ wrong in the game itself: the instance being closed crashed while the new one wa
 - Tested by keeping A held down on purpose while quitting, and by changing style as
   before: no more error. This one is in
   `DXCRev.dll`, not in the script part.
+
+## v1.4 (no release): HumanRev
+
+**HumanRev** replaces the skills with augmentations bought with upgrade cannisters, so it changes
+more than the other styles. Made on a separate branch first (Hiei-'s suggestion), then merged.
+
+- **Augmentation wheel**: it could have crashed the game. HumanRev has its own augmentation
+  manager, laid out differently in memory, and the mod would have read its list at the wrong
+  place. Found by comparing the two versions of the code, before it was opened in game. The wheel
+  now looks for the player's augmentations directly in this style.
+- **Augmentations screen**: it shows eight categories around the body (Arms, Cranial, Eyes,
+  Torso, Subdermal, Legs, Hacking, Radar), each with a page of up to 20 augmentations. The D-pad
+  moves between the categories, A opens one. On a page: A toggles, X upgrades, Y uses a cell, and B
+  goes back to the categories, on the one that was open.
+- These pages are grids with gaps. Simulated with the real button positions, the usual "closest
+  button" rule left the last button of the Legs page (bottom right) out of reach. Buttons in line
+  with the D-pad are now preferred there.
+- **LB / RB** skip the Skills tab, which this style does not have.
+- **New Game**: there is no skills list; name, portrait and buttons work without it.
+- Hacking a terminal (Y) needs the Computer Hacking augmentation instead of the Computer skill.
+  That is the style's own rule: without it there is no Hack window.
+- Tested in HumanRev, with hacking and the medical bot (Health only, no Augmentations tab), then
+  the augmentations screen, wheel, tabs and New Game again in the Normal style.

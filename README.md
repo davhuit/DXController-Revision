@@ -10,7 +10,7 @@ or the [Steam guide](https://steamcommunity.com/sharedfiles/filedetails/?id=3855
 **Supported version:** Deus Ex: Revision **1.7.5** (Steam, October 13, 2026), the latest version at the time
 of release. Other versions are not supported.
 
-**Gameplay styles:** tested with Normal, BioMod and Shifter (see the [changelog](CHANGELOG.md)).
+**Gameplay styles:** tested with Normal, BioMod, Shifter and HumanRev (see the [changelog](CHANGELOG.md)).
 
 **Translations:** quickly tested with the French translation patch for Revision, and
 everything seems fine (the patch only adds localization files and does not touch the
@@ -142,6 +142,7 @@ DXController's controls, plus the additions of this port (marked *port*).
 | Stats screens | LB / RB category, LT / RT page up / down, Y bottom buttons and back (*port*) |
 | Modifiers, Item Refusal, Lay-D Denton | A switch, X sort by value / name, LT / RT page up / down, Y bottom buttons and back (*port*) |
 | Medical bot | LB / RB other tab; D-pad left / right Health, Augmentations, Exit; when the slot is taken, D-pad, then A, to pick the augmentation to replace (*port*) |
+| Augmentations (HumanRev) | D-pad and A to open a category; on its page, A toggle, X upgrade, B back (*port*) |
 | Y on a terminal | Hack (*port*; LB/RB to the Hack pane + A also works) |
 | A on terminal Emails / Bulletins | Add to datavault (*port*, Revision-only button) |
 | Goals screen | D-pad to the note filters and Add / Delete Note; on a note: A edit, X new, Y delete (*port*) |

@@ -547,3 +547,29 @@ plantait, pendant que la nouvelle démarrait.
 - Testé en gardant volontairement A enfoncé en quittant, et en changeant de style
   comme avant : plus d'erreur. Ce correctif est dans
   `DXCRev.dll`, pas dans la partie script.
+
+## v1.4 (sans release) : HumanRev
+
+**HumanRev** remplace les compétences par des augmentations achetées avec des cartouches
+d'amélioration : il change donc plus de choses que les autres styles. Fait d'abord sur une branche à
+part (suggestion de Hiei-), puis fusionné.
+
+- **Roue des augmentations** : elle aurait pu faire planter le jeu. HumanRev a son propre
+  gestionnaire d'augmentations, organisé autrement en mémoire, et le mod aurait lu sa liste au
+  mauvais endroit. Trouvé en comparant les deux versions du code, avant de l'ouvrir en jeu. Dans ce
+  style, la roue cherche maintenant directement les augmentations du joueur.
+- **Écran Augmentations** : il montre huit catégories autour du corps (Arms, Cranial, Eyes, Torso,
+  Subdermal, Legs, Hacking, Radar), chacune avec une page allant jusqu'à 20 augmentations. La croix
+  passe d'une catégorie à l'autre, A en ouvre une. Sur une page : A active, X améliore, Y utilise une
+  cellule, et B revient aux catégories, sur celle qui était ouverte.
+- Ces pages sont des grilles avec des trous. Simulée avec la position réelle des boutons, la règle
+  habituelle du « bouton le plus proche » laissait le dernier bouton de la page Legs (en bas à
+  droite) hors d'atteinte. Les boutons alignés avec la croix y sont maintenant préférés.
+- **LB / RB** sautent l'onglet Skills, qui n'existe pas dans ce style.
+- **Nouvelle partie** : il n'y a pas de liste de compétences ; le nom, le portrait et les boutons
+  marchent sans elle.
+- Pirater un terminal (Y) demande l'augmentation Computer Hacking au lieu de la compétence Computer.
+  C'est la règle de ce style : sans elle, il n'y a pas de fenêtre Hack.
+- Testé en HumanRev, avec le piratage et le robot médical (Health seulement, pas d'onglet
+  Augmentations), puis l'écran Augmentations, la roue, les onglets et la nouvelle partie à nouveau
+  dans le style Normal.
