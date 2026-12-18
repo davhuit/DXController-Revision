@@ -143,6 +143,7 @@ DXController's controls, plus the additions of this port (marked *port*).
 | LB / RB | Previous / next tab (player menu), pane (terminals) |
 | Right stick | Scroll text |
 | Options screens with several pages | LB / RB previous / next page (*port*) |
+| New Game, on Realistic | X for Unrealistic and back (*port*, BioMod and Shifter only) |
 | Stats screens, Challenges | LB / RB category or difficulty, X sort by the next column, right stick click reverse the order, LT / RT page up / down, Y bottom buttons and back (*port*) |
 | Modifiers, Item Refusal, Lay-D Denton | A switch, X sort by value / name, LT / RT page up / down, Y bottom buttons and back (*port*) |
 | Medical bot | LB / RB other tab; D-pad left / right Health, Augmentations, Exit; when the slot is taken, D-pad, then A, to pick the augmentation to replace (*port*) |

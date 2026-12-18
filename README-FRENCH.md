@@ -149,6 +149,7 @@ Les commandes de DXController, plus les ajouts de ce portage (marqués *portage*
 | LB / RB | Onglet précédent / suivant (menu du personnage), panneau (terminaux) |
 | Stick droit | Faire défiler le texte |
 | Écrans d'options à plusieurs pages | LB / RB page précédente / suivante (*portage*) |
+| New Game, sur Realistic | X pour Unrealistic et retour (*portage*, BioMod et Shifter seulement) |
 | Écrans Stats, Challenges | LB / RB catégorie ou difficulté, X trier par la colonne suivante, clic du stick droit inverser l'ordre, LT / RT page vers le haut / le bas, Y boutons du bas et retour (*portage*) |
 | Modifiers, Item Refusal, Lay-D Denton | A changer, X trier par valeur / nom, LT / RT page vers le haut / le bas, Y boutons du bas et retour (*portage*) |
 | Robot médical | LB / RB autre onglet ; croix gauche / droite Health, Augmentations, Exit ; si l'emplacement est pris, croix puis A pour choisir l'augmentation à remplacer (*portage*) |

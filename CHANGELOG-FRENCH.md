@@ -620,4 +620,8 @@ essayés. Revision vérifie seulement un réglage, que la console peut activer :
 - Le modificateur **Nightmare** n'apparaît qu'après avoir fini le jeu cinq fois. Débloqué de la même
   façon (`set Human LifeTimeWins 5`, puis retour à 0 après le test) et testé.
 
+**Difficulté Unrealistic** : en BioMod et Shifter, elle est cachée derrière un clic droit sur
+Realistic. X fait pareil à la manette, et la légende l'indique. Testé dans les cinq styles ; les trois
+autres n'ont pas cette difficulté.
+
 **Non testé :** les écrans multijoueur, qui n'ont pas encore de navigation à la manette.

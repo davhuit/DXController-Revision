@@ -557,4 +557,8 @@ yet. Revision just checks a setting, which the console can turn on:
 - The **Nightmare** modifier only shows up after finishing the game five times. Unlocked the same way
   (`set Human LifeTimeWins 5`, then back to 0 after the test) and tested.
 
+**Unrealistic difficulty**: in BioMod and Shifter, it is hidden behind a right click on Realistic. X
+does the same with the pad, and the legend shows it. Tested in all five styles; the other three do
+not have this difficulty.
+
 **Not tested:** the multiplayer screens, which have no pad navigation yet.
