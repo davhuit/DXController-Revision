@@ -24,7 +24,7 @@ function ResetToDefaults()
 
 defaultproperties
 {
-    Title="Gameplay"
+    Title="Gameplay Assists"
     ClientWidth=400
     ClientHeight=200
     helpPosY=160

@@ -283,7 +283,7 @@ defaultproperties
 {
     actionButtons(0)=(Action=AB_Reset)
     actionButtons(1)=(Align=HALIGN_Right,Action=AB_OK)
-    actionButtons(2)=(Action=AB_Other,Text="|&Gameplay",Key="GAMEPLAY")
+    actionButtons(2)=(Action=AB_Other,Text="|&Gameplay Assists",Key="GAMEPLAY")
     Title="Controller"
     ClientWidth=720
     ClientHeight=480
