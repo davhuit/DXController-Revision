@@ -22,6 +22,15 @@ function ResetToDefaults()
             MenuUIChoice(c).LoadSetting();
 }
 
+// The Cheats button opens its own page.
+function ProcessAction(string actionKey)
+{
+    if (actionKey == "CHEATS")
+        root.InvokeMenuScreen(Class'MenuScreenCheats');
+    else
+        Super.ProcessAction(actionKey);
+}
+
 defaultproperties
 {
     Title="Gameplay Assists"
@@ -30,6 +39,7 @@ defaultproperties
     helpPosY=196
     actionButtons(0)=(Action=AB_Reset)
     actionButtons(1)=(Align=HALIGN_Right,Action=AB_OK)
+    actionButtons(2)=(Action=AB_Other,Text="|&Cheats",Key="CHEATS")
     choices(0)=Class'DXController.MenuChoice_MeleeBackAssist'
     choices(1)=Class'DXController.MenuChoice_StartWithBaton'
     choices(2)=Class'DXController.MenuChoice_ScopeZoomLevels'
