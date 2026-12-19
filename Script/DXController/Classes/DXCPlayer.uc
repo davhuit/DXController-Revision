@@ -246,7 +246,6 @@ function GiveStartingBaton()
         return;
     }
     baton.Frob(Self, None);
-    baton.bInObjectBelt = True;
 }
 
 // DeusExWeapon.DoTraceFire asks its owner what the weapon hits: adjust the hit
