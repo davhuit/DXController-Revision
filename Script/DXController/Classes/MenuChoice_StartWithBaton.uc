@@ -39,5 +39,5 @@ defaultproperties
     enumText(0)="Off"
     enumText(1)="On"
     actionText="Start with a baton"
-    helpText="New games only. Adds a baton to the starting equipment, to knock enemies out from the first mission."
+    helpText="New games only. Puts a baton in the starting inventory (not on the belt), to knock enemies out from the first mission."
 }
