@@ -40,6 +40,7 @@ from PIL import Image
 #   MenuControllerBackground -> MenuScreenController.uc
 #   MenuAutoSaveBackground   -> MenuScreenAutoSave.uc
 #   MenuGameplayBackground   -> MenuScreenGameplay.uc (Revision port)
+#   MenuCheatsBackground     -> MenuScreenCheats.uc (Revision port)
 #
 # 11 rows is unreachable for the controller page (no l in {2,3,5}, r in
 # {4,5,7} sum to 11); its row-count set is [6,7,8,9,10,12]. The controller
@@ -64,6 +65,13 @@ PAGES = [
         prefix="MenuGameplayBackground",
         client_w=400, client_h=236, help_y=196,
         row_counts=[4],
+        single_set=True,
+    ),
+    # Revision port: MenuScreenCheats.uc.
+    dict(
+        prefix="MenuCheatsBackground",
+        client_w=400, client_h=480, help_y=440, row_y0=14,
+        row_counts=[12],
         single_set=True,
     ),
 ]

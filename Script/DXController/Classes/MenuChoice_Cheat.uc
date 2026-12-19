@@ -1,14 +1,26 @@
 //=============================================================================
-// MenuChoice_Cheat -- one Off/On row of the Cheats page. MenuScreenCheats says
-// which cheat the row is for (Setup). The rows show the player's real state and
-// call the game's own cheat commands, so nothing is saved here.
+// MenuChoice_Cheat -- one row of the Cheats page. MenuScreenCheats says which
+// cheat the row is for (Setup). The first rows are Off/On and show the player's
+// real state, the others act once (Use, then Done). They call the game's own
+// cheat commands, so nothing is saved here.
 //=============================================================================
 class MenuChoice_Cheat extends MenuUIChoiceEnum;
 
 const CHEAT_MASTER    = 0;      // allows the others (bCheatsEnabled)
 const CHEAT_GHOST     = 1;
 const CHEAT_INVISIBLE = 2;
-const CHEAT_GOD       = 3;
+const CHEAT_GOD       = 3;      // last Off/On row
+const CHEAT_WEAPONS   = 4;
+const CHEAT_AMMO      = 5;
+const CHEAT_ITEMS     = 6;
+const CHEAT_HEAL      = 7;
+const CHEAT_SKILLS    = 8;
+const CHEAT_AUGS      = 9;
+const CHEAT_CREDITS   = 10;
+const CHEAT_ENEMY     = 11;
+
+const VALUE_USE  = 2;
+const VALUE_DONE = 3;
 
 var int cheat;
 var MenuScreenCheats page;
@@ -49,6 +61,53 @@ function ToggleCheat(int which)
         Player.God();
 }
 
+// False if nothing happened.
+function bool UseCheat()
+{
+    if (cheat == CHEAT_WEAPONS)
+        Player.AllWeapons();
+    else if (cheat == CHEAT_AMMO)
+        Player.AllAmmo();
+    else if (cheat == CHEAT_ITEMS)
+        Player.AllItems();
+    else if (cheat == CHEAT_HEAL)
+    {
+        Player.AllHealth();
+        Player.AllEnergy();
+    }
+    else if (cheat == CHEAT_SKILLS)
+        Player.AllSkills();
+    else if (cheat == CHEAT_AUGS)
+        Player.AllAugs();
+    else if (cheat == CHEAT_CREDITS)
+        Player.AllCredits();
+    else if (cheat == CHEAT_ENEMY)
+        return SpawnEnemy();
+    return True;
+}
+
+// Summon gives an unarmed and neutral terrorist: this one is armed and hostile.
+// He stands a few steps ahead with his back to the player.
+function bool SpawnEnemy()
+{
+    local ScriptedPawn enemy;
+    local rotator facing;
+
+    facing.Yaw = Player.ViewRotation.Yaw;
+    enemy = Player.Spawn(Class'Terrorist',,, Player.Location + vector(facing) * 200 + vect(0,0,15), facing);
+    if (enemy == None)
+        return False;       // no room
+    DXCPlayer(Player).PreCheat();       // same mark as the other cheats
+
+    // Given to him when he starts up, on the next tick.
+    enemy.AddInitialInventory(Class'WeaponPistol');
+    enemy.AddInitialInventory(Class'Ammo10mm', 6);
+    enemy.SetAlliance('NSF');
+    enemy.ChangeAlly(Player.Alliance, -1, True);
+    enemy.SetOrders('Standing');
+    return True;
+}
+
 function SetCheatsEnabled(bool bOn)
 {
     local int i;
@@ -66,7 +125,9 @@ function SetCheatsEnabled(bool bOn)
 
 function LoadSetting()
 {
-    if (IsCheatOn(cheat))
+    if (cheat > CHEAT_GOD)
+        SetValue(VALUE_USE);
+    else if (IsCheatOn(cheat))
         SetValue(1);
     else
         SetValue(0);
@@ -87,19 +148,30 @@ function CycleNextValue()
 {
     if ((cheat != CHEAT_MASTER) && !Player.bCheatsEnabled)
         return;
-    ToggleCheat(cheat);
     PlaySound(Sound'Menu_Press', 0.25);
-    page.LoadSettings();
+    if (cheat > CHEAT_GOD)
+    {
+        if (UseCheat())
+            SetValue(VALUE_DONE);
+    }
+    else
+    {
+        ToggleCheat(cheat);
+        page.LoadSettings();
+    }
 }
 
-// Two-state toggle: previous == next.
+// Two-state toggle: previous == next. Left does not use a one-shot cheat.
 function CyclePreviousValue()
 {
-    CycleNextValue();
+    if (cheat <= CHEAT_GOD)
+        CycleNextValue();
 }
 
 defaultproperties
 {
     enumText(0)="Off"
     enumText(1)="On"
+    enumText(2)="Use"
+    enumText(3)="Done"
 }
