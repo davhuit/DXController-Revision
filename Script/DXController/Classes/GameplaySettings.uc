@@ -18,9 +18,13 @@ var config bool StartWithBaton;
 // Sniper rifle: see ControllerRootWindow.SyncScopeZoom.
 var config bool ScopeZoomLevels;
 
+// Gamepad: LT turns the view to the nearest target, see DXCPlayer.StartAimSnap.
+var config bool AimSnap;
+
 defaultproperties
 {
     MeleeBackAssist=False
     StartWithBaton=False
     ScopeZoomLevels=False
+    AimSnap=False
 }

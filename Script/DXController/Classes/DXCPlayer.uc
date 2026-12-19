@@ -31,6 +31,15 @@ const GamepadWalkAnimSpeedFraction = 0.50;
 var float ViewPitchCarry, ViewYawCarry;
 var float BaseWaterSpeed;
 
+// --- Snap to target (GameplaySettings.AimSnap, off by default) --------------
+var ScriptedPawn SnapTarget;
+var float        SnapTimeLeft;
+
+const SnapTime        = 0.12;    // seconds to reach the target
+const SnapMaxDist     = 2400.0;  // about 45 m
+const SnapHostileCos  = 0.87;    // 30 degrees around the crosshair
+const SnapOtherCos    = 0.97;    // 14 degrees for allies and civilians
+
 // --- Back hits (fork) -------------------------------------------------------
 // The game only counts the middle third of the back, above the waist, as
 // "torso"; the rest is an arm or a leg, so a baton hit from behind often fails.
@@ -169,6 +178,8 @@ function UpdateRotation(float DeltaTime, float maxPitch)
     ViewYawCarry = fDelta - iDelta;
     ViewRotation.Yaw += iDelta;
 
+    ApplyAimSnap(DeltaTime);
+
     ViewShake(DeltaTime);
     ViewFlash(DeltaTime);
 
@@ -216,6 +227,120 @@ state PlayerSwimming
             WaterSpeed = ApplyGamepadSpeedScale(BaseWaterSpeed);
         Super.PlayerTick(DeltaTime);
     }
+}
+
+function vector GetSnapPoint(ScriptedPawn P)
+{
+    local vector spot;
+
+    spot = P.Location;
+    spot.Z += P.CollisionHeight * 0.3;      // torso
+    return spot;
+}
+
+function vector GetEyeLocation()
+{
+    local vector eye;
+
+    eye = Location;
+    eye.Z += EyeHeight;
+    return eye;
+}
+
+// LT pressed (ControllerConsole): pick the visible pawn closest to the
+// crosshair. Any hostile one comes before allies and civilians. The view turns
+// to it once; after that the player keeps full control.
+function StartAimSnap()
+{
+    local ScriptedPawn P, bestHostile, bestOther;
+    local vector eye, viewDir;
+    local float aim, hostileAim, otherAim;
+    local int alliance;
+
+    SnapTarget = None;
+    if ((Level.NetMode != NM_Standalone) || (Weapon == None) || RestrictInput())
+        return;
+
+    eye = GetEyeLocation();
+    viewDir = vector(ViewRotation);
+    hostileAim = SnapHostileCos;
+    otherAim = SnapOtherCos;
+
+    foreach RadiusActors(Class'ScriptedPawn', P, SnapMaxDist)
+    {
+        aim = Normal(GetSnapPoint(P) - eye) dot viewDir;
+        if ((aim > SnapHostileCos) && CanSnapTo(P))
+        {
+            alliance = P.GetPawnAllianceType(Self);     // 2 = hostile
+            if (alliance == 2)
+            {
+                if ((aim > hostileAim) && IsInSight(P, eye))
+                {
+                    hostileAim = aim;
+                    bestHostile = P;
+                }
+            }
+            else if ((aim > otherAim) && !P.IsA('Animal') && IsInSight(P, eye))
+            {
+                otherAim = aim;
+                bestOther = P;
+            }
+        }
+    }
+
+    if (bestHostile != None)
+        SnapTarget = bestHostile;
+    else
+        SnapTarget = bestOther;
+    SnapTimeLeft = SnapTime;
+}
+
+function bool CanSnapTo(ScriptedPawn P)
+{
+    return (P.Health > 0) && !P.bHidden && !P.bCloakOn
+        && !P.IsInState('Dying') && !P.IsInState('Disabled');
+}
+
+// The first thing on the way from the eye must be the target itself.
+function bool IsInSight(ScriptedPawn P, vector eye)
+{
+    local vector hitLoc, hitNormal;
+
+    return (Trace(hitLoc, hitNormal, GetSnapPoint(P), eye, True) == P);
+}
+
+// Shortest way from one rotator component to another.
+function int SnapDelta(int oldAngle, int newAngle)
+{
+    local int d;
+
+    d = (newAngle - oldAngle) & 65535;
+    if (d > 32768)
+        d -= 65536;
+    return d;
+}
+
+// Called by UpdateRotation: part of the remaining turn each frame.
+function ApplyAimSnap(float DeltaTime)
+{
+    local rotator wanted;
+    local float part;
+
+    if (SnapTarget == None)
+        return;
+
+    if (DeltaTime >= SnapTimeLeft)
+        part = 1.0;
+    else
+        part = DeltaTime / SnapTimeLeft;
+
+    wanted = rotator(GetSnapPoint(SnapTarget) - GetEyeLocation());
+    ViewRotation.Yaw += int(SnapDelta(ViewRotation.Yaw, wanted.Yaw) * part);
+    ViewRotation.Pitch = (ViewRotation.Pitch + int(SnapDelta(ViewRotation.Pitch, wanted.Pitch) * part)) & 65535;
+
+    SnapTimeLeft -= DeltaTime;
+    if (SnapTimeLeft <= 0)
+        SnapTarget = None;
 }
 
 // New game: the game hands out the starting equipment here. Add a baton if the

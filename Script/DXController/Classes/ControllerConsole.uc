@@ -23,6 +23,8 @@ const GamepadTriggerThreshold = 0.3;
 var Class<PersonaScreenBaseWindow> LastPersonaScreen;
 var bool bGamepadLeftTriggerHeld, bGamepadRightTriggerHeld;
 var bool bGamepadLBHeld, bGamepadRBHeld;
+var float LeftTriggerTime;      // when LT was pressed (snap to target)
+const LaserTapTime = 0.25;      // with the snap on, a shorter press toggles the laser
 var float GamepadStickX, GamepadStickY, GamepadStickMag;
 
 
@@ -395,6 +397,24 @@ function OnGamepadLeftTrigger(DeusExPlayer p, float value)
     w = DeusExWeapon(p.Weapon);
     if (w == None)
         return;
+
+    // Revision port: snap to target.
+    if (Class'GameplaySettings'.Default.AimSnap && DXCPlayer(p) != None)
+    {
+        if (nowHeld)
+        {
+            LeftTriggerTime = p.Level.TimeSeconds;
+            DXCPlayer(p).StartAimSnap();
+        }
+        if (!w.bHasScope)
+        {
+            // LT held aims, a tap still toggles the laser.
+            if (!nowHeld && w.bHasLaser && (p.Level.TimeSeconds - LeftTriggerTime < LaserTapTime))
+                w.LaserToggle();
+            return;
+        }
+    }
+
     if (w.bHasScope)
     {
         if (w.IsInState('Reload'))
