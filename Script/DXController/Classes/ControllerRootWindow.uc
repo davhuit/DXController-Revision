@@ -710,8 +710,6 @@ function Tick(float deltaSeconds)
 
     SwitchActiveNav(topNav, topScreen);
     SyncScopeZoom();
-    if (DXCPlayer(parentPawn) != None)
-        DXCPlayer(parentPawn).CheckBatonOnBelt();
 
     // 2. Mouse-grab detection while cursor is hidden.
     if (cursorMode == CM_Gamepad && activeNav != None)

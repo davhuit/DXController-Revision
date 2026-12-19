@@ -30,7 +30,6 @@ const GamepadWalkAnimSpeedFraction = 0.50;
 
 var float ViewPitchCarry, ViewYawCarry;
 var float BaseWaterSpeed;
-var travel bool bBatonToBelt;  // starting baton: belt still to be checked
 
 // --- Back hits (fork) -------------------------------------------------------
 // The game only counts the middle third of the back, above the waist, as
@@ -224,7 +223,6 @@ state PlayerSwimming
 function ResetPlayer(optional bool bTraining, optional bool bChallengeRetry)
 {
     Super.ResetPlayer(bTraining, bChallengeRetry);
-    bBatonToBelt = False;
     if (!bTraining && Class'GameplaySettings'.Default.StartWithBaton)
         GiveStartingBaton();
 }
@@ -249,31 +247,6 @@ function GiveStartingBaton()
     }
     baton.Frob(Self, None);
     baton.bInObjectBelt = True;
-    bBatonToBelt = True;
-}
-
-// The baton reached the inventory but not the belt of the first level. Checked
-// there once the player can move: first free belt slot, if it is not on the
-// belt already. Called every frame by ControllerRootWindow.
-function CheckBatonOnBelt()
-{
-    local DeusExRootWindow root;
-    local Inventory baton;
-    local int i;
-
-    root = DeusExRootWindow(rootWindow);
-    if (!bBatonToBelt || !IsInState('PlayerWalking') || (root == None)
-        || (root.hud == None) || (root.hud.belt == None))
-        return;
-
-    bBatonToBelt = False;
-    baton = FindInventoryType(Class'WeaponBaton');
-    if (baton == None)
-        return;
-    for (i = 1; i < 10; i++)
-        if ((root.hud.belt.objects[i] != None) && (root.hud.belt.objects[i].GetItem() == baton))
-            return;
-    root.hud.belt.AddObjectToBelt(baton, -1, False);
 }
 
 // DeusExWeapon.DoTraceFire asks its owner what the weapon hits: adjust the hit
