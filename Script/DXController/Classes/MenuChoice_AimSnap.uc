@@ -38,6 +38,6 @@ defaultproperties
 {
     enumText(0)="Off"
     enumText(1)="On"
-    actionText="Snap to target"
+    actionText="Aim assist"
     helpText="Controller only. With a weapon in hand, LT turns your aim to the body of the closest target. Enemies come first."
 }
