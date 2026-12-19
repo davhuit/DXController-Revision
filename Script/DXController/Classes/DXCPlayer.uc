@@ -34,11 +34,14 @@ var float BaseWaterSpeed;
 // --- Snap to target (GameplaySettings.AimSnap, off by default) --------------
 var ScriptedPawn SnapTarget;
 var float        SnapTimeLeft;
+var float        SnapHiddenTime; // how long the target has been out of sight
+var rotator      SnapLastAim;    // direction of the target on the last frame
 
 const SnapTime        = 0.12;    // seconds to reach the target
 const SnapMaxDist     = 2400.0;  // about 45 m
 const SnapHostileCos  = 0.87;    // 30 degrees around the crosshair
 const SnapOtherCos    = 0.97;    // 14 degrees for allies and civilians
+const SnapLostTime    = 0.3;     // out of sight for longer: stop following
 
 // --- Back hits (fork) -------------------------------------------------------
 // The game only counts the middle third of the back, above the waist, as
@@ -249,7 +252,7 @@ function vector GetEyeLocation()
 
 // LT pressed (ControllerConsole): pick the visible pawn closest to the
 // crosshair. Any hostile one comes before allies and civilians. The view turns
-// to it once; after that the player keeps full control.
+// to it, then follows it while LT is held (ApplyAimSnap).
 function StartAimSnap()
 {
     local ScriptedPawn P, bestHostile, bestOther;
@@ -293,6 +296,7 @@ function StartAimSnap()
     else
         SnapTarget = bestOther;
     SnapTimeLeft = SnapTime;
+    SnapHiddenTime = 0;
 }
 
 function bool CanSnapTo(ScriptedPawn P)
@@ -320,27 +324,69 @@ function int SnapDelta(int oldAngle, int newAngle)
     return d;
 }
 
-// Called by UpdateRotation: part of the remaining turn each frame.
+// LT still held, and the target still worth following.
+function bool KeepAimSnap(float DeltaTime)
+{
+    local ControllerConsole con;
+    local vector eye;
+
+    if ((SnapTarget == None) || SnapTarget.bDeleteMe || (Weapon == None) || !CanSnapTo(SnapTarget))
+        return False;
+    if (Player != None)
+        con = ControllerConsole(Player.Console);
+    if ((con == None) || !con.bGamepadLeftTriggerHeld)
+        return False;
+
+    eye = GetEyeLocation();
+    if (VSize(SnapTarget.Location - eye) > SnapMaxDist)
+        return False;
+    // The player turned away from it.
+    if ((SnapTimeLeft <= 0) && ((Normal(GetSnapPoint(SnapTarget) - eye) dot vector(ViewRotation)) < SnapHostileCos))
+        return False;
+
+    if (IsInSight(SnapTarget, eye))
+        SnapHiddenTime = 0;
+    else
+        SnapHiddenTime += DeltaTime;
+    return (SnapHiddenTime < SnapLostTime);
+}
+
+// Called by UpdateRotation, after the stick. First turns to the target, then
+// adds the target's own movement to the view: the stick still aims freely
+// around it (head, legs...).
 function ApplyAimSnap(float DeltaTime)
 {
     local rotator wanted;
     local float part;
+    local int turnYaw, turnPitch;
 
     if (SnapTarget == None)
         return;
-
-    if (DeltaTime >= SnapTimeLeft)
-        part = 1.0;
-    else
-        part = DeltaTime / SnapTimeLeft;
+    if (!KeepAimSnap(DeltaTime))
+    {
+        SnapTarget = None;
+        return;
+    }
 
     wanted = rotator(GetSnapPoint(SnapTarget) - GetEyeLocation());
-    ViewRotation.Yaw += int(SnapDelta(ViewRotation.Yaw, wanted.Yaw) * part);
-    ViewRotation.Pitch = (ViewRotation.Pitch + int(SnapDelta(ViewRotation.Pitch, wanted.Pitch) * part)) & 65535;
+    if (SnapTimeLeft > 0)
+    {
+        part = 1.0;
+        if (DeltaTime < SnapTimeLeft)
+            part = DeltaTime / SnapTimeLeft;
+        turnYaw = int(SnapDelta(ViewRotation.Yaw, wanted.Yaw) * part);
+        turnPitch = int(SnapDelta(ViewRotation.Pitch, wanted.Pitch) * part);
+        SnapTimeLeft -= DeltaTime;
+    }
+    else
+    {
+        turnYaw = SnapDelta(SnapLastAim.Yaw, wanted.Yaw);
+        turnPitch = SnapDelta(SnapLastAim.Pitch, wanted.Pitch);
+    }
+    SnapLastAim = wanted;
 
-    SnapTimeLeft -= DeltaTime;
-    if (SnapTimeLeft <= 0)
-        SnapTarget = None;
+    ViewRotation.Yaw += turnYaw;
+    ViewRotation.Pitch = (ViewRotation.Pitch + turnPitch) & 65535;
 }
 
 // New game: the game hands out the starting equipment here. Add a baton if the

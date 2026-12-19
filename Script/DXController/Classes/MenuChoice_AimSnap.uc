@@ -39,5 +39,5 @@ defaultproperties
     enumText(0)="Off"
     enumText(1)="On"
     actionText="Aim assist"
-    helpText="Controller only. With a weapon in hand, LT turns your aim to the body of the closest target. Enemies come first."
+    helpText="Controller only. With a weapon in hand, hold LT to aim at the body of the closest target and follow it. Enemies come first."
 }
