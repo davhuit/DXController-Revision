@@ -281,9 +281,11 @@ function AdjustBackHit(ScriptedPawn P, out vector HitLocation)
         return;
     }
 
-    // Not on a target that has spotted the player, and never on the bosses: the
-    // Dragon's Tooth would kill them in one swing.
+    // Not on a target that has spotted the player, never on the bosses, and not
+    // with the swords: they already forgive a rough aim, and the small weapons
+    // would lose their point.
     if (!IsBackAssistOn() || bSpotted
+        || W.IsA('WeaponSword') || W.IsA('WeaponNanoSword')
         || P.IsA('AnnaNavarre') || P.IsA('GuntherHermann') || P.IsA('WaltonSimons'))
     {
         if (bBackHitDebug)
