@@ -218,6 +218,37 @@ state PlayerSwimming
     }
 }
 
+// New game: the game hands out the starting equipment here. Add a baton if the
+// player asked for one (GameplaySettings, off by default).
+function ResetPlayer(optional bool bTraining, optional bool bChallengeRetry)
+{
+    Super.ResetPlayer(bTraining, bChallengeRetry);
+    if (!bTraining && Class'GameplaySettings'.Default.StartWithBaton)
+        GiveStartingBaton();
+}
+
+function GiveStartingBaton()
+{
+    local Inventory baton;
+
+    // No prod: training or a mode that limits the inventory (no items, one
+    // item, Ninja...). Leave it alone.
+    if ((FindInventoryType(Class'WeaponProd') == None) || (FindInventoryType(Class'WeaponBaton') != None))
+        return;
+
+    baton = Spawn(Class'WeaponBaton');
+    if (baton == None)
+        return;
+    // Picks a free slot; False if full or refused by a modifier.
+    if (!FindInventorySlot(baton))
+    {
+        baton.Destroy();
+        return;
+    }
+    baton.Frob(Self, None);
+    baton.bInObjectBelt = True;
+}
+
 // DeusExWeapon.DoTraceFire asks its owner what the weapon hits: adjust the hit
 // point here, before the game works out the body part and the damage.
 function Actor TraceShot(out vector HitLocation, out vector HitNormal, vector EndTrace, vector StartTrace)

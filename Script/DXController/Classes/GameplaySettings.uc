@@ -12,7 +12,11 @@ class GameplaySettings extends Object
 // Gamepad only: see DXCPlayer.TraceShot.
 var config bool MeleeBackAssist;
 
+// New games only: see DXCPlayer.ResetPlayer.
+var config bool StartWithBaton;
+
 defaultproperties
 {
     MeleeBackAssist=False
+    StartWithBaton=False
 }
