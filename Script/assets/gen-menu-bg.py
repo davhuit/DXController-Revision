@@ -62,8 +62,8 @@ PAGES = [
     # Revision port: MenuScreenGameplay.uc. One row per option on that page.
     dict(
         prefix="MenuGameplayBackground",
-        client_w=400, client_h=164, help_y=124,
-        row_counts=[2],
+        client_w=400, client_h=200, help_y=160,
+        row_counts=[3],
         single_set=True,
     ),
 ]

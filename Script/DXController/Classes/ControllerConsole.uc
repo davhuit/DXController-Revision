@@ -249,6 +249,24 @@ event bool KeyEvent(EInputKey Key, EInputAction Action, FLOAT Delta)
             }
         }
     }
+    else if (Key == IK_JoyPovUp || Key == IK_JoyPovDown
+        || Key == IK_MouseWheelUp || Key == IK_MouseWheelDown)
+    {
+        // Revision port: sniper zoom levels. While aiming, these keys change
+        // the zoom instead of the item in hand; hold / release are swallowed.
+        root = ControllerRootWindow(p.rootWindow);
+        if (root != None && root.IsScopeZoomActive())
+        {
+            if (Action == IST_Press)
+            {
+                if (Key == IK_JoyPovUp || Key == IK_MouseWheelUp)
+                    root.StepScopeZoom(1);
+                else
+                    root.StepScopeZoom(-1);
+            }
+            return true;
+        }
+    }
     else if (Key == IK_Joy9)
     {
         if (Action == IST_Press)

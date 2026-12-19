@@ -47,7 +47,11 @@ event DrawWindow(GC gc)
 
     nav = root.activeNav;
     if (nav == None)
+    {
+        if (root.IsScopeZoomActive())
+            DrawScopeHints(gc);
         return;
+    }
 
     // Inline glyph next to a widget (independent of the legend strip).
     if (nav.GetInlineGlyph(gx, gy, gid))
@@ -130,6 +134,21 @@ event DrawWindow(GC gc)
         if (i < n - 1)
             fx += HINT_GAP;
     }
+}
+
+// Revision port: zoom legend while aiming with the sniper rifle.
+function DrawScopeHints(GC gc)
+{
+    local float w, x, y;
+
+    w = class'ControllerButtonHint'.static.MeasureHint(gc, "dpad_up", "Zoom in")
+        + HINT_GAP
+        + class'ControllerButtonHint'.static.MeasureHint(gc, "dpad_down", "Zoom out");
+    x = FMax((width - w) * 0.5, STRIP_PADX);
+    y = height - STRIP_H - STRIP_MARGIN;
+
+    x = class'ControllerButtonHint'.static.DrawHint(gc, x, y, "dpad_up", "Zoom in");
+    class'ControllerButtonHint'.static.DrawHint(gc, x + HINT_GAP, y, "dpad_down", "Zoom out");
 }
 
 // Top y of the hint row: just below the active screen's bottom edge,

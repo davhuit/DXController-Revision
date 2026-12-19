@@ -14,6 +14,8 @@ function ResetToDefaults()
 
     Class'GameplaySettings'.Default.MeleeBackAssist = False;
     Class'GameplaySettings'.Default.StartWithBaton = False;
+    Class'GameplaySettings'.Default.ScopeZoomLevels = False;
+    Class'GameplaySettings'.Default.ScopeZoomLevel = 1;
     Class'GameplaySettings'.static.StaticSaveConfig();
     for (c = winClient.GetBottomChild(False); c != None; c = c.GetHigherSibling(False))
         if (MenuUIChoice(c) != None)
@@ -22,14 +24,15 @@ function ResetToDefaults()
 
 defaultproperties
 {
-    Title="Controller Gameplay"
+    Title="Gameplay"
     ClientWidth=400
-    ClientHeight=164
-    helpPosY=124
+    ClientHeight=200
+    helpPosY=160
     actionButtons(0)=(Action=AB_Reset)
     actionButtons(1)=(Align=HALIGN_Right,Action=AB_OK)
     choices(0)=Class'DXController.MenuChoice_MeleeBackAssist'
     choices(1)=Class'DXController.MenuChoice_StartWithBaton'
+    choices(2)=Class'DXController.MenuChoice_ScopeZoomLevels'
     clientTextures(0)=Texture'DXController.MenuGameplayBackground_1'
     clientTextures(1)=Texture'DXController.MenuGameplayBackground_2'
     textureRows=1

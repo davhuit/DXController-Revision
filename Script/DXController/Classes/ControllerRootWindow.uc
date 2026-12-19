@@ -47,6 +47,7 @@ var MenuFocusOverlay focusOverlay;
 
 // Button-legend overlay (drawn above all menu content when in CM_Gamepad).
 var ControllerHintOverlay hintOverlay;
+var bool bScopeZoomDirty;   // zoom level changed, not written to the ini yet
 
 // Periodic autosave: a non-window manager (polled from Tick) plus a
 // read-only bottom-left notice overlay. See AutoSaveManager.
@@ -708,6 +709,7 @@ function Tick(float deltaSeconds)
     }
 
     SwitchActiveNav(topNav, topScreen);
+    SyncScopeZoom();
 
     // 2. Mouse-grab detection while cursor is hidden.
     if (cursorMode == CM_Gamepad && activeNav != None)
@@ -1156,6 +1158,79 @@ function bool IsAnyUIForeground()
         c = c.GetLowerSibling();
     }
     return false;
+}
+
+// --- Sniper zoom levels (Revision port, GameplaySettings, off by default) ----
+// The zoom is the weapon's ScopeFOV, read by the game each time the scope opens
+// (and after a reload or a menu). It is not kept on level changes, so it is
+// checked every frame. Aiming speed follows the zoom by itself (PlayerInput).
+
+// The sniper rifle in hand, None otherwise.
+function DeusExWeapon GetSniperRifle()
+{
+    local DeusExPlayer p;
+
+    p = DeusExPlayer(parentPawn);
+    if ((p == None) || (p.Weapon == None) || !p.Weapon.IsA('WeaponRifle'))
+        return None;
+    return DeusExWeapon(p.Weapon);
+}
+
+function SyncScopeZoom()
+{
+    local DeusExWeapon w;
+    local int newFOV;
+
+    w = GetSniperRifle();
+    if (w != None)
+    {
+        // Level 3 is the game's own zoom, 2 and 1 show twice / three times more.
+        newFOV = w.Default.ScopeFOV;
+        if (Class'GameplaySettings'.Default.ScopeZoomLevels)
+            newFOV = newFOV * (4 - Clamp(Class'GameplaySettings'.Default.ScopeZoomLevel, 1, 3));
+
+        if (w.ScopeFOV != newFOV)
+        {
+            w.ScopeFOV = newFOV;
+            if (w.bZoomed && (scopeView != None) && scopeView.bViewVisible && !scopeView.bBinocs)
+            {
+                if (IsAnyUIForeground())
+                    scopeView.desiredFOV = newFOV;      // applied when the scope comes back
+                else
+                    scopeView.ActivateView(newFOV, False, False);
+            }
+        }
+    }
+
+    // Written once the player stops aiming, not at each step.
+    if (bScopeZoomDirty && ((w == None) || !w.bZoomed))
+    {
+        bScopeZoomDirty = False;
+        Class'GameplaySettings'.static.StaticSaveConfig();
+    }
+}
+
+function bool IsScopeZoomActive()
+{
+    local DeusExWeapon w;
+
+    if (!Class'GameplaySettings'.Default.ScopeZoomLevels)
+        return False;
+    w = GetSniperRifle();
+    return (w != None) && w.bZoomed && !IsAnyUIForeground();
+}
+
+// step: +1 zooms in, -1 zooms out.
+function StepScopeZoom(int step)
+{
+    local int level;
+
+    level = Clamp(Class'GameplaySettings'.Default.ScopeZoomLevel + step, 1, 3);
+    if (level == Class'GameplaySettings'.Default.ScopeZoomLevel)
+        return;
+    Class'GameplaySettings'.Default.ScopeZoomLevel = level;
+    bScopeZoomDirty = True;
+    SyncScopeZoom();
 }
 
 // Revision port: DeusExRootWindow.ClearWindowStack only decrements winCount when
