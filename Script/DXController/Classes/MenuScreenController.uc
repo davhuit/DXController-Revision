@@ -205,6 +205,15 @@ function ResetToDefaults()
     vizRight.Refresh();
 }
 
+// Revision port: the Gameplay button opens the optional helpers' page.
+function ProcessAction(string actionKey)
+{
+    if (actionKey == "GAMEPLAY")
+        root.InvokeMenuScreen(Class'MenuScreenGameplay');
+    else
+        Super.ProcessAction(actionKey);
+}
+
 function OnDeadzoneChanged(byte stickIdx)
 {
 }
@@ -274,6 +283,7 @@ defaultproperties
 {
     actionButtons(0)=(Action=AB_Reset)
     actionButtons(1)=(Align=HALIGN_Right,Action=AB_OK)
+    actionButtons(2)=(Action=AB_Other,Text="|&Gameplay",Key="GAMEPLAY")
     Title="Controller"
     ClientWidth=720
     ClientHeight=480

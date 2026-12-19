@@ -1,0 +1,35 @@
+//=============================================================================
+// MenuScreenGameplay -- the Settings -> Controller -> Gameplay page (Revision
+// port): optional gameplay helpers, all off by default (GameplaySettings).
+//
+// Same layout as MenuScreenAutoSave. Background: MenuGameplayBackground_1..2
+// (assets/gen-menu-bg.py); ClientWidth/Height/helpPosY and the number of
+// choices here MUST match that generator page spec.
+//=============================================================================
+class MenuScreenGameplay extends MenuUIScreenWindow;
+
+function ResetToDefaults()
+{
+    local Window c;
+
+    Class'GameplaySettings'.Default.MeleeBackAssist = False;
+    Class'GameplaySettings'.static.StaticSaveConfig();
+    for (c = winClient.GetBottomChild(False); c != None; c = c.GetHigherSibling(False))
+        if (MenuUIChoice(c) != None)
+            MenuUIChoice(c).LoadSetting();
+}
+
+defaultproperties
+{
+    Title="Controller Gameplay"
+    ClientWidth=400
+    ClientHeight=128
+    helpPosY=88
+    actionButtons(0)=(Action=AB_Reset)
+    actionButtons(1)=(Align=HALIGN_Right,Action=AB_OK)
+    choices(0)=Class'DXController.MenuChoice_MeleeBackAssist'
+    clientTextures(0)=Texture'DXController.MenuGameplayBackground_1'
+    clientTextures(1)=Texture'DXController.MenuGameplayBackground_2'
+    textureRows=1
+    textureCols=2
+}

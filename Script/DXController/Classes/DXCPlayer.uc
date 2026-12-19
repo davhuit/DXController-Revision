@@ -31,6 +31,21 @@ const GamepadWalkAnimSpeedFraction = 0.50;
 var float ViewPitchCarry, ViewYawCarry;
 var float BaseWaterSpeed;
 
+// --- Back hits (fork) -------------------------------------------------------
+// The game only counts the middle third of the back, above the waist, as
+// "torso"; the rest is an arm or a leg, so a baton hit from behind often fails.
+// With the melee back assist (GameplaySettings, off by default, gamepad only),
+// any such melee hit except the head is moved to the torso.
+var bool  bBackHitDebug;      // BackHitDebug: shows each melee hit on screen
+var float LastBackHitTime;    // one bonus per swing (the nano sword traces twice)
+
+const BackHitMaxRange   = 96;    // melee weapons only (they use 80)
+const BackHitTorsoHalf  = 0.30;  // x CollisionRadius; the game's limit is 0.35
+const BackHitHeadLimit  = 0.70;  // x CollisionHeight, same as the game
+const BackHitTorsoLow   = 0.05;  // x CollisionHeight, just above the waist
+const BackHitDepth      = 0.30;  // x CollisionRadius, behind the body's centre
+const BackHitTorsoShare = 0.05;  // 5% of the target's base torso (or head) health
+
 // L-stick deflection (0..1), tracked by ControllerConsole.
 function float GetGamepadStickMag()
 {
@@ -201,4 +216,127 @@ state PlayerSwimming
             WaterSpeed = ApplyGamepadSpeedScale(BaseWaterSpeed);
         Super.PlayerTick(DeltaTime);
     }
+}
+
+// DeusExWeapon.DoTraceFire asks its owner what the weapon hits: adjust the hit
+// point here, before the game works out the body part and the damage.
+function Actor TraceShot(out vector HitLocation, out vector HitNormal, vector EndTrace, vector StartTrace)
+{
+    local Actor Other;
+
+    Other = Super.TraceShot(HitLocation, HitNormal, EndTrace, StartTrace);
+    if (bBackHitDebug || IsBackAssistOn())
+        AdjustBackHit(ScriptedPawn(Other), HitLocation);
+    return Other;
+}
+
+function bool IsBackAssistOn()
+{
+    return Class'GameplaySettings'.Default.MeleeBackAssist
+        && (ControllerRootWindow(rootWindow) != None)
+        && ControllerRootWindow(rootWindow).IsGamepadCursorMode();
+}
+
+function AdjustBackHit(ScriptedPawn P, out vector HitLocation)
+{
+    local DeusExWeapon W;
+    local vector Offset, Rel, NewLocation;
+    local float torsoHalf, depth;
+    local string part;
+    local bool bSpotted;
+
+    W = DeusExWeapon(Weapon);
+    if ((P == None) || (W == None) || !W.bInstantHit || (W.maxRange > BackHitMaxRange))
+        return;
+    if ((Level.NetMode != NM_Standalone) || P.bInvincible || P.IsA('Robot') || P.IsA('Animal'))
+        return;
+    if (VSize(HitLocation - Location) > W.AccurateRange)
+        return;     // out of reach: the swing misses
+
+    // Same body split as ScriptedPawn.HandleDamage.
+    Offset = (HitLocation - P.Location) << P.Rotation;
+    if (Offset.Z > P.CollisionHeight * BackHitHeadLimit)
+        part = "head";
+    else if (Offset.Z < 0)
+        part = "leg";
+    else if (Abs(Offset.Y) > P.CollisionRadius * 0.35)
+        part = "arm";
+    else
+        part = "torso";
+
+    // Still "not spotted" while the target searches (Seeking): it does not see
+    // the player then.
+    bSpotted = (P.Enemy == Self) && !P.IsInState('Seeking');
+    if (bSpotted)
+        part = part $ ", spotted";
+    else
+        part = part $ ", not spotted";
+
+    // Is the player behind the target (about 60 degrees on each side)?
+    Rel = (Location - P.Location) << P.Rotation;
+    if (Rel.X >= -0.5 * Abs(Rel.Y))
+    {
+        if (bBackHitDebug)
+            ClientMessage("Melee: " $ part $ " (not from behind)");
+        return;
+    }
+
+    // Not on a target that has spotted the player, and never on the bosses: the
+    // Dragon's Tooth would kill them in one swing.
+    if (!IsBackAssistOn() || bSpotted
+        || P.IsA('AnnaNavarre') || P.IsA('GuntherHermann') || P.IsA('WaltonSimons'))
+    {
+        if (bBackHitDebug)
+            ClientMessage("Back hit: " $ part $ " (unchanged)");
+        return;
+    }
+
+    // The head already takes more damage than the torso: keep it, bonus only.
+    if (Offset.Z > P.CollisionHeight * BackHitHeadLimit)
+    {
+        // Side of the head: keep the game's back damage (hit behind the centre).
+        Offset.X = FMin(Offset.X, -P.CollisionRadius * BackHitDepth);
+        NewLocation = P.Location + (Offset >> P.Rotation);
+        if (VSize(NewLocation - Location) <= W.AccurateRange)
+            HitLocation = NewLocation;
+        if (Level.TimeSeconds != LastBackHitTime)
+        {
+            LastBackHitTime = Level.TimeSeconds;
+            P.HealthHead = Max(1, P.HealthHead - Max(1, int(P.Default.HealthHead * BackHitTorsoShare)));
+        }
+        if (bBackHitDebug)
+            ClientMessage("Back hit: " $ part $ " (bonus)");
+        return;
+    }
+
+    torsoHalf = P.CollisionRadius * BackHitTorsoHalf;
+    depth = P.CollisionRadius * BackHitDepth;
+    Offset.Y = FClamp(Offset.Y, -torsoHalf, torsoHalf);
+    Offset.X = FMin(Offset.X, -depth);
+    Offset.Z = FMax(Offset.Z, P.CollisionHeight * BackHitTorsoLow);   // legs count too
+
+    NewLocation = P.Location + (Offset >> P.Rotation);
+    if (VSize(NewLocation - Location) > W.AccurateRange)
+        return;
+    HitLocation = NewLocation;
+
+    // A perfect baton hit does 98 to a 100 health torso: 5% covers the gap.
+    if (Level.TimeSeconds != LastBackHitTime)
+    {
+        LastBackHitTime = Level.TimeSeconds;
+        P.HealthTorso = Max(1, P.HealthTorso - Max(1, int(P.Default.HealthTorso * BackHitTorsoShare)));
+    }
+
+    if (bBackHitDebug)
+        ClientMessage("Back hit: " $ part $ " -> torso");
+}
+
+// Console command (talk key): show each melee hit on screen.
+exec function BackHitDebug()
+{
+    bBackHitDebug = !bBackHitDebug;
+    if (bBackHitDebug)
+        ClientMessage("Back hit messages: ON");
+    else
+        ClientMessage("Back hit messages: OFF");
 }

@@ -158,6 +158,7 @@ function RegisterNavControllers()
     RegisterNav(Class'DeusEx.MenuScreenBrightness',   Class'OptionsNavController');
     RegisterNav(Class'MenuScreenController',          Class'OptionsNavController');
     RegisterNav(Class'MenuScreenAutoSave',            Class'OptionsNavController');
+    RegisterNav(Class'MenuScreenGameplay',            Class'OptionsNavController');
     // Revision port: Revision's own option screens use the same choices[]
     // pattern (several have Next / Previous page action buttons, reached
     // through the action bar). Subclasses (HDTP pages 3-5, Revision page 2,

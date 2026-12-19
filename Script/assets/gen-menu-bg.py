@@ -39,6 +39,7 @@ from PIL import Image
 # help_y/row_y0, which MUST match the screen class's defaultproperties exactly:
 #   MenuControllerBackground -> MenuScreenController.uc
 #   MenuAutoSaveBackground   -> MenuScreenAutoSave.uc
+#   MenuGameplayBackground   -> MenuScreenGameplay.uc (Revision port)
 #
 # 11 rows is unreachable for the controller page (no l in {2,3,5}, r in
 # {4,5,7} sum to 11); its row-count set is [6,7,8,9,10,12]. The controller
@@ -56,6 +57,13 @@ PAGES = [
         prefix="MenuAutoSaveBackground",
         client_w=400, client_h=200, help_y=160,
         row_counts=[3],
+        single_set=True,
+    ),
+    # Revision port: MenuScreenGameplay.uc. One row per option on that page.
+    dict(
+        prefix="MenuGameplayBackground",
+        client_w=400, client_h=128, help_y=88,
+        row_counts=[1],
         single_set=True,
     ),
 ]
