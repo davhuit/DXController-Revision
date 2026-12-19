@@ -28,6 +28,21 @@ function CreateChoices()
     }
 }
 
+// Also called when Enable cheats changes: no Weapons page while cheats are off.
+function LoadSettings()
+{
+    Super.LoadSettings();
+    EnableActionButton(AB_Other, player.bCheatsEnabled, "WEAPONS");
+}
+
+function ProcessAction(string actionKey)
+{
+    if (actionKey == "WEAPONS")
+        root.InvokeMenuScreen(Class'MenuScreenCheatWeapons');
+    else
+        Super.ProcessAction(actionKey);
+}
+
 defaultproperties
 {
     Title="Cheats"
@@ -35,7 +50,8 @@ defaultproperties
     ClientHeight=480
     choiceStartY=14
     helpPosY=440
-    actionButtons(0)=(Align=HALIGN_Right,Action=AB_OK)
+    actionButtons(0)=(Action=AB_Other,Text="|&Weapons",Key="WEAPONS")
+    actionButtons(1)=(Align=HALIGN_Right,Action=AB_OK)
     choices(0)=Class'DXController.MenuChoice_Cheat'
     choices(1)=Class'DXController.MenuChoice_Cheat'
     choices(2)=Class'DXController.MenuChoice_Cheat'

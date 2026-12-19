@@ -360,9 +360,24 @@ function PressPageButton(bool bNext)
         b.PressButton();
 }
 
+// Revision port: the button that opens the next page down: Gameplay Assists on
+// the Controller page, Cheats on the Gameplay Assists page, Weapons on the
+// Cheats page. Y presses it.
+function MenuUIActionButtonWindow SubPageButton()
+{
+    if (MenuScreenController(screen) != None)
+        return class'ActionBarNav'.static.FindByKey(MenuUIWindow(screen), "GAMEPLAY");
+    if (MenuScreenGameplay(screen) != None)
+        return class'ActionBarNav'.static.FindByKey(MenuUIWindow(screen), "CHEATS");
+    if (MenuScreenCheats(screen) != None)
+        return class'ActionBarNav'.static.FindByKey(MenuUIWindow(screen), "WEAPONS");
+    return None;
+}
+
 function bool HandleActivate(byte button)
 {
     local MenuUIChoice focusedChoice;
+    local MenuUIActionButtonWindow subPage;
 
     // Revision port: LB / RB (204 / 205) turn the page on Revision's
     // multi-page option screens (HDTP, Revision, game modes...), through
@@ -373,7 +388,16 @@ function bool HandleActivate(byte button)
         return true;
     }
 
-    // Only the A button activates. X / Y / R-stick consume no-op.
+    // Y (IK_Joy4 = 203)
+    if (button == 203)
+    {
+        subPage = SubPageButton();
+        if (subPage != None && subPage.bIsSensitive)
+            subPage.PressButton();
+        return true;
+    }
+
+    // Only the A button activates. X / R-stick consume no-op.
     // IK_Joy1 (A) = 0xC8 = 200. EInputKey isn't reachable from Object scope.
     if (button != 200)
         return true;
@@ -435,6 +459,15 @@ function BuildHints()
         AddHint("lb", "Prev page");
     if (PageButton(true) != None)
         AddHint("rb", "Next page");
+    if (SubPageButton() != None && SubPageButton().bIsSensitive)
+    {
+        if (MenuScreenController(screen) != None)
+            AddHint("y", "Gameplay Assists");
+        else if (MenuScreenGameplay(screen) != None)
+            AddHint("y", "Cheats");
+        else
+            AddHint("y", "Weapons");
+    }
     AddHint("b", "Back");
 }
 

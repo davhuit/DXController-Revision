@@ -261,6 +261,11 @@ event bool KeyEvent(EInputKey Key, EInputAction Action, FLOAT Delta)
                 if (root.activeNav.HandleScrollX(Delta))
                     return true;  // consumed — suppress binding-system camera-pan
             }
+
+            // Revision port: change the aim assist's target. Delta includes
+            // the right stick sensitivity: take it out.
+            if (Key == IK_JoyU && DXCPlayer(p) != None)
+                DXCPlayer(p).OnSnapStick(Delta / (1000.0 * FMax(0.1, Class'ControllerSettings'.Default.StickScaleRight)));
         }
     }
     else if (ScopeZoomStep(Key) != 0)

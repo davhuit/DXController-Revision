@@ -36,12 +36,25 @@ var ScriptedPawn SnapTarget;
 var float        SnapTimeLeft;
 var float        SnapHiddenTime; // how long the target has been out of sight
 var rotator      SnapLastAim;    // direction of the target on the last frame
+var rotator      SnapLastView;   // view at the end of the last frame
+var float        SnapKickPitch, SnapKickYaw;    // recoil not recovered yet
+var float        SnapKickMax;    // TEMPORARY (tests): highest recoil, for the log
+var bool         bSnapFlicked;   // R-stick flicked sideways, not back to the centre yet
+var bool         bSnapHoldStick; // that flick changed the target: it must not turn the view
 
 const SnapTime        = 0.12;    // seconds to reach the target
 const SnapMaxDist     = 2400.0;  // about 45 m
-const SnapHostileCos  = 0.87;    // 30 degrees around the crosshair
-const SnapOtherCos    = 0.97;    // 14 degrees for allies and civilians
+const SnapHostileCos  = 0.978;   // 12 degrees around the crosshair
+const SnapCloseCos    = 0.94;    // 20 degrees for a hostile closer than SnapCloseDist
+const SnapCloseDist   = 300.0;   // about 5 m
+const SnapOtherCos    = 0.99;    // 8 degrees for allies and civilians
+const SnapKeepCos     = 0.87;    // turned away by more than 30 degrees: stop following
 const SnapLostTime    = 0.3;     // out of sight for longer: stop following
+const SnapRecoilTime  = 0.15;    // how fast the view comes back after a shot
+const SnapRecoilAuto  = 0.08;    // same, automatic weapons (constant recoil)
+const SnapFlickOn     = 0.70;    // R-stick flick: share of the full deflection
+const SnapFlickOff    = 0.25;    // back to the centre, ready for another flick
+const SnapSwitchMax   = 10923;   // 60 degrees on each side of the current target
 
 // --- Back hits (fork) -------------------------------------------------------
 // The game only counts the middle third of the back, above the waist, as
@@ -159,11 +172,19 @@ function UpdateRotation(float DeltaTime, float maxPitch)
     local float fDelta;
     local int iDelta;
 
+    AddSnapKick();
+    if (bSnapHoldStick && (SnapTarget != None))
+    {
+        aTurn = 0;
+        aLookUp = 0;
+    }
+
     DesiredRotation = ViewRotation; // save old rotation
 
     fDelta = 32.0 * DeltaTime * aLookUp + ViewPitchCarry;
     iDelta = int(fDelta);
     ViewPitchCarry = fDelta - iDelta;
+    SnapKickPitch = ReduceSnapKick(SnapKickPitch, iDelta);
     ViewRotation.Pitch += iDelta;
     ViewRotation.Pitch = ViewRotation.Pitch & 65535;
     if ((ViewRotation.Pitch > 18000) && (ViewRotation.Pitch < 49152))
@@ -179,12 +200,15 @@ function UpdateRotation(float DeltaTime, float maxPitch)
     fDelta = 32.0 * DeltaTime * aTurn + ViewYawCarry;
     iDelta = int(fDelta);
     ViewYawCarry = fDelta - iDelta;
+    SnapKickYaw = ReduceSnapKick(SnapKickYaw, iDelta);
     ViewRotation.Yaw += iDelta;
 
+    RecoverSnapKick(DeltaTime);
     ApplyAimSnap(DeltaTime);
 
     ViewShake(DeltaTime);
     ViewFlash(DeltaTime);
+    SnapLastView = ViewRotation;
 
     newRotation = Rotation;
     newRotation.Yaw = ViewRotation.Yaw;
@@ -257,22 +281,25 @@ function StartAimSnap()
 {
     local ScriptedPawn P, bestHostile, bestOther;
     local vector eye, viewDir;
-    local float aim, hostileAim, otherAim;
+    local float aim, limit, hostileAim, otherAim;
     local int alliance;
 
     SnapTarget = None;
-    if ((Level.NetMode != NM_Standalone) || (Weapon == None) || RestrictInput())
+    if ((Level.NetMode != NM_Standalone) || !CanSnapWith(Weapon) || RestrictInput())
         return;
 
     eye = GetEyeLocation();
     viewDir = vector(ViewRotation);
-    hostileAim = SnapHostileCos;
+    hostileAim = SnapCloseCos;
     otherAim = SnapOtherCos;
 
     foreach RadiusActors(Class'ScriptedPawn', P, SnapMaxDist)
     {
         aim = Normal(GetSnapPoint(P) - eye) dot viewDir;
-        if ((aim > SnapHostileCos) && CanSnapTo(P))
+        limit = SnapHostileCos;
+        if (VSize(P.Location - eye) < SnapCloseDist)
+            limit = SnapCloseCos;
+        if ((aim > limit) && CanSnapTo(P))
         {
             alliance = P.GetPawnAllianceType(Self);     // 2 = hostile
             if (alliance == 2)
@@ -292,11 +319,127 @@ function StartAimSnap()
     }
 
     if (bestHostile != None)
-        SnapTarget = bestHostile;
+        SetSnapTarget(bestHostile);
     else
-        SnapTarget = bestOther;
+        SetSnapTarget(bestOther);
+}
+
+function SetSnapTarget(ScriptedPawn P)
+{
+    SnapTarget = P;
     SnapTimeLeft = SnapTime;
     SnapHiddenTime = 0;
+    SnapKickPitch = 0;
+    SnapKickYaw = 0;
+}
+
+// R-stick X (ControllerConsole), -1..1. While following a target, a quick full
+// push to one side goes to the next one on that side. A gentle push still aims.
+function OnSnapStick(float x)
+{
+    if (Abs(x) < SnapFlickOff)
+    {
+        bSnapFlicked = False;
+        bSnapHoldStick = False;
+    }
+    else if ((Abs(x) >= SnapFlickOn) && !bSnapFlicked)
+    {
+        bSnapFlicked = True;
+        if (SnapTarget != None)
+            bSnapHoldStick = SwitchAimSnap(x > 0);
+    }
+}
+
+function bool IsSnapHostile(ScriptedPawn P)
+{
+    local int alliance;
+
+    alliance = P.GetPawnAllianceType(Self);     // 2 = hostile
+    return (alliance == 2);
+}
+
+// Next visible target to the right or left of the current one: enemy, ally or
+// civilian, whoever is closest on that side.
+function bool SwitchAimSnap(bool bRight)
+{
+    local ScriptedPawn P, best;
+    local vector eye;
+    local rotator dir;
+    local int side, bestSide, fromYaw;
+
+    eye = GetEyeLocation();
+    dir = rotator(GetSnapPoint(SnapTarget) - eye);
+    fromYaw = dir.Yaw;
+    bestSide = SnapSwitchMax;
+
+    foreach RadiusActors(Class'ScriptedPawn', P, SnapMaxDist)
+    {
+        if ((P != SnapTarget) && CanSnapTo(P))
+        {
+            dir = rotator(GetSnapPoint(P) - eye);
+            side = SnapDelta(fromYaw, dir.Yaw);
+            if (!bRight)
+                side = -side;
+            if ((side > 0) && (side < bestSide)
+                && (IsSnapHostile(P) || !P.IsA('Animal'))
+                && IsInSight(P, eye))
+            {
+                bestSide = side;
+                best = P;
+            }
+        }
+    }
+
+    if (best == None)
+        return False;
+    SetSnapTarget(best);
+    return True;
+}
+
+// The game's recoil turns the view up between two frames and never brings it
+// back: after a few shots the crosshair is far above the target. While
+// following, remember that movement; RecoverSnapKick gives it back smoothly.
+function AddSnapKick()
+{
+    if ((SnapTarget == None) || (SnapTimeLeft > 0))
+        return;
+    SnapKickPitch += SnapDelta(SnapLastView.Pitch, ViewRotation.Pitch);
+    SnapKickYaw += SnapDelta(SnapLastView.Yaw, ViewRotation.Yaw);
+    SnapKickMax = FMax(SnapKickMax, SnapKickPitch);
+}
+
+// Not tied to the target: when the last shot kills it, the view still comes down.
+function RecoverSnapKick(float DeltaTime)
+{
+    local float part;
+    local int backPitch, backYaw;
+
+    part = SnapRecoilTime;
+    if ((DeusExWeapon(Weapon) != None) && DeusExWeapon(Weapon).bAutomatic)
+        part = SnapRecoilAuto;
+    part = FMin(1.0, DeltaTime / part);
+    backPitch = int(SnapKickPitch * part);
+    backYaw = int(SnapKickYaw * part);
+    SnapKickPitch -= backPitch;
+    SnapKickYaw -= backYaw;
+    ViewRotation.Pitch = (ViewRotation.Pitch - backPitch) & 65535;
+    ViewRotation.Yaw -= backYaw;
+}
+
+// The player already pulls the stick against the recoil: do not do it twice.
+function float ReduceSnapKick(float kick, int stick)
+{
+    if (kick * stick >= 0)
+        return kick;
+    if (Abs(stick) >= Abs(kick))
+        return 0;
+    return kick + stick;
+}
+
+// Not with the sniper rifle: aiming through its scope is easy enough.
+function bool CanSnapWith(Inventory W)
+{
+    return (W != None) && !W.IsA('WeaponRifle');
 }
 
 function bool CanSnapTo(ScriptedPawn P)
@@ -311,6 +454,17 @@ function bool IsInSight(ScriptedPawn P, vector eye)
     local vector hitLoc, hitNormal;
 
     return (Trace(hitLoc, hitNormal, GetSnapPoint(P), eye, True) == P);
+}
+
+// Once locked, only walls and doors hide the target, and it is enough to see
+// its torso or its head: shots, debris or a low wall must not drop it.
+function bool IsStillInSight(ScriptedPawn P, vector eye)
+{
+    local vector head;
+
+    head = P.Location;
+    head.Z += P.CollisionHeight * 0.85;
+    return FastTrace(GetSnapPoint(P), eye) || FastTrace(head, eye);
 }
 
 // Shortest way from one rotator component to another.
@@ -329,26 +483,44 @@ function bool KeepAimSnap(float DeltaTime)
 {
     local ControllerConsole con;
     local vector eye;
+    local rotator aimed;
 
-    if ((SnapTarget == None) || SnapTarget.bDeleteMe || (Weapon == None) || !CanSnapTo(SnapTarget))
-        return False;
+    if ((SnapTarget == None) || SnapTarget.bDeleteMe || !CanSnapWith(Weapon) || !CanSnapTo(SnapTarget))
+        return SnapLost("target or weapon gone");
     if (Player != None)
         con = ControllerConsole(Player.Console);
     if ((con == None) || !con.bGamepadLeftTriggerHeld)
-        return False;
+        return SnapLost("LT released");
 
     eye = GetEyeLocation();
     if (VSize(SnapTarget.Location - eye) > SnapMaxDist)
-        return False;
-    // The player turned away from it.
-    if ((SnapTimeLeft <= 0) && ((Normal(GetSnapPoint(SnapTarget) - eye) dot vector(ViewRotation)) < SnapHostileCos))
-        return False;
+        return SnapLost("too far");
 
-    if (IsInSight(SnapTarget, eye))
+    // The player turned away from it (the recoil does not count).
+    if (SnapTimeLeft <= 0)
+    {
+        aimed = ViewRotation;
+        aimed.Pitch -= int(SnapKickPitch);
+        aimed.Yaw -= int(SnapKickYaw);
+        if ((Normal(GetSnapPoint(SnapTarget) - eye) dot vector(aimed)) < SnapKeepCos)
+            return SnapLost("turned away");
+    }
+
+    if (IsStillInSight(SnapTarget, eye))
         SnapHiddenTime = 0;
     else
         SnapHiddenTime += DeltaTime;
-    return (SnapHiddenTime < SnapLostTime);
+    if (SnapHiddenTime >= SnapLostTime)
+        return SnapLost("hidden");
+    return True;
+}
+
+// TEMPORARY (tests): why the target was dropped, in Revision.log.
+function bool SnapLost(string reason)
+{
+    Log("DXC-SNAP lost: " $ reason $ ", " $ string(Weapon) $ ", max recoil " $ string(SnapKickMax / 182.0) $ " degrees");
+    SnapKickMax = 0;
+    return False;
 }
 
 // Called by UpdateRotation, after the stick. First turns to the target, then
