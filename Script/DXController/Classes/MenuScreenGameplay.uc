@@ -15,7 +15,6 @@ function ResetToDefaults()
     Class'GameplaySettings'.Default.MeleeBackAssist = False;
     Class'GameplaySettings'.Default.StartWithBaton = False;
     Class'GameplaySettings'.Default.ScopeZoomLevels = False;
-    Class'GameplaySettings'.Default.ScopeZoomLevel = 1;
     Class'GameplaySettings'.static.StaticSaveConfig();
     for (c = winClient.GetBottomChild(False); c != None; c = c.GetHigherSibling(False))
         if (MenuUIChoice(c) != None)

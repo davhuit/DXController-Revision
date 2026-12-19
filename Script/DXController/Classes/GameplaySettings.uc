@@ -15,15 +15,12 @@ var config bool MeleeBackAssist;
 // New games only: see DXCPlayer.ResetPlayer.
 var config bool StartWithBaton;
 
-// Sniper rifle: see ControllerRootWindow.SyncScopeZoom. The level (1 weakest,
-// 3 the game's own zoom) is remembered, it has no menu row.
+// Sniper rifle: see ControllerRootWindow.SyncScopeZoom.
 var config bool ScopeZoomLevels;
-var config int  ScopeZoomLevel;
 
 defaultproperties
 {
     MeleeBackAssist=False
     StartWithBaton=False
     ScopeZoomLevels=False
-    ScopeZoomLevel=1
 }

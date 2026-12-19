@@ -47,7 +47,7 @@ var MenuFocusOverlay focusOverlay;
 
 // Button-legend overlay (drawn above all menu content when in CM_Gamepad).
 var ControllerHintOverlay hintOverlay;
-var bool bScopeZoomDirty;   // zoom level changed, not written to the ini yet
+var int scopeZoomLevel;     // sniper zoom: 1 weakest .. 3 the game's own
 
 // Periodic autosave: a non-window manager (polled from Tick) plus a
 // read-only bottom-left notice overlay. See AutoSaveManager.
@@ -1182,12 +1182,17 @@ function SyncScopeZoom()
     local int newFOV;
 
     w = GetSniperRifle();
+
+    // Each aim starts at the weakest level; a reload while aiming keeps it.
+    if ((w == None) || (!w.bZoomed && !w.bWasZoomed && !w.IsInState('Reload')))
+        scopeZoomLevel = 1;
+
     if (w != None)
     {
         // Level 3 is the game's own zoom, 2 and 1 show twice / three times more.
         newFOV = w.Default.ScopeFOV;
         if (Class'GameplaySettings'.Default.ScopeZoomLevels)
-            newFOV = newFOV * (4 - Clamp(Class'GameplaySettings'.Default.ScopeZoomLevel, 1, 3));
+            newFOV = newFOV * (4 - Clamp(scopeZoomLevel, 1, 3));
 
         if (w.ScopeFOV != newFOV)
         {
@@ -1200,13 +1205,6 @@ function SyncScopeZoom()
                     scopeView.ActivateView(newFOV, False, False);
             }
         }
-    }
-
-    // Written once the player stops aiming, not at each step.
-    if (bScopeZoomDirty && ((w == None) || !w.bZoomed))
-    {
-        bScopeZoomDirty = False;
-        Class'GameplaySettings'.static.StaticSaveConfig();
     }
 }
 
@@ -1223,13 +1221,7 @@ function bool IsScopeZoomActive()
 // step: +1 zooms in, -1 zooms out.
 function StepScopeZoom(int step)
 {
-    local int level;
-
-    level = Clamp(Class'GameplaySettings'.Default.ScopeZoomLevel + step, 1, 3);
-    if (level == Class'GameplaySettings'.Default.ScopeZoomLevel)
-        return;
-    Class'GameplaySettings'.Default.ScopeZoomLevel = level;
-    bScopeZoomDirty = True;
+    scopeZoomLevel = Clamp(scopeZoomLevel + step, 1, 3);
     SyncScopeZoom();
 }
 
