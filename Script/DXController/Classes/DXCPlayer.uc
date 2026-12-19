@@ -30,6 +30,7 @@ const GamepadWalkAnimSpeedFraction = 0.50;
 
 var float ViewPitchCarry, ViewYawCarry;
 var float BaseWaterSpeed;
+var travel bool bUnlimitedAmmo;     // Cheats page
 
 // --- Snap to target (GameplaySettings.AimSnap, off by default) --------------
 var ScriptedPawn SnapTarget;
@@ -38,6 +39,8 @@ var float        SnapHiddenTime; // how long the target has been out of sight
 var rotator      SnapLastAim;    // direction of the target on the last frame
 var rotator      SnapLastView;   // view at the end of the last frame
 var float        SnapKickPitch, SnapKickYaw;    // recoil not recovered yet
+var float        SnapKickAfter;  // still counting the recoil after the target is lost
+var bool         bSnapHeld;      // LT held since a lock, even if that target is gone
 var float        SnapKickMax;    // TEMPORARY (tests): highest recoil, for the log
 var bool         bSnapFlicked;   // R-stick flicked sideways, not back to the centre yet
 var bool         bSnapHoldStick; // that flick changed the target: it must not turn the view
@@ -52,6 +55,7 @@ const SnapKeepCos     = 0.87;    // turned away by more than 30 degrees: stop fo
 const SnapLostTime    = 0.3;     // out of sight for longer: stop following
 const SnapRecoilTime  = 0.15;    // how fast the view comes back after a shot
 const SnapRecoilAuto  = 0.08;    // same, automatic weapons (constant recoil)
+const SnapAfterTime   = 0.5;     // the shot that kills: its recoil comes after the death
 const SnapFlickOn     = 0.70;    // R-stick flick: share of the full deflection
 const SnapFlickOff    = 0.25;    // back to the centre, ready for another flick
 const SnapSwitchMax   = 10923;   // 60 degrees on each side of the current target
@@ -172,6 +176,14 @@ function UpdateRotation(float DeltaTime, float maxPitch)
     local float fDelta;
     local int iDelta;
 
+    RepairFOV();
+
+    // The game turns them off when a save is loaded.
+    if (!bCheatsEnabled && Class'GameplaySettings'.Default.CheatsEnabled && (Level.NetMode == NM_Standalone))
+        bCheatsEnabled = True;
+    if (bUnlimitedAmmo && bCheatsEnabled)
+        RefillAmmo();
+
     AddSnapKick();
     if (bSnapHoldStick && (SnapTarget != None))
     {
@@ -285,6 +297,7 @@ function StartAimSnap()
     local int alliance;
 
     SnapTarget = None;
+    bSnapHeld = False;
     if ((Level.NetMode != NM_Standalone) || !CanSnapWith(Weapon) || RestrictInput())
         return;
 
@@ -327,8 +340,10 @@ function StartAimSnap()
 function SetSnapTarget(ScriptedPawn P)
 {
     SnapTarget = P;
+    bSnapHeld = (P != None);
     SnapTimeLeft = SnapTime;
     SnapHiddenTime = 0;
+    SnapKickAfter = 0;
     SnapKickPitch = 0;
     SnapKickYaw = 0;
 }
@@ -345,7 +360,7 @@ function OnSnapStick(float x)
     else if ((Abs(x) >= SnapFlickOn) && !bSnapFlicked)
     {
         bSnapFlicked = True;
-        if (SnapTarget != None)
+        if ((SnapTarget != None) || bSnapHeld)
             bSnapHoldStick = SwitchAimSnap(x > 0);
     }
 }
@@ -358,8 +373,9 @@ function bool IsSnapHostile(ScriptedPawn P)
     return (alliance == 2);
 }
 
-// Next visible target to the right or left of the current one: enemy, ally or
-// civilian, whoever is closest on that side.
+// Next visible target to the right or left of the current one (or of the
+// crosshair, if that one just died): enemy, ally or civilian, whoever is closest
+// on that side.
 function bool SwitchAimSnap(bool bRight)
 {
     local ScriptedPawn P, best;
@@ -368,7 +384,9 @@ function bool SwitchAimSnap(bool bRight)
     local int side, bestSide, fromYaw;
 
     eye = GetEyeLocation();
-    dir = rotator(GetSnapPoint(SnapTarget) - eye);
+    dir = ViewRotation;
+    if (SnapTarget != None)
+        dir = rotator(GetSnapPoint(SnapTarget) - eye);
     fromYaw = dir.Yaw;
     bestSide = SnapSwitchMax;
 
@@ -401,18 +419,40 @@ function bool SwitchAimSnap(bool bRight)
 // following, remember that movement; RecoverSnapKick gives it back smoothly.
 function AddSnapKick()
 {
-    if ((SnapTarget == None) || (SnapTimeLeft > 0))
+    if (SnapTarget == None)
+    {
+        if (SnapKickAfter <= 0)
+            return;
+    }
+    else if (SnapTimeLeft > 0)
         return;
     SnapKickPitch += SnapDelta(SnapLastView.Pitch, ViewRotation.Pitch);
     SnapKickYaw += SnapDelta(SnapLastView.Yaw, ViewRotation.Yaw);
     SnapKickMax = FMax(SnapKickMax, SnapKickPitch);
 }
 
-// Not tied to the target: when the last shot kills it, the view still comes down.
+function bool IsSnapButtonHeld()
+{
+    local ControllerConsole con;
+
+    if (Player != None)
+        con = ControllerConsole(Player.Console);
+    return (con != None) && con.bGamepadLeftTriggerHeld;
+}
+
+// Not tied to the target: when the last shot kills it, the view still comes down,
+// and it does not climb either while LT stays held.
 function RecoverSnapKick(float DeltaTime)
 {
     local float part;
     local int backPitch, backYaw;
+
+    if (bSnapHeld && (!IsSnapButtonHeld() || !CanSnapWith(Weapon)))
+        bSnapHeld = False;
+    if (bSnapHeld)
+        SnapKickAfter = SnapAfterTime;
+    else if (SnapKickAfter > 0)
+        SnapKickAfter -= DeltaTime;
 
     part = SnapRecoilTime;
     if ((DeusExWeapon(Weapon) != None) && DeusExWeapon(Weapon).bAutomatic)
@@ -481,15 +521,12 @@ function int SnapDelta(int oldAngle, int newAngle)
 // LT still held, and the target still worth following.
 function bool KeepAimSnap(float DeltaTime)
 {
-    local ControllerConsole con;
     local vector eye;
     local rotator aimed;
 
     if ((SnapTarget == None) || SnapTarget.bDeleteMe || !CanSnapWith(Weapon) || !CanSnapTo(SnapTarget))
         return SnapLost("target or weapon gone");
-    if (Player != None)
-        con = ControllerConsole(Player.Console);
-    if ((con == None) || !con.bGamepadLeftTriggerHeld)
+    if (!IsSnapButtonHeld())
         return SnapLost("LT released");
 
     eye = GetEyeLocation();
@@ -537,6 +574,7 @@ function ApplyAimSnap(float DeltaTime)
     if (!KeepAimSnap(DeltaTime))
     {
         SnapTarget = None;
+        SnapKickAfter = SnapAfterTime;
         return;
     }
 
@@ -559,6 +597,60 @@ function ApplyAimSnap(float DeltaTime)
 
     ViewRotation.Yaw += turnYaw;
     ViewRotation.Pitch = (ViewRotation.Pitch + turnPitch) & 65535;
+}
+
+// Revision bug: gas, poison and alcohol shrink the view for a while. If the
+// game saves the player's settings meanwhile (closing some option pages, quick
+// load, level change), it saves that value too. DesiredFOV then never matches
+// DefaultFOV again, and the engine stops drawing the weapon in hand, even after a
+// restart. DefaultFOV is never saved wrong: go back to it.
+function RepairFOV()
+{
+    local DeusExRootWindow r;
+
+    if (Level.NetMode != NM_Standalone)
+        return;
+    if (Default.DesiredFOV != Default.DefaultFOV)
+        Class'DXCPlayer'.Default.DesiredFOV = Default.DefaultFOV;
+
+    // Leave the effect itself and the scopes alone.
+    if ((DesiredFOV == DefaultFOV) || (drugEffectTimer > 0))
+        return;
+    r = DeusExRootWindow(rootWindow);
+    if ((r != None) && (r.scopeView != None) && r.scopeView.bViewVisible)
+        return;
+    if ((DeusExWeapon(Weapon) != None) && DeusExWeapon(Weapon).bZoomed)
+        return;
+    DesiredFOV = DefaultFOV;
+}
+
+// Same cause: the weapon in hand also vanishes during the effect. Make both values
+// match just while it is drawn. Not while a scope is up.
+simulated event RenderOverlays(Canvas C)
+{
+    local float oldFOV;
+
+    oldFOV = DefaultFOV;
+    if ((Level.NetMode == NM_Standalone) && (drugEffectTimer > 0)
+        && ((DeusExWeapon(Weapon) == None) || !DeusExWeapon(Weapon).bZoomed))
+        DefaultFOV = DesiredFOV;
+    Super.RenderOverlays(C);
+    DefaultFOV = oldFOV;
+}
+
+// Cheats page: the weapon in hand never runs out.
+function SetUnlimitedAmmo(bool bOn)
+{
+    if (bOn)
+        PreCheat();     // same mark as the game's own cheats
+    bUnlimitedAmmo = bOn;
+}
+
+function RefillAmmo()
+{
+    if ((Weapon != None) && (Weapon.AmmoType != None)
+        && (Weapon.AmmoType.AmmoAmount < Weapon.AmmoType.MaxAmmo))
+        Weapon.AmmoType.AmmoAmount = Weapon.AmmoType.MaxAmmo;
 }
 
 // New game: the game hands out the starting equipment here. Add a baton if the

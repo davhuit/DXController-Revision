@@ -9,8 +9,8 @@ class MenuChoice_Cheat extends MenuUIChoiceEnum;
 const CHEAT_MASTER    = 0;      // allows the others (bCheatsEnabled)
 const CHEAT_GHOST     = 1;
 const CHEAT_INVISIBLE = 2;
-const CHEAT_GOD       = 3;      // last Off/On row
-const CHEAT_WEAPONS   = 4;
+const CHEAT_GOD       = 3;
+const CHEAT_UNLIMITED = 4;      // last Off/On row
 const CHEAT_AMMO      = 5;
 const CHEAT_ITEMS     = 6;
 const CHEAT_HEAL      = 7;
@@ -41,6 +41,8 @@ function bool IsCheatOn(int which)
         return Player.IsInState('CheatFlying');
     if (which == CHEAT_INVISIBLE)
         return !Player.bDetectable;
+    if (which == CHEAT_UNLIMITED)
+        return (DXCPlayer(Player) != None) && DXCPlayer(Player).bUnlimitedAmmo;
     return (Player.ReducedDamageType == 'All');
 }
 
@@ -57,6 +59,11 @@ function ToggleCheat(int which)
     }
     else if (which == CHEAT_INVISIBLE)
         Player.Invisible(!IsCheatOn(CHEAT_INVISIBLE));
+    else if (which == CHEAT_UNLIMITED)
+    {
+        if (DXCPlayer(Player) != None)
+            DXCPlayer(Player).SetUnlimitedAmmo(!IsCheatOn(CHEAT_UNLIMITED));
+    }
     else
         Player.God();
 }
@@ -64,9 +71,7 @@ function ToggleCheat(int which)
 // False if nothing happened.
 function bool UseCheat()
 {
-    if (cheat == CHEAT_WEAPONS)
-        Player.AllWeapons();
-    else if (cheat == CHEAT_AMMO)
+    if (cheat == CHEAT_AMMO)
         Player.AllAmmo();
     else if (cheat == CHEAT_ITEMS)
         Player.AllItems();
@@ -114,18 +119,20 @@ function SetCheatsEnabled(bool bOn)
 
     // The commands do nothing once cheats are off: stop the active ones first.
     if (!bOn)
-        for (i = CHEAT_GHOST; i <= CHEAT_GOD; i++)
+        for (i = CHEAT_GHOST; i <= CHEAT_UNLIMITED; i++)
             if (IsCheatOn(i))
                 ToggleCheat(i);
 
     // "set" also covers the next maps, until the game is closed.
     Player.ConsoleCommand("set" @ string(Player.Class.Name) @ "bCheatsEnabled" @ string(bOn));
     Player.bCheatsEnabled = bOn;
+    Class'GameplaySettings'.Default.CheatsEnabled = bOn;
+    Class'GameplaySettings'.static.StaticSaveConfig();
 }
 
 function LoadSetting()
 {
-    if (cheat > CHEAT_GOD)
+    if (cheat > CHEAT_UNLIMITED)
         SetValue(VALUE_USE);
     else if (IsCheatOn(cheat))
         SetValue(1);
@@ -149,7 +156,7 @@ function CycleNextValue()
     if ((cheat != CHEAT_MASTER) && !Player.bCheatsEnabled)
         return;
     PlaySound(Sound'Menu_Press', 0.25);
-    if (cheat > CHEAT_GOD)
+    if (cheat > CHEAT_UNLIMITED)
     {
         if (UseCheat())
             SetValue(VALUE_DONE);
@@ -164,7 +171,7 @@ function CycleNextValue()
 // Two-state toggle: previous == next. Left does not use a one-shot cheat.
 function CyclePreviousValue()
 {
-    if (cheat <= CHEAT_GOD)
+    if (cheat <= CHEAT_UNLIMITED)
         CycleNextValue();
 }
 

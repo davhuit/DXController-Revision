@@ -20,6 +20,9 @@ var config bool ScopeZoomLevels;
 
 // Gamepad: LT turns the view to the nearest target, see DXCPlayer.StartAimSnap.
 var config bool AimSnap;
+// Cheats page, first row. The game turns cheats off when a save is loaded:
+// DXCPlayer.UpdateRotation turns them on again.
+var config bool CheatsEnabled;
 
 defaultproperties
 {
@@ -27,4 +30,5 @@ defaultproperties
     StartWithBaton=False
     ScopeZoomLevels=False
     AimSnap=False
+    CheatsEnabled=False
 }
