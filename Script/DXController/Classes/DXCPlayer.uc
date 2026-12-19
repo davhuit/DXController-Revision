@@ -34,7 +34,7 @@ var float BaseWaterSpeed;
 // --- Back hits (fork) -------------------------------------------------------
 // The game only counts the middle third of the back, above the waist, as
 // "torso"; the rest is an arm or a leg, so a baton hit from behind often fails.
-// With the melee back assist (GameplaySettings, off by default, gamepad only),
+// With the melee back assist (GameplaySettings, off by default),
 // any such melee hit except the head is moved to the torso.
 var bool  bBackHitDebug;      // BackHitDebug: shows each melee hit on screen
 var float LastBackHitTime;    // one bonus per swing (the nano sword traces twice)
@@ -261,11 +261,10 @@ function Actor TraceShot(out vector HitLocation, out vector HitNormal, vector En
     return Other;
 }
 
+// Not tied to the gamepad: it must not vanish if the pad fails mid-game.
 function bool IsBackAssistOn()
 {
-    return Class'GameplaySettings'.Default.MeleeBackAssist
-        && (ControllerRootWindow(rootWindow) != None)
-        && ControllerRootWindow(rootWindow).IsGamepadCursorMode();
+    return Class'GameplaySettings'.Default.MeleeBackAssist;
 }
 
 function AdjustBackHit(ScriptedPawn P, out vector HitLocation)

@@ -9,7 +9,7 @@ class GameplaySettings extends Object
     config
     abstract;
 
-// Gamepad only: see DXCPlayer.TraceShot.
+// See DXCPlayer.TraceShot.
 var config bool MeleeBackAssist;
 
 // New games only: see DXCPlayer.ResetPlayer.

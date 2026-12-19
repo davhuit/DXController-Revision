@@ -40,5 +40,5 @@ defaultproperties
     enumText(0)="Off"
     enumText(1)="On"
     actionText="Melee back assist"
-    helpText="Controller only. Melee hits from behind on someone who has not spotted you no longer need precise aim."
+    helpText="Melee hits from behind on someone who has not spotted you no longer need precise aim. Swords and bosses are not affected."
 }
