@@ -45,6 +45,18 @@ function bool IsGamepadKey(EInputKey Key)
     return false;
 }
 
+// Revision port: +1 for the zoom-in keys, -1 for the zoom-out ones, 0 for any
+// other key. By number: Console's own copy of EInputKey is an old one that
+// lacks the IK_JoyPov* and IK_MouseWheel* names.
+function int ScopeZoomStep(EInputKey Key)
+{
+    local int k;
+    k = Key;
+    if (k == 0xF0 || k == 0xEC) return 1;     // D-pad up, mouse wheel up
+    if (k == 0xF1 || k == 0xED) return -1;    // D-pad down, mouse wheel down
+    return 0;
+}
+
 //=============================================================================
 // PostRender — draw the console in a larger font so it stays readable.
 //
@@ -249,8 +261,7 @@ event bool KeyEvent(EInputKey Key, EInputAction Action, FLOAT Delta)
             }
         }
     }
-    else if (Key == IK_JoyPovUp || Key == IK_JoyPovDown
-        || Key == IK_MouseWheelUp || Key == IK_MouseWheelDown)
+    else if (ScopeZoomStep(Key) != 0)
     {
         // Revision port: sniper zoom levels. While aiming, these keys change
         // the zoom instead of the item in hand; hold / release are swallowed.
@@ -258,12 +269,7 @@ event bool KeyEvent(EInputKey Key, EInputAction Action, FLOAT Delta)
         if (root != None && root.IsScopeZoomActive())
         {
             if (Action == IST_Press)
-            {
-                if (Key == IK_JoyPovUp || Key == IK_MouseWheelUp)
-                    root.StepScopeZoom(1);
-                else
-                    root.StepScopeZoom(-1);
-            }
+                root.StepScopeZoom(ScopeZoomStep(Key));
             return true;
         }
     }
