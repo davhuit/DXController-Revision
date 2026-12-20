@@ -30,7 +30,7 @@ Keyboard and mouse, and gamepad shots without LT, play exactly as in the base ga
 | Pistol | 30 m | 33 m | 12° (20°) | Untrained: about 6° †<br>Trained: 1.9° | Untrained: about 4° †<br>Trained: 1.4° |
 | Stealth Pistol | 25 m | 28 m | 12° (20°) | Untrained: about 2° †<br>Trained: none | Untrained: about 1.5° †<br>Trained: none |
 | Assault Rifle | 45 m * | 45 m * | 12° (20°) | 1.7° per bullet, 26° after 15 | 1.5°, even in a long burst |
-| Sawed-off Shotgun | 45 m * | 45 m * | 12° (20°) | 52 to 54° | 21 to 24° |
+| Sawed-off Shotgun | 20 m | 23 m | 12° (20°) | 52 to 54° | 21 to 24° |
 | Assault Shotgun | 45 m * | 45 m * | 12° (20°) | 8.6 to 9.7° | 6.5 to 7.1° |
 | Sniper Rifle | no aim assist | | | | |
 | Mini-Crossbow | 28 m | 31 m | 12° (20°) | none | none |
@@ -71,6 +71,7 @@ In the game, in the Normal gameplay style, with Pistols at **Trained**, and Rifl
 |---|---|
 | Pistol | 5 hits out of 6 up to 30 m, 7 out of 13 from 30 to 35 m |
 | Stealth Pistol | 8 out of 8 at 24 to 25 m, 9 out of 12 from 27 to 31 m |
+| Sawed-off Shotgun | 4 out of 4 from 18 to 20 m, 1 out of 3 from 21 to 22 m |
 | Flamethrower | always hits at 8.0 m, rarely at 8.2 m, never at 8.5 m |
 
 These are small samples, so they give an order of magnitude, not an exact hit rate.

@@ -30,7 +30,7 @@ Au clavier et à la souris, ou à la manette sans LT, tout se joue exactement co
 | Pistol | 30 m | 33 m | 12° (20°) | Untrained : environ 6° †<br>Trained : 1,9° | Untrained : environ 4° †<br>Trained : 1,4° |
 | Stealth Pistol | 25 m | 28 m | 12° (20°) | Untrained : environ 2° †<br>Trained : aucun | Untrained : environ 1,5° †<br>Trained : aucun |
 | Assault Rifle | 45 m * | 45 m * | 12° (20°) | 1,7° par balle, 26° après 15 | 1,5°, même en longue rafale |
-| Sawed-off Shotgun | 45 m * | 45 m * | 12° (20°) | 52 à 54° | 21 à 24° |
+| Sawed-off Shotgun | 20 m | 23 m | 12° (20°) | 52 à 54° | 21 à 24° |
 | Assault Shotgun | 45 m * | 45 m * | 12° (20°) | 8,6 à 9,7° | 6,5 à 7,1° |
 | Sniper Rifle | pas d'aim assist | | | | |
 | Mini-Crossbow | 28 m | 31 m | 12° (20°) | aucun | aucun |
@@ -71,6 +71,7 @@ En jeu, dans le style de jeu Normal, avec les compétences Pistols au niveau **T
 |---|---|
 | Pistol | 5 tirs sur 6 touchés jusqu'à 30 m, 7 sur 13 de 30 à 35 m |
 | Stealth Pistol | 8 sur 8 à 24 ou 25 m, 9 sur 12 de 27 à 31 m |
+| Sawed-off Shotgun | 4 sur 4 de 18 à 20 m, 1 sur 3 de 21 à 22 m |
 | Flamethrower | touche toujours à 8,0 m, rarement à 8,2 m, jamais à 8,5 m |
 
 Ce sont de petites séries : elles donnent un ordre de grandeur, pas un taux exact.
