@@ -30,7 +30,7 @@ Au clavier et à la souris, ou à la manette sans LT, tout se joue exactement co
 | Pistol | 30 m | 33 m | 12° (20°) | Untrained : environ 6° †<br>Trained : 1,9° | Untrained : environ 4° †<br>Trained : 1,4° |
 | Stealth Pistol | 25 m | 28 m | 12° (20°) | Untrained : environ 2° †<br>Trained : aucun | Untrained : environ 1,5° †<br>Trained : aucun |
 | Assault Rifle | 45 m * | 45 m * | 12° (20°) | 1,7° par balle, 26° après 15 | 1,5°, même en longue rafale |
-| Sawed-off Shotgun | 45 m * | 45 m * | 12° (20°) | pas encore mesuré | 21 à 24° |
+| Sawed-off Shotgun | 45 m * | 45 m * | 12° (20°) | 44 à 49° | 21 à 24° |
 | Assault Shotgun | 45 m * | 45 m * | 12° (20°) | 8,6 à 9,7° | 6,5 à 7,1° |
 | Sniper Rifle | pas d'aim assist | | | | |
 | Mini-Crossbow | 28 m | 31 m | 12° (20°) | aucun | aucun |

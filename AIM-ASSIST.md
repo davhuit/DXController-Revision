@@ -30,7 +30,7 @@ Keyboard and mouse, and gamepad shots without LT, play exactly as in the base ga
 | Pistol | 30 m | 33 m | 12° (20°) | Untrained: about 6° †<br>Trained: 1.9° | Untrained: about 4° †<br>Trained: 1.4° |
 | Stealth Pistol | 25 m | 28 m | 12° (20°) | Untrained: about 2° †<br>Trained: none | Untrained: about 1.5° †<br>Trained: none |
 | Assault Rifle | 45 m * | 45 m * | 12° (20°) | 1.7° per bullet, 26° after 15 | 1.5°, even in a long burst |
-| Sawed-off Shotgun | 45 m * | 45 m * | 12° (20°) | not measured yet | 21 to 24° |
+| Sawed-off Shotgun | 45 m * | 45 m * | 12° (20°) | 44 to 49° | 21 to 24° |
 | Assault Shotgun | 45 m * | 45 m * | 12° (20°) | 8.6 to 9.7° | 6.5 to 7.1° |
 | Sniper Rifle | no aim assist | | | | |
 | Mini-Crossbow | 28 m | 31 m | 12° (20°) | none | none |
