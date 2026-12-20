@@ -27,7 +27,7 @@ Au clavier et à la souris, ou à la manette sans LT, tout se joue exactement co
 
 | Arme | Accroche jusqu'à | Lâche à | Angle (à moins de 5 m) | Recul avant | Recul après |
 |---|---|---|---|---|---|
-| Pistol | 30 m | 33 m | 12° (20°) | 4 à 6° † | environ 4° † |
+| Pistol | 30 m | 33 m | 12° (20°) | 3,2 à 6,5° | 2,6 à 4,7° |
 | Stealth Pistol | 25 m | 28 m | 12° (20°) | Untrained : environ 2° †<br>Trained : aucun | Untrained : environ 1,5° †<br>Trained : aucun |
 | Assault Rifle | 45 m * | 45 m * | 12° (20°) | 1,7° par balle, 26° après 15 | 1,5°, même en longue rafale |
 | Sawed-off Shotgun | 20 m | 23 m | 12° (20°) | 52 à 54° | 21 à 24° |
@@ -39,7 +39,7 @@ Au clavier et à la souris, ou à la manette sans LT, tout se joue exactement co
 
 \* Distance par défaut, pas encore réglée pour cette arme. Les armes absentes du tableau n'ont pas encore été testées.
 
-† Calculé d'après le code du jeu et des essais au niveau Trained, où le recul du Pistol est trois fois plus faible. Tout le reste a été mesuré en jeu.
+† Calculé d'après le code du jeu, pas mesuré. Tout le reste a été mesuré en jeu.
 
 - **Accroche jusqu'à :** la distance la plus grande à laquelle LT trouve une cible.
 - **Lâche à :** un peu plus loin, pour ne pas perdre la cible dès qu'elle recule d'un pas.

@@ -27,7 +27,7 @@ Keyboard and mouse, and gamepad shots without LT, play exactly as in the base ga
 
 | Weapon | Locks up to | Lets go at | Angle (closer than 5 m) | Recoil before | Recoil after |
 |---|---|---|---|---|---|
-| Pistol | 30 m | 33 m | 12° (20°) | 4 to 6° † | about 4° † |
+| Pistol | 30 m | 33 m | 12° (20°) | 3.2 to 6.5° | 2.6 to 4.7° |
 | Stealth Pistol | 25 m | 28 m | 12° (20°) | Untrained: about 2° †<br>Trained: none | Untrained: about 1.5° †<br>Trained: none |
 | Assault Rifle | 45 m * | 45 m * | 12° (20°) | 1.7° per bullet, 26° after 15 | 1.5°, even in a long burst |
 | Sawed-off Shotgun | 20 m | 23 m | 12° (20°) | 52 to 54° | 21 to 24° |
@@ -39,7 +39,7 @@ Keyboard and mouse, and gamepad shots without LT, play exactly as in the base ga
 
 \* Default range, not tuned for this weapon yet. The weapons missing from the table have not been tested yet.
 
-† Calculated from the game's code and from tests at Trained, where the recoil of the Pistol is three times lower. Everything else was measured in the game.
+† Calculated from the game's code, not measured. Everything else was measured in the game.
 
 - **Locks up to:** the farthest distance at which LT finds a target.
 - **Lets go at:** a little farther, so that the lock does not drop when the target steps back.
