@@ -29,7 +29,7 @@ Keyboard and mouse, and gamepad shots without LT, play exactly as in the base ga
 |---|---|---|---|---|---|
 | Pistol | 30 m | 33 m | 12° (20°) | 3.2 to 6.5° | 2.6 to 4.7° |
 | Stealth Pistol | 25 m | 28 m | 12° (20°) | 2.1 to 2.5° | 1.7 to 1.9° |
-| Assault Rifle | 45 m * | 45 m * | 12° (20°) | 1.7° per bullet, 26° after 15 | 1.5°, even in a long burst |
+| Assault Rifle | 25 m | 28 m | 12° (20°) | 1.7° per bullet, 26° after 15 | 1.5°, even in a long burst |
 | Sawed-off Shotgun | 20 m | 23 m | 12° (20°) | 52 to 54° | 21 to 24° |
 | Assault Shotgun | 45 m * | 45 m * | 12° (20°) | 8.6 to 9.7° | 6.5 to 7.1° |
 | Sniper Rifle | no aim assist | | | | |
@@ -69,6 +69,7 @@ In the game, in the Normal gameplay style, with Pistols at **Trained**, and Rifl
 |---|---|
 | Pistol | 5 hits out of 6 up to 30 m, 7 out of 13 from 30 to 35 m |
 | Stealth Pistol | 8 out of 8 at 24 to 25 m, 9 out of 12 from 27 to 31 m |
+| Assault Rifle (bursts of 5) | 3 out of 4 from 20 to 25 m, about 1 out of 2 at 26 to 27 m |
 | Sawed-off Shotgun | 4 out of 4 from 18 to 20 m, 1 out of 3 from 21 to 22 m |
 | Flamethrower | always hits at 8.0 m, rarely at 8.2 m, never at 8.5 m |
 
