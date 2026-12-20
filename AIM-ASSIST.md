@@ -27,8 +27,8 @@ Keyboard and mouse, and gamepad shots without LT, play exactly as in the base ga
 
 | Weapon | Locks up to | Lets go at | Angle (closer than 5 m) | Recoil before | Recoil after |
 |---|---|---|---|---|---|
-| Pistol | 30 m | 33 m | 12° (20°) | 1.9° | 1.4° |
-| Stealth Pistol | 25 m | 28 m | 12° (20°) | none at Trained | none at Trained |
+| Pistol | 30 m | 33 m | 12° (20°) | Untrained: about 6° †<br>Trained: 1.9° | Untrained: about 4° †<br>Trained: 1.4° |
+| Stealth Pistol | 25 m | 28 m | 12° (20°) | Untrained: about 2° †<br>Trained: none | Untrained: about 1.5° †<br>Trained: none |
 | Assault Rifle | 45 m * | 45 m * | 12° (20°) | 1.7° per bullet, 26° after 15 | 1.5°, even in a long burst |
 | Sawed-off Shotgun | 45 m * | 45 m * | 12° (20°) | not measured yet | 21 to 24° |
 | Assault Shotgun | 45 m * | 45 m * | 12° (20°) | 8.6 to 9.7° | 6.5 to 7.1° |
@@ -39,11 +39,14 @@ Keyboard and mouse, and gamepad shots without LT, play exactly as in the base ga
 
 \* Default range, not tuned for this weapon yet. The weapons missing from the table have not been tested yet.
 
+† Calculated from the game's code, not measured. Everything else was measured in the game.
+
 - **Locks up to:** the farthest distance at which LT finds a target.
 - **Lets go at:** a little farther, so that the lock does not drop when the target steps back.
 - **Angle:** how far to the side of the crosshair an enemy can be when LT is pressed. The second number is for enemies closer than about 5 m. For allies and civilians it is 8° with every weapon.
 - **Recoil before:** base game, for one shot. The view stays up, and the next shot adds to it.
 - **Recoil after:** with the aim assist, the highest point. The crosshair then comes back to the target.
+- **Skill levels:** recoil is given for Untrained, the lowest level, and it drops as the skill goes up. The two pistols also show Trained, the level used for the tests.
 
 **Sniper Rifle:** no aim assist on purpose, aiming through the scope is easy enough.
 
@@ -62,7 +65,7 @@ Keyboard and mouse, and gamepad shots without LT, play exactly as in the base ga
 
 ## How it was measured
 
-In the game, in the Normal gameplay style, with Pistols at **Trained**. Shots fired by hand, without the aim assist:
+In the game, in the Normal gameplay style, with Pistols at **Trained**, and Rifles and Heavy Weapons at **Untrained**. The Mini-Crossbow uses the Pistols skill. Shots fired by hand, without the aim assist:
 
 | Weapon | Result |
 |---|---|

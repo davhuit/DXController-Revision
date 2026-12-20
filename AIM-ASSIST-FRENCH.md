@@ -27,8 +27,8 @@ Au clavier et à la souris, ou à la manette sans LT, tout se joue exactement co
 
 | Arme | Accroche jusqu'à | Lâche à | Angle (à moins de 5 m) | Recul avant | Recul après |
 |---|---|---|---|---|---|
-| Pistol | 30 m | 33 m | 12° (20°) | 1,9° | 1,4° |
-| Stealth Pistol | 25 m | 28 m | 12° (20°) | aucun au niveau Trained | aucun au niveau Trained |
+| Pistol | 30 m | 33 m | 12° (20°) | Untrained : environ 6° †<br>Trained : 1,9° | Untrained : environ 4° †<br>Trained : 1,4° |
+| Stealth Pistol | 25 m | 28 m | 12° (20°) | Untrained : environ 2° †<br>Trained : aucun | Untrained : environ 1,5° †<br>Trained : aucun |
 | Assault Rifle | 45 m * | 45 m * | 12° (20°) | 1,7° par balle, 26° après 15 | 1,5°, même en longue rafale |
 | Sawed-off Shotgun | 45 m * | 45 m * | 12° (20°) | pas encore mesuré | 21 à 24° |
 | Assault Shotgun | 45 m * | 45 m * | 12° (20°) | 8,6 à 9,7° | 6,5 à 7,1° |
@@ -39,11 +39,14 @@ Au clavier et à la souris, ou à la manette sans LT, tout se joue exactement co
 
 \* Distance par défaut, pas encore réglée pour cette arme. Les armes absentes du tableau n'ont pas encore été testées.
 
+† Calculé d'après le code du jeu, pas mesuré. Tout le reste a été mesuré en jeu.
+
 - **Accroche jusqu'à :** la distance la plus grande à laquelle LT trouve une cible.
 - **Lâche à :** un peu plus loin, pour ne pas perdre la cible dès qu'elle recule d'un pas.
 - **Angle :** l'écart maximum, sur le côté du viseur, auquel un ennemi est accroché quand on appuie sur LT. Le second chiffre vaut pour les ennemis à moins de 5 m environ. Pour les alliés et les civils, c'est 8° avec toutes les armes.
 - **Recul avant :** jeu de base, pour un tir. La vue reste en haut, et le tir suivant s'ajoute.
 - **Recul après :** avec l'aim assist, au plus haut. Le viseur revient ensuite sur la cible.
+- **Niveaux de compétence :** le recul est donné pour Untrained, le niveau le plus bas, et il baisse quand la compétence monte. Les deux pistolets ont aussi Trained, le niveau utilisé pour les tests.
 
 **Sniper Rifle :** pas d'aim assist, exprès : viser dans la lunette est assez facile.
 
@@ -62,7 +65,7 @@ Au clavier et à la souris, ou à la manette sans LT, tout se joue exactement co
 
 ## Comment ça a été mesuré
 
-En jeu, dans le style de jeu Normal, avec la compétence Pistols au niveau **Trained**. Tirs faits à la main, sans l'aim assist :
+En jeu, dans le style de jeu Normal, avec les compétences Pistols au niveau **Trained**, Rifles et Heavy Weapons au niveau **Untrained**. La Mini-Crossbow dépend de la compétence Pistols. Tirs faits à la main, sans l'aim assist :
 
 | Arme | Résultat |
 |---|---|
