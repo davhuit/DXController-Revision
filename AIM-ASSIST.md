@@ -28,7 +28,7 @@ Keyboard and mouse, and gamepad shots without LT, play exactly as in the base ga
 | Weapon | Locks up to | Lets go at | Angle (closer than 5 m) | Recoil before | Recoil after |
 |---|---|---|---|---|---|
 | Pistol | 30 m | 33 m | 12° (20°) | 3.2 to 6.5° | 2.6 to 4.7° |
-| Stealth Pistol | 25 m | 28 m | 12° (20°) | Untrained: about 2° †<br>Trained: none | Untrained: about 1.5° †<br>Trained: none |
+| Stealth Pistol | 25 m | 28 m | 12° (20°) | 2.1 to 2.5° | 1.7 to 1.9° |
 | Assault Rifle | 45 m * | 45 m * | 12° (20°) | 1.7° per bullet, 26° after 15 | 1.5°, even in a long burst |
 | Sawed-off Shotgun | 20 m | 23 m | 12° (20°) | 52 to 54° | 21 to 24° |
 | Assault Shotgun | 45 m * | 45 m * | 12° (20°) | 8.6 to 9.7° | 6.5 to 7.1° |
@@ -38,8 +38,6 @@ Keyboard and mouse, and gamepad shots without LT, play exactly as in the base ga
 | Flamethrower | 8 m | 9.4 m | 20° (25°) | none | none |
 
 \* Default range, not tuned for this weapon yet. The weapons missing from the table have not been tested yet.
-
-† Calculated from the game's code, not measured. Everything else was measured in the game.
 
 - **Locks up to:** the farthest distance at which LT finds a target.
 - **Lets go at:** a little farther, so that the lock does not drop when the target steps back.
