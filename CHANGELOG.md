@@ -586,3 +586,89 @@ multiplayer would take. The two games find each other and the map loads, but:
 At best, only players who all have the mod could have played together, for a lot of work. Hiei- decided
 to keep the mod single player only: gamepad navigation will not be added to the multiplayer menus
 either. To play online, put the original ini lines back.
+
+## After v1.5.0: gameplay assists
+
+The next versions are built on the `gameplay-assists` branch, without a release until the final one.
+Everything below is **off by default**. The guideline: what a console port of the PC game could have had.
+
+## v1.6 (no release): stealth melee, a baton from the start, sniper zoom levels
+
+**Melee back assist** (Hiei-'s idea, inspired by the takedowns of Deus Ex: Human Revolution). In the
+base game, a melee hit from behind only counts as a torso hit in a narrow area of the back (the middle
+third, above the waist), so sneaking up on someone often ends with a hit on an arm and an alarm. Now,
+with a small melee weapon (baton, knife, crowbar, riot prod; not the swords), from behind, on someone
+who has not noticed the player:
+
+- arms, legs and torso count as the torso, +5 %; the head stays the head, +5 %;
+- not on bosses (Anna, Gunther, Simons), robots, animals or invulnerable characters;
+- it also works with keyboard and mouse.
+
+With the baton in Normal, that makes 98 on the torso and 147 on the head. A `BackHitDebug` console
+command shows each hit.
+
+**Start with a baton**: a new game starts with the baton in the inventory. First try: it never reached
+the belt, because the item was flagged as already being in the belt (`bInObjectBelt`); removing that
+line fixed it.
+
+**Sniper zoom levels**: the sniper rifle only had one zoom, at the maximum. It now has three, about x3,
+x4.5 and x9, on the D-pad up/down or the mouse wheel. Each new aim starts at the weakest level, and
+reloading while still aiming keeps the level.
+
+## v1.7 (no release): aim assist
+
+With the pad, holding **LT** moves the crosshair to the torso of the target closest to it (enemies
+first, then allies and civilians) in 0.12 s, then follows it. The right stick stays free, to aim at the
+head for example. A short press on LT still turns the laser sight on, as before. The weapons themselves
+are not changed: spread, damage and recoil are the game's. The settings of each weapon are on the
+[aim assist page](AIM-ASSIST.md).
+
+How it got there:
+
+- **Following**: at first a single jump onto the target; a running target left the crosshair at once.
+  The crosshair now follows it fully while LT is held.
+- **Lock angle**: 30° to the side locked targets that were too far off. Now 12° for enemies (20° when
+  they are closer than 5 m) and 8° for allies and civilians (first 14°).
+- **The lock dropped after two or three shots**: each shot raises the view, and the game never brings it
+  down. The aim assist took that for the player looking elsewhere. The crosshair now comes back after
+  each shot, in 0.15 s, and only walls and doors hide a target.
+- **Assault rifle**: in a burst, the crosshair stayed above the enemy, and stayed up when the target
+  died. Fixed. Coming back in 0.05 s left about 1° of climb, too easy; 0.08 s leaves about 1.5°.
+- **Sawed-off shotgun**: when a shot killed the target, the crosshair stayed up. After the target dies,
+  while LT is held, it now comes back down.
+- **Assault shotgun**: it was left with almost no recoil. Now the kick is free for 0.20 s after each
+  shell, then the crosshair comes back in 0.07 s. Tried before: 0.15 s (too soft), 0.25 s and 0.04 s
+  (coming back too abruptly).
+- **Next target**: a click of the right stick was ruled out (it drops the weapon). A flick of the right
+  stick to the left or right now picks the closest target on that side, up to 60°. At first it never
+  went from an enemy to an ally; Hiei- found that realistic, so it is allowed.
+- **Sniper rifle**: no aim assist, on purpose: aiming through the scope is easy enough.
+
+During the tests, temporary messages show each hit or miss with its distance, and the recoil is
+measured in the log. They will be removed before the release.
+
+**Revision bug fixed**: the weapon in hand could become invisible, while still firing. Gas, poison and
+alcohol narrow the field of view; if the game saved its settings during the effect (some option pages,
+a quick load, a level change), it saved that narrower view, and the engine stopped drawing the weapon,
+even after a restart. The mod now repairs the saved value, and the weapon also stays visible during
+the gas.
+
+## v1.8 (no release): the Gameplay Assists page
+
+All these changes are now options, on a new page: Settings > Controller > **Gameplay Assists**. They are
+all off by default. The melee back assist and the baton also work with keyboard and mouse.
+
+## v1.9 (no release): the Cheats page
+
+To test without typing in the console (Hiei-'s request), a **Cheats** button at the bottom of the
+Gameplay Assists page opens a page of 12 lines: Enable cheats (the other lines are greyed out while it
+is off), Ghost, Invisible, God mode, Unlimited ammo, Full ammo, All items, Heal and recharge, All
+skills, All augmentations, Credits, Spawn an enemy.
+
+- **Weapons** sub-page: the 24 weapons, on two pages (LB/RB), each one straight into the inventory, or
+  on the floor if the inventory is full.
+- **Y** goes from the Controller page to Gameplay Assists, then to Cheats; the legend shows it.
+- The game turned Enable cheats back off when a save was loaded. It now stays on.
+- As with the console, using a cheat blocks the achievements for the current game (Revision's own rule).
+
+The page stays in the mod; which lines are kept will be decided for the final version.

@@ -652,3 +652,92 @@ Au mieux, seuls des joueurs ayant tous le mod auraient pu jouer ensemble, pour b
 Hiei- a décidé de garder le mod en solo uniquement : la navigation à la manette ne sera donc pas
 ajoutée non plus aux menus multijoueur. Pour jouer en ligne, remettez les lignes ini
 d'origine.
+
+## Après la v1.5.0 : les aides de jeu
+
+Les versions suivantes sont faites sur la branche `gameplay-assists`, sans release jusqu'à la version
+finale. Tout ce qui suit est **désactivé par défaut**. Ligne directrice : ce qu'aurait pu avoir un
+portage console du jeu PC.
+
+## v1.6 (sans release) : mêlée furtive, matraque dès le départ, zoom du fusil de précision
+
+**Coups de mêlée dans le dos** (idée de Hiei-, inspirée des éliminations de Deus Ex: Human Revolution).
+Dans le jeu de base, un coup de mêlée dans le dos ne compte comme un coup au torse que dans une petite
+zone du dos (le tiers central, au-dessus de la taille) : s'approcher en douce finit souvent par un coup
+au bras et une alerte. Maintenant, avec une petite arme de mêlée (matraque, couteau, pied-de-biche,
+matraque électrique ; pas les épées), dans le dos de quelqu'un qui n'a pas repéré le joueur :
+
+- bras, jambes et torse comptent comme le torse, +5 % ; la tête reste la tête, +5 % ;
+- pas sur les boss (Anna, Gunther, Simons), les robots, les animaux ni les personnages invincibles ;
+- ça marche aussi au clavier et à la souris.
+
+À la matraque, en Normal, ça fait 98 au torse et 147 à la tête. La commande console `BackHitDebug`
+affiche chaque coup.
+
+**Matraque dès le départ** : une nouvelle partie commence avec la matraque dans l'inventaire. Premier
+essai : elle n'arrivait jamais dans la ceinture, parce que l'objet était marqué comme déjà dedans
+(`bInObjectBelt`) ; retirer cette ligne a suffi.
+
+**Niveaux de zoom du fusil de précision** : il n'avait qu'un zoom, au maximum. Il en a maintenant trois,
+environ x3, x4,5 et x9, à la croix haut/bas ou à la molette. Chaque visée repart du plus faible, et
+recharger en gardant la visée garde le niveau.
+
+## v1.7 (sans release) : l'aim assist
+
+À la manette, maintenir **LT** amène le viseur en 0,12 s sur le torse de la cible la plus proche de
+lui (les ennemis d'abord, puis les alliés et les civils), puis le fait suivre. Le stick droit reste
+libre, par exemple pour viser la tête. Un appui bref sur LT allume toujours le laser, comme avant. Les
+armes elles-mêmes ne changent pas : dispersion, dégâts et recul sont ceux du jeu. Les réglages de
+chaque arme sont sur la [page de l'aim assist](AIM-ASSIST-FRENCH.md).
+
+Comment on en est arrivé là :
+
+- **Suivi** : au début, un seul saut vers la cible ; une cible qui courait sortait aussitôt du viseur.
+  Le viseur la suit maintenant entièrement tant que LT est tenu.
+- **Angle d'accroche** : à 30° sur le côté, il accrochait des cibles trop éloignées du viseur.
+  Maintenant 12° pour les ennemis (20° à moins de 5 m) et 8° pour les alliés et les civils (d'abord 14°).
+- **Il décrochait après deux ou trois tirs** : chaque tir relève la vue, et le jeu ne la redescend
+  jamais. L'aim assist croyait que le joueur regardait ailleurs. Le viseur revient maintenant après
+  chaque tir, en 0,15 s, et seuls les murs et les portes cachent une cible.
+- **Fusil d'assaut** : en rafale, le viseur restait au-dessus de l'ennemi, et restait en l'air quand la
+  cible mourait. Corrigé. Revenir en 0,05 s ne laissait qu'environ 1° de montée, trop facile ; 0,08 s
+  en laisse environ 1,5°.
+- **Fusil à canon scié** : quand un tir tuait la cible, le viseur restait en haut. Après la mort de la
+  cible, tant que LT est tenu, il redescend maintenant.
+- **Fusil à pompe d'assaut** : il ne lui restait presque plus de recul. Maintenant la secousse est libre
+  pendant 0,20 s après chaque cartouche, puis le viseur revient en 0,07 s. Essayés avant : 0,15 s (trop
+  mou), 0,25 s et 0,04 s (retour trop brusque).
+- **Cible suivante** : le clic du stick droit a été écarté (il jette l'arme). Un coup franc du stick
+  droit à gauche ou à droite prend la cible la plus proche de ce côté, jusqu'à 60°. Au début, il ne
+  passait jamais d'un ennemi à un allié ; Hiei- trouvait ça réaliste, c'est donc permis.
+- **Fusil de précision** : pas d'aim assist, exprès : viser à la lunette est assez facile.
+
+Pendant les tests, des messages temporaires affichent chaque tir touché ou raté avec sa distance, et le
+recul est mesuré dans le journal. Ils seront retirés avant la release.
+
+**Bug de Revision corrigé** : l'arme en main pouvait devenir invisible, tout en tirant encore. Le gaz,
+le poison et l'alcool réduisent le champ de vision ; si le jeu enregistrait ses réglages pendant
+l'effet (certaines pages d'options, un chargement rapide, un changement de niveau), il enregistrait ce
+champ réduit, et le moteur ne dessinait plus l'arme, même après un redémarrage. Le mod répare
+maintenant la valeur enregistrée, et l'arme reste aussi visible pendant le gaz.
+
+## v1.8 (sans release) : la page Gameplay Assists
+
+Tous ces changements sont maintenant des options, sur une nouvelle page : Settings > Controller >
+**Gameplay Assists**. Elles sont toutes désactivées par défaut. Les coups dans le dos et la matraque
+marchent aussi au clavier et à la souris.
+
+## v1.9 (sans release) : la page Cheats
+
+Pour tester sans taper dans la console (demande de Hiei-), un bouton **Cheats** en bas de la page
+Gameplay Assists ouvre une page de 12 lignes : Enable cheats (les autres lignes sont grisées tant
+qu'il est sur Off), Ghost, Invisible, God mode, Unlimited ammo, Full ammo, All items, Heal and
+recharge, All skills, All augmentations, Credits, Spawn an enemy.
+
+- Sous-page **Weapons** : les 24 armes, sur deux pages (LB/RB), chacune directement dans l'inventaire,
+  ou au sol si l'inventaire est plein.
+- **Y** passe de la page Controller à Gameplay Assists, puis à Cheats ; la légende l'indique.
+- Le jeu remettait Enable cheats sur Off au chargement d'une sauvegarde. Il reste maintenant activé.
+- Comme avec la console, un cheat bloque les succès pour la partie en cours (règle de Revision).
+
+La page reste dans le mod ; le choix des lignes gardées se fera pour la version finale.

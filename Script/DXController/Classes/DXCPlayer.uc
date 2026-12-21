@@ -68,6 +68,12 @@ const SnapSawedDist   = 1065.0;  // sawed-off shotgun: 20 m, most shots miss at 
 const SnapSawedKeep   = 1220.0;  // 23 m
 const SnapRifleDist   = 1330.0;  // assault rifle: 25 m, about half of the bursts miss farther (measured)
 const SnapRifleKeep   = 1484.0;  // 28 m
+const SnapShotgunDist = 1590.0;  // assault shotgun: 30 m, a few pellets in the legs, often missed farther (measured)
+const SnapShotgunKeep = 1750.0;  // 33 m
+const SnapPlasmaDist  = 1330.0;  // plasma rifle: 25 m, always hit up to 26, most shots miss at 27.5 (measured)
+const SnapPlasmaKeep  = 1484.0;  // 28 m
+const SnapGEPDist     = 1855.0;  // GEP gun: 35 m, 9 rockets out of 10 hit from 31 to 36 m (measured)
+const SnapGEPKeep     = 2014.0;  // 38 m
 const SnapHostileCos  = 0.978;   // 12 degrees around the crosshair
 const SnapCloseCos    = 0.94;    // 20 degrees for a hostile closer than SnapCloseDist
 const SnapCloseDist   = 300.0;   // about 5 m
@@ -629,6 +635,24 @@ function float GetSnapRange(bool bLocked)
         if (bLocked)
             return SnapSawedKeep;
         return SnapSawedDist;
+    }
+    if (Weapon.IsA('WeaponGEPGun'))
+    {
+        if (bLocked)
+            return SnapGEPKeep;
+        return SnapGEPDist;
+    }
+    if (Weapon.IsA('WeaponPlasmaRifle'))
+    {
+        if (bLocked)
+            return SnapPlasmaKeep;
+        return SnapPlasmaDist;
+    }
+    if (Weapon.IsA('WeaponAssaultShotgun'))
+    {
+        if (bLocked)
+            return SnapShotgunKeep;
+        return SnapShotgunDist;
     }
     if (Weapon.IsA('WeaponAssaultGun'))
     {
