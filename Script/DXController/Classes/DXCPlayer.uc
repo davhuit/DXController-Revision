@@ -41,12 +41,33 @@ var rotator      SnapLastView;   // view at the end of the last frame
 var float        SnapKickPitch, SnapKickYaw;    // recoil not recovered yet
 var float        SnapKickAfter;  // still counting the recoil after the target is lost
 var bool         bSnapHeld;      // LT held since a lock, even if that target is gone
+var int          SnapClip;       // shots fired from the clip, to notice a new one
+var float        SnapJoltLeft;   // the recoil is left alone for that long
 var float        SnapKickMax;    // TEMPORARY (tests): highest recoil, for the log
+// TEMPORARY (tests): recoil of the game and recoil left by the aim assist, for the log
+var DeusExWeapon MeasWeapon;
+var int          MeasClip, MeasShots;
+var float        MeasClimb, MeasPeak, MeasQuiet;
+var bool         bMeasAssist;
 var bool         bSnapFlicked;   // R-stick flicked sideways, not back to the centre yet
 var bool         bSnapHoldStick; // that flick changed the target: it must not turn the view
 
 const SnapTime        = 0.12;    // seconds to reach the target
 const SnapMaxDist     = 2400.0;  // about 45 m
+const SnapFlameDist   = 429.0;   // flamethrower: 8 m, its flames rarely hit at 8.2 (measured)
+const SnapFlameKeep   = 500.0;   // about 9.4 m: stop following
+const SnapFlameCos    = 0.94;    // flamethrower: 20 degrees, its targets are close and move a lot
+const SnapFlameNear   = 0.906;   // and 25 degrees closer than SnapCloseDist
+const SnapBowDist     = 1484.0;  // mini-crossbow: 28 m; farther, only by hand
+const SnapBowKeep     = 1650.0;  // 31 m
+const SnapPistolDist  = 1590.0;  // pistol: 30 m, hit without aiming carefully (measured)
+const SnapPistolKeep  = 1750.0;  // 33 m
+const SnapStealthDist = 1330.0;  // stealth pistol: 25 m, never missed there (measured)
+const SnapStealthKeep = 1484.0;  // 28 m
+const SnapSawedDist   = 1065.0;  // sawed-off shotgun: 20 m, most shots miss at 21 (measured)
+const SnapSawedKeep   = 1220.0;  // 23 m
+const SnapRifleDist   = 1330.0;  // assault rifle: 25 m, about half of the bursts miss farther (measured)
+const SnapRifleKeep   = 1484.0;  // 28 m
 const SnapHostileCos  = 0.978;   // 12 degrees around the crosshair
 const SnapCloseCos    = 0.94;    // 20 degrees for a hostile closer than SnapCloseDist
 const SnapCloseDist   = 300.0;   // about 5 m
@@ -55,6 +76,10 @@ const SnapKeepCos     = 0.87;    // turned away by more than 30 degrees: stop fo
 const SnapLostTime    = 0.3;     // out of sight for longer: stop following
 const SnapRecoilTime  = 0.15;    // how fast the view comes back after a shot
 const SnapRecoilAuto  = 0.08;    // same, automatic weapons (constant recoil)
+const SnapJoltTime    = 0.20;    // assault shotgun: free recoil after each shell (about 7 degrees)
+const SnapJoltBack    = 0.07;    // then back before the next one (a shell every 0.4 s)
+const SnapPlasmaTime  = 0.10;    // plasma rifle: the same, about 12 degrees
+const SnapPlasmaBack  = 0.20;
 const SnapAfterTime   = 0.5;     // the shot that kills: its recoil comes after the death
 const SnapFlickOn     = 0.70;    // R-stick flick: share of the full deflection
 const SnapFlickOff    = 0.25;    // back to the centre, ready for another flick
@@ -65,6 +90,20 @@ const SnapSwitchMax   = 10923;   // 60 degrees on each side of the current targe
 // "torso"; the rest is an arm or a leg, so a baton hit from behind often fails.
 // With the melee back assist (GameplaySettings, off by default),
 // any such melee hit except the head is moved to the torso.
+// TEMPORARY (tests): HitDebug, on by default. Says whether each shot hit, and how far.
+const HitSlots     = 24;
+const HitScanDist  = 6000.0;
+const HitWaitTime  = 2.0;       // a slow shot can fly that long before it is a miss
+const HitMetre     = 53.0;      // units per metre
+var bool         bHitDebugOff;
+var ScriptedPawn HitPawn[24];
+var int          HitHead[24], HitTorso[24], HitArms[24], HitLegs[24], HitPoison[24];
+var float        HitDist[24];
+var float        HitScanLeft, HitWaitLeft, HitAimDist;
+var bool         bHitAssist;
+var DeusExWeapon HitWeapon;
+var int          HitClip;
+
 var bool  bBackHitDebug;      // BackHitDebug: shows each melee hit on screen
 var float LastBackHitTime;    // one bonus per swing (the nano sword traces twice)
 
@@ -185,6 +224,9 @@ function UpdateRotation(float DeltaTime, float maxPitch)
         RefillAmmo();
 
     AddSnapKick();
+    MeasureRecoil(DeltaTime);
+    if (!bHitDebugOff)
+        WatchHits(DeltaTime);
     if (bSnapHoldStick && (SnapTarget != None))
     {
         aTurn = 0;
@@ -303,16 +345,22 @@ function StartAimSnap()
 
     eye = GetEyeLocation();
     viewDir = vector(ViewRotation);
-    hostileAim = SnapCloseCos;
+    hostileAim = SnapFlameNear;     // the widest one: limit does the sorting below
     otherAim = SnapOtherCos;
 
-    foreach RadiusActors(Class'ScriptedPawn', P, SnapMaxDist)
+    foreach RadiusActors(Class'ScriptedPawn', P, GetSnapRange(False))
     {
         aim = Normal(GetSnapPoint(P) - eye) dot viewDir;
         limit = SnapHostileCos;
         if (VSize(P.Location - eye) < SnapCloseDist)
             limit = SnapCloseCos;
-        if ((aim > limit) && CanSnapTo(P))
+        if (Weapon.IsA('WeaponFlamethrower'))
+        {
+            limit = SnapFlameCos;
+            if (VSize(P.Location - eye) < SnapCloseDist)
+                limit = SnapFlameNear;
+        }
+        if ((aim > limit) && IsInSnapRange(P) && CanSnapTo(P))
         {
             alliance = P.GetPawnAllianceType(Self);     // 2 = hostile
             if (alliance == 2)
@@ -390,9 +438,9 @@ function bool SwitchAimSnap(bool bRight)
     fromYaw = dir.Yaw;
     bestSide = SnapSwitchMax;
 
-    foreach RadiusActors(Class'ScriptedPawn', P, SnapMaxDist)
+    foreach RadiusActors(Class'ScriptedPawn', P, GetSnapRange(False))
     {
-        if ((P != SnapTarget) && CanSnapTo(P))
+        if ((P != SnapTarget) && IsInSnapRange(P) && CanSnapTo(P))
         {
             dir = rotator(GetSnapPoint(P) - eye);
             side = SnapDelta(fromYaw, dir.Yaw);
@@ -431,6 +479,54 @@ function AddSnapKick()
     SnapKickMax = FMax(SnapKickMax, SnapKickPitch);
 }
 
+// TEMPORARY (tests): one log line per burst, written 1.5 s after its last shot.
+function MeasureRecoil(float DeltaTime)
+{
+    local DeusExWeapon W;
+
+    W = DeusExWeapon(Weapon);
+    if (W != MeasWeapon)
+    {
+        EndMeasure();
+        MeasWeapon = W;
+        if (W != None)
+            MeasClip = W.ClipCount;
+        return;
+    }
+    if (W == None)
+        return;
+
+    if (W.ClipCount > MeasClip)
+    {
+        MeasShots += W.ClipCount - MeasClip;
+        MeasQuiet = 0;
+    }
+    MeasClip = W.ClipCount;
+    if (MeasShots == 0)
+        return;
+
+    MeasClimb += SnapDelta(SnapLastView.Pitch, ViewRotation.Pitch);
+    MeasPeak = FMax(MeasPeak, SnapKickPitch);
+    if (SnapTarget != None)
+        bMeasAssist = True;
+    MeasQuiet += DeltaTime;
+    if (MeasQuiet > 1.5)
+        EndMeasure();
+}
+
+function EndMeasure()
+{
+    if (MeasShots > 0)
+        Log("DXC-RECOIL " $ string(MeasWeapon) $ ", assist " $ string(bMeasAssist) $ ", shots " $ string(MeasShots)
+            $ ", game " $ string(MeasClimb / 182.0 / MeasShots) $ " degrees per shot, highest with assist "
+            $ string(MeasPeak / 182.0));
+    MeasShots = 0;
+    MeasClimb = 0;
+    MeasPeak = 0;
+    MeasQuiet = 0;
+    bMeasAssist = False;
+}
+
 function bool IsSnapButtonHeld()
 {
     local ControllerConsole con;
@@ -454,9 +550,32 @@ function RecoverSnapKick(float DeltaTime)
     else if (SnapKickAfter > 0)
         SnapKickAfter -= DeltaTime;
 
+    // The assault shotgun is automatic: the game pushes the view up all the time,
+    // without a jolt. Let it climb after each shell, then bring it back. The
+    // plasma rifle does the same, only to kick higher.
+    if ((DeusExWeapon(Weapon) != None) && (Weapon.IsA('WeaponAssaultShotgun') || Weapon.IsA('WeaponPlasmaRifle')))
+    {
+        if (DeusExWeapon(Weapon).ClipCount > SnapClip)
+        {
+            SnapJoltLeft = SnapJoltTime;
+            if (Weapon.IsA('WeaponPlasmaRifle'))
+                SnapJoltLeft = SnapPlasmaTime;
+        }
+        SnapClip = DeusExWeapon(Weapon).ClipCount;
+        if (SnapJoltLeft > 0)
+        {
+            SnapJoltLeft -= DeltaTime;
+            return;
+        }
+    }
+
     part = SnapRecoilTime;
     if ((DeusExWeapon(Weapon) != None) && DeusExWeapon(Weapon).bAutomatic)
         part = SnapRecoilAuto;
+    if ((Weapon != None) && Weapon.IsA('WeaponAssaultShotgun'))
+        part = SnapJoltBack;
+    if ((Weapon != None) && Weapon.IsA('WeaponPlasmaRifle'))
+        part = SnapPlasmaBack;
     part = FMin(1.0, DeltaTime / part);
     backPitch = int(SnapKickPitch * part);
     backYaw = int(SnapKickYaw * part);
@@ -474,6 +593,56 @@ function float ReduceSnapKick(float kick, int stick)
     if (Abs(stick) >= Abs(kick))
         return 0;
     return kick + stick;
+}
+
+// How far a target can be locked, or followed once it is locked.
+function float GetSnapRange(bool bLocked)
+{
+    if (Weapon == None)
+        return SnapMaxDist;
+    if (Weapon.IsA('WeaponFlamethrower'))
+    {
+        if (bLocked)
+            return SnapFlameKeep;
+        return SnapFlameDist;
+    }
+    if (Weapon.IsA('WeaponMiniCrossbow'))
+    {
+        if (bLocked)
+            return SnapBowKeep;
+        return SnapBowDist;
+    }
+    if (Weapon.IsA('WeaponPistol'))
+    {
+        if (bLocked)
+            return SnapPistolKeep;
+        return SnapPistolDist;
+    }
+    if (Weapon.IsA('WeaponStealthPistol'))
+    {
+        if (bLocked)
+            return SnapStealthKeep;
+        return SnapStealthDist;
+    }
+    if (Weapon.IsA('WeaponSawedOffShotgun'))
+    {
+        if (bLocked)
+            return SnapSawedKeep;
+        return SnapSawedDist;
+    }
+    if (Weapon.IsA('WeaponAssaultGun'))
+    {
+        if (bLocked)
+            return SnapRifleKeep;
+        return SnapRifleDist;
+    }
+    return SnapMaxDist;
+}
+
+// RadiusActors counts up to the edge of the character: measure to its centre.
+function bool IsInSnapRange(ScriptedPawn P)
+{
+    return (VSize(P.Location - Location) <= GetSnapRange(False));
 }
 
 // Not with the sniper rifle: aiming through its scope is easy enough.
@@ -530,7 +699,7 @@ function bool KeepAimSnap(float DeltaTime)
         return SnapLost("LT released");
 
     eye = GetEyeLocation();
-    if (VSize(SnapTarget.Location - eye) > SnapMaxDist)
+    if (VSize(SnapTarget.Location - eye) > GetSnapRange(True))
         return SnapLost("too far");
 
     // The player turned away from it (the recoil does not count).
@@ -795,6 +964,192 @@ function AdjustBackHit(ScriptedPawn P, out vector HitLocation)
 
     if (bBackHitDebug)
         ClientMessage("Back hit: " $ part $ " -> torso");
+}
+
+// TEMPORARY (tests): the game does not tell the player about hits, so compare the
+// health of the characters around with the last frame.
+function WatchHits(float DeltaTime)
+{
+    local int i;
+
+    NoticeShot();
+    for (i = 0; i < HitSlots; i++)
+        CheckHitSlot(i);
+
+    HitScanLeft -= DeltaTime;
+    if (HitScanLeft <= 0)
+    {
+        HitScanLeft = 0.5;
+        ScanHitPawns();
+    }
+
+    if (HitWaitLeft > 0)
+    {
+        HitWaitLeft -= DeltaTime;
+        if (HitWaitLeft <= 0)
+        {
+            if (HitAimDist > 0)
+                ShowHit("RATE : cible a " $ HitMetres(HitAimDist) $ " m");
+            else
+                ShowHit("RATE : pas de cible devant");
+        }
+    }
+}
+
+// Metres with one decimal.
+function string HitMetres(float dist)
+{
+    local int tenths;
+
+    tenths = int(dist * 10.0 / HitMetre);
+    return string(tenths / 10) $ "." $ string(tenths - (tenths / 10) * 10);
+}
+
+function ShowHit(string text)
+{
+    if (bHitAssist)
+        text = text $ " (avec LT)";
+    else
+        text = text $ " (sans LT)";
+    ClientMessage(text);
+    Log("DXC-HIT " $ string(HitWeapon) $ ", " $ text);
+}
+
+function NoticeShot()
+{
+    local DeusExWeapon W;
+
+    W = DeusExWeapon(Weapon);
+    if (W != HitWeapon)
+    {
+        HitWeapon = W;
+        if (W != None)
+            HitClip = W.ClipCount;
+        return;
+    }
+    if (W == None)
+        return;
+    if (W.ClipCount > HitClip)
+    {
+        HitWaitLeft = HitWaitTime;
+        bHitAssist = (SnapTarget != None);
+        HitAimDist = GetAimedDist();
+    }
+    HitClip = W.ClipCount;
+}
+
+// Distance of the character closest to the crosshair, 0 if there is none.
+function float GetAimedDist()
+{
+    local ScriptedPawn P;
+    local vector eye, viewDir;
+    local float aim, best, found;
+
+    if (SnapTarget != None)
+        return VSize(SnapTarget.Location - Location);
+    eye = GetEyeLocation();
+    viewDir = vector(ViewRotation);
+    best = 0.9;
+    found = 0;
+    foreach RadiusActors(Class'ScriptedPawn', P, HitScanDist)
+    {
+        aim = Normal(GetSnapPoint(P) - eye) dot viewDir;
+        if ((aim > best) && CanSnapTo(P))
+        {
+            best = aim;
+            found = VSize(P.Location - Location);
+        }
+    }
+    return found;
+}
+
+function StoreHitSlot(int i, ScriptedPawn P)
+{
+    HitPawn[i] = P;
+    HitHead[i] = P.HealthHead;
+    HitTorso[i] = P.HealthTorso;
+    HitArms[i] = P.HealthArmLeft + P.HealthArmRight;
+    HitLegs[i] = P.HealthLegLeft + P.HealthLegRight;
+    HitPoison[i] = P.poisonCounter;
+    HitDist[i] = VSize(P.Location - Location);
+}
+
+function ScanHitPawns()
+{
+    local ScriptedPawn P;
+    local int i, slot;
+
+    foreach RadiusActors(Class'ScriptedPawn', P, HitScanDist)
+    {
+        slot = -1;
+        for (i = 0; i < HitSlots; i++)
+        {
+            if (HitPawn[i] == P)
+                slot = HitSlots;
+            else if ((HitPawn[i] == None) && (slot < 0))
+                slot = i;
+        }
+        if ((slot >= 0) && (slot < HitSlots) && (P.Health > 0))
+            StoreHitSlot(slot, P);
+    }
+}
+
+function CheckHitSlot(int i)
+{
+    local ScriptedPawn P;
+    local string part;
+    local int lost;
+    local bool bPoisonTick;
+
+    P = HitPawn[i];
+    if ((P == None) || P.bDeleteMe)
+    {
+        // Killed by the shot: the body has already replaced it.
+        if ((HitDist[i] > 0) && (HitWaitLeft > 0))
+        {
+            ShowHit("TOUCHE, cible morte : " $ HitMetres(HitDist[i]) $ " m");
+            HitWaitLeft = 0;
+        }
+        HitPawn[i] = None;
+        HitDist[i] = 0;
+        return;
+    }
+
+    if (P.HealthHead < HitHead[i])
+        part = "tete";
+    else if (P.HealthLegLeft + P.HealthLegRight < HitLegs[i])
+        part = "jambe";
+    else if (P.HealthArmLeft + P.HealthArmRight < HitArms[i])
+        part = "bras";
+    else if (P.HealthTorso < HitTorso[i])
+        part = "torse";
+
+    // The poison of an earlier dart is not a new hit.
+    bPoisonTick = (P.poisonCounter < HitPoison[i]);
+    if ((part != "") && !bPoisonTick && (HitWaitLeft > 0))
+    {
+        lost = HitHead[i] - P.HealthHead + HitTorso[i] - P.HealthTorso
+            + HitArms[i] - P.HealthArmLeft - P.HealthArmRight
+            + HitLegs[i] - P.HealthLegLeft - P.HealthLegRight;
+        ShowHit("TOUCHE : " $ part $ ", " $ HitMetres(VSize(P.Location - Location)) $ " m, -" $ string(lost));
+        HitWaitLeft = 0;
+    }
+    StoreHitSlot(i, P);
+    if (VSize(P.Location - Location) > HitScanDist + 1000.0)
+    {
+        HitPawn[i] = None;
+        HitDist[i] = 0;
+    }
+}
+
+// Console command (talk key): hide or show those messages.
+exec function HitDebug()
+{
+    bHitDebugOff = !bHitDebugOff;
+    if (bHitDebugOff)
+        ClientMessage("Hit messages: OFF");
+    else
+        ClientMessage("Hit messages: ON");
 }
 
 // Console command (talk key): show each melee hit on screen.
