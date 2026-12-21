@@ -33,6 +33,7 @@ Keyboard and mouse, and gamepad shots without LT, play exactly as in the base ga
 | Sawed-off Shotgun | 20 m | 23 m | 12° (20°) | 52 to 54° | 21 to 24° |
 | Assault Shotgun | 30 m | 33 m | 12° (20°) | 8.6 to 10.8° | 5.2 to 7.2° |
 | GEP Gun | 35 m | 38 m | 12° (20°) | 22 to 35° | 17 to 21° |
+| LAW | no aim assist | | | | |
 | Sniper Rifle | no aim assist | | | | |
 | Mini-Crossbow | 28 m | 31 m | 12° (20°) | none | none |
 | Plasma Rifle | 25 m | 28 m | 12° (20°) | 11.9 to 16.6° | 8.4 to 11.7° |
@@ -47,7 +48,7 @@ The weapons missing from the table have not been tested yet.
 - **Recoil after:** with the aim assist, the highest point. The crosshair then comes back to the target.
 - **Skill levels:** recoil is given for Untrained, the lowest level, and it drops as the skill goes up. The Stealth Pistol has none left from Trained.
 
-**Sniper Rifle:** no aim assist on purpose, aiming through the scope is easy enough.
+**Sniper Rifle and LAW:** no aim assist on purpose, aiming through their scope is easy enough. With the Sniper zoom levels option, both scopes have three levels. A weapon that gets a scope as a modification keeps the aim assist.
 
 **Mini-Crossbow:** darts are slow, so a running target is hard to hit. The aim assist does not lead the target.
 

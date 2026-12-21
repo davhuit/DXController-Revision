@@ -33,6 +33,7 @@ Au clavier et à la souris, ou à la manette sans LT, tout se joue exactement co
 | Sawed-off Shotgun | 20 m | 23 m | 12° (20°) | 52 à 54° | 21 à 24° |
 | Assault Shotgun | 30 m | 33 m | 12° (20°) | 8,6 à 10,8° | 5,2 à 7,2° |
 | GEP Gun | 35 m | 38 m | 12° (20°) | 22 à 35° | 17 à 21° |
+| LAW | pas d'aim assist | | | | |
 | Sniper Rifle | pas d'aim assist | | | | |
 | Mini-Crossbow | 28 m | 31 m | 12° (20°) | aucun | aucun |
 | Plasma Rifle | 25 m | 28 m | 12° (20°) | 11,9 à 16,6° | 8,4 à 11,7° |
@@ -47,7 +48,7 @@ Les armes absentes du tableau n'ont pas encore été testées.
 - **Recul après :** avec l'aim assist, au plus haut. Le viseur revient ensuite sur la cible.
 - **Niveaux de compétence :** le recul est donné pour Untrained, le niveau le plus bas, et il baisse quand la compétence monte. Le Stealth Pistol n'en a plus dès Trained.
 
-**Sniper Rifle :** pas d'aim assist, exprès : viser dans la lunette est assez facile.
+**Sniper Rifle et LAW :** pas d'aim assist, exprès : viser dans leur lunette est assez facile. Avec l'option Sniper zoom levels, les deux lunettes ont trois niveaux. Une arme qui reçoit une lunette en modification garde l'aim assist.
 
 **Mini-Crossbow :** les carreaux sont lents, donc une cible qui court est difficile à toucher. L'aim assist ne vise pas en avant de sa course.
 

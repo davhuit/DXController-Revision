@@ -669,10 +669,10 @@ function bool IsInSnapRange(ScriptedPawn P)
     return (VSize(P.Location - Location) <= GetSnapRange(False));
 }
 
-// Not with the sniper rifle: aiming through its scope is easy enough.
+// Not with the sniper rifle or the LAW: aiming through their scope is easy enough.
 function bool CanSnapWith(Inventory W)
 {
-    return (W != None) && !W.IsA('WeaponRifle');
+    return (W != None) && !W.IsA('WeaponRifle') && !W.IsA('WeaponLAW');
 }
 
 function bool CanSnapTo(ScriptedPawn P)

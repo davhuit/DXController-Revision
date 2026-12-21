@@ -1167,13 +1167,13 @@ function bool IsAnyUIForeground()
 // (and after a reload or a menu). It is not kept on level changes, so it is
 // checked every frame. Aiming speed follows the zoom by itself (PlayerInput).
 
-// The sniper rifle in hand, None otherwise.
+// The sniper rifle or the LAW in hand (both have their own scope), None otherwise.
 function DeusExWeapon GetSniperRifle()
 {
     local DeusExPlayer p;
 
     p = DeusExPlayer(parentPawn);
-    if ((p == None) || (p.Weapon == None) || !p.Weapon.IsA('WeaponRifle'))
+    if ((p == None) || (p.Weapon == None) || (!p.Weapon.IsA('WeaponRifle') && !p.Weapon.IsA('WeaponLAW')))
         return None;
     return DeusExWeapon(p.Weapon);
 }
