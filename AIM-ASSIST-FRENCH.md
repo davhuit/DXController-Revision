@@ -34,10 +34,10 @@ Au clavier et à la souris, ou à la manette sans LT, tout se joue exactement co
 | Assault Shotgun | 30 m | 33 m | 12° (20°) | 8,6 à 10,8° | 5,2 à 7,2° |
 | Sniper Rifle | pas d'aim assist | | | | |
 | Mini-Crossbow | 28 m | 31 m | 12° (20°) | aucun | aucun |
-| Plasma Rifle | 45 m * | 45 m * | 12° (20°) | 13 à 16,6° | 10 à 11,7° |
+| Plasma Rifle | 25 m | 28 m | 12° (20°) | 11,9 à 16,6° | 8,4 à 11,7° |
 | Flamethrower | 8 m | 9,4 m | 20° (25°) | aucun | aucun |
 
-\* Distance par défaut, pas encore réglée pour cette arme. Les armes absentes du tableau n'ont pas encore été testées.
+Les armes absentes du tableau n'ont pas encore été testées.
 
 - **Accroche jusqu'à :** la distance la plus grande à laquelle LT trouve une cible.
 - **Lâche à :** un peu plus loin, pour ne pas perdre la cible dès qu'elle recule d'un pas.
@@ -74,6 +74,7 @@ En jeu, dans le style de jeu Normal, avec les compétences Pistols au niveau **T
 | Assault Rifle (rafales de 5) | 3 sur 4 de 20 à 25 m, environ 1 sur 2 à 26 ou 27 m |
 | Sawed-off Shotgun | 4 sur 4 de 18 à 20 m, 1 sur 3 de 21 à 22 m |
 | Assault Shotgun (cartouches normales) | 6 sur 10 de 29 à 32 m, seulement dans les jambes, 5 sur 15 de 33 à 41 m |
+| Plasma Rifle | 6 sur 6 de 21,8 à 26,9 m, 1 sur 4 à 27,5 m, 0 sur 2 à 29 m |
 | Flamethrower | touche toujours à 8,0 m, rarement à 8,2 m, jamais à 8,5 m |
 
 Ce sont de petites séries : elles donnent un ordre de grandeur, pas un taux exact.

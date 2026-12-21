@@ -34,10 +34,10 @@ Keyboard and mouse, and gamepad shots without LT, play exactly as in the base ga
 | Assault Shotgun | 30 m | 33 m | 12° (20°) | 8.6 to 10.8° | 5.2 to 7.2° |
 | Sniper Rifle | no aim assist | | | | |
 | Mini-Crossbow | 28 m | 31 m | 12° (20°) | none | none |
-| Plasma Rifle | 45 m * | 45 m * | 12° (20°) | 13 to 16.6° | 10 to 11.7° |
+| Plasma Rifle | 25 m | 28 m | 12° (20°) | 11.9 to 16.6° | 8.4 to 11.7° |
 | Flamethrower | 8 m | 9.4 m | 20° (25°) | none | none |
 
-\* Default range, not tuned for this weapon yet. The weapons missing from the table have not been tested yet.
+The weapons missing from the table have not been tested yet.
 
 - **Locks up to:** the farthest distance at which LT finds a target.
 - **Lets go at:** a little farther, so that the lock does not drop when the target steps back.
@@ -74,6 +74,7 @@ In the game, in the Normal gameplay style, with Pistols at **Trained**, and Rifl
 | Assault Rifle (bursts of 5) | 3 out of 4 from 20 to 25 m, about 1 out of 2 at 26 to 27 m |
 | Sawed-off Shotgun | 4 out of 4 from 18 to 20 m, 1 out of 3 from 21 to 22 m |
 | Assault Shotgun (normal shells) | 6 out of 10 from 29 to 32 m, only in the legs, 5 out of 15 from 33 to 41 m |
+| Plasma Rifle | 6 out of 6 from 21.8 to 26.9 m, 1 out of 4 at 27.5 m, 0 out of 2 at 29 m |
 | Flamethrower | always hits at 8.0 m, rarely at 8.2 m, never at 8.5 m |
 
 These are small samples, so they give an order of magnitude, not an exact hit rate.
