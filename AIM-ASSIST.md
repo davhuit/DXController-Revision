@@ -32,6 +32,7 @@ Keyboard and mouse, and gamepad shots without LT, play exactly as in the base ga
 | Assault Rifle | 25 m | 28 m | 12° (20°) | 1.7° per bullet, 26° after 15 | 1.5°, even in a long burst |
 | Sawed-off Shotgun | 20 m | 23 m | 12° (20°) | 52 to 54° | 21 to 24° |
 | Assault Shotgun | 30 m | 33 m | 12° (20°) | 8.6 to 10.8° | 5.2 to 7.2° |
+| GEP Gun | 35 m | 38 m | 12° (20°) | 22 to 35° | 17 to 21° |
 | Sniper Rifle | no aim assist | | | | |
 | Mini-Crossbow | 28 m | 31 m | 12° (20°) | none | none |
 | Plasma Rifle | 25 m | 28 m | 12° (20°) | 11.9 to 16.6° | 8.4 to 11.7° |
@@ -51,6 +52,8 @@ The weapons missing from the table have not been tested yet.
 **Mini-Crossbow:** darts are slow, so a running target is hard to hit. The aim assist does not lead the target.
 
 **Assault Shotgun:** at Untrained, the whole cloud of pellets lands up to about 8° away from the crosshair, worst right after a shell or while moving, so even a close enemy can be missed. This is the weapon's own spread: it shrinks when standing still, and much more with the Rifles skill (with every skill at Master, 4 shells out of 4 hit, and the recoil drops to 0.8° with the aim assist). Past about 22 m, the game makes the pellets drop: they mostly hit the legs.
+
+**GEP Gun:** rockets are slow, so a moving target can dodge them at long range. Farther than 35 m, aim by hand. One rocket per reload, so the big kick hardly matters.
 
 **Flamethrower:** it also locks targets farther from the crosshair than the other weapons because they are close and move a lot. A target that runs away on fire is let go, but it keeps burning.
 
@@ -74,6 +77,7 @@ In the game, in the Normal gameplay style, with Pistols at **Trained**, and Rifl
 | Assault Rifle (bursts of 5) | 3 out of 4 from 20 to 25 m, about 1 out of 2 at 26 to 27 m |
 | Sawed-off Shotgun | 4 out of 4 from 18 to 20 m, 1 out of 3 from 21 to 22 m |
 | Assault Shotgun (normal shells) | 6 out of 10 from 29 to 32 m, only in the legs, 5 out of 15 from 33 to 41 m |
+| GEP Gun | 9 rockets out of 10 from 31 to 36 m; closer, the blast also hurts |
 | Plasma Rifle | 6 out of 6 from 21.8 to 26.9 m, 1 out of 4 at 27.5 m, 0 out of 2 at 29 m |
 | Flamethrower | always hits at 8.0 m, rarely at 8.2 m, never at 8.5 m |
 

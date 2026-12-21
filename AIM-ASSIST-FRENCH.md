@@ -32,6 +32,7 @@ Au clavier et à la souris, ou à la manette sans LT, tout se joue exactement co
 | Assault Rifle | 25 m | 28 m | 12° (20°) | 1,7° par balle, 26° après 15 | 1,5°, même en longue rafale |
 | Sawed-off Shotgun | 20 m | 23 m | 12° (20°) | 52 à 54° | 21 à 24° |
 | Assault Shotgun | 30 m | 33 m | 12° (20°) | 8,6 à 10,8° | 5,2 à 7,2° |
+| GEP Gun | 35 m | 38 m | 12° (20°) | 22 à 35° | 17 à 21° |
 | Sniper Rifle | pas d'aim assist | | | | |
 | Mini-Crossbow | 28 m | 31 m | 12° (20°) | aucun | aucun |
 | Plasma Rifle | 25 m | 28 m | 12° (20°) | 11,9 à 16,6° | 8,4 à 11,7° |
@@ -51,6 +52,8 @@ Les armes absentes du tableau n'ont pas encore été testées.
 **Mini-Crossbow :** les carreaux sont lents, donc une cible qui court est difficile à toucher. L'aim assist ne vise pas en avant de sa course.
 
 **Assault Shotgun :** en Untrained, toute la gerbe de plombs part jusqu'à environ 8° à côté du viseur, surtout juste après une cartouche ou en bougeant : même un ennemi proche peut être raté. C'est la dispersion de l'arme elle-même : elle diminue en restant immobile, et beaucoup plus avec la compétence Rifles (toutes compétences en Master, 4 cartouches sur 4 touchent, et le recul tombe à 0,8° avec l'aim assist). Au-delà de 22 m environ, le jeu fait tomber les plombs : ils touchent surtout les jambes.
+
+**GEP Gun :** les roquettes sont lentes, une cible qui bouge peut donc les éviter de loin. Au-delà de 35 m, on vise à la main. Une roquette par recharge : la forte secousse ne gêne presque pas.
 
 **Flamethrower :** il accroche aussi des cibles plus éloignées du viseur que les autres armes car elles sont proches et bougent beaucoup. Une cible en feu qui s'enfuit est lâchée, mais elle continue de brûler.
 
@@ -74,6 +77,7 @@ En jeu, dans le style de jeu Normal, avec les compétences Pistols au niveau **T
 | Assault Rifle (rafales de 5) | 3 sur 4 de 20 à 25 m, environ 1 sur 2 à 26 ou 27 m |
 | Sawed-off Shotgun | 4 sur 4 de 18 à 20 m, 1 sur 3 de 21 à 22 m |
 | Assault Shotgun (cartouches normales) | 6 sur 10 de 29 à 32 m, seulement dans les jambes, 5 sur 15 de 33 à 41 m |
+| GEP Gun | 9 roquettes sur 10 de 31 à 36 m ; plus près, l'explosion touche aussi |
 | Plasma Rifle | 6 sur 6 de 21,8 à 26,9 m, 1 sur 4 à 27,5 m, 0 sur 2 à 29 m |
 | Flamethrower | touche toujours à 8,0 m, rarement à 8,2 m, jamais à 8,5 m |
 
