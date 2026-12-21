@@ -31,7 +31,7 @@ Keyboard and mouse, and gamepad shots without LT, play exactly as in the base ga
 | Stealth Pistol | 25 m | 28 m | 12° (20°) | 2.1 to 2.5° | 1.7 to 1.9° |
 | Assault Rifle | 25 m | 28 m | 12° (20°) | 1.7° per bullet, 26° after 15 | 1.5°, even in a long burst |
 | Sawed-off Shotgun | 20 m | 23 m | 12° (20°) | 52 to 54° | 21 to 24° |
-| Assault Shotgun | 45 m * | 45 m * | 12° (20°) | 8.6 to 9.7° | 6.5 to 7.1° |
+| Assault Shotgun | 30 m | 33 m | 12° (20°) | 8.6 to 10.8° | 5.2 to 7.2° |
 | Sniper Rifle | no aim assist | | | | |
 | Mini-Crossbow | 28 m | 31 m | 12° (20°) | none | none |
 | Plasma Rifle | 45 m * | 45 m * | 12° (20°) | 13 to 16.6° | 10 to 11.7° |
@@ -49,6 +49,8 @@ Keyboard and mouse, and gamepad shots without LT, play exactly as in the base ga
 **Sniper Rifle:** no aim assist on purpose, aiming through the scope is easy enough.
 
 **Mini-Crossbow:** darts are slow, so a running target is hard to hit. The aim assist does not lead the target.
+
+**Assault Shotgun:** at Untrained, the whole cloud of pellets lands up to about 8° away from the crosshair, worst right after a shell or while moving, so even a close enemy can be missed. This is the weapon's own spread: it shrinks when standing still, and much more with the Rifles skill (with every skill at Master, 4 shells out of 4 hit, and the recoil drops to 0.8° with the aim assist). Past about 22 m, the game makes the pellets drop: they mostly hit the legs.
 
 **Flamethrower:** it also locks targets farther from the crosshair than the other weapons because they are close and move a lot. A target that runs away on fire is let go, but it keeps burning.
 
@@ -71,6 +73,7 @@ In the game, in the Normal gameplay style, with Pistols at **Trained**, and Rifl
 | Stealth Pistol | 8 out of 8 at 24 to 25 m, 9 out of 12 from 27 to 31 m |
 | Assault Rifle (bursts of 5) | 3 out of 4 from 20 to 25 m, about 1 out of 2 at 26 to 27 m |
 | Sawed-off Shotgun | 4 out of 4 from 18 to 20 m, 1 out of 3 from 21 to 22 m |
+| Assault Shotgun (normal shells) | 6 out of 10 from 29 to 32 m, only in the legs, 5 out of 15 from 33 to 41 m |
 | Flamethrower | always hits at 8.0 m, rarely at 8.2 m, never at 8.5 m |
 
 These are small samples, so they give an order of magnitude, not an exact hit rate.
