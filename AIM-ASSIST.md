@@ -33,6 +33,7 @@ Keyboard and mouse, and gamepad shots without LT, play exactly as in the base ga
 | Sawed-off Shotgun | 20 m | 23 m | 12° (20°) | 52 to 54° | 21 to 24° |
 | Assault Shotgun | 30 m | 33 m | 12° (20°) | 8.6 to 10.8° | 5.2 to 7.2° |
 | GEP Gun | 35 m | 38 m | 12° (20°) | 22 to 35° | 17 to 21° |
+| PS20 | 35 m | 38 m | 12° (20°) | none | none |
 | LAW | no aim assist | | | | |
 | Sniper Rifle | no aim assist | | | | |
 | Mini-Crossbow | 28 m | 31 m | 12° (20°) | none | none |
@@ -69,7 +70,7 @@ The weapons missing from the table have not been tested yet.
 
 ## How it was measured
 
-In the game, in the Normal gameplay style, with Pistols at **Trained**, and Rifles and Heavy Weapons at **Untrained**. The Mini-Crossbow uses the Pistols skill. Shots fired by hand, without the aim assist:
+In the game, in the Normal gameplay style, with Pistols at **Trained**, and Rifles and Heavy Weapons at **Untrained**. The Mini-Crossbow and the PS20 use the Pistols skill. Shots fired by hand, without the aim assist:
 
 | Weapon | Result |
 |---|---|
@@ -79,6 +80,7 @@ In the game, in the Normal gameplay style, with Pistols at **Trained**, and Rifl
 | Sawed-off Shotgun | 4 out of 4 from 18 to 20 m, 1 out of 3 from 21 to 22 m |
 | Assault Shotgun (normal shells) | 6 out of 10 from 29 to 32 m, only in the legs, 5 out of 15 from 33 to 41 m |
 | GEP Gun | 9 rockets out of 10 from 31 to 36 m; closer, the blast also hurts |
+| PS20 | 4 out of 4 from 36.5 to 38.4 m, 2 out of 5 from 41 to 44 m |
 | Plasma Rifle | 6 out of 6 from 21.8 to 26.9 m, 1 out of 4 at 27.5 m, 0 out of 2 at 29 m |
 | Flamethrower | always hits at 8.0 m, rarely at 8.2 m, never at 8.5 m |
 

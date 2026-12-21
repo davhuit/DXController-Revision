@@ -33,6 +33,7 @@ Au clavier et à la souris, ou à la manette sans LT, tout se joue exactement co
 | Sawed-off Shotgun | 20 m | 23 m | 12° (20°) | 52 à 54° | 21 à 24° |
 | Assault Shotgun | 30 m | 33 m | 12° (20°) | 8,6 à 10,8° | 5,2 à 7,2° |
 | GEP Gun | 35 m | 38 m | 12° (20°) | 22 à 35° | 17 à 21° |
+| PS20 | 35 m | 38 m | 12° (20°) | aucun | aucun |
 | LAW | pas d'aim assist | | | | |
 | Sniper Rifle | pas d'aim assist | | | | |
 | Mini-Crossbow | 28 m | 31 m | 12° (20°) | aucun | aucun |
@@ -69,7 +70,7 @@ Les armes absentes du tableau n'ont pas encore été testées.
 
 ## Comment ça a été mesuré
 
-En jeu, dans le style de jeu Normal, avec les compétences Pistols au niveau **Trained**, Rifles et Heavy Weapons au niveau **Untrained**. La Mini-Crossbow dépend de la compétence Pistols. Tirs faits à la main, sans l'aim assist :
+En jeu, dans le style de jeu Normal, avec les compétences Pistols au niveau **Trained**, Rifles et Heavy Weapons au niveau **Untrained**. La Mini-Crossbow et le PS20 dépendent de la compétence Pistols. Tirs faits à la main, sans l'aim assist :
 
 | Arme | Résultat |
 |---|---|
@@ -79,6 +80,7 @@ En jeu, dans le style de jeu Normal, avec les compétences Pistols au niveau **T
 | Sawed-off Shotgun | 4 sur 4 de 18 à 20 m, 1 sur 3 de 21 à 22 m |
 | Assault Shotgun (cartouches normales) | 6 sur 10 de 29 à 32 m, seulement dans les jambes, 5 sur 15 de 33 à 41 m |
 | GEP Gun | 9 roquettes sur 10 de 31 à 36 m ; plus près, l'explosion touche aussi |
+| PS20 | 4 sur 4 de 36,5 à 38,4 m, 2 sur 5 de 41 à 44 m |
 | Plasma Rifle | 6 sur 6 de 21,8 à 26,9 m, 1 sur 4 à 27,5 m, 0 sur 2 à 29 m |
 | Flamethrower | touche toujours à 8,0 m, rarement à 8,2 m, jamais à 8,5 m |
 

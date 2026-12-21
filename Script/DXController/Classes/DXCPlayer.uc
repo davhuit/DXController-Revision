@@ -74,6 +74,8 @@ const SnapPlasmaDist  = 1330.0;  // plasma rifle: 25 m, always hit up to 26, mos
 const SnapPlasmaKeep  = 1484.0;  // 28 m
 const SnapGEPDist     = 1855.0;  // GEP gun: 35 m, 9 rockets out of 10 hit from 31 to 36 m (measured)
 const SnapGEPKeep     = 2014.0;  // 38 m
+const SnapPS20Dist    = 1855.0;  // PS20: 35 m, 4 shots out of 4 hit from 36.5 to 38.4, 2 out of 5 from 41 to 44 (measured)
+const SnapPS20Keep    = 2014.0;  // 38 m
 const SnapHostileCos  = 0.978;   // 12 degrees around the crosshair
 const SnapCloseCos    = 0.94;    // 20 degrees for a hostile closer than SnapCloseDist
 const SnapCloseDist   = 300.0;   // about 5 m
@@ -635,6 +637,12 @@ function float GetSnapRange(bool bLocked)
         if (bLocked)
             return SnapSawedKeep;
         return SnapSawedDist;
+    }
+    if (Weapon.IsA('WeaponHideAGun'))
+    {
+        if (bLocked)
+            return SnapPS20Keep;
+        return SnapPS20Dist;
     }
     if (Weapon.IsA('WeaponGEPGun'))
     {
