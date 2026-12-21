@@ -49,7 +49,7 @@ Les armes absentes du tableau n'ont pas encore été testées.
 - **Recul après :** avec l'aim assist, au plus haut. Le viseur revient ensuite sur la cible.
 - **Niveaux de compétence :** le recul est donné pour Untrained, le niveau le plus bas, et il baisse quand la compétence monte. Le Stealth Pistol n'en a plus dès Trained.
 
-**Sniper Rifle et LAW :** pas d'aim assist, exprès : viser dans leur lunette est assez facile. Avec l'option Sniper zoom levels, les deux lunettes ont trois niveaux. Une arme qui reçoit une lunette en modification garde l'aim assist.
+**Sniper Rifle et LAW :** pas d'aim assist, exprès : viser dans leur lunette est assez facile. Avec l'option Sniper zoom levels, les deux lunettes ont trois niveaux.
 
 **Mini-Crossbow :** les carreaux sont lents, donc une cible qui court est difficile à toucher. L'aim assist ne vise pas en avant de sa course.
 

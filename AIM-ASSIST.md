@@ -49,7 +49,7 @@ The weapons missing from the table have not been tested yet.
 - **Recoil after:** with the aim assist, the highest point. The crosshair then comes back to the target.
 - **Skill levels:** recoil is given for Untrained, the lowest level, and it drops as the skill goes up. The Stealth Pistol has none left from Trained.
 
-**Sniper Rifle and LAW:** no aim assist on purpose, aiming through their scope is easy enough. With the Sniper zoom levels option, both scopes have three levels. A weapon that gets a scope as a modification keeps the aim assist.
+**Sniper Rifle and LAW:** no aim assist on purpose, aiming through their scope is easy enough. With the Sniper zoom levels option, both scopes have three levels.
 
 **Mini-Crossbow:** darts are slow, so a running target is hard to hit. The aim assist does not lead the target.
 
