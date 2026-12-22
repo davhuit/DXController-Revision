@@ -39,6 +39,7 @@ Keyboard and mouse, and gamepad shots without LT, play exactly as in the base ga
 | Mini-Crossbow | 28 m | 31 m | 12° (20°) | none | none |
 | Plasma Rifle | 25 m | 28 m | 12° (20°) | 11.9 to 16.6° | 8.4 to 11.7° |
 | Flamethrower | 8 m | 9.4 m | 20° (25°) | none | none |
+| Throwing Knives | 18 m | 21 m | 12° (20°) | none | none |
 | Baton, Combat Knife, Crowbar, Riot Prod | 20 m | 23 m | 30° (30°) | none | none |
 | Sword, Dragon's Tooth | 20 m | 23 m | 30° (30°) | none | none |
 
@@ -60,6 +61,8 @@ The weapons missing from the table have not been tested yet.
 **GEP Gun:** rockets are slow, so a moving target can dodge them at long range. Farther than 35 m, aim by hand. One rocket per reload, so the big kick hardly matters.
 
 **Flamethrower:** it also locks targets farther from the crosshair than the other weapons because they are close and move a lot. A target that runs away on fire is let go, but it keeps burning.
+
+**Throwing Knives:** they are slow and drop on the way, so from afar they mostly hit the legs. The aim assist does not lead the target: against someone running sideways, aim ahead of him or get in front of him.
 
 **Melee weapons:** they lock much farther than they can hit, on purpose. The lock is there to run at an enemy, to circle around him while the view stays on him, and to catch one who runs away. The reach itself is unchanged: about 1.8 m between the two characters, and about 2.1 m with the Sword and the Dragon's Tooth (computed from the game's own values). To sneak up on someone, LT is of little use.
 
@@ -87,6 +90,9 @@ In the game, in the Normal gameplay style, with Pistols at **Trained**, and Rifl
 | PS20 | 4 out of 4 from 36.5 to 38.4 m, 2 out of 5 from 41 to 44 m |
 | Plasma Rifle | 6 out of 6 from 21.8 to 26.9 m, 1 out of 4 at 27.5 m, 0 out of 2 at 29 m |
 | Flamethrower | always hits at 8.0 m, rarely at 8.2 m, never at 8.5 m |
+| Throwing Knives | 17 out of 17 from 14 to 19 m, 3 out of 4 just under 20 m, 0 out of 7 at 20 and 21 m |
+
+With the aim assist, on moving targets: 9 throwing knives out of 10 hit from 1 to 6 m.
 
 Melee weapons were tested with the aim assist on. Every blow within reach hit:
 

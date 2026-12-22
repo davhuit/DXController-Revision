@@ -76,6 +76,8 @@ const SnapGEPDist     = 1855.0;  // GEP gun: 35 m, 9 rockets out of 10 hit from 
 const SnapGEPKeep     = 2014.0;  // 38 m
 const SnapPS20Dist    = 1855.0;  // PS20: 35 m, 4 shots out of 4 hit from 36.5 to 38.4, 2 out of 5 from 41 to 44 (measured)
 const SnapPS20Keep    = 2014.0;  // 38 m
+const SnapKnifeDist   = 954.0;   // throwing knives: 18 m, 13 out of 13 up to 19, none from 20 (measured)
+const SnapKnifeKeep   = 1113.0;  // 21 m
 const SnapMeleeDist   = 1065.0;  // melee: 20 m, well beyond its reach (about 2 m), to run at the target
 const SnapMeleeKeep   = 1220.0;  // 23 m
 const SnapMeleeCos    = 0.866;   // 30 degrees at any distance: catches the next enemy, or one running away
@@ -113,7 +115,7 @@ var float        HitDist[24];
 var float        HitScanLeft, HitWaitLeft, HitAimDist;
 var bool         bHitAssist;
 var DeusExWeapon HitWeapon;
-var int          HitClip;
+var int          HitClip, HitAmmo;
 
 var bool  bBackHitDebug;      // BackHitDebug: shows each melee hit on screen
 var float LastBackHitTime;    // one bonus per swing (the nano sword traces twice)
@@ -231,13 +233,13 @@ function UpdateRotation(float DeltaTime, float maxPitch)
     // The game turns them off when a save is loaded.
     if (!bCheatsEnabled && Class'GameplaySettings'.Default.CheatsEnabled && (Level.NetMode == NM_Standalone))
         bCheatsEnabled = True;
-    if (bUnlimitedAmmo && bCheatsEnabled)
-        RefillAmmo();
-
     AddSnapKick();
     MeasureRecoil(DeltaTime);
     if (!bHitDebugOff)
         WatchHits(DeltaTime);
+    // After WatchHits: it sees a throw by the ammo it uses.
+    if (bUnlimitedAmmo && bCheatsEnabled)
+        RefillAmmo();
     if (bSnapHoldStick && (SnapTarget != None))
     {
         aTurn = 0;
@@ -624,6 +626,12 @@ function float GetSnapRange(bool bLocked)
         if (bLocked)
             return SnapMeleeKeep;
         return SnapMeleeDist;
+    }
+    if (Weapon.IsA('WeaponShuriken'))
+    {
+        if (bLocked)
+            return SnapKnifeKeep;
+        return SnapKnifeDist;
     }
     if (Weapon.IsA('WeaponFlamethrower'))
     {
@@ -1088,18 +1096,30 @@ function NoticeShot()
     {
         HitWeapon = W;
         if (W != None)
+        {
             HitClip = W.ClipCount;
+            HitAmmo = GetThrownAmmo(W);
+        }
         return;
     }
     if (W == None)
         return;
-    if (W.ClipCount > HitClip)
+    if ((W.ClipCount > HitClip) || (GetThrownAmmo(W) < HitAmmo))
     {
         HitWaitLeft = HitWaitTime;
         bHitAssist = (SnapTarget != None);
         HitAimDist = GetAimedDist();
     }
     HitClip = W.ClipCount;
+    HitAmmo = GetThrownAmmo(W);
+}
+
+// Throwing knives and grenades never touch ClipCount, only their ammo. 0 for the others.
+function int GetThrownAmmo(DeusExWeapon W)
+{
+    if (W.bHandToHand && !W.bInstantHit && (W.AmmoType != None))
+        return W.AmmoType.AmmoAmount;
+    return 0;
 }
 
 // Distance of the character closest to the crosshair, 0 if there is none.
