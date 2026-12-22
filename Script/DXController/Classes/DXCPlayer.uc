@@ -78,6 +78,8 @@ const SnapPS20Dist    = 1855.0;  // PS20: 35 m, 4 shots out of 4 hit from 36.5 t
 const SnapPS20Keep    = 2014.0;  // 38 m
 const SnapKnifeDist   = 954.0;   // throwing knives: 18 m, 13 out of 13 up to 19, none from 20 (measured)
 const SnapKnifeKeep   = 1113.0;  // 21 m
+const SnapPepperDist  = 429.0;   // pepper gun: 8 m, a long burst hits at 8.5, never at 12 (measured)
+const SnapPepperKeep  = 500.0;   // about 9.4 m, same as the flamethrower
 const SnapMeleeDist   = 1065.0;  // melee: 20 m, well beyond its reach (about 2 m), to run at the target
 const SnapMeleeKeep   = 1220.0;  // 23 m
 const SnapMeleeCos    = 0.866;   // 30 degrees at any distance: catches the next enemy, or one running away
@@ -112,6 +114,7 @@ var bool         bHitDebugOff;
 var ScriptedPawn HitPawn[24];
 var int          HitHead[24], HitTorso[24], HitArms[24], HitLegs[24], HitPoison[24];
 var float        HitDist[24];
+var byte         HitGassed[24];
 var float        HitScanLeft, HitWaitLeft, HitAimDist;
 var bool         bHitAssist;
 var DeusExWeapon HitWeapon;
@@ -367,7 +370,7 @@ function StartAimSnap()
         limit = SnapHostileCos;
         if (VSize(P.Location - eye) < SnapCloseDist)
             limit = SnapCloseCos;
-        if (Weapon.IsA('WeaponFlamethrower'))
+        if (Weapon.IsA('WeaponFlamethrower') || Weapon.IsA('WeaponPepperGun'))
         {
             limit = SnapFlameCos;
             if (VSize(P.Location - eye) < SnapCloseDist)
@@ -626,6 +629,12 @@ function float GetSnapRange(bool bLocked)
         if (bLocked)
             return SnapMeleeKeep;
         return SnapMeleeDist;
+    }
+    if (Weapon.IsA('WeaponPepperGun'))
+    {
+        if (bLocked)
+            return SnapPepperKeep;
+        return SnapPepperDist;
     }
     if (Weapon.IsA('WeaponShuriken'))
     {
@@ -1156,6 +1165,9 @@ function StoreHitSlot(int i, ScriptedPawn P)
     HitLegs[i] = P.HealthLegLeft + P.HealthLegRight;
     HitPoison[i] = P.poisonCounter;
     HitDist[i] = VSize(P.Location - Location);
+    HitGassed[i] = 0;
+    if (P.IsInState('RubbingEyes'))
+        HitGassed[i] = 1;
 }
 
 function ScanHitPawns()
@@ -1197,6 +1209,14 @@ function CheckHitSlot(int i)
         HitPawn[i] = None;
         HitDist[i] = 0;
         return;
+    }
+
+    // The pepper gun does no damage: the target rubs its eyes.
+    if (P.IsInState('RubbingEyes') && (HitWaitLeft > 0))
+    {
+        if (HitGassed[i] == 0)
+            ShowHit("TOUCHE : gaz, " $ HitMetres(VSize(P.Location - Location)) $ " m");
+        HitWaitLeft = 0;
     }
 
     if (P.HealthHead < HitHead[i])
