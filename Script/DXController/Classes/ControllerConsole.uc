@@ -23,6 +23,9 @@ const GamepadTriggerThreshold = 0.3;
 var Class<PersonaScreenBaseWindow> LastPersonaScreen;
 var bool bGamepadLeftTriggerHeld, bGamepadRightTriggerHeld;
 var bool bGamepadLBHeld, bGamepadRBHeld;
+var int   LeanSide;             // D-pad left (-1) / right (+1) held, standing still
+var float LeanPressTime;
+const LeanHoldTime = 0.2;       // held longer leans, shorter is the belt slot
 var float LeftTriggerTime;      // when LT was pressed (snap to target)
 const LaserTapTime = 0.25;      // with the snap on, a shorter press toggles the laser
 var float GamepadStickX, GamepadStickY, GamepadStickMag;
@@ -95,6 +98,69 @@ event PostRender(Canvas C)
     {
         Super.PostRender(C);
     }
+}
+
+// Revision port: D-pad left / right lean around corners when held, and still pick
+// belt slots 2 / 3 with a tap (on release). The game only leans standing still:
+// while moving, the slot is picked at once, as before.
+function int GetLeanSide(EInputKey Key)
+{
+    local int k;
+    k = Key;                                  // by number, see ScopeZoomStep
+    if (k == 0xF2) return -1;
+    if (k == 0xF3) return 1;
+    return 0;
+}
+
+// True if the key was used.
+function bool HandleLeanKey(DeusExPlayer p, int side, EInputAction Action)
+{
+    local ControllerRootWindow root;
+    local bool bTap;
+
+    root = ControllerRootWindow(p.rootWindow);
+    if (LeanSide != 0)
+    {
+        if ((Action == IST_Release) && (side == LeanSide))
+        {
+            bTap = (p.Level.TimeSeconds - LeanPressTime < LeanHoldTime);
+            LeanSide = 0;
+            if (bTap && (root != None) && !root.IsAnyUIForeground())
+            {
+                if (side < 0)
+                    p.ActivateBelt(2);
+                else
+                    p.ActivateBelt(3);
+            }
+        }
+        return True;
+    }
+    if ((Action != IST_Press) || (root == None) || root.IsAnyUIForeground()
+        || bGamepadLBHeld || bGamepadRBHeld || p.RestrictInput()
+        || !p.IsInState('PlayerWalking') || (p.CarriedDecoration != None)
+        || (VSize(p.Velocity) >= 10.0))
+        return False;
+    LeanSide = side;
+    LeanPressTime = p.Level.TimeSeconds;
+    return True;
+}
+
+// -1 left, +1 right, 0 none (DXCPlayer, every frame).
+function int GetLean(DeusExPlayer p)
+{
+    local ControllerRootWindow root;
+
+    if (LeanSide == 0)
+        return 0;
+    root = ControllerRootWindow(p.rootWindow);
+    if ((root == None) || root.IsAnyUIForeground() || (p.Level.TimeSeconds < LeanPressTime))
+    {
+        LeanSide = 0;
+        return 0;
+    }
+    if (p.Level.TimeSeconds - LeanPressTime < LeanHoldTime)
+        return 0;
+    return LeanSide;
 }
 
 event bool KeyEvent(EInputKey Key, EInputAction Action, FLOAT Delta)
@@ -279,6 +345,11 @@ event bool KeyEvent(EInputKey Key, EInputAction Action, FLOAT Delta)
                 root.StepScopeZoom(ScopeZoomStep(Key));
             return true;
         }
+    }
+    else if (GetLeanSide(Key) != 0)
+    {
+        if (HandleLeanKey(p, GetLeanSide(Key), Action))
+            return true;
     }
     else if (Key == IK_Joy10)
     {
@@ -587,6 +658,7 @@ event PrePaintProgress(string URL, out Vector FlashFog, out Vector FlashScale)
 
     bGamepadLBHeld = false;
     bGamepadRBHeld = false;
+    LeanSide = 0;
     if (Viewport != None)
         pp = Viewport.Actor;
     if (pp != None && DeusExPlayer(pp) != None)

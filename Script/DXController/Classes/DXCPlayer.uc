@@ -130,6 +130,14 @@ const BackHitTorsoLow   = 0.05;  // x CollisionHeight, just above the waist
 const BackHitDepth      = 0.30;  // x CollisionRadius, behind the body's centre
 const BackHitTorsoShare = 0.05;  // 5% of the target's base torso (or head) health
 
+// D-pad left / right held (ControllerConsole): -1, +1, or 0.
+function int GetGamepadLean()
+{
+    if ((Level.NetMode != NM_Standalone) || (Player == None) || (ControllerConsole(Player.Console) == None))
+        return 0;
+    return ControllerConsole(Player.Console).GetLean(Self);
+}
+
 // L-stick deflection (0..1), tracked by ControllerConsole.
 function float GetGamepadStickMag()
 {
@@ -303,6 +311,12 @@ state PlayerWalking
     // uses it later in the same tick, so scaling it right after is enough.
     function ProcessMove(float DeltaTime, vector newAccel, eDodgeDir DodgeMove, rotator DeltaRot)
     {
+        local int lean;
+
+        // D-pad held: same axis as the keyboard's lean keys.
+        lean = GetGamepadLean();
+        if (lean != 0)
+            aExtra0 = lean;
         Super.ProcessMove(DeltaTime, newAccel, DodgeMove, DeltaRot);
         GroundSpeed = ApplyGamepadSpeedScale(GroundSpeed);
     }
