@@ -139,6 +139,22 @@ function SeedCursor(Window w)
     }
 }
 
+// Revision port: the ammo is carried too, but has no place in the grid: its
+// buttons sit one tile above and left of it. Never go there.
+function bool IsOffGrid(PersonaInventoryItemButton btn)
+{
+    return (btn.dragPosX < 0) || (btn.dragPosY < 0) || !btn.bIsVisible;
+}
+
+// While a mod is being applied, only the weapons it fits (the green ones).
+function bool IsCandidate(PersonaScreenInventory s, Window w)
+{
+    if (subDialogActive != 'ModApply')
+        return true;
+    return (s.selectedItem != None)
+        && IsEligibleWeapon(w, WeaponMod(s.selectedItem.GetClientObject()));
+}
+
 // An item's inclusive tile rectangle: top-left (dragPosX,dragPosY), span
 // invSlotsX/invSlotsY from the client Inventory. Returns false for a
 // non-item window (e.g. a stray winItems child) so callers can skip it.
@@ -148,7 +164,7 @@ function bool GetItemRect(Window w, out int x0, out int y0, out int x1, out int 
     local Inventory inv;
 
     btn = PersonaInventoryItemButton(w);
-    if (btn == None)
+    if (btn == None || IsOffGrid(btn))
         return false;
     inv = Inventory(btn.GetClientObject());
     if (inv == None)
@@ -312,7 +328,7 @@ function Window FirstItemButton(PersonaScreenInventory s)
     while (c != None)
     {
         btn = PersonaInventoryItemButton(c);
-        if (btn != None)
+        if (btn != None && !IsOffGrid(btn))
         {
             if (best == None
                 || btn.dragPosY < bestBtn.dragPosY
@@ -397,7 +413,7 @@ function Window FindNearestInDirection(PersonaScreenInventory s, Window from, in
     c = s.winItems.GetTopChild();
     while (c != None)
     {
-        if (c != from && GetItemRect(c, jx0, jy0, jx1, jy1))
+        if (c != from && IsCandidate(s, c) && GetItemRect(c, jx0, jy0, jx1, jy1))
         {
             // "In direction": candidate's near edge is strictly past the
             // focused item's far edge along the pressed axis. Lane is the
@@ -461,7 +477,7 @@ function Window FindWrapTarget(PersonaScreenInventory s, Window from, int dx, in
     c = s.winItems.GetTopChild();
     while (c != None)
     {
-        if (c != from && GetItemRect(c, jx0, jy0, jx1, jy1))
+        if (c != from && IsCandidate(s, c) && GetItemRect(c, jx0, jy0, jx1, jy1))
         {
             if (dx != 0)
             {
@@ -730,7 +746,7 @@ function Window FirstEligibleWeapon(PersonaScreenInventory s, WeaponMod mod, out
     while (c != None)
     {
         btn = PersonaInventoryItemButton(c);
-        if (btn != None && IsEligibleWeapon(btn, mod))
+        if (btn != None && !IsOffGrid(btn) && IsEligibleWeapon(btn, mod))
         {
             count++;
             if (best == None
