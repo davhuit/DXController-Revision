@@ -19,7 +19,7 @@ Au clavier et à la souris, ou à la manette sans LT, tout se joue exactement co
 
 ## L'idée derrière les chiffres
 
-- **S'il accroche, l'arme peut toucher.** La distance de chaque arme vient d'essais en jeu, faits à la main, sans l'aim assist.
+- **S'il accroche, l'arme peut toucher.** La distance de chaque arme vient d'essais en jeu, faits à la main, sans l'aim assist. Les armes de mêlée font exception, voir plus bas.
 - **L'aim assist, c'est pour l'action.** Les tirs lointains et posés se font toujours à la main.
 - **Il ne doit pas rendre le jeu trop simple.** Les grosses armes gardent une forte secousse.
 
@@ -39,6 +39,8 @@ Au clavier et à la souris, ou à la manette sans LT, tout se joue exactement co
 | Mini-Crossbow | 28 m | 31 m | 12° (20°) | aucun | aucun |
 | Plasma Rifle | 25 m | 28 m | 12° (20°) | 11,9 à 16,6° | 8,4 à 11,7° |
 | Flamethrower | 8 m | 9,4 m | 20° (25°) | aucun | aucun |
+| Baton, Combat Knife, Crowbar, Riot Prod | 20 m | 23 m | 30° (30°) | aucun | aucun |
+| Sword, Dragon's Tooth | 20 m | 23 m | 30° (30°) | aucun | aucun |
 
 Les armes absentes du tableau n'ont pas encore été testées.
 
@@ -58,6 +60,8 @@ Les armes absentes du tableau n'ont pas encore été testées.
 **GEP Gun :** les roquettes sont lentes, une cible qui bouge peut donc les éviter de loin. Au-delà de 35 m, on vise à la main. Une roquette par recharge : la forte secousse ne gêne presque pas.
 
 **Flamethrower :** il accroche aussi des cibles plus éloignées du viseur que les autres armes car elles sont proches et bougent beaucoup. Une cible en feu qui s'enfuit est lâchée, mais elle continue de brûler.
+
+**Armes de mêlée :** elles accrochent bien plus loin qu'elles ne touchent, exprès. L'accroche sert à foncer sur un ennemi, à tourner autour de lui en le gardant dans le viseur, et à rattraper celui qui s'enfuit. La portée elle-même ne change pas : environ 1,8 m entre les deux personnages, et environ 2,1 m avec la Sword et le Dragon's Tooth (calculé d'après les valeurs du jeu). Pour approcher quelqu'un en furtif, LT ne sert pas à grand-chose.
 
 ## Quelle cible il choisit
 
@@ -83,6 +87,17 @@ En jeu, dans le style de jeu Normal, avec les compétences Pistols au niveau **T
 | PS20 | 4 sur 4 de 36,5 à 38,4 m, 2 sur 5 de 41 à 44 m |
 | Plasma Rifle | 6 sur 6 de 21,8 à 26,9 m, 1 sur 4 à 27,5 m, 0 sur 2 à 29 m |
 | Flamethrower | touche toujours à 8,0 m, rarement à 8,2 m, jamais à 8,5 m |
+
+Les armes de mêlée ont été testées avec l'aim assist. Tous les coups à portée ont touché :
+
+| Arme | Résultat |
+|---|---|
+| Baton | 12 sur 12 de 0,7 à 1,6 m |
+| Combat Knife | 17 sur 17 de 0,7 à 1,5 m |
+| Crowbar | 8 sur 8 de 0,7 à 1,7 m |
+| Riot Prod | 4 sur 4 de 0,7 à 0,9 m |
+| Sword | 6 sur 6 de 0,7 à 1,1 m |
+| Dragon's Tooth | 4 sur 4 de 0,7 à 1,6 m |
 
 Ce sont de petites séries : elles donnent un ordre de grandeur, pas un taux exact.
 

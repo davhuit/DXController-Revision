@@ -76,6 +76,9 @@ const SnapGEPDist     = 1855.0;  // GEP gun: 35 m, 9 rockets out of 10 hit from 
 const SnapGEPKeep     = 2014.0;  // 38 m
 const SnapPS20Dist    = 1855.0;  // PS20: 35 m, 4 shots out of 4 hit from 36.5 to 38.4, 2 out of 5 from 41 to 44 (measured)
 const SnapPS20Keep    = 2014.0;  // 38 m
+const SnapMeleeDist   = 1065.0;  // melee: 20 m, well beyond its reach (about 2 m), to run at the target
+const SnapMeleeKeep   = 1220.0;  // 23 m
+const SnapMeleeCos    = 0.866;   // 30 degrees at any distance: catches the next enemy, or one running away
 const SnapHostileCos  = 0.978;   // 12 degrees around the crosshair
 const SnapCloseCos    = 0.94;    // 20 degrees for a hostile closer than SnapCloseDist
 const SnapCloseDist   = 300.0;   // about 5 m
@@ -353,7 +356,7 @@ function StartAimSnap()
 
     eye = GetEyeLocation();
     viewDir = vector(ViewRotation);
-    hostileAim = SnapFlameNear;     // the widest one: limit does the sorting below
+    hostileAim = SnapMeleeCos;      // the widest one: limit does the sorting below
     otherAim = SnapOtherCos;
 
     foreach RadiusActors(Class'ScriptedPawn', P, GetSnapRange(False))
@@ -368,6 +371,8 @@ function StartAimSnap()
             if (VSize(P.Location - eye) < SnapCloseDist)
                 limit = SnapFlameNear;
         }
+        else if (IsMelee(DeusExWeapon(Weapon)))
+            limit = SnapMeleeCos;
         if ((aim > limit) && IsInSnapRange(P) && CanSnapTo(P))
         {
             alliance = P.GetPawnAllianceType(Self);     // 2 = hostile
@@ -603,11 +608,23 @@ function float ReduceSnapKick(float kick, int stick)
     return kick + stick;
 }
 
+// Baton, knife, crowbar, swords, prod: a reach of 80 or 96.
+function bool IsMelee(DeusExWeapon W)
+{
+    return (W != None) && W.bInstantHit && (W.maxRange <= BackHitMaxRange);
+}
+
 // How far a target can be locked, or followed once it is locked.
 function float GetSnapRange(bool bLocked)
 {
     if (Weapon == None)
         return SnapMaxDist;
+    if (IsMelee(DeusExWeapon(Weapon)))
+    {
+        if (bLocked)
+            return SnapMeleeKeep;
+        return SnapMeleeDist;
+    }
     if (Weapon.IsA('WeaponFlamethrower'))
     {
         if (bLocked)
@@ -891,6 +908,8 @@ function Actor TraceShot(out vector HitLocation, out vector HitNormal, vector En
     local Actor Other;
 
     Other = Super.TraceShot(HitLocation, HitNormal, EndTrace, StartTrace);
+    if (!bHitDebugOff && IsMelee(DeusExWeapon(Weapon)))
+        NoticeSwing(Other, HitLocation);
     if (bBackHitDebug || IsBackAssistOn())
         AdjustBackHit(ScriptedPawn(Other), HitLocation);
     return Other;
@@ -1045,6 +1064,19 @@ function ShowHit(string text)
         text = text $ " (sans LT)";
     ClientMessage(text);
     Log("DXC-HIT " $ string(HitWeapon) $ ", " $ text);
+}
+
+// TEMPORARY (tests): melee weapons use no ammo, so NoticeShot cannot see them. The
+// damage comes right after this.
+function NoticeSwing(Actor Other, vector HitLocation)
+{
+    HitWeapon = DeusExWeapon(Weapon);
+    HitClip = HitWeapon.ClipCount;
+    HitWaitLeft = 0.3;
+    bHitAssist = (SnapTarget != None);
+    HitAimDist = GetAimedDist();
+    if (ScriptedPawn(Other) != None)
+        Log("DXC-REACH " $ string(HitWeapon) $ ", " $ string(VSize(HitLocation - Location)) $ " of " $ string(HitWeapon.maxRange));
 }
 
 function NoticeShot()
