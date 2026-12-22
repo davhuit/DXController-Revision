@@ -712,9 +712,16 @@ function bool IsInSnapRange(ScriptedPawn P)
 }
 
 // Not with the sniper rifle or the LAW: aiming through their scope is easy enough.
+// Not with the grenades: they are lobbed at a spot, not at a torso.
 function bool CanSnapWith(Inventory W)
 {
-    return (W != None) && !W.IsA('WeaponRifle') && !W.IsA('WeaponLAW');
+    return (W != None) && !W.IsA('WeaponRifle') && !W.IsA('WeaponLAW') && !IsGrenade(W);
+}
+
+function bool IsGrenade(Inventory W)
+{
+    return W.IsA('WeaponLAM') || W.IsA('WeaponGasGrenade')
+        || W.IsA('WeaponEMPGrenade') || W.IsA('WeaponNanoVirusGrenade');
 }
 
 function bool CanSnapTo(ScriptedPawn P)
@@ -1116,6 +1123,9 @@ function NoticeShot()
     if ((W.ClipCount > HitClip) || (GetThrownAmmo(W) < HitAmmo))
     {
         HitWaitLeft = HitWaitTime;
+        // Grenades: 3 s before they go off, then the gas spreads.
+        if (W.bHandToHand && !W.bInstantHit && !W.IsA('WeaponShuriken'))
+            HitWaitLeft = 8.0;
         bHitAssist = (SnapTarget != None);
         HitAimDist = GetAimedDist();
     }

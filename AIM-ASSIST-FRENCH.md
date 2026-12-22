@@ -2,7 +2,7 @@
 
 *[English version](AIM-ASSIST.md)*
 
-> **En cours.** Cette option est préparée pour la version 1.6, elle n'est dans aucune release pour l'instant. Certaines armes ne sont pas encore réglées.
+> **En cours.** Cette option est préparée pour la version 1.6, elle n'est dans aucune release pour l'instant.
 
 L'aim assist est **désactivé par défaut** : Settings > Controller > Gameplay Assists > Aim assist. Il ne marche qu'à la manette, tant que **LT** est tenu.
 
@@ -36,6 +36,7 @@ Au clavier et à la souris, ou à la manette sans LT, tout se joue exactement co
 | PS20 | 35 m | 38 m | 12° (20°) | aucun | aucun |
 | LAW | pas d'aim assist | | | | |
 | Sniper Rifle | pas d'aim assist | | | | |
+| LAM, Gas, EMP et Scramble Grenades | pas d'aim assist | | | | |
 | Mini-Crossbow | 28 m | 31 m | 12° (20°) | aucun | aucun |
 | Plasma Rifle | 25 m | 28 m | 12° (20°) | 11,9 à 16,6° | 8,4 à 11,7° |
 | Flamethrower | 8 m | 9,4 m | 20° (25°) | aucun | aucun |
@@ -43,8 +44,6 @@ Au clavier et à la souris, ou à la manette sans LT, tout se joue exactement co
 | Throwing Knives | 18 m | 21 m | 12° (20°) | aucun | aucun |
 | Baton, Combat Knife, Crowbar, Riot Prod | 20 m | 23 m | 30° (30°) | aucun | aucun |
 | Sword, Dragon's Tooth | 20 m | 23 m | 30° (30°) | aucun | aucun |
-
-Les armes absentes du tableau n'ont pas encore été testées.
 
 - **Accroche jusqu'à :** la distance la plus grande à laquelle LT trouve une cible.
 - **Lâche à :** un peu plus loin, pour ne pas perdre la cible dès qu'elle recule d'un pas.
@@ -54,6 +53,8 @@ Les armes absentes du tableau n'ont pas encore été testées.
 - **Niveaux de compétence :** le recul est donné pour Untrained, le niveau le plus bas, et il baisse quand la compétence monte. Le Stealth Pistol n'en a plus dès Trained.
 
 **Sniper Rifle et LAW :** pas d'aim assist, exprès : viser dans leur lunette est assez facile. Avec l'option Sniper zoom levels, les deux lunettes ont trois niveaux.
+
+**Grenades :** pas d'aim assist, exprès. Elles retombent dès qu'on les lance et rebondissent sur ce qu'elles touchent : on vise un endroit au sol, pas quelqu'un. En visant droit devant, elles tombent à environ 9 m (calculé d'après les valeurs du jeu).
 
 **Mini-Crossbow :** les carreaux sont lents, donc une cible qui court est difficile à toucher. L'aim assist ne vise pas en avant de sa course.
 

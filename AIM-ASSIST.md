@@ -2,7 +2,7 @@
 
 *[Version française](AIM-ASSIST-FRENCH.md)*
 
-> **Work in progress.** This option is being built for version 1.6 and is not in a release yet. Some weapons are not tuned yet.
+> **Work in progress.** This option is being built for version 1.6 and is not in a release yet.
 
 The aim assist is **off by default**: Settings > Controller > Gameplay Assists > Aim assist. It only works with a gamepad, while **LT** is held.
 
@@ -36,6 +36,7 @@ Keyboard and mouse, and gamepad shots without LT, play exactly as in the base ga
 | PS20 | 35 m | 38 m | 12° (20°) | none | none |
 | LAW | no aim assist | | | | |
 | Sniper Rifle | no aim assist | | | | |
+| LAM, Gas, EMP and Scramble Grenades | no aim assist | | | | |
 | Mini-Crossbow | 28 m | 31 m | 12° (20°) | none | none |
 | Plasma Rifle | 25 m | 28 m | 12° (20°) | 11.9 to 16.6° | 8.4 to 11.7° |
 | Flamethrower | 8 m | 9.4 m | 20° (25°) | none | none |
@@ -43,8 +44,6 @@ Keyboard and mouse, and gamepad shots without LT, play exactly as in the base ga
 | Throwing Knives | 18 m | 21 m | 12° (20°) | none | none |
 | Baton, Combat Knife, Crowbar, Riot Prod | 20 m | 23 m | 30° (30°) | none | none |
 | Sword, Dragon's Tooth | 20 m | 23 m | 30° (30°) | none | none |
-
-The weapons missing from the table have not been tested yet.
 
 - **Locks up to:** the farthest distance at which LT finds a target.
 - **Lets go at:** a little farther, so that the lock does not drop when the target steps back.
@@ -54,6 +53,8 @@ The weapons missing from the table have not been tested yet.
 - **Skill levels:** recoil is given for Untrained, the lowest level, and it drops as the skill goes up. The Stealth Pistol has none left from Trained.
 
 **Sniper Rifle and LAW:** no aim assist on purpose, aiming through their scope is easy enough. With the Sniper zoom levels option, both scopes have three levels.
+
+**Grenades:** no aim assist on purpose. They fall as soon as they are thrown and bounce off whatever they hit, so they are aimed at a spot on the ground, not at someone. Aiming straight ahead, they land about 9 m away (computed from the game's own values).
 
 **Mini-Crossbow:** darts are slow, so a running target is hard to hit. The aim assist does not lead the target.
 
