@@ -385,6 +385,10 @@ function bool HandleActivate(byte button)
     if (button == 204 || button == 205)
     {
         PressPageButton(button == 205);
+        // Weapons page: the focused row may be empty on the new page.
+        if ((MenuScreenCheatWeapons(screen) != None) && !bInActionBar
+            && (focusIndex >= 0) && !IsEnabled(choices[focusIndex]))
+            InitFocus();
         return true;
     }
 

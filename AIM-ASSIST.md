@@ -54,6 +54,8 @@ Keyboard and mouse, and gamepad shots without LT, play exactly as in the base ga
 
 **Sniper Rifle and LAW:** no aim assist on purpose, aiming through their scope is easy enough. With the Sniper zoom levels option, both scopes have three levels.
 
+**Scope added to a weapon:** LT locks without opening the scope. Click the right stick while holding LT to open or close it; letting LT go closes it. A tap on LT toggles the laser, if there is one.
+
 **Grenades:** no aim assist on purpose. They fall as soon as they are thrown and bounce off whatever they hit, so they are aimed at a spot on the ground, not at someone. Aiming straight ahead, they land about 9 m away (computed from the game's own values).
 
 **Mini-Crossbow:** darts are slow, so a running target is hard to hit. The aim assist does not lead the target.

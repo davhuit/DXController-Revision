@@ -1,15 +1,16 @@
 //=============================================================================
 // MenuScreenCheatWeapons -- the Cheats -> Weapons page (Revision port): one row
-// per weapon, put straight into the inventory. Two pages of 12 rows, changed in
-// place (LB/RB or the buttons).
+// per weapon, put straight into the inventory. Three pages of 12 rows, changed in
+// place (LB/RB or the buttons). The third one has the weapon mods.
 //
 // Same size, rows and background as MenuScreenCheats.
 //=============================================================================
 class MenuScreenCheatWeapons extends MenuUIScreenWindow;
 
-const ROWS = 12;
+const ROWS  = 12;
+const PAGES = 3;
 
-var Class<DeusExWeapon> weaponList[24];
+var Class<Inventory> weaponList[36];     // None: empty row
 var int weaponPage;
 
 // Runs before LoadSettings.
@@ -33,14 +34,20 @@ function SetupRows()
             i++;
         }
     }
-    SetTitle("Weapons (" $ string(weaponPage + 1) $ "/2)");
+    if (weaponPage == PAGES - 1)
+        SetTitle("Weapon mods (3/3)");
+    else
+        SetTitle("Weapons (" $ string(weaponPage + 1) $ "/3)");
 }
 
 function ProcessAction(string actionKey)
 {
     if ((actionKey == "NEXTPAGE") || (actionKey == "BACKPAGE"))
     {
-        weaponPage = 1 - weaponPage;
+        if (actionKey == "NEXTPAGE")
+            weaponPage = (weaponPage + 1) % PAGES;
+        else
+            weaponPage = (weaponPage + PAGES - 1) % PAGES;
         SetupRows();
         LoadSettings();
     }
@@ -94,6 +101,14 @@ defaultproperties
     weaponList(21)=Class'DeusEx.WeaponGasGrenade'
     weaponList(22)=Class'DeusEx.WeaponEMPGrenade'
     weaponList(23)=Class'DeusEx.WeaponNanoVirusGrenade'
+    weaponList(24)=Class'DeusEx.WeaponModScope'
+    weaponList(25)=Class'DeusEx.WeaponModLaser'
+    weaponList(26)=Class'DeusEx.WeaponModSilencer'
+    weaponList(27)=Class'DeusEx.WeaponModAccuracy'
+    weaponList(28)=Class'DeusEx.WeaponModRecoil'
+    weaponList(29)=Class'DeusEx.WeaponModRange'
+    weaponList(30)=Class'DeusEx.WeaponModReload'
+    weaponList(31)=Class'DeusEx.WeaponModClip'
     clientTextures(0)=Texture'DXController.MenuCheatsBackground_1'
     clientTextures(1)=Texture'DXController.MenuCheatsBackground_2'
     clientTextures(2)=Texture'DXController.MenuCheatsBackground_3'

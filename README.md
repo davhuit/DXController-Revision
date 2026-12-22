@@ -129,11 +129,11 @@ DXController's controls, plus the additions of this port (marked *port*).
 | Left stick | Move (speed follows the deflection: walk, then run) |
 | Right stick | Look |
 | A / B / X / Y | Jump / Reload / Use / Switch ammo |
-| RT / LT | Fire / Scope (hold) or laser (toggle) |
+| RT / LT | Fire / Scope (hold) or laser (toggle; a tap if the weapon also has a scope, or with the aim assist on) |
 | LB (hold) | Weapon / item wheel |
 | RB (hold) | Augmentation wheel |
 | L-stick click | Crouch (hold) |
-| R-stick click | Drop the item in hand; in the inventory, the selected item (*port*) |
+| R-stick click | In the inventory, drop the selected item; in game, with LT held and the aim assist on, open / close a scope added to the weapon (*port*) |
 | D-pad | Belt slots 1-4 |
 | Back / Start | Player menu (toggle, reopens the last tab) / Main menu |
 

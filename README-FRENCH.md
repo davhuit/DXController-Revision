@@ -136,11 +136,11 @@ Les commandes de DXController, plus les ajouts de ce portage (marqués *portage*
 | Stick gauche | Se déplacer (la vitesse suit l'inclinaison : marche, puis course) |
 | Stick droit | Regarder |
 | A / B / X / Y | Sauter / Recharger / Utiliser / Changer de munitions |
-| RT / LT | Tirer / Lunette (maintenir) ou laser (bascule) |
+| RT / LT | Tirer / Lunette (maintenir) ou laser (bascule ; appui bref si l'arme a aussi une lunette, ou avec l'aim assist) |
 | LB (maintenir) | Roue des armes et objets |
 | RB (maintenir) | Roue des augmentations |
 | Clic stick gauche | S'accroupir (maintenir) |
-| Clic stick droit | Lâcher l'objet en main ; dans l'inventaire, l'objet sélectionné (*portage*) |
+| Clic stick droit | Dans l'inventaire, lâcher l'objet sélectionné ; en jeu, en tenant LT avec l'aim assist activé, ouvrir / fermer une lunette ajoutée à l'arme (*portage*) |
 | Croix directionnelle | Emplacements 1 à 4 de la ceinture |
 | Back / Start | Menu du personnage (bascule, rouvre le dernier onglet) / Menu principal |
 

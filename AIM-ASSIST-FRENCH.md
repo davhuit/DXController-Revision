@@ -54,6 +54,8 @@ Au clavier et à la souris, ou à la manette sans LT, tout se joue exactement co
 
 **Sniper Rifle et LAW :** pas d'aim assist, exprès : viser dans leur lunette est assez facile. Avec l'option Sniper zoom levels, les deux lunettes ont trois niveaux.
 
+**Lunette ajoutée à une arme :** LT accroche sans ouvrir la lunette. Un clic du stick droit en tenant LT l'ouvre ou la ferme ; relâcher LT la ferme. Un appui bref sur LT allume ou éteint le laser, s'il y en a un.
+
 **Grenades :** pas d'aim assist, exprès. Elles retombent dès qu'on les lance et rebondissent sur ce qu'elles touchent : on vise un endroit au sol, pas quelqu'un. En visant droit devant, elles tombent à environ 9 m (calculé d'après les valeurs du jeu).
 
 **Mini-Crossbow :** les carreaux sont lents, donc une cible qui court est difficile à toucher. L'aim assist ne vise pas en avant de sa course.

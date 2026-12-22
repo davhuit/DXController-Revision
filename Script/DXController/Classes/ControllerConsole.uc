@@ -280,6 +280,19 @@ event bool KeyEvent(EInputKey Key, EInputAction Action, FLOAT Delta)
             return true;
         }
     }
+    else if (Key == IK_Joy10)
+    {
+        // Revision port: R-stick click. DXCRev.dll binds it to DropItem, but it is
+        // too easy to press while aiming and lose the weapon: never drop here, only
+        // from the inventory. With LT held and a scope added to the weapon, it
+        // opens and closes the scope.
+        root = ControllerRootWindow(p.rootWindow);
+        if (root != None && root.IsAnyUIForeground())
+            return Super.KeyEvent(Key, Action, Delta);
+        if (Action == IST_Press && bGamepadLeftTriggerHeld && HasAimedScope(p) && !p.RestrictInput())
+            ToggleAimedScope(DeusExWeapon(p.Weapon));
+        return true;
+    }
     else if (Key == IK_Joy9)
     {
         if (Action == IST_Press)
@@ -387,7 +400,8 @@ event bool KeyEvent(EInputKey Key, EInputAction Action, FLOAT Delta)
     return Super.KeyEvent(Key, Action, Delta);
 }
 
-// LT: scope is hold-to-view, laser sight is a press-edge toggle.
+// LT: scope is hold-to-view, laser sight is a press-edge toggle (a tap if the
+// weapon also has a scope).
 // While the weapon reloads, write the LT state into bWasZoomed and let the
 // weapon's own restore apply it (ScopeOff on an already-off scope is a no-op).
 function OnGamepadLeftTrigger(DeusExPlayer p, float value)
@@ -403,15 +417,26 @@ function OnGamepadLeftTrigger(DeusExPlayer p, float value)
     if (w == None)
         return;
 
+    if (nowHeld)
+        LeftTriggerTime = p.Level.TimeSeconds;
+
     // Revision port: snap to target.
     if (Class'GameplaySettings'.Default.AimSnap && DXCPlayer(p) != None)
     {
         if (nowHeld)
-        {
-            LeftTriggerTime = p.Level.TimeSeconds;
             DXCPlayer(p).StartAimSnap();
+        if (HasAimedScope(p))
+        {
+            // R-stick click opens the scope, letting LT go closes it.
+            if (!nowHeld)
+            {
+                if (w.IsInState('Reload'))
+                    w.bWasZoomed = False;
+                else if (w.bZoomed)
+                    w.ScopeOff();
+            }
         }
-        if (!w.bHasScope)
+        if (!w.bHasScope || HasAimedScope(p))
         {
             // LT held aims, a tap still toggles the laser.
             if (!nowHeld && w.bHasLaser && (p.Level.TimeSeconds - LeftTriggerTime < LaserTapTime))
@@ -427,12 +452,38 @@ function OnGamepadLeftTrigger(DeusExPlayer p, float value)
         else if (nowHeld)
             w.ScopeOn();
         else
+        {
             w.ScopeOff();
+            // Scope and laser on the same weapon: a tap toggles the laser.
+            if (w.bHasLaser && (p.Level.TimeSeconds - LeftTriggerTime < LaserTapTime))
+                w.LaserToggle();
+        }
     }
     else if (w.bHasLaser && nowHeld)
     {
         w.LaserToggle();
     }
+}
+
+// Aim assist on, and a scope added to the weapon in hand: LT aims without the
+// scope. The sniper rifle and the LAW come with theirs: LT opens it.
+function bool HasAimedScope(DeusExPlayer p)
+{
+    local DeusExWeapon w;
+
+    w = DeusExWeapon(p.Weapon);
+    return (w != None) && w.bHasScope && !w.Default.bHasScope
+        && Class'GameplaySettings'.Default.AimSnap && (DXCPlayer(p) != None);
+}
+
+function ToggleAimedScope(DeusExWeapon w)
+{
+    if (w.IsInState('Reload'))
+        w.bWasZoomed = !w.bWasZoomed;
+    else if (w.bZoomed)
+        w.ScopeOff();
+    else
+        w.ScopeOn();
 }
 
 // RT mirrors the mouse binding "ParseLeftClick|Fire": ParseLeftClick on the
