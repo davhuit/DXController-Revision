@@ -137,7 +137,7 @@ Les commandes de DXController, plus les ajouts de ce portage (marqués *portage*
 | Stick droit | Regarder |
 | A / B / X / Y | Sauter / Recharger / Utiliser / Changer de munitions |
 | RT / LT | Tirer / Lunette (maintenir) ou laser (bascule ; appui bref si l'arme a aussi une lunette, ou avec l'aim assist) |
-| LB (maintenir) | Roue des armes et objets |
+| LB (maintenir) | Roue des armes et objets ; avec l'option Quick medkit and cell, X utilise un medkit et Y une biocell (*portage*) |
 | RB (maintenir) | Roue des augmentations |
 | Clic stick gauche | S'accroupir (maintenir, ou bascule selon le réglage du jeu) |
 | Clic stick droit | Dans l'inventaire, lâcher l'objet sélectionné ; en jeu, en tenant LT avec l'aim assist activé, ouvrir / fermer une lunette ajoutée à l'arme (*portage*) |

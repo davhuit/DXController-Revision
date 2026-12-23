@@ -117,6 +117,7 @@ const BackHitTorsoShare = 0.05;  // 5% of the target's base torso (or head) heal
 const LeanViewBack  = 72.0;     // behind the eye
 const LeanViewSide  = 45.0;     // to the open side: the player at the edge of the screen
 const LeanViewDown  = 8.0;
+const LeanViewRise  = 22.0;     // crouched: the body is drawn taller than the eyes are
 const LeanViewOut   = 20.0;     // with LT, how far the player comes out (the game: 40)
 const LeanTurnYaw   = 24576.0;  // hidden: the player's body turned by 135 degrees, back to the wall
 const LeanTurnTime  = 0.25;
@@ -124,6 +125,7 @@ const LeanBlindAim  = 0.05;     // blind fire: up to about 3 degrees off
 const LeanViewFirst = 0.4;      // closer than that the camera would be inside the head
 var bool  bLeanBehind;
 var float LeanView;             // 0..1, how far the camera is
+var float LeanRise;             // 0..LeanViewRise
 var float LeanViewDir;          // -1 left, +1 right
 var float LeanTurn;             // added to the yaw while the player is drawn
 var bool  bLeanTurned;
@@ -167,6 +169,10 @@ function UpdateLeanView(float DeltaTime)
     EndLeanTurn();
     MoveLeanProjectiles();
     UpdateLeanTurn(DeltaTime);
+    if (bIsCrouching || bForceDuck)
+        LeanRise = FMin(LeanViewRise, LeanRise + DeltaTime * 90.0);
+    else
+        LeanRise = FMax(0, LeanRise - DeltaTime * 90.0);
 
     if (WantsLeanView())
     {
@@ -208,7 +214,7 @@ function vector GetLeanShift()
     eye.Z += EyeHeight;
     GetAxes(ViewRotation, X, Y, Z);
     wanted = eye + Y * LeanViewSide * LeanViewDir * LeanView;
-    wanted.Z -= LeanViewDown * LeanView;
+    wanted.Z += (LeanRise - LeanViewDown) * LeanView;
     if (Trace(hitLoc, hitNormal, wanted, eye, False, vect(6,6,6)) != None)
         wanted = hitLoc;
     return wanted - eye;
@@ -1033,6 +1039,31 @@ function RefillAmmo()
     if ((Weapon != None) && (Weapon.AmmoType != None)
         && (Weapon.AmmoType.AmmoAmount < Weapon.AmmoType.MaxAmmo))
         Weapon.AmmoType.AmmoAmount = Weapon.AmmoType.MaxAmmo;
+}
+
+// LB + X / Y (ControllerConsole), or chosen on the weapon wheel (RadialMenuWindow).
+// The game's own commands use the item, but they waste it at full health or energy.
+function UseWheelItem(bool bMedkit)
+{
+    if (bMedkit)
+    {
+        if (FindInventoryType(Class'MedKit') == None)
+            ClientMessage("No medkit");
+        else if ((HealthHead >= 100) && (HealthTorso >= 100) && (HealthArmLeft >= 100)
+            && (HealthArmRight >= 100) && (HealthLegLeft >= 100) && (HealthLegRight >= 100))
+            ClientMessage("Already at full health");
+        else
+            ActivateMedkit();
+    }
+    else
+    {
+        if (FindInventoryType(Class'BioelectricCell') == None)
+            ClientMessage("No bioelectric cell");
+        else if (int(Energy) >= int(EnergyMax))
+            ClientMessage("Already at full energy");
+        else
+            ActivateBioCell();
+    }
 }
 
 // New game: the game hands out the starting equipment here. Add a baton if the

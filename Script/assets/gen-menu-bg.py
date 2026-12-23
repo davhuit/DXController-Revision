@@ -63,8 +63,8 @@ PAGES = [
     # Revision port: MenuScreenGameplay.uc. One row per option on that page.
     dict(
         prefix="MenuGameplayBackground",
-        client_w=400, client_h=236, help_y=196, row_y0=14,
-        row_counts=[5],
+        client_w=400, client_h=308, help_y=268, row_y0=14,
+        row_counts=[7],
         single_set=True,
     ),
     # Revision port: MenuScreenCheats.uc.

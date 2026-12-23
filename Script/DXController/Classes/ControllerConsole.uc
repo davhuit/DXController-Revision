@@ -25,6 +25,7 @@ var bool bGamepadLeftTriggerHeld, bGamepadRightTriggerHeld;
 var bool bGamepadLBHeld, bGamepadRBHeld;
 var int   LeanSide;             // D-pad left (-1) / right (+1) held, standing still
 var float LeanPressTime;
+var int   WheelItemKey;         // X / Y pressed on the open weapon wheel, until released
 const LeanHoldTime = 0.2;       // held longer leans, shorter is the belt slot
 var float LeftTriggerTime;      // when LT was pressed (snap to target)
 const LaserTapTime = 0.25;      // with the snap on, a shorter press toggles the laser
@@ -110,6 +111,36 @@ function int GetLeanSide(EInputKey Key)
     if (k == 0xF2) return -1;
     if (k == 0xF3) return 1;
     return 0;
+}
+
+// Weapon wheel open (LB held): X uses a medkit, Y a bioelectric cell, without taking
+// them in hand (GameplaySettings.QuickItems). True if the key was
+// taken: its release must not reach the game.
+function bool HandleWheelItem(DeusExPlayer p, EInputKey Key, EInputAction Action)
+{
+    local ControllerRootWindow root;
+    local int k;
+
+    k = Key;
+    if ((k != 202) && (k != 203))       // IK_Joy3 (X), IK_Joy4 (Y)
+        return False;
+    if (WheelItemKey == k)
+    {
+        if (Action == IST_Release)
+            WheelItemKey = 0;
+        if (Action != IST_Press)
+            return True;
+    }
+    root = ControllerRootWindow(p.rootWindow);
+    if (!Class'GameplaySettings'.Default.QuickItems || (Action != IST_Press) || !bGamepadLBHeld
+        || (root == None) || (root.radial == None)
+        || !root.radial.bOpen || (root.radial.mode != root.radial.WM_Weapon)
+        || root.IsAnyUIForeground() || p.RestrictInput())
+        return False;
+    WheelItemKey = k;
+    if (DXCPlayer(p) != None)
+        DXCPlayer(p).UseWheelItem(k == 202);
+    return True;
 }
 
 // True if the key was used.
@@ -334,6 +365,8 @@ event bool KeyEvent(EInputKey Key, EInputAction Action, FLOAT Delta)
                 DXCPlayer(p).OnSnapStick(Delta / (1000.0 * FMax(0.1, Class'ControllerSettings'.Default.StickScaleRight)));
         }
     }
+    else if (HandleWheelItem(p, Key, Action))
+        return true;
     else if (ScopeZoomStep(Key) != 0)
     {
         // Revision port: sniper zoom levels. While aiming, these keys change

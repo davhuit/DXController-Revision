@@ -8,10 +8,14 @@
 class MenuScreenCheatWeapons extends MenuUIScreenWindow;
 
 const ROWS  = 12;
-const PAGES = 3;
+const PAGES = 4;
 
 var Class<Inventory> weaponList[36];     // None: empty row
 var int weaponPage;
+
+// TEMPORARY (tests): the Human Revolution style's radar augmentations, by name: the
+// other styles do not have them.
+var string radarAug[7], radarLabel[7];
 
 // Runs before LoadSettings.
 function CreateChoices()
@@ -25,6 +29,11 @@ function SetupRows()
     local Window c;
     local int i;
 
+    if (weaponPage == PAGES - 1)
+    {
+        SetupRadarRows();
+        return;
+    }
     i = weaponPage * ROWS;
     for (c = winClient.GetBottomChild(False); c != None; c = c.GetHigherSibling(False))
     {
@@ -34,10 +43,30 @@ function SetupRows()
             i++;
         }
     }
-    if (weaponPage == PAGES - 1)
-        SetTitle("Weapon mods (3/3)");
+    if (weaponPage == PAGES - 2)
+        SetTitle("Weapon mods (3/4)");
     else
-        SetTitle("Weapons (" $ string(weaponPage + 1) $ "/3)");
+        SetTitle("Weapons (" $ string(weaponPage + 1) $ "/4)");
+}
+
+// TEMPORARY (tests)
+function SetupRadarRows()
+{
+    local Window c;
+    local int i;
+
+    for (c = winClient.GetBottomChild(False); c != None; c = c.GetHigherSibling(False))
+    {
+        if (MenuChoice_CheatWeapon(c) != None)
+        {
+            if (i < ArrayCount(radarAug))
+                MenuChoice_CheatWeapon(c).SetupAug(radarAug[i], radarLabel[i]);
+            else
+                MenuChoice_CheatWeapon(c).SetupAug("", "");
+            i++;
+        }
+    }
+    SetTitle("HumanRev radar (4/4)");
 }
 
 function ProcessAction(string actionKey)
@@ -109,6 +138,20 @@ defaultproperties
     weaponList(29)=Class'DeusEx.WeaponModRange'
     weaponList(30)=Class'DeusEx.WeaponModReload'
     weaponList(31)=Class'DeusEx.WeaponModClip'
+    radarAug(0)="AugRadarRange1"
+    radarAug(1)="AugRadarRange2"
+    radarAug(2)="AugRadarRange3"
+    radarAug(3)="AugRadarFriendFoe"
+    radarAug(4)="AugRadarMemoryTime"
+    radarAug(5)="AugRadarSight"
+    radarAug(6)="AugRadarCameraTurret"
+    radarLabel(0)="Radar, range 1"
+    radarLabel(1)="Radar, range 2"
+    radarLabel(2)="Radar, range 3"
+    radarLabel(3)="Friend or foe"
+    radarLabel(4)="Memory time"
+    radarLabel(5)="Sonar (no line of sight)"
+    radarLabel(6)="Cameras and turrets"
     clientTextures(0)=Texture'DXController.MenuCheatsBackground_1'
     clientTextures(1)=Texture'DXController.MenuCheatsBackground_2'
     clientTextures(2)=Texture'DXController.MenuCheatsBackground_3'

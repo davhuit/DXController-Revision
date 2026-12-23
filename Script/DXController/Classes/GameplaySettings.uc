@@ -25,6 +25,14 @@ var config bool AimSnap;
 // DXCPlayer.UpdateLeanView.
 var config bool ThirdPersonCover;
 
+// Gamepad: on the weapon wheel, X uses a medkit and Y a bioelectric cell, see
+// ControllerConsole.HandleWheelItem.
+var config bool QuickItems;
+
+// The Human Revolution style's radar, see DXCHUDRadarDisplay. 0: the game's own (that
+// style only), 1: those already seen, 2: hidden.
+var config int RadarMode;
+
 // Cheats page, first row. The game turns cheats off when a save is loaded:
 // DXCPlayer.UpdateRotation turns them on again.
 var config bool CheatsEnabled;
@@ -36,5 +44,7 @@ defaultproperties
     ScopeZoomLevels=False
     AimSnap=False
     ThirdPersonCover=False
+    QuickItems=False
+    RadarMode=0
     CheatsEnabled=False
 }

@@ -230,7 +230,13 @@ function Close(bool bApply)
             {
                 belt = root.hud.belt;
                 inv = belt.objects[highlightedSlot].GetItem();
-                if (inv != None)
+                // Revision port: used at once, the weapon stays in hand.
+                if (IsQuickItem(inv))
+                {
+                    DXCPlayer(player).UseWheelItem(MedKit(inv) != None);
+                    actionLog = "use";
+                }
+                else if (inv != None)
                 {
                     player.ActivateBelt(highlightedSlot);
                     actionLog = "equip";
@@ -501,6 +507,42 @@ event DrawWindow(GC gc)
     }
 
     DrawCentreReadout(gc, cx, cy, tintWhite);
+    if ((mode == WM_Weapon) && Class'GameplaySettings'.Default.QuickItems)
+        DrawItemHints(gc, cx, cy + PlateDiameter * 0.5 + 8.0);
+}
+
+// Revision port: X and Y on the weapon wheel (ControllerConsole.HandleWheelItem),
+// with how many are left.
+function DrawItemHints(GC gc, float cx, float y)
+{
+    local string medkits, cells;
+    local float w, x;
+
+    medkits = "Medkit (" $ string(CountItem(Class'MedKit')) $ ")";
+    cells = "Bioelectric cell (" $ string(CountItem(Class'BioelectricCell')) $ ")";
+    w = class'ControllerButtonHint'.static.MeasureHint(gc, "x", medkits) + 16.0
+        + class'ControllerButtonHint'.static.MeasureHint(gc, "y", cells);
+    x = class'ControllerButtonHint'.static.DrawHint(gc, cx - w * 0.5, y, "x", medkits);
+    class'ControllerButtonHint'.static.DrawHint(gc, x + 16.0, y, "y", cells);
+}
+
+// Revision port: also chosen on the wheel, a medkit or a bioelectric cell is used at once
+// (GameplaySettings.QuickItems).
+function bool IsQuickItem(Inventory inv)
+{
+    return (mode == WM_Weapon) && Class'GameplaySettings'.Default.QuickItems && (DXCPlayer(player) != None)
+        && ((MedKit(inv) != None) || (BioelectricCell(inv) != None));
+}
+
+function int CountItem(Class<Inventory> itemClass)
+{
+    local Pickup item;
+
+    if (player != None)
+        item = Pickup(player.FindInventoryType(itemClass));
+    if (item == None)
+        return 0;
+    return Max(1, item.NumCopies);
 }
 
 // Belt-style backplate behind the wheel. The WheelPlate texture bakes
@@ -765,6 +807,8 @@ function DrawCentreReadout(GC gc, float cx, float cy, Color tintText)
             if (dxWeapon != None && dxWeapon.AmmoType != None)
                 statusLine = string(dxWeapon.AmmoType.AmmoAmount)
                            $ " / " $ string(dxWeapon.AmmoType.MaxAmmo);
+            else if (IsQuickItem(inv))
+                statusLine = "Use (" $ string(CountItem(inv.Class)) $ " left)";
             else
                 statusLine = "";
         }

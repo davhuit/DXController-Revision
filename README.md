@@ -130,7 +130,7 @@ DXController's controls, plus the additions of this port (marked *port*).
 | Right stick | Look |
 | A / B / X / Y | Jump / Reload / Use / Switch ammo |
 | RT / LT | Fire / Scope (hold) or laser (toggle; a tap if the weapon also has a scope, or with the aim assist on) |
-| LB (hold) | Weapon / item wheel |
+| LB (hold) | Weapon / item wheel; with the Quick medkit and cell option, X uses a medkit and Y a bioelectric cell (*port*) |
 | RB (hold) | Augmentation wheel |
 | L-stick click | Crouch (hold, or toggle if the game's own crouch option is set that way) |
 | R-stick click | In the inventory, drop the selected item; in game, with LT held and the aim assist on, open / close a scope added to the weapon (*port*) |
