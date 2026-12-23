@@ -1254,6 +1254,8 @@ event MutateNewChild(Window NewParent, out Class<Window> DesignatedClass)
         DesignatedClass = Class'DXCConWindowActive';
     else if (DesignatedClass == Class'Revision.RevMenuSettings')
         DesignatedClass = Class'DXCMenuSettings';
+    else if (DesignatedClass == Class'Revision.RevAugmentationDisplayWindow')
+        DesignatedClass = Class'DXCAugmentationDisplayWindow';
     else if (DesignatedClass == Class'Revision.RevMenuModifiers')
         DesignatedClass = Class'DXCMenuModifiers';
     else if (DesignatedClass == Class'Revision.RevMenuScreenLayD')

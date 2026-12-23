@@ -43,12 +43,6 @@ var float        SnapKickAfter;  // still counting the recoil after the target i
 var bool         bSnapHeld;      // LT held since a lock, even if that target is gone
 var int          SnapClip;       // shots fired from the clip, to notice a new one
 var float        SnapJoltLeft;   // the recoil is left alone for that long
-var float        SnapKickMax;    // TEMPORARY (tests): highest recoil, for the log
-// TEMPORARY (tests): recoil of the game and recoil left by the aim assist, for the log
-var DeusExWeapon MeasWeapon;
-var int          MeasClip, MeasShots;
-var float        MeasClimb, MeasPeak, MeasQuiet;
-var bool         bMeasAssist;
 var bool         bSnapFlicked;   // R-stick flicked sideways, not back to the centre yet
 var bool         bSnapHoldStick; // that flick changed the target: it must not turn the view
 
@@ -105,21 +99,6 @@ const SnapSwitchMax   = 10923;   // 60 degrees on each side of the current targe
 // "torso"; the rest is an arm or a leg, so a baton hit from behind often fails.
 // With the melee back assist (GameplaySettings, off by default),
 // any such melee hit except the head is moved to the torso.
-// TEMPORARY (tests): HitDebug, on by default. Says whether each shot hit, and how far.
-const HitSlots     = 24;
-const HitScanDist  = 6000.0;
-const HitWaitTime  = 2.0;       // a slow shot can fly that long before it is a miss
-const HitMetre     = 53.0;      // units per metre
-var bool         bHitDebugOff;
-var ScriptedPawn HitPawn[24];
-var int          HitHead[24], HitTorso[24], HitArms[24], HitLegs[24], HitPoison[24];
-var float        HitDist[24];
-var byte         HitGassed[24];
-var float        HitScanLeft, HitWaitLeft, HitAimDist;
-var bool         bHitAssist;
-var DeusExWeapon HitWeapon;
-var int          HitClip, HitAmmo;
-
 var bool  bBackHitDebug;      // BackHitDebug: shows each melee hit on screen
 var float LastBackHitTime;    // one bonus per swing (the nano sword traces twice)
 
@@ -272,10 +251,6 @@ function MoveLeanProjectile(DeusExProjectile proj)
         proj.Velocity = way * VSize(proj.Velocity);
         proj.SetRotation(rotator(way));
     }
-    // TEMPORARY (tests)
-    Log("DXC-LEANPROJ " $ string(proj) $ ", moved " $ string(bMoved) $ ", stuck " $ string(proj.bStuck)
-        $ ", shift " $ string(VSize(shift)) $ ", from player " $ string(VSize(proj.Location - Location))
-        $ ", speed " $ string(VSize(proj.Velocity)));
 }
 
 event PlayerCalcView(out Actor ViewActor, out vector CameraLocation, out rotator CameraRotation)
@@ -442,10 +417,6 @@ function UpdateRotation(float DeltaTime, float maxPitch)
         bCheatsEnabled = True;
     UpdateLeanView(DeltaTime);
     AddSnapKick();
-    MeasureRecoil(DeltaTime);
-    if (!bHitDebugOff)
-        WatchHits(DeltaTime);
-    // After WatchHits: it sees a throw by the ammo it uses.
     if (bUnlimitedAmmo && bCheatsEnabled)
         RefillAmmo();
     if (bSnapHoldStick && (SnapTarget != None))
@@ -720,55 +691,6 @@ function AddSnapKick()
         return;
     SnapKickPitch += SnapDelta(SnapLastView.Pitch, ViewRotation.Pitch);
     SnapKickYaw += SnapDelta(SnapLastView.Yaw, ViewRotation.Yaw);
-    SnapKickMax = FMax(SnapKickMax, SnapKickPitch);
-}
-
-// TEMPORARY (tests): one log line per burst, written 1.5 s after its last shot.
-function MeasureRecoil(float DeltaTime)
-{
-    local DeusExWeapon W;
-
-    W = DeusExWeapon(Weapon);
-    if (W != MeasWeapon)
-    {
-        EndMeasure();
-        MeasWeapon = W;
-        if (W != None)
-            MeasClip = W.ClipCount;
-        return;
-    }
-    if (W == None)
-        return;
-
-    if (W.ClipCount > MeasClip)
-    {
-        MeasShots += W.ClipCount - MeasClip;
-        MeasQuiet = 0;
-    }
-    MeasClip = W.ClipCount;
-    if (MeasShots == 0)
-        return;
-
-    MeasClimb += SnapDelta(SnapLastView.Pitch, ViewRotation.Pitch);
-    MeasPeak = FMax(MeasPeak, SnapKickPitch);
-    if (SnapTarget != None)
-        bMeasAssist = True;
-    MeasQuiet += DeltaTime;
-    if (MeasQuiet > 1.5)
-        EndMeasure();
-}
-
-function EndMeasure()
-{
-    if (MeasShots > 0)
-        Log("DXC-RECOIL " $ string(MeasWeapon) $ ", assist " $ string(bMeasAssist) $ ", shots " $ string(MeasShots)
-            $ ", game " $ string(MeasClimb / 182.0 / MeasShots) $ " degrees per shot, highest with assist "
-            $ string(MeasPeak / 182.0));
-    MeasShots = 0;
-    MeasClimb = 0;
-    MeasPeak = 0;
-    MeasQuiet = 0;
-    bMeasAssist = False;
 }
 
 function bool IsSnapButtonHeld()
@@ -993,13 +915,13 @@ function bool KeepAimSnap(float DeltaTime)
     local rotator aimed;
 
     if ((SnapTarget == None) || SnapTarget.bDeleteMe || !CanSnapWith(Weapon) || !CanSnapTo(SnapTarget))
-        return SnapLost("target or weapon gone");
+        return False;
     if (!IsSnapButtonHeld())
-        return SnapLost("LT released");
+        return False;
 
     eye = GetEyeLocation();
     if (VSize(SnapTarget.Location - eye) > GetSnapRange(True))
-        return SnapLost("too far");
+        return False;
 
     // The player turned away from it (the recoil does not count).
     if (SnapTimeLeft <= 0)
@@ -1008,7 +930,7 @@ function bool KeepAimSnap(float DeltaTime)
         aimed.Pitch -= int(SnapKickPitch);
         aimed.Yaw -= int(SnapKickYaw);
         if ((Normal(GetSnapPoint(SnapTarget) - eye) dot vector(aimed)) < SnapKeepCos)
-            return SnapLost("turned away");
+            return False;
     }
 
     if (IsStillInSight(SnapTarget, eye))
@@ -1016,16 +938,8 @@ function bool KeepAimSnap(float DeltaTime)
     else
         SnapHiddenTime += DeltaTime;
     if (SnapHiddenTime >= SnapLostTime)
-        return SnapLost("hidden");
+        return False;
     return True;
-}
-
-// TEMPORARY (tests): why the target was dropped, in Revision.log.
-function bool SnapLost(string reason)
-{
-    Log("DXC-SNAP lost: " $ reason $ ", " $ string(Weapon) $ ", max recoil " $ string(SnapKickMax / 182.0) $ " degrees");
-    SnapKickMax = 0;
-    return False;
 }
 
 // Called by UpdateRotation, after the stick. First turns to the target, then
@@ -1174,16 +1088,6 @@ function Actor TraceShot(out vector HitLocation, out vector HitNormal, vector En
             EndTrace += VRand() * (VSize(EndTrace - StartTrace) * LeanBlindAim);
     }
     Other = Super.TraceShot(HitLocation, HitNormal, EndTrace, StartTrace);
-    // TEMPORARY (tests)
-    if (bLeanBehind && bFromWeapon)
-    {
-        Log("DXC-LEANSHOT hit " $ string(Other) $ " at " $ HitMetres(VSize(HitLocation - Location)) $ " m, shift "
-            $ string(VSize(shift)) $ ", blind " $ string(IsBlindFire()));
-        if (!bHitDebugOff)
-            ClientMessage("Balle : " $ string(Other) $ ", " $ HitMetres(VSize(HitLocation - Location)) $ " m");
-    }
-    if (!bHitDebugOff && IsMelee(DeusExWeapon(Weapon)))
-        NoticeSwing(Other, HitLocation);
     if (bBackHitDebug || IsBackAssistOn())
         AdjustBackHit(ScriptedPawn(Other), HitLocation);
     return Other;
@@ -1289,231 +1193,6 @@ function AdjustBackHit(ScriptedPawn P, out vector HitLocation)
 
     if (bBackHitDebug)
         ClientMessage("Back hit: " $ part $ " -> torso");
-}
-
-// TEMPORARY (tests): the game does not tell the player about hits, so compare the
-// health of the characters around with the last frame.
-function WatchHits(float DeltaTime)
-{
-    local int i;
-
-    NoticeShot();
-    for (i = 0; i < HitSlots; i++)
-        CheckHitSlot(i);
-
-    HitScanLeft -= DeltaTime;
-    if (HitScanLeft <= 0)
-    {
-        HitScanLeft = 0.5;
-        ScanHitPawns();
-    }
-
-    if (HitWaitLeft > 0)
-    {
-        HitWaitLeft -= DeltaTime;
-        if (HitWaitLeft <= 0)
-        {
-            if (HitAimDist > 0)
-                ShowHit("RATE : cible a " $ HitMetres(HitAimDist) $ " m");
-            else
-                ShowHit("RATE : pas de cible devant");
-        }
-    }
-}
-
-// Metres with one decimal.
-function string HitMetres(float dist)
-{
-    local int tenths;
-
-    tenths = int(dist * 10.0 / HitMetre);
-    return string(tenths / 10) $ "." $ string(tenths - (tenths / 10) * 10);
-}
-
-function ShowHit(string text)
-{
-    if (bHitAssist)
-        text = text $ " (avec LT)";
-    else
-        text = text $ " (sans LT)";
-    ClientMessage(text);
-    Log("DXC-HIT " $ string(HitWeapon) $ ", " $ text);
-}
-
-// TEMPORARY (tests): melee weapons use no ammo, so NoticeShot cannot see them. The
-// damage comes right after this.
-function NoticeSwing(Actor Other, vector HitLocation)
-{
-    HitWeapon = DeusExWeapon(Weapon);
-    HitClip = HitWeapon.ClipCount;
-    HitWaitLeft = 0.3;
-    bHitAssist = (SnapTarget != None);
-    HitAimDist = GetAimedDist();
-    if (ScriptedPawn(Other) != None)
-        Log("DXC-REACH " $ string(HitWeapon) $ ", " $ string(VSize(HitLocation - Location)) $ " of " $ string(HitWeapon.maxRange));
-}
-
-function NoticeShot()
-{
-    local DeusExWeapon W;
-
-    W = DeusExWeapon(Weapon);
-    if (W != HitWeapon)
-    {
-        HitWeapon = W;
-        if (W != None)
-        {
-            HitClip = W.ClipCount;
-            HitAmmo = GetThrownAmmo(W);
-        }
-        return;
-    }
-    if (W == None)
-        return;
-    if ((W.ClipCount > HitClip) || (GetThrownAmmo(W) < HitAmmo))
-    {
-        HitWaitLeft = HitWaitTime;
-        // Grenades: 3 s before they go off, then the gas spreads.
-        if (W.bHandToHand && !W.bInstantHit && !W.IsA('WeaponShuriken'))
-            HitWaitLeft = 8.0;
-        bHitAssist = (SnapTarget != None);
-        HitAimDist = GetAimedDist();
-    }
-    HitClip = W.ClipCount;
-    HitAmmo = GetThrownAmmo(W);
-}
-
-// Throwing knives and grenades never touch ClipCount, only their ammo. 0 for the others.
-function int GetThrownAmmo(DeusExWeapon W)
-{
-    if (W.bHandToHand && !W.bInstantHit && (W.AmmoType != None))
-        return W.AmmoType.AmmoAmount;
-    return 0;
-}
-
-// Distance of the character closest to the crosshair, 0 if there is none.
-function float GetAimedDist()
-{
-    local ScriptedPawn P;
-    local vector eye, viewDir;
-    local float aim, best, found;
-
-    if (SnapTarget != None)
-        return VSize(SnapTarget.Location - Location);
-    eye = GetEyeLocation();
-    viewDir = vector(ViewRotation);
-    best = 0.9;
-    found = 0;
-    foreach RadiusActors(Class'ScriptedPawn', P, HitScanDist)
-    {
-        aim = Normal(GetSnapPoint(P) - eye) dot viewDir;
-        if ((aim > best) && CanSnapTo(P))
-        {
-            best = aim;
-            found = VSize(P.Location - Location);
-        }
-    }
-    return found;
-}
-
-function StoreHitSlot(int i, ScriptedPawn P)
-{
-    HitPawn[i] = P;
-    HitHead[i] = P.HealthHead;
-    HitTorso[i] = P.HealthTorso;
-    HitArms[i] = P.HealthArmLeft + P.HealthArmRight;
-    HitLegs[i] = P.HealthLegLeft + P.HealthLegRight;
-    HitPoison[i] = P.poisonCounter;
-    HitDist[i] = VSize(P.Location - Location);
-    HitGassed[i] = 0;
-    if (P.IsInState('RubbingEyes'))
-        HitGassed[i] = 1;
-}
-
-function ScanHitPawns()
-{
-    local ScriptedPawn P;
-    local int i, slot;
-
-    foreach RadiusActors(Class'ScriptedPawn', P, HitScanDist)
-    {
-        slot = -1;
-        for (i = 0; i < HitSlots; i++)
-        {
-            if (HitPawn[i] == P)
-                slot = HitSlots;
-            else if ((HitPawn[i] == None) && (slot < 0))
-                slot = i;
-        }
-        if ((slot >= 0) && (slot < HitSlots) && (P.Health > 0))
-            StoreHitSlot(slot, P);
-    }
-}
-
-function CheckHitSlot(int i)
-{
-    local ScriptedPawn P;
-    local string part;
-    local int lost;
-    local bool bPoisonTick;
-
-    P = HitPawn[i];
-    if ((P == None) || P.bDeleteMe)
-    {
-        // Killed by the shot: the body has already replaced it.
-        if ((HitDist[i] > 0) && (HitWaitLeft > 0))
-        {
-            ShowHit("TOUCHE, cible morte : " $ HitMetres(HitDist[i]) $ " m");
-            HitWaitLeft = 0;
-        }
-        HitPawn[i] = None;
-        HitDist[i] = 0;
-        return;
-    }
-
-    // The pepper gun does no damage: the target rubs its eyes.
-    if (P.IsInState('RubbingEyes') && (HitWaitLeft > 0))
-    {
-        if (HitGassed[i] == 0)
-            ShowHit("TOUCHE : gaz, " $ HitMetres(VSize(P.Location - Location)) $ " m");
-        HitWaitLeft = 0;
-    }
-
-    if (P.HealthHead < HitHead[i])
-        part = "tete";
-    else if (P.HealthLegLeft + P.HealthLegRight < HitLegs[i])
-        part = "jambe";
-    else if (P.HealthArmLeft + P.HealthArmRight < HitArms[i])
-        part = "bras";
-    else if (P.HealthTorso < HitTorso[i])
-        part = "torse";
-
-    // The poison of an earlier dart is not a new hit.
-    bPoisonTick = (P.poisonCounter < HitPoison[i]);
-    if ((part != "") && !bPoisonTick && (HitWaitLeft > 0))
-    {
-        lost = HitHead[i] - P.HealthHead + HitTorso[i] - P.HealthTorso
-            + HitArms[i] - P.HealthArmLeft - P.HealthArmRight
-            + HitLegs[i] - P.HealthLegLeft - P.HealthLegRight;
-        ShowHit("TOUCHE : " $ part $ ", " $ HitMetres(VSize(P.Location - Location)) $ " m, -" $ string(lost));
-        HitWaitLeft = 0;
-    }
-    StoreHitSlot(i, P);
-    if (VSize(P.Location - Location) > HitScanDist + 1000.0)
-    {
-        HitPawn[i] = None;
-        HitDist[i] = 0;
-    }
-}
-
-// Console command (talk key): hide or show those messages.
-exec function HitDebug()
-{
-    bHitDebugOff = !bHitDebugOff;
-    if (bHitDebugOff)
-        ClientMessage("Hit messages: OFF");
-    else
-        ClientMessage("Hit messages: ON");
 }
 
 // Console command (talk key): show each melee hit on screen.
