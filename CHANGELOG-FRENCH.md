@@ -1,5 +1,7 @@
 # Historique des modifications
 
+![Adam Jensen dans Human Revolution et JC Denton dans Revision avec le mod, tous deux à couvert](docs/screenshots/v2.0/adam-and-jc.jpg)
+
 [English version](CHANGELOG.md) · [README en français](README-FRENCH.md)
 
 Historique du portage de DXController vers Deus Ex: Revision, impasses comprises. Les
@@ -741,3 +743,184 @@ recharge, All skills, All augmentations, Credits, Spawn an enemy.
 - Comme avec la console, un cheat bloque les succès pour la partie en cours (règle de Revision).
 
 La page reste dans le mod ; le choix des lignes gardées se fera pour la version finale.
+
+## v2.0 (en cours, pas encore sortie) : la vue à couvert, le radar, et tout ce qui a commencé depuis la v1.5
+
+> [!NOTE]
+> **Pas encore sortie.** Les derniers tests restent à faire, et les nouvelles pages de cheats n'ont pas
+> encore été testées une par une : des détails peuvent changer. La dernière release est la v1.5.0.
+
+Tout ce qui va de la v1.6 à la v1.9 est terminé ici, avec quelques nouveautés. La branche `gameplay-assists` a
+été fusionnée dans la branche principale. Les options de la page Gameplay Assists sont toujours toutes
+**désactivées par défaut**, et la page a maintenant sept lignes.
+
+![La page Gameplay Assists et ses sept options](docs/screenshots/v2.0/gameplay-assists.jpg)
+
+**Ce qui change depuis la v1.5**
+
+| | Avant | Dans la v2.0 |
+|---|---|---|
+| Viser à la manette | seulement à la main | *Aim assist*, réglé arme par arme |
+| Les coins de mur | impossible de se pencher à la manette | croix gauche / droite ; *Third-person cover* pour le faire caché, vu de l'extérieur |
+| Radar | seulement dans le style Human Revolution | *Radar* dans tous les styles |
+| Medkit, biocell | à prendre en main, puis à utiliser | *Quick medkit and cell* : LB tenu, puis X ou Y |
+| Coup de mêlée dans le dos | une zone étroite du dos | *Melee back assist* |
+| Début de partie | pas de matraque pour assommer | *Start with a baton* |
+| Fusil de précision et LAW | un seul zoom | *Sniper zoom levels* : trois |
+| Lunette et laser sur la même arme | laser inaccessible à la manette | appui bref sur LT pour le laser, maintenu pour la lunette |
+| Clic du stick droit en jeu | lâchait l'arme | ne lâche plus rien |
+| Cheats | à taper dans la console | cinq pages de menus |
+
+### Se pencher aux coins : du miroir au couvert d'Adam Jensen
+
+L'idée, et le modèle à suivre, sont de Hiei-. Voici comment ça s'est passé, étape par étape.
+
+**1. Se pencher.** Le jeu sait le faire, mais la manette n'avait pas de bouton pour ça. À l'arrêt, maintenir la
+croix à gauche ou à droite pendant 0,2 s penche maintenant le personnage ; un appui bref prend toujours
+l'emplacement 2 ou 3 de la ceinture, comme n'importe quel appui en marchant. Ça marche aussi accroupi, et ça
+ne dépend d'aucune option.
+
+| Caché | Penché | Avec LT, l'aim assist accroche |
+|---|---|---|
+| ![Première personne, caché derrière le coin](docs/screenshots/v2.0/lean-hidden.jpg) | ![Première personne, penché au coin](docs/screenshots/v2.0/lean-out.jpg) | ![Première personne, penché avec l'aim assist](docs/screenshots/v2.0/lean-lt.jpg) |
+
+Pendant les essais, Hiei- est tombé sur un miroir et a vu à quoi ressemble JC quand il se penche :
+
+![JC penché, vu dans un miroir](docs/screenshots/v2.0/lean-mirror.jpg)
+
+D'où son idée : passer à la troisième personne quand on se penche, comme dans Human Revolution.
+
+**2. La caméra passe derrière.** Première version : seule la caméra passe le coin et JC reste caché, mais il est
+face au mur. C'était joli, et raté : les tirs partaient toujours de JC, donc les fléchettes finissaient dans
+le mur.
+
+| JC face au mur | Les fléchettes de l'arbalète, dans le mur |
+|---|---|
+| ![Troisième personne, JC face au mur](docs/screenshots/v2.0/cover-facing-wall.jpg) | ![Trois fléchettes plantées dans le mur devant le joueur](docs/screenshots/v2.0/cover-darts-in-wall.jpg) |
+
+Maintenant, la caméra, les tirs et l'aim assist partent tous du même point, à côté de JC.
+
+**3. Dos au mur.** Encore une idée de Hiei-, en regardant Adam : JC se met dos au mur, des deux côtés. La
+boussole se retournait avec lui ; corrigé.
+
+| Coin à droite | Coin à gauche |
+|---|---|
+| ![JC dos au mur, coin à droite](docs/screenshots/v2.0/cover-right.jpg) | ![JC dos au mur, coin à gauche](docs/screenshots/v2.0/cover-left.jpg) |
+
+**4. Avec LT, il sort vraiment.** Caché, RT tire à l'aveugle : le tir part jusqu'à 3° environ à côté du viseur.
+Avec LT, JC se penche pour de bon et l'aim assist accroche, jusqu'à 30° du viseur. Il peut alors être vu. La
+première version le faisait sortir de 40 unités, c'était trop ; c'est maintenant 20. Le viseur n'y passait pas
+au rouge sur les ennemis : le jeu regardait depuis les yeux de JC, donc dans le mur. Corrigé aussi.
+
+![Avec LT, JC se penche et vise](docs/screenshots/v2.0/cover-right-lt.jpg)
+
+**5. Accroupi.** Oublié jusqu'au dernier soir. La caméra était si basse que JC remplissait l'écran ; elle est
+maintenant plus haute.
+
+| Avant | Après, caché | Après, avec LT |
+|---|---|---|
+| ![JC cache presque tout l'écran](docs/screenshots/v2.0/cover-crouched-before.jpg) | ![Accroupi, dos au mur](docs/screenshots/v2.0/cover-crouched.jpg) | ![Accroupi, penché](docs/screenshots/v2.0/cover-crouched-lt.jpg) |
+
+**Côte à côte avec Human Revolution**
+
+| Human Revolution | Deus Ex: Revision, avec le mod |
+|---|---|
+| ![Adam à couvert](docs/screenshots/v2.0/hr-cover.jpg) | ![JC à couvert](docs/screenshots/v2.0/cover-right.jpg) |
+| ![Adam tire à couvert](docs/screenshots/v2.0/hr-cover-shooting.jpg) | ![JC se penche](docs/screenshots/v2.0/cover-right-lt.jpg) |
+| ![Adam à couvert, accroupi](docs/screenshots/v2.0/hr-cover-crouched.jpg) | ![JC à couvert, accroupi, sur Liberty Island](docs/screenshots/v2.0/cover-crouched-liberty-island.jpg) |
+
+C'est devenu l'option **Third-person cover**. Sur Off, on se penche en première personne. Passer d'un couvert
+à l'autre, comme Adam, a été laissé de côté volontairement.
+
+### Le radar
+
+Revision a un radar, mais seulement dans le style Human Revolution. Premier essai : l'afficher dans les autres
+styles. Il était difficile à lire, et Hiei- n'aimait pas son mode sonar, qui montre tout le monde à travers
+les murs. Il a donc été redessiné d'après des captures qu'il a faites dans le vrai Human Revolution : alliés,
+calme, en recherche, en attaque.
+
+![Le radar de Human Revolution : alliés, calme, en recherche, en attaque](docs/screenshots/v2.0/radar-hr.jpg)
+
+![Le radar du mod : un ennemi qui cherche, puis quatre qui attaquent](docs/screenshots/v2.0/radar-revision.jpg)
+
+- Le joueur est en jaune, les alliés en vert, les ennemis en gris, en orange quand ils cherchent (ALARMED) et en
+  rouge quand ils attaquent (HOSTILE). Les flèches montrent où chacun regarde.
+- Il montre les personnages du même étage que le joueur a déjà vus, pendant une minute. Ceux qui en ont après
+  lui y sont toujours, même depuis la pièce d'à côté. Portée : environ 45 m sur les côtés, 30 m devant.
+- Dans la grande salle sous la Statue, un garde bien visible semblait manquer : il était collé au bord d'un cadre
+  trop petit. La portée et le cadre ont été agrandis, et un ennemi tout proche ne se cache plus sous la flèche
+  du joueur.
+- Les flèches rouges qui montrent d'où viennent les tirs sont maintenant sous le radar.
+- Dans le style Human Revolution, le radar de Revision reste, avec ses augmentations. L'option permet de couper le
+  sonar une fois acheté (*No sonar*), ou de cacher le radar.
+
+| Première taille | Taille finale |
+|---|---|
+| ![À couvert, avec le premier radar, plus petit](docs/screenshots/v2.0/radar-first-frame.jpg) | ![Le radar final, avec un ennemi qui cherche](docs/screenshots/v2.0/radar-alarmed.jpg) |
+
+Quatre ennemis autour, quatre flèches (l'un d'eux est dans l'escalier, à gauche) :
+
+![Quatre ennemis et quatre flèches rouges sur le radar](docs/screenshots/v2.0/radar-hostile.jpg)
+
+### Medkit et biocell rapides
+
+Roue des armes ouverte (LB tenu), **X** utilise un medkit et **Y** une biocell, et l'arme reste en main. La
+légende sous la roue indique combien il en reste. En choisir un dans la roue l'utilise aussi.
+
+### Aim assist : chaque arme a ses réglages
+
+Dans la v1.7, la distance était presque la même pour toutes les armes. Chacune a maintenant été testée en jeu : la
+distance à laquelle elle touche à la main donne celle à laquelle LT accroche. Le tableau et les mesures sont sur la
+[page de l'aim assist](AIM-ASSIST-FRENCH.md).
+
+- **Les armes de mêlée** accrochent plus loin qu'elles ne touchent, exprès : pour foncer sur un ennemi, tourner
+  autour, ou rattraper un fuyard.
+- **Pas d'aim assist** avec le fusil de précision, le LAW et les grenades. Un essai a été fait pour les grenades,
+  avec un arc calculé selon la distance : elles rebondissaient sur l'ennemi et revenaient de 3 m environ. Leur
+  façon de voler n'a pas été touchée.
+- **Toujours pas de visée en avance** sur une cible qui bouge : avec les projectiles lents (fléchettes, couteaux,
+  roquettes), c'est au joueur de viser devant. Hiei- a trouvé que le contraire serait trop facile.
+- Tous les messages et mesures temporaires des tests ont été retirés.
+
+### Lunette, laser, stick droit
+
+- Une arme avec une lunette et un laser : le laser ne pouvait pas être allumé à la manette (dans la v1.5 aussi).
+  Un appui bref sur LT le fait maintenant.
+- Lunette ajoutée à une arme, avec l'aim assist : LT accroche sans zoomer, et un clic du stick droit ouvre ou
+  ferme la lunette tant que LT est tenu.
+- **Le clic du stick droit ne lâche plus l'arme en jeu**, pour éviter de la perdre par erreur. C'était un ajout de
+  ce portage. Il lâche toujours l'objet sélectionné dans l'inventaire.
+- Le LAW a les mêmes trois niveaux de zoom que le fusil de précision.
+
+### Inventaire
+
+En posant une modification d'arme, la sélection pouvait aller sur des boutons de munitions cachés, et le cadre
+sortait de la grille (dans la v1.5 aussi). Corrigé, et la croix ne passe plus que sur les armes qui acceptent la
+modification, en vert.
+
+| Sur un pistolet qui n'accepte pas la lunette | Puis hors de la grille |
+|---|---|
+| ![Le cadre est sur une arme qui n'est pas verte](docs/screenshots/v2.0/inventory-before-1.jpg) | ![Le cadre est hors de la grille de l'inventaire](docs/screenshots/v2.0/inventory-before-2.jpg) |
+
+### Les cheats, refaits
+
+Hiei- a parcouru la liste de toutes les commandes de la console et choisi ce qui reste. La page a 12 lignes, et
+trois boutons en bas, sur **Y**, **X** et **RB** :
+
+| Cheats | Weapons | Items | Augs |
+|---|---|---|---|
+| ![La page Cheats](docs/screenshots/v2.0/cheats.jpg) | ![La page Weapons](docs/screenshots/v2.0/cheats-weapons.jpg) | ![La page Items](docs/screenshots/v2.0/cheats-items.jpg) | ![La page Augmentations](docs/screenshots/v2.0/cheats-augs.jpg) |
+
+- **Nouveau sur la page principale** : Amphibious (ne jamais manquer d'air), Third-person view, Skill points, Go to a
+  level (la liste des niveaux de l'histoire ; celle du jeu demande une souris) et Survival wave.
+- **Weapons** : les 24 armes et les 8 modifications d'armes.
+- **Items** : toutes les clés du niveau, toutes les images, 12 objets, les munitions spéciales (Full ammo ne remplit
+  que celles qu'on porte déjà), et quelques bricoles pour s'amuser.
+- **Augs** : toutes les augmentations du style en cours, une par une. Droite l'ajoute et monte son niveau, gauche le
+  baisse puis la retire.
+- **Retirés** : All skills (Skill points le remplace) et Spawn an enemy.
+
+### Vanilla, encore
+
+Le script qui compare le mod aux cinq styles a trouvé une fonction absente de Vanilla, dans le viseur de la vue à
+couvert. Le mod ne s'y serait pas chargé. Réécrit sans elle avant que quelqu'un ne tombe dessus.

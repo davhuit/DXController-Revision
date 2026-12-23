@@ -1,5 +1,7 @@
 # Changelog
 
+![Adam Jensen in Human Revolution and JC Denton in Revision with the mod, both in cover](docs/screenshots/v2.0/adam-and-jc.jpg)
+
 [Version française](CHANGELOG-FRENCH.md) · [README](README.md)
 
 History of the DXController port to Deus Ex: Revision, including the dead ends.
@@ -672,3 +674,180 @@ skills, All augmentations, Credits, Spawn an enemy.
 - As with the console, using a cheat blocks the achievements for the current game (Revision's own rule).
 
 The page stays in the mod; which lines are kept will be decided for the final version.
+
+## v2.0 (in progress, not released yet): third-person cover, radar, and everything since v1.5 finished
+
+> [!NOTE]
+> **Not released yet.** The final tests are still to be done, and the new cheat pages have not been
+> tested one by one: details may still change. The latest release is v1.5.0.
+
+Everything from v1.6 to v1.9 is finished here, along with a few new things. The `gameplay-assists` branch
+has been merged into the main one. The options of the Gameplay Assists page are still all **off by
+default**, and the page now has seven lines.
+
+![The Gameplay Assists page, with its seven options](docs/screenshots/v2.0/gameplay-assists.jpg)
+
+**What changes since v1.5**
+
+| | Before | In v2.0 |
+|---|---|---|
+| Aiming with the pad | by hand only | *Aim assist*, set weapon by weapon |
+| Corners | no way to lean with the pad | D-pad left / right; *Third-person cover* to do it hidden, seen from the outside |
+| Radar | Human Revolution style only | *Radar* in every style |
+| Medkit, bioelectric cell | take it in hand, then use it | *Quick medkit and cell*: LB held, then X or Y |
+| Melee from behind | a narrow area of the back | *Melee back assist* |
+| Start of the game | no stealth weapon to knock out with | *Start with a baton* |
+| Sniper rifle and LAW | one zoom level | *Sniper zoom levels*: three |
+| Scope and laser on the same weapon | the laser could not be reached with the pad | a tap on LT for the laser, hold for the scope |
+| Right stick click in game | dropped the weapon | drops nothing |
+| Cheats | typed in the console | five pages of menus |
+
+### Leaning around corners, from the mirror to Adam Jensen's cover
+
+The idea, and the model to follow, are Hiei-'s. Here is how it went, step by step.
+
+**1. Leaning.** The game can lean, but the pad had no button for it. Standing still, holding the D-pad left
+or right for 0.2 s now leans; a short press still picks belt slot 2 or 3, and so does any press while
+walking. It works crouched too, and does not depend on any option.
+
+| Hidden | Leaning | With LT, the aim assist locks |
+|---|---|---|
+| ![First person, hidden behind the corner](docs/screenshots/v2.0/lean-hidden.jpg) | ![First person, leaning around the corner](docs/screenshots/v2.0/lean-out.jpg) | ![First person, leaning with the aim assist](docs/screenshots/v2.0/lean-lt.jpg) |
+
+While testing it, Hiei- came across a mirror, and saw what JC looks like when he leans:
+
+![JC leaning, seen in a mirror](docs/screenshots/v2.0/lean-mirror.jpg)
+
+Hence his idea: switch to third person when leaning, as in Human Revolution.
+
+**2. The camera goes behind him.** First version: only the camera goes past the corner and JC stays
+hidden, but he faces the wall. It looked right, and missed: the shots still started from JC, so the darts
+ended up in the wall.
+
+| JC faces the wall | The darts of the crossbow, in the wall |
+|---|---|
+| ![Third person, JC faces the wall](docs/screenshots/v2.0/cover-facing-wall.jpg) | ![Three darts stuck in the wall in front of the player](docs/screenshots/v2.0/cover-darts-in-wall.jpg) |
+
+Now the camera, the shots and the aim assist all start from the same point, next to JC.
+
+**3. His back to the wall.** Hiei-'s idea again, after looking at Adam: JC turns his back to the wall, on
+both sides. The compass turned with him; fixed.
+
+| Right corner | Left corner |
+|---|---|
+| ![JC, back to the wall, right corner](docs/screenshots/v2.0/cover-right.jpg) | ![JC, back to the wall, left corner](docs/screenshots/v2.0/cover-left.jpg) |
+
+**4. LT leans out for real.** Hidden, RT fires blind: the shot goes up to about 3° off the crosshair. With
+LT, JC leans out and the aim assist locks, up to 30° from the crosshair. He can be seen then. The first
+version stepped out 40 units, too far; it is now 20. The crosshair did not turn red on enemies there: the
+game looked from JC's eyes, so into the wall. Fixed too.
+
+![With LT, JC leans out and aims](docs/screenshots/v2.0/cover-right-lt.jpg)
+
+**5. Crouched.** Forgotten until the last evening. The camera was so low that JC filled the screen; it
+is now higher.
+
+| Before | After, hidden | After, with LT |
+|---|---|---|
+| ![JC hides most of the screen](docs/screenshots/v2.0/cover-crouched-before.jpg) | ![Crouched, back to the wall](docs/screenshots/v2.0/cover-crouched.jpg) | ![Crouched, leaning out](docs/screenshots/v2.0/cover-crouched-lt.jpg) |
+
+**Side by side with Human Revolution**
+
+| Human Revolution | Deus Ex: Revision, with the mod |
+|---|---|
+| ![Adam in cover](docs/screenshots/v2.0/hr-cover.jpg) | ![JC in cover](docs/screenshots/v2.0/cover-right.jpg) |
+| ![Adam shooting from cover](docs/screenshots/v2.0/hr-cover-shooting.jpg) | ![JC leaning out](docs/screenshots/v2.0/cover-right-lt.jpg) |
+| ![Adam in cover, crouched](docs/screenshots/v2.0/hr-cover-crouched.jpg) | ![JC in cover, crouched, on Liberty Island](docs/screenshots/v2.0/cover-crouched-liberty-island.jpg) |
+
+It became the **Third-person cover** option. With it off, leaning stays in first person. Moving from one
+cover to the next, as Adam does, was left out on purpose.
+
+### Radar
+
+Revision has a radar, for the Human Revolution style only. The first try was to show it in the other
+styles: hard to read, and Hiei- did not like its sonar mode, which shows everyone through walls. So it was
+drawn again, after pictures he took in the real Human Revolution: allies, calm, searching, attacking.
+
+![The radar of Human Revolution: allies, calm, searching, attacking](docs/screenshots/v2.0/radar-hr.jpg)
+
+![The mod's radar: one enemy searching, then four attacking](docs/screenshots/v2.0/radar-revision.jpg)
+
+- The player is yellow, allies green, enemies grey, orange when they search (ALARMED) and red when they
+  attack (HOSTILE). The arrows point where people look.
+- It shows people on the same floor that the player has already seen, for a minute. Those who are after the
+  player are always there, even from the next room. Range: about 45 m to the sides, 30 m ahead.
+- In the big room under the Statue, a guard in plain sight seemed to be missing: he was stuck to the edge of a
+  frame that was too small. The range and the frame were made larger, and an enemy close by no longer hides
+  under the player's arrow.
+- The red arrows that show where shots come from are now under the radar.
+- In the Human Revolution style, Revision's own radar stays, with its augmentations. The option can turn off
+  the sonar once bought (*No sonar*), or hide the radar.
+
+| First size | Final size |
+|---|---|
+| ![In cover, with the first, smaller radar](docs/screenshots/v2.0/radar-first-frame.jpg) | ![The final radar, with one enemy searching](docs/screenshots/v2.0/radar-alarmed.jpg) |
+
+Four enemies around, four arrows (one of them is on the stairs, on the left):
+
+![Four enemies and four red arrows on the radar](docs/screenshots/v2.0/radar-hostile.jpg)
+
+### Quick medkit and cell
+
+With the weapon wheel open (LB held), **X** uses a medkit and **Y** a bioelectric cell, and the weapon stays in
+hand. The legend under the wheel shows how many are left. Picking one of them on the wheel uses it too.
+
+### Aim assist: every weapon has its own settings
+
+In v1.7 the distance was nearly the same for all weapons. Each one has now been tested in the game: how far it can
+hit by hand gives how far LT locks. The table and the measures are on the [aim assist page](AIM-ASSIST.md).
+
+- **Melee weapons** lock farther than they reach, on purpose: to run at an enemy, circle around him, or catch
+  one who runs away.
+- **No aim assist** with the sniper rifle, the LAW and the grenades. One was tried for grenades, with the
+  arc computed for the distance: they bounced off the enemy and came back about 3 m. The way they fly was not
+  touched.
+- **Still no leading** of moving targets: with slow projectiles (darts, knives, rockets), aiming ahead is up to
+  the player. Hiei- found that anything else would be too easy.
+- All the temporary test messages and measures are gone.
+
+### Scope, laser, right stick
+
+- A weapon with both a scope and a laser: the laser could not be turned on with the pad (in v1.5 too). A tap on
+  LT now does it.
+- Scope added to a weapon, with the aim assist on: LT locks without zooming, a click of the right stick opens or
+  closes the scope while LT is held.
+- **The right stick click no longer drops the weapon in game**, to avoid losing it by mistake. This was an
+  addition of this port. It still drops the selected item in the inventory.
+- The LAW has the same three zoom levels as the sniper rifle.
+
+### Inventory
+
+When applying a weapon mod, the selection could go to hidden ammo buttons, and the frame ended up outside the
+grid (in v1.5 too). Fixed, and the D-pad now only moves between the weapons that can take the mod, in green.
+
+| On a pistol that cannot take the scope | Then outside the grid |
+|---|---|
+| ![The frame is on a weapon that is not green](docs/screenshots/v2.0/inventory-before-1.jpg) | ![The frame is outside the inventory grid](docs/screenshots/v2.0/inventory-before-2.jpg) |
+
+### Cheats, done again
+
+Hiei- went through the list of every console command and picked what stays. The page has 12 lines, and three
+buttons at the bottom, on **Y**, **X** and **RB**:
+
+| Cheats | Weapons | Items | Augs |
+|---|---|---|---|
+| ![The Cheats page](docs/screenshots/v2.0/cheats.jpg) | ![The Weapons page](docs/screenshots/v2.0/cheats-weapons.jpg) | ![The Items page](docs/screenshots/v2.0/cheats-items.jpg) | ![The Augmentations page](docs/screenshots/v2.0/cheats-augs.jpg) |
+
+- **New on the main page**: Amphibious, Third-person view, Skill points, Go to a level (the list of the story
+  levels; the game's own needs a mouse) and Survival wave.
+- **Weapons**: the 24 weapons and the 8 weapon mods.
+- **Items**: all the keys of the level, all the images, 12 items, the special ammo (Full ammo only fills the types
+  already carried), and a few things for fun.
+- **Augs**: every augmentation of the current style, one by one. Right adds it and raises its level, left lowers
+  it and removes it.
+- **Removed**: All skills (Skill points does it) and Spawn an enemy.
+
+### Vanilla, once more
+
+The script that compares the mod with the five styles found a function missing in Vanilla, in the crosshair of
+the third-person cover. The mod would not have loaded there. Rewritten without it before anyone ran into it.

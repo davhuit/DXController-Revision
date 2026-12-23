@@ -78,8 +78,8 @@ gestionnaire d'entrées de Revision (`Extension.InputExt`), choisie par une lign
 
 Pour désinstaller, remettez les lignes d'origine.
 
-**Mettre à jour depuis la v1.0.0 :** jeu fermé, remplacez les trois fichiers de l'étape 1 ; les
-lignes ini ne changent pas.
+**Mettre à jour depuis une version précédente :** jeu fermé, remplacez les trois fichiers de l'étape 1 ;
+les lignes ini ne changent pas.
 
 ## Sauvegardes
 
@@ -125,6 +125,29 @@ ce qui s'est passé, une capture d'écran si utile, et le fichier
 `Revision\System\Revision.log`. Seules les sauvegardes d'une nouvelle partie lancée avec le
 mod, sur la version anglaise du jeu, sont prises en charge (voir [Sauvegardes](#sauvegardes)).
 
+## Gameplay Assists
+
+> [!NOTE]
+> Prévu pour la version 2.0, en cours et pas encore sortie. La dernière release, la v1.5.0, n'a pas cette page.
+
+Des options sur leur propre page : Settings > Controller > **Gameplay Assists** (**Y** sur la page Controller).
+Elles sont toutes **désactivées par défaut** : sans elles, le jeu se joue comme avant.
+
+![JC à couvert, avec le radar](docs/screenshots/v2.0/radar-first-frame.jpg)
+
+| Option | Effet |
+|---|---|
+| Melee back assist | Les coups dans le dos de quelqu'un qui ne vous a pas remarqué ne demandent plus de viser avec précision. Petites armes de mêlée seulement, pas sur les boss. Aussi au clavier et à la souris |
+| Start with a baton | Les nouvelles parties commencent avec une matraque |
+| Sniper zoom levels | Trois niveaux de zoom pour le fusil de précision et le LAW, avec la croix haut / bas ou la molette |
+| Aim assist | Maintenir LT pour viser la cible la plus proche et la suivre. Chaque arme a ses réglages : voir la [page de l'aim assist](AIM-ASSIST-FRENCH.md) |
+| Third-person cover | À l'arrêt près d'un coin, maintenir la croix à gauche ou à droite pour regarder derrière en restant caché, vu de l'extérieur comme dans Human Revolution. LT sort et vise, RT seul tire à l'aveugle |
+| Quick medkit and cell | Roue des armes ouverte (LB tenu), X utilise un medkit et Y une biocell |
+| Radar | Ceux que vous avez déjà vus et ceux qui en ont après vous, à votre étage. Gris : calme, orange : cherche, rouge : attaque, vert : allié. Dans le style HumanRev, qui a le sien : On, No sonar ou Off |
+
+Le bouton **Cheats** de cette page (Y) ouvre les cheats du jeu dans des menus : god mode, ghost, armes, objets,
+augmentations une par une, niveaux... En utiliser un bloque les succès pour la partie en cours, comme avec la console.
+
 ## Commandes par défaut
 
 Les commandes de DXController, plus les ajouts de ce portage (marqués *portage*).
@@ -141,7 +164,7 @@ Les commandes de DXController, plus les ajouts de ce portage (marqués *portage*
 | RB (maintenir) | Roue des augmentations |
 | Clic stick gauche | S'accroupir (maintenir, ou bascule selon le réglage du jeu) |
 | Clic stick droit | Dans l'inventaire, lâcher l'objet sélectionné ; en jeu, en tenant LT avec l'aim assist activé, ouvrir / fermer une lunette ajoutée à l'arme (*portage*) |
-| Croix directionnelle | Emplacements 1 à 4 de la ceinture ; à l'arrêt, maintenir gauche / droite pour se pencher, en première personne ou, avec l'option Third-person cover, vu de dos (*portage*) |
+| Croix directionnelle | Emplacements 1 à 4 de la ceinture ; à l'arrêt, maintenir gauche / droite pour se pencher, en première personne ou, avec l'option Third-person cover, vu de l'extérieur (*portage*) |
 | Back / Start | Menu du personnage (bascule, rouvre le dernier onglet) / Menu principal |
 
 **Dans les menus et les écrans** (une aide en bas de l'écran indique les boutons disponibles)

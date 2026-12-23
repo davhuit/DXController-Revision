@@ -72,8 +72,8 @@ handler (`Extension.InputExt`), selected with one ini line.
 
 To uninstall, put the original lines back.
 
-**Updating from v1.0.0:** with the game closed, replace the three files of step 1; the ini
-lines do not change.
+**Updating from an earlier version:** with the game closed, replace the three files of step 1; the
+ini lines do not change.
 
 ## Saves
 
@@ -118,6 +118,29 @@ happened, a screenshot if useful, and `Revision\System\Revision.log`. Only saves
 game started with the mod, on the English version of the game, are supported (see
 [Saves](#saves)).
 
+## Gameplay Assists
+
+> [!NOTE]
+> Coming in version 2.0, in progress and not released yet. The latest release, v1.5.0, does not have this page.
+
+Options on their own page: Settings > Controller > **Gameplay Assists** (**Y** on the Controller page). They are
+all **off by default**: without them, the game plays as before.
+
+![JC in cover, with the radar](docs/screenshots/v2.0/radar-first-frame.jpg)
+
+| Option | What it does |
+|---|---|
+| Melee back assist | Hits from behind on someone who has not noticed you no longer need precise aim. Small melee weapons only, not on bosses. Keyboard and mouse too |
+| Start with a baton | New games start with a baton |
+| Sniper zoom levels | Three zoom levels for the sniper rifle and the LAW, with D-pad up / down or the mouse wheel |
+| Aim assist | Hold LT to aim at the closest target and follow it. Each weapon has its own settings: see the [aim assist page](AIM-ASSIST.md) |
+| Third-person cover | Standing still by a corner, hold D-pad left / right to look around it while hidden, seen from the outside as in Human Revolution. LT leans out and aims, RT alone fires blind |
+| Quick medkit and cell | With the weapon wheel open (LB held), X uses a medkit and Y a bioelectric cell |
+| Radar | People already seen, and those who are after you, on your floor. Grey: calm, orange: searching, red: attacking, green: ally. In the HumanRev style, which has its own: On, No sonar or Off |
+
+The **Cheats** button of that page (Y) opens the game's cheats in menus: god mode, ghost, weapons, items,
+augmentations one by one, levels... Using one blocks the achievements for the current game, as with the console.
+
 ## Default controls
 
 DXController's controls, plus the additions of this port (marked *port*).
@@ -134,7 +157,7 @@ DXController's controls, plus the additions of this port (marked *port*).
 | RB (hold) | Augmentation wheel |
 | L-stick click | Crouch (hold, or toggle if the game's own crouch option is set that way) |
 | R-stick click | In the inventory, drop the selected item; in game, with LT held and the aim assist on, open / close a scope added to the weapon (*port*) |
-| D-pad | Belt slots 1-4; standing still, hold left / right to lean, in first person or, with the Third-person cover option, seen from behind (*port*) |
+| D-pad | Belt slots 1-4; standing still, hold left / right to lean, in first person or, with the Third-person cover option, seen from the outside (*port*) |
 | Back / Start | Player menu (toggle, reopens the last tab) / Main menu |
 
 **In menus and screens** (a legend at the bottom shows the buttons available)
