@@ -1,7 +1,7 @@
 //=============================================================================
-// MenuChoice_CheatWeapon -- one row of the Cheats -> Weapons page
-// (MenuScreenCheatWeapons): gives one weapon or weapon mod, the way the player
-// picks it up.
+// MenuChoice_CheatWeapon -- one row of the pages under Cheats (MenuScreenCheatList):
+// an item to put into the inventory, an augmentation with its level, a level to go to,
+// or one of the game's own cheats.
 //=============================================================================
 class MenuChoice_CheatWeapon extends MenuUIChoiceEnum;
 
@@ -9,102 +9,116 @@ const VALUE_GET     = 0;
 const VALUE_DONE    = 1;
 const VALUE_DROPPED = 2;
 const VALUE_OWNED   = 3;
-const VALUE_EMPTY   = 4;        // row without an item
-const VALUE_OFF     = 5;        // TEMPORARY (tests): augmentations
-const VALUE_ON      = 6;
+const VALUE_EMPTY   = 4;        // row without anything
+const VALUE_USE     = 5;
+const VALUE_GO      = 6;
+const VALUE_OFF     = 7;
+const VALUE_MAX     = 8;
+const VALUE_NOSLOT  = 9;
 
-var Class<Inventory> weaponClass;
-var Class<Augmentation> augClass;   // TEMPORARY (tests)
-var localized string modHelp;
+const LOC_DEFAULT_AUGS = 6;     // Augmentation.LOC_Default: light, IFF, infolink
 
-function bool IsMod()
+var MenuScreenCheatList page;
+
+// One of these.
+var string           action;
+var Class<Inventory> itemClass;
+var Augmentation     aug;
+var string           map;
+
+var localized string itemHelp, augHelp, levelHelp;
+var localized string actionName[6], actionLabel[6], actionHelp[6];
+
+function SetupEmpty()
 {
-    return ClassIsChildOf(weaponClass, Class'WeaponMod');
+    action = "";
+    itemClass = None;
+    aug = None;
+    map = "";
+    HelpText = "";
+    btnAction.SetButtonText("");
 }
 
-function Setup(Class<Inventory> newWeapon)
+function SetupAction(string newAction)
+{
+    local int i;
+
+    SetupEmpty();
+    action = newAction;
+    for (i = 0; i < ArrayCount(actionName); i++)
+    {
+        if (actionName[i] == newAction)
+        {
+            HelpText = actionHelp[i];
+            btnAction.SetButtonText(actionLabel[i]);
+        }
+    }
+}
+
+function SetupItem(Class<Inventory> newItem, string shortName)
 {
     local string label;
 
-    weaponClass = newWeapon;
-    augClass = None;
-    if (weaponClass == None)
-    {
-        HelpText = "";
-        btnAction.SetButtonText("");
-        return;
-    }
-    HelpText = Default.HelpText;
-    label = weaponClass.Default.ItemName;
-    if (IsMod())
-    {
-        HelpText = modHelp;
-        if (InStr(label, "(") >= 0)                 // "Weapon Modification (Scope)"
-            label = "Mod" @ Mid(label, InStr(label, "("));
-    }
-    if (Len(label) > 28)                            // too long for the row
-        label = weaponClass.Default.beltDescription;    // GEP GUN, LAM...
-    btnAction.SetButtonText(label);
-}
-
-// TEMPORARY (tests). None in the styles without that augmentation: empty row.
-function SetupAug(string augName, string label)
-{
-    weaponClass = None;
-    augClass = None;
-    HelpText = "";
-    if (augName != "")
-        augClass = Class<Augmentation>(DynamicLoadObject("DeusEx." $ augName, Class'Class', True));
-    if (augClass != None)
-        HelpText = augClass.Default.Description;
+    SetupEmpty();
+    itemClass = newItem;
+    label = itemClass.Default.ItemName;
+    if (ClassIsChildOf(itemClass, Class'Weapon'))
+        HelpText = Default.HelpText;
     else
-        label = "";
+        HelpText = itemHelp;
+    if (IsMod() && (InStr(label, "(") >= 0))        // "Weapon Modification (Scope)"
+        label = "Mod" @ Mid(label, InStr(label, "("));
+    if (Len(label) > 28)                            // too long for the row
+    {
+        label = shortName;
+        if (label == "")
+            label = itemClass.Default.beltDescription;
+    }
     btnAction.SetButtonText(label);
 }
 
-// The Human Revolution style has its own augmentation manager: go through the actors.
-function Augmentation FindAug()
+function SetupAug(Augmentation newAug)
 {
-    local Augmentation aug, found;
-
-    foreach Player.AllActors(Class'Augmentation', aug)
-        if ((aug.Class == augClass) && (aug.Player == Player))
-            found = aug;
-    return found;
+    SetupEmpty();
+    aug = newAug;
+    HelpText = augHelp;
+    btnAction.SetButtonText(Left(aug.AugmentationName, 28));
 }
 
-function ToggleAug()
+function SetupLevel(string newMap)
 {
-    local Augmentation aug;
+    local string label;
+    local int i;
 
-    aug = FindAug();
-    if (aug == None)
-        return;
-    if (!aug.bHasIt)
-    {
-        Player.AugAdd(augClass);
-        return;
-    }
-    aug.bHasIt = False;
-    aug.bIsActive = False;
-    aug.GotoState('Inactive');
-    // The style never hides the radar again by itself.
-    if (string(augClass.Name) ~= "AugRadarRange1")
-        Player.SetPropertyText("radarRealRange", "0");
+    SetupEmpty();
+    map = newMap;
+    HelpText = levelHelp;
+    label = map;                                    // 06_HongKong_WanChai_Market
+    i = InStr(label, "HongKong_");
+    if (i >= 0)
+        label = Left(label, i) $ "HK_" $ Mid(label, i + 9);
+    while (InStr(label, "_") >= 0)
+        label = Left(label, InStr(label, "_")) @ Mid(label, InStr(label, "_") + 1);
+    btnAction.SetButtonText(Left(label, 28));
+}
+
+function bool IsMod()
+{
+    return ClassIsChildOf(itemClass, Class'WeaponMod');
 }
 
 // Same steps as DeusExPlayer.ParseRightClick on an item. Returns the value to
 // show.
-function int GiveWeapon()
+function int GiveItem()
 {
     local Inventory w;
     local rotator facing;
     local bool bOwned, bTaken;
 
     // Several of the same mod are fine.
-    bOwned = !IsMod() && (Player.FindInventoryType(weaponClass) != None);
+    bOwned = !IsMod() && (Player.FindInventoryType(itemClass) != None);
     facing.Yaw = Player.ViewRotation.Yaw;
-    w = Player.Spawn(weaponClass,,, Player.Location + vector(facing) * (Player.CollisionRadius * 2));
+    w = Player.Spawn(itemClass,,, Player.Location + vector(facing) * (Player.CollisionRadius * 2));
     if (w == None)
         return VALUE_GET;       // no room
     DXCPlayer(Player).PreCheat();       // same mark as the other cheats
@@ -128,31 +142,134 @@ function int GiveWeapon()
     return VALUE_DROPPED;       // inventory full: left in front of the player
 }
 
+function UseAction()
+{
+    if (action == "AllWeapons")
+        Player.AllWeapons();
+    else if (action == "AllAmmo")
+        Player.AllAmmo();
+    else if (action == "AllItems")
+        Player.AllItems();
+    else if (action == "AllImages")
+        Player.AllImages();
+    else if (action == "AllKeys")
+        DXCPlayer(Player).AllKeys();
+    else if (action == "AllAugs")
+    {
+        Player.AllAugs();
+        page.LoadSettings();
+    }
+}
+
+function SetAugLevel(int level)
+{
+    local bool bWasActive;
+
+    bWasActive = aug.bIsActive;
+    if (bWasActive)
+        aug.Deactivate();
+    aug.CurrentLevel = level;
+    if (bWasActive)
+        aug.Activate();
+}
+
+// Not the game's AugRemove command: it leaves the keys of the others wrong, and does
+// not know the body parts of the Human Revolution style.
+function RemoveAug()
+{
+    local Augmentation other;
+    local int loc, key;
+
+    loc = aug.AugmentationLocation;
+    if (loc == LOC_DEFAULT_AUGS)
+        return;
+    aug.Deactivate();
+    aug.bIsActive = False;
+    aug.GotoState('Inactive');
+    Player.RemoveAugmentationDisplay(aug);
+    key = aug.HotKeyNum;
+    aug.CurrentLevel = 0;
+    aug.bHasIt = False;
+    aug.HotKeyNum = -1;
+
+    if (Player.AugmentationSystem.IsA('HRAugmentationManager'))
+    {
+        // That style never hides its radar again by itself.
+        if (aug.IsA('AugRadarRange1'))
+            Player.SetPropertyText("radarRealRange", "0");
+        return;
+    }
+    Player.AugmentationSystem.AugLocs[aug.AugmentationLocation].augCount--;
+    foreach Player.AllActors(Class'Augmentation', other)
+        if ((other.Player == Player) && other.bHasIt && (other.AugmentationLocation == aug.AugmentationLocation)
+            && (other.HotKeyNum > key))
+            other.HotKeyNum--;
+}
+
+function ChangeAug(int dir)
+{
+    DXCPlayer(Player).PreCheat();
+    if (!aug.bHasIt)
+    {
+        if (dir < 0)
+            return;
+        Player.AugAdd(aug.Class);
+        LoadSetting();
+        if (!aug.bHasIt)
+            SetValue(VALUE_NOSLOT);     // as many as this body part can hold
+        return;
+    }
+    if (dir > 0)
+    {
+        if (aug.CurrentLevel < aug.MaxLevel)
+            SetAugLevel(aug.CurrentLevel + 1);
+    }
+    else if (aug.CurrentLevel > 0)
+        SetAugLevel(aug.CurrentLevel - 1);
+    else
+        RemoveAug();
+    LoadSetting();
+}
+
+// As LoadMapWindow does.
+function GoToLevel()
+{
+    local DeusExPlayer p;
+    local string url;
+
+    p = Player;
+    DXCPlayer(p).PreCheat();
+    url = map $ ".dx" $ p.BuildOptionString();
+    DeusExRootWindow(GetRootWindow()).ClearWindowStack();
+    p.ClientTravel(url, TRAVEL_Relative, True);
+}
+
+function bool CanUse()
+{
+    if (!Player.bCheatsEnabled)
+        return False;
+    return (action != "") || (itemClass != None) || (aug != None) || (map != "");
+}
+
 function LoadSetting()
 {
-    local Augmentation aug;
-
-    if (augClass != None)
-    {
-        aug = FindAug();
-        if ((aug != None) && aug.bHasIt)
-            SetValue(VALUE_ON);
-        else
-            SetValue(VALUE_OFF);
-        btnAction.SetSensitivity(Player.bCheatsEnabled);
-        SetSensitivity(Player.bCheatsEnabled);
-        return;
-    }
-    if (weaponClass == None)
-    {
+    if (action != "")
+        SetValue(VALUE_USE);
+    else if (itemClass != None)
+        SetValue(VALUE_GET);
+    else if (map != "")
+        SetValue(VALUE_GO);
+    else if (aug == None)
         SetValue(VALUE_EMPTY);
-        btnAction.SetSensitivity(False);
-        SetSensitivity(False);
-        return;
-    }
-    SetValue(VALUE_GET);
-    btnAction.SetSensitivity(Player.bCheatsEnabled);
-    SetSensitivity(Player.bCheatsEnabled);
+    else if (!aug.bHasIt)
+        SetValue(VALUE_OFF);
+    else if (aug.CurrentLevel >= aug.MaxLevel)
+        SetValue(VALUE_MAX);
+    else
+        btnInfo.SetButtonText("Level" @ string(aug.CurrentLevel + 1));
+    btnAction.SetSensitivity(CanUse());
+    SetSensitivity(CanUse());
+    btnAction.Show((action != "") || (itemClass != None) || (aug != None) || (map != ""));
 }
 
 // Nothing to save.
@@ -162,22 +279,30 @@ function SaveSetting()
 
 function CycleNextValue()
 {
-    if (Player.bCheatsEnabled && (augClass != None))
-    {
-        PlaySound(Sound'Menu_Press', 0.25);
-        ToggleAug();
-        LoadSetting();
-        return;
-    }
-    if (!Player.bCheatsEnabled || (weaponClass == None))
+    if (!CanUse())
         return;
     PlaySound(Sound'Menu_Press', 0.25);
-    SetValue(GiveWeapon());
+    if (aug != None)
+        ChangeAug(1);
+    else if (itemClass != None)
+        SetValue(GiveItem());
+    else if (map != "")
+        GoToLevel();
+    else
+    {
+        UseAction();
+        SetValue(VALUE_DONE);
+    }
 }
 
-// Left does not use it.
+// Left only takes a level away from an augmentation.
 function CyclePreviousValue()
 {
+    if (CanUse() && (aug != None))
+    {
+        PlaySound(Sound'Menu_Press', 0.25);
+        ChangeAug(-1);
+    }
 }
 
 defaultproperties
@@ -187,8 +312,31 @@ defaultproperties
     enumText(2)="Dropped"
     enumText(3)="Owned"
     enumText(4)=" "
-    enumText(5)="Off"
-    enumText(6)="On"
-    modHelp="Puts it in your inventory. If there is no room for it, it falls in front of you."
+    enumText(5)="Use"
+    enumText(6)="Go"
+    enumText(7)="Off"
+    enumText(8)="Max"
+    enumText(9)="No slot"
     HelpText="Puts it in your inventory, with some ammo. If there is no room for it, it falls in front of you."
+    itemHelp="Puts it in your inventory. If there is no room for it, it falls in front of you."
+    augHelp="Right adds it, then raises its level. Left lowers its level, then removes it. Each body part can only hold so many."
+    levelHelp="Takes you there at once with everything you carry. The story does not follow: save first, in a separate slot."
+    actionName(0)="AllWeapons"
+    actionLabel(0)="All weapons"
+    actionHelp(0)="Drops every weapon in front of you."
+    actionName(1)="AllAmmo"
+    actionLabel(1)="Full ammo"
+    actionHelp(1)="Fills every ammo type used by the weapons you carry."
+    actionName(2)="AllItems"
+    actionLabel(2)="All items"
+    actionHelp(2)="Drops one of each item in front of you: medkit, lockpick, multitool, weapon mods..."
+    actionName(3)="AllKeys"
+    actionLabel(3)="All keys (this level)"
+    actionHelp(3)="Every key of this level, on your key ring."
+    actionName(4)="AllImages"
+    actionLabel(4)="All images (whole game)"
+    actionHelp(4)="Every image of the game, in the Images tab."
+    actionName(5)="AllAugs"
+    actionLabel(5)="All augmentations"
+    actionHelp(5)="Every augmentation at its maximum level."
 }

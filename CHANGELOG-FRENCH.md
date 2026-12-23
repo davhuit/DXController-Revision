@@ -747,8 +747,8 @@ La page reste dans le mod ; le choix des lignes gardées se fera pour la version
 ## v2.0 (en cours, pas encore sortie) : la vue à couvert, le radar, et tout ce qui a commencé depuis la v1.5
 
 > [!NOTE]
-> **Pas encore sortie.** Les derniers tests restent à faire, et les nouvelles pages de cheats n'ont pas
-> encore été testées une par une : des détails peuvent changer. La dernière release est la v1.5.0.
+> **Pas encore sortie.** Les derniers tests restent à faire, à commencer par la page Augs des
+> cheats : des détails peuvent changer. La dernière release est la v1.5.0.
 
 Tout ce qui va de la v1.6 à la v1.9 est terminé ici, avec quelques nouveautés. La branche `gameplay-assists` a
 été fusionnée dans la branche principale. Les options de la page Gameplay Assists sont toujours toutes

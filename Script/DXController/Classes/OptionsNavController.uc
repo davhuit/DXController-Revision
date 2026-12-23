@@ -374,10 +374,30 @@ function MenuUIActionButtonWindow SubPageButton()
     return None;
 }
 
+// The other pages under Cheats: X and RB press their buttons.
+function PressCheatPage(string key)
+{
+    local MenuUIActionButtonWindow b;
+
+    b = class'ActionBarNav'.static.FindByKey(MenuUIWindow(screen), key);
+    if (b != None && b.bIsSensitive)
+        b.PressButton();
+}
+
 function bool HandleActivate(byte button)
 {
     local MenuUIChoice focusedChoice;
     local MenuUIActionButtonWindow subPage;
+
+    // X (IK_Joy3 = 202) and RB on the Cheats page
+    if (MenuScreenCheats(screen) != None && (button == 202 || button == 205))
+    {
+        if (button == 202)
+            PressCheatPage("ITEMS");
+        else
+            PressCheatPage("AUGS");
+        return true;
+    }
 
     // Revision port: LB / RB (204 / 205) turn the page on Revision's
     // multi-page option screens (HDTP, Revision, game modes...), through
@@ -385,8 +405,8 @@ function bool HandleActivate(byte button)
     if (button == 204 || button == 205)
     {
         PressPageButton(button == 205);
-        // Weapons page: the focused row may be empty on the new page.
-        if ((MenuScreenCheatWeapons(screen) != None) && !bInActionBar
+        // Pages under Cheats: the focused row may be empty on the new page.
+        if ((MenuScreenCheatList(screen) != None) && !bInActionBar
             && (focusIndex >= 0) && !IsEnabled(choices[focusIndex]))
             InitFocus();
         return true;
@@ -470,7 +490,11 @@ function BuildHints()
         else if (MenuScreenGameplay(screen) != None)
             AddHint("y", "Cheats");
         else
+        {
             AddHint("y", "Weapons");
+            AddHint("x", "Items");
+            AddHint("rb", "Augs");
+        }
     }
     AddHint("b", "Back");
 }

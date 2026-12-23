@@ -6,21 +6,23 @@
 //=============================================================================
 class MenuChoice_Cheat extends MenuUIChoiceEnum;
 
-const CHEAT_MASTER    = 0;      // allows the others (bCheatsEnabled)
-const CHEAT_GHOST     = 1;
-const CHEAT_INVISIBLE = 2;
-const CHEAT_GOD       = 3;
-const CHEAT_UNLIMITED = 4;      // last Off/On row
-const CHEAT_AMMO      = 5;
-const CHEAT_ITEMS     = 6;
-const CHEAT_HEAL      = 7;
-const CHEAT_SKILLS    = 8;
-const CHEAT_AUGS      = 9;
-const CHEAT_CREDITS   = 10;
-const CHEAT_ENEMY     = 11;
+const CHEAT_MASTER     = 0;     // allows the others (bCheatsEnabled)
+const CHEAT_GOD        = 1;
+const CHEAT_GHOST      = 2;
+const CHEAT_INVISIBLE  = 3;
+const CHEAT_AMPHIBIOUS = 4;
+const CHEAT_BEHIND     = 5;
+const CHEAT_UNLIMITED  = 6;     // last Off/On row
+const CHEAT_HEAL       = 7;
+const CHEAT_POINTS     = 8;
+const CHEAT_CREDITS    = 9;
+const CHEAT_LEVELS     = 10;
+const CHEAT_WAVE       = 11;
 
 const VALUE_USE  = 2;
 const VALUE_DONE = 3;
+const VALUE_OPEN = 4;
+const VALUE_NONE = 5;
 
 var int cheat;
 var MenuScreenCheats page;
@@ -41,6 +43,10 @@ function bool IsCheatOn(int which)
         return Player.IsInState('CheatFlying');
     if (which == CHEAT_INVISIBLE)
         return !Player.bDetectable;
+    if (which == CHEAT_BEHIND)
+        return Player.bBehindView;
+    if (which == CHEAT_AMPHIBIOUS)
+        return (DXCPlayer(Player) != None) && DXCPlayer(Player).bAmphibious;
     if (which == CHEAT_UNLIMITED)
         return (DXCPlayer(Player) != None) && DXCPlayer(Player).bUnlimitedAmmo;
     return (Player.ReducedDamageType == 'All');
@@ -59,6 +65,13 @@ function ToggleCheat(int which)
     }
     else if (which == CHEAT_INVISIBLE)
         Player.Invisible(!IsCheatOn(CHEAT_INVISIBLE));
+    else if (which == CHEAT_BEHIND)
+        Player.BehindView(!Player.bBehindView);
+    else if (which == CHEAT_AMPHIBIOUS)
+    {
+        if (DXCPlayer(Player) != None)
+            DXCPlayer(Player).SetAmphibious(!IsCheatOn(CHEAT_AMPHIBIOUS));
+    }
     else if (which == CHEAT_UNLIMITED)
     {
         if (DXCPlayer(Player) != None)
@@ -68,48 +81,50 @@ function ToggleCheat(int which)
         Player.God();
 }
 
-// False if nothing happened.
-function bool UseCheat()
+function UseCheat()
 {
-    if (cheat == CHEAT_AMMO)
-        Player.AllAmmo();
-    else if (cheat == CHEAT_ITEMS)
-        Player.AllItems();
-    else if (cheat == CHEAT_HEAL)
+    if (cheat == CHEAT_HEAL)
     {
         Player.AllHealth();
         Player.AllEnergy();
     }
-    else if (cheat == CHEAT_SKILLS)
-        Player.AllSkills();
-    else if (cheat == CHEAT_AUGS)
-        Player.AllAugs();
+    else if (cheat == CHEAT_POINTS)
+        Player.AllSkillPoints();
     else if (cheat == CHEAT_CREDITS)
         Player.AllCredits();
-    else if (cheat == CHEAT_ENEMY)
-        return SpawnEnemy();
-    return True;
 }
 
-// Summon gives an unarmed and neutral terrorist: this one is armed and hostile.
-// He stands a few steps ahead with his back to the player.
-function bool SpawnEnemy()
+// Survival mode: the game keeps the wave in a flag, and sets it when the player presses
+// the button that starts the waves.
+function bool IsSurvival()
 {
-    local ScriptedPawn enemy;
-    local rotator facing;
+    return (InStr(Caps(string(Player.Level)), "SURVIVAL") >= 0) && Player.flagBase.GetBool('SurvivalStarted');
+}
 
-    facing.Yaw = Player.ViewRotation.Yaw;
-    enemy = Player.Spawn(Class'Terrorist',,, Player.Location + vector(facing) * 200 + vect(0,0,15), facing);
-    if (enemy == None)
-        return False;       // no room
-    DXCPlayer(Player).PreCheat();       // same mark as the other cheats
+function StepWave(int dir)
+{
+    DXCPlayer(Player).SetWave(Max(1, Player.flagBase.GetInt('RealWaveNum') + dir));
+}
 
-    // Given to him when he starts up, on the next tick.
-    enemy.AddInitialInventory(Class'WeaponPistol');
-    enemy.AddInitialInventory(Class'Ammo10mm', 6);
-    enemy.SetAlliance('NSF');
-    enemy.ChangeAlly(Player.Alliance, -1, True);
-    enemy.SetOrders('Standing');
+// Not from the title screen.
+function bool IsInGame()
+{
+    local DeusExLevelInfo info;
+
+    info = Player.GetLevelInfo();
+    return (info != None) && (info.MissionNumber >= 0);
+}
+
+function bool CanUse()
+{
+    if (cheat == CHEAT_MASTER)
+        return True;
+    if (!Player.bCheatsEnabled)
+        return False;
+    if (cheat == CHEAT_LEVELS)
+        return IsInGame();
+    if (cheat == CHEAT_WAVE)
+        return IsSurvival();
     return True;
 }
 
@@ -119,7 +134,7 @@ function SetCheatsEnabled(bool bOn)
 
     // The commands do nothing once cheats are off: stop the active ones first.
     if (!bOn)
-        for (i = CHEAT_GHOST; i <= CHEAT_UNLIMITED; i++)
+        for (i = CHEAT_GOD; i <= CHEAT_UNLIMITED; i++)
             if (IsCheatOn(i))
                 ToggleCheat(i);
 
@@ -132,7 +147,15 @@ function SetCheatsEnabled(bool bOn)
 
 function LoadSetting()
 {
-    if (cheat > CHEAT_UNLIMITED)
+    if (cheat == CHEAT_LEVELS)
+        SetValue(VALUE_OPEN);
+    else if (cheat == CHEAT_WAVE)
+    {
+        SetValue(VALUE_NONE);
+        if (IsSurvival())
+            btnInfo.SetButtonText(string(Player.flagBase.GetInt('RealWaveNum')));
+    }
+    else if (cheat > CHEAT_UNLIMITED)
         SetValue(VALUE_USE);
     else if (IsCheatOn(cheat))
         SetValue(1);
@@ -141,8 +164,8 @@ function LoadSetting()
     // Greyed out and skipped by the D-pad until cheats are enabled.
     if (cheat != CHEAT_MASTER)
     {
-        btnAction.SetSensitivity(Player.bCheatsEnabled);
-        SetSensitivity(Player.bCheatsEnabled);
+        btnAction.SetSensitivity(CanUse());
+        SetSensitivity(CanUse());
     }
 }
 
@@ -153,13 +176,20 @@ function SaveSetting()
 
 function CycleNextValue()
 {
-    if ((cheat != CHEAT_MASTER) && !Player.bCheatsEnabled)
+    if (!CanUse())
         return;
     PlaySound(Sound'Menu_Press', 0.25);
-    if (cheat > CHEAT_UNLIMITED)
+    if (cheat == CHEAT_LEVELS)
+        page.OpenLevels();
+    else if (cheat == CHEAT_WAVE)
     {
-        if (UseCheat())
-            SetValue(VALUE_DONE);
+        StepWave(1);
+        LoadSetting();
+    }
+    else if (cheat > CHEAT_UNLIMITED)
+    {
+        UseCheat();
+        SetValue(VALUE_DONE);
     }
     else
     {
@@ -173,6 +203,12 @@ function CyclePreviousValue()
 {
     if (cheat <= CHEAT_UNLIMITED)
         CycleNextValue();
+    else if ((cheat == CHEAT_WAVE) && CanUse())
+    {
+        PlaySound(Sound'Menu_Press', 0.25);
+        StepWave(-1);
+        LoadSetting();
+    }
 }
 
 defaultproperties
@@ -181,4 +217,6 @@ defaultproperties
     enumText(1)="On"
     enumText(2)="Use"
     enumText(3)="Done"
+    enumText(4)="Open"
+    enumText(5)=" "
 }

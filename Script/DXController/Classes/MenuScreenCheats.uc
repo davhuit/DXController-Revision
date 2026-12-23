@@ -28,19 +28,31 @@ function CreateChoices()
     }
 }
 
-// Also called when Enable cheats changes: no Weapons page while cheats are off.
+// Also called when Enable cheats changes: no other page while cheats are off.
 function LoadSettings()
 {
     Super.LoadSettings();
     EnableActionButton(AB_Other, player.bCheatsEnabled, "WEAPONS");
+    EnableActionButton(AB_Other, player.bCheatsEnabled, "ITEMS");
+    EnableActionButton(AB_Other, player.bCheatsEnabled, "AUGS");
 }
 
 function ProcessAction(string actionKey)
 {
     if (actionKey == "WEAPONS")
         root.InvokeMenuScreen(Class'MenuScreenCheatWeapons');
+    else if (actionKey == "ITEMS")
+        root.InvokeMenuScreen(Class'MenuScreenCheatItems');
+    else if (actionKey == "AUGS")
+        root.InvokeMenuScreen(Class'MenuScreenCheatAugs');
     else
         Super.ProcessAction(actionKey);
+}
+
+// From its row.
+function OpenLevels()
+{
+    root.InvokeMenuScreen(Class'MenuScreenCheatLevels');
 }
 
 defaultproperties
@@ -52,6 +64,8 @@ defaultproperties
     helpPosY=440
     actionButtons(0)=(Action=AB_Other,Text="|&Weapons",Key="WEAPONS")
     actionButtons(1)=(Align=HALIGN_Right,Action=AB_OK)
+    actionButtons(2)=(Action=AB_Other,Text="|&Items",Key="ITEMS")
+    actionButtons(3)=(Action=AB_Other,Text="|&Augs",Key="AUGS")
     choices(0)=Class'DXController.MenuChoice_Cheat'
     choices(1)=Class'DXController.MenuChoice_Cheat'
     choices(2)=Class'DXController.MenuChoice_Cheat'
@@ -65,29 +79,29 @@ defaultproperties
     choices(10)=Class'DXController.MenuChoice_Cheat'
     choices(11)=Class'DXController.MenuChoice_Cheat'
     cheatText(0)="Enable cheats"
-    cheatText(1)="Ghost"
-    cheatText(2)="Invisible"
-    cheatText(3)="God mode"
-    cheatText(4)="Unlimited ammo"
-    cheatText(5)="Full ammo"
-    cheatText(6)="All items"
+    cheatText(1)="God mode"
+    cheatText(2)="Ghost"
+    cheatText(3)="Invisible"
+    cheatText(4)="Amphibious"
+    cheatText(5)="Third-person view"
+    cheatText(6)="Unlimited ammo"
     cheatText(7)="Heal and recharge"
-    cheatText(8)="All skills"
-    cheatText(9)="All augmentations"
-    cheatText(10)="Credits"
-    cheatText(11)="Spawn an enemy"
+    cheatText(8)="Skill points"
+    cheatText(9)="Credits"
+    cheatText(10)="Go to a level"
+    cheatText(11)="Survival wave"
     cheatHelp(0)="Allows the cheats below, until you turn it off. Using one turns off achievements for the current playthrough."
-    cheatHelp(1)="Fly and go through walls. Turn it off in an open area, or you may get stuck."
-    cheatHelp(2)="Nobody can see or hear you."
-    cheatHelp(3)="You take no damage."
-    cheatHelp(4)="The weapon in your hands never runs out of ammo. You still have to reload."
-    cheatHelp(5)="Fills every ammo type used by the weapons you carry."
-    cheatHelp(6)="Drops one of each item in front of you: medkit, lockpick, multitool, weapon mods..."
+    cheatHelp(1)="You take no damage."
+    cheatHelp(2)="Fly and go through walls. Turn it off in an open area, or you may get stuck."
+    cheatHelp(3)="Nobody can see or hear you."
+    cheatHelp(4)="You never run out of air under water."
+    cheatHelp(5)="The camera stays behind you. It turns off by itself after each loading, and when you die."
+    cheatHelp(6)="The weapon in your hands never runs out of ammo. You still have to reload."
     cheatHelp(7)="Full health and full bioelectric energy."
-    cheatHelp(8)="Every skill at its maximum level."
-    cheatHelp(9)="Every augmentation at its maximum level."
-    cheatHelp(10)="Sets your money to 100000 credits."
-    cheatHelp(11)="An armed NSF terrorist, a few steps ahead with his back to you."
+    cheatHelp(8)="115900 skill points, to spend as you like."
+    cheatHelp(9)="Sets your money to 100000 credits."
+    cheatHelp(10)="Opens the list of the levels."
+    cheatHelp(11)="Survival mode, once the waves have started. Right goes to the next wave, left to the previous one."
     clientTextures(0)=Texture'DXController.MenuCheatsBackground_1'
     clientTextures(1)=Texture'DXController.MenuCheatsBackground_2'
     clientTextures(2)=Texture'DXController.MenuCheatsBackground_3'
