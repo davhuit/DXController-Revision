@@ -829,6 +829,18 @@ grid (in v1.5 too). Fixed, and the D-pad now only moves between the weapons that
 |---|---|
 | ![The frame is on a weapon that is not green](docs/screenshots/v2.0/inventory-before-1.jpg) | ![The frame is outside the inventory grid](docs/screenshots/v2.0/inventory-before-2.jpg) |
 
+The **key ring** and the **ammo box**, at the bottom right, could only be clicked with the mouse. They are now at
+the end of the grid: right goes to the key ring, then to the ammo box, then back to the grid. The right stick
+scrolls the list, and **A** hides or shows the descriptions of the ammo.
+
+### Shooting with RT held
+
+- When a clip was empty, the weapon reloaded by itself, then waited for RT to be pressed again. If RT is still
+  held, it now goes on shooting.
+- With a grenade in hand, holding RT threw all of them, one after the other. It is now one grenade each time.
+
+The game does the same with the mouse, where nothing was changed.
+
 ### Cheats, done again
 
 Hiei- went through the list of every console command and picked what stays. The page has 12 lines, and three

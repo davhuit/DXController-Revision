@@ -31,6 +31,8 @@ const GamepadWalkAnimSpeedFraction = 0.50;
 var float ViewPitchCarry, ViewYawCarry;
 var float BaseWaterSpeed;
 var travel bool bUnlimitedAmmo;     // Cheats page
+var travel bool bAmphibious;        // the same
+var DeusExWeapon ReloadingWeapon;   // see ResumeFire
 
 // --- Snap to target (GameplaySettings.AimSnap, off by default) --------------
 var ScriptedPawn SnapTarget;
@@ -425,6 +427,9 @@ function UpdateRotation(float DeltaTime, float maxPitch)
     AddSnapKick();
     if (bUnlimitedAmmo && bCheatsEnabled)
         RefillAmmo();
+    ResumeFire();
+    if (bAmphibious && bCheatsEnabled)
+        swimTimer = swimDuration;
     if (bSnapHoldStick && (SnapTarget != None))
     {
         aTurn = 0;
@@ -1032,6 +1037,39 @@ function SetUnlimitedAmmo(bool bOn)
     if (bOn)
         PreCheat();     // same mark as the game's own cheats
     bUnlimitedAmmo = bOn;
+}
+
+// RT still held at the end of a reload: go on shooting. The game waits for another press.
+// Not for the weapons with a single shot (GEP gun).
+function ResumeFire()
+{
+    local DeusExWeapon w;
+    local bool bReloaded;
+
+    w = DeusExWeapon(Weapon);
+    if ((w != None) && w.IsInState('Reload'))
+    {
+        ReloadingWeapon = w;
+        return;
+    }
+    bReloaded = (w != None) && (w == ReloadingWeapon);
+    ReloadingWeapon = None;
+    if (!bReloaded || (bFire == 0) || (w.Default.ReloadCount <= 1) || !w.IsInState('Idle')
+        || (w.AmmoType == None) || (w.AmmoType.AmmoAmount <= 0)
+        || (Level.NetMode != NM_Standalone) || RestrictInput())
+        return;
+    if ((Player != None) && (ControllerConsole(Player.Console) != None)
+        && ControllerConsole(Player.Console).bGamepadRightTriggerHeld)
+        Fire(0.0);
+}
+
+// Cheats page: never out of air. Not the game's Amphibious command: it only works from
+// the next dive, and is forgotten on level changes.
+function SetAmphibious(bool bOn)
+{
+    if (bOn)
+        PreCheat();
+    bAmphibious = bOn;
 }
 
 function RefillAmmo()

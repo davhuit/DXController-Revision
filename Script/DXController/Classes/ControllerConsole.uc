@@ -605,6 +605,9 @@ function OnGamepadRightTrigger(DeusExPlayer p, float value)
         p.ParseLeftClick();
         p.bFire = 1;
         p.Fire(0.0);
+        // One grenade each time: while the button is held, the game throws them all.
+        if ((p.Weapon != None) && (DXCPlayer(p) != None) && DXCPlayer(p).IsGrenade(p.Weapon))
+            p.bFire = 0;
         // Looking round a corner: a dart starts beside it, not in the wall.
         if (DXCPlayer(p) != None)
             DXCPlayer(p).MoveLeanProjectiles();

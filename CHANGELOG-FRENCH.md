@@ -902,6 +902,18 @@ modification, en vert.
 |---|---|
 | ![Le cadre est sur une arme qui n'est pas verte](docs/screenshots/v2.0/inventory-before-1.jpg) | ![Le cadre est hors de la grille de l'inventaire](docs/screenshots/v2.0/inventory-before-2.jpg) |
 
+Le **porte-clés** et la **boîte de munitions**, en bas à droite, n'étaient accessibles qu'à la souris. Ils sont
+maintenant au bout de la grille : droite mène au porte-clés, puis aux munitions, puis ramène à la grille. Le stick
+droit fait défiler la liste, et **A** cache ou affiche les descriptions des munitions.
+
+### Tirer en gardant RT
+
+- Quand le chargeur était vide, l'arme se rechargeait toute seule, puis attendait un nouvel appui. Si RT est
+  toujours tenu, le tir reprend maintenant.
+- Une grenade en main, garder RT les lançait toutes, l'une après l'autre. C'est maintenant une grenade par appui.
+
+Le jeu fait la même chose à la souris, où rien n'a été changé.
+
 ### Les cheats, refaits
 
 Hiei- a parcouru la liste de toutes les commandes de la console et choisi ce qui reste. La page a 12 lignes, et

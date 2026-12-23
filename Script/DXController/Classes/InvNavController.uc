@@ -28,6 +28,9 @@
 //   R-stick click (Joy10/209) — drop selected item
 //   R-stick Y (JoyV)      — scroll the item-description panel (winInfo)
 //
+// Revision port: right of the grid come the key ring and the ammo box (they were for the
+// mouse only), then the grid again. On the ammo box, A shows or hides the descriptions.
+//
 // Move sub-dialog: while moving, the D-pad nudges the selected item one
 // grid cell at a time (clamped on-grid, no wrap), tinting it green if the
 // cells are free or red if it would overlap another item. A places it
@@ -112,6 +115,10 @@ function bool GetFocusedRect(out float x, out float y, out float w, out float h)
     if (!IsFocusedLive())
         return false;
 
+    // They have their own white border.
+    if (PersonaItemDetailButton(focused) != None)
+        return false;
+
     if (subDialogActive == 'ModApply')
     {
         root = focused.GetRootWindow();
@@ -124,6 +131,90 @@ function bool GetFocusedRect(out float x, out float y, out float w, out float h)
     }
 
     return Super.GetFocusedRect(x, y, w, h);
+}
+
+// Revision port: the key ring and the ammo box, next to the grid.
+function bool OnKeyRing(PersonaScreenInventory s)
+{
+    return (focused != None) && (s != None) && (s.winNanoKeyRing != None)
+        && (focused == s.winNanoKeyRing.GetItemButton());
+}
+
+function bool OnAmmoBox(PersonaScreenInventory s)
+{
+    return (focused != None) && (s != None) && (s.winAmmo != None)
+        && (focused == s.winAmmo.GetItemButton());
+}
+
+// Same as a click on it: shows the keys or the ammo on the right.
+function bool GoToDetail(PersonaScreenInventory s, PersonaItemDetailWindow w)
+{
+    if ((w == None) || !w.bIsVisible || (w.GetItemButton() == None))
+        return false;
+    focused = w.GetItemButton();
+    s.ButtonActivated(focused);
+    return true;
+}
+
+// The first or the last item of the cursor's row, or of the closest one.
+function Window FindRowEnd(PersonaScreenInventory s, bool bLast)
+{
+    local Window c, best;
+    local int x0, y0, x1, y1, lane, key, bestLane, bestKey;
+
+    if (s.winItems == None)
+        return None;
+    for (c = s.winItems.GetTopChild(); c != None; c = c.GetLowerSibling())
+    {
+        if (GetItemRect(c, x0, y0, x1, y1))
+        {
+            lane = SpanDist(cursorY, y0, y1);
+            key = x0;
+            if (bLast)
+                key = -x1;
+            if ((best == None) || (lane < bestLane) || ((lane == bestLane) && (key < bestKey)))
+            {
+                best = c;
+                bestLane = lane;
+                bestKey = key;
+            }
+        }
+    }
+    return best;
+}
+
+function bool GoToGrid(PersonaScreenInventory s, bool bLast)
+{
+    local Window next;
+
+    next = FindRowEnd(s, bLast);
+    if (next == None)
+        return false;
+    focused = next;
+    if (bLast)
+        UpdateCursorAfterMove(next, -1, 0);
+    else
+        UpdateCursorAfterMove(next, 1, 0);
+    s.SelectInventory(PersonaItemButton(next));
+    return true;
+}
+
+// Left and right through: grid, key ring, ammo box, grid.
+function MoveFromDetail(PersonaScreenInventory s, int dx)
+{
+    if (dx == 0)
+        return;
+    if (OnKeyRing(s))
+    {
+        if (dx < 0)
+            GoToGrid(s, true);
+        else if (!GoToDetail(s, s.winAmmo))
+            GoToGrid(s, false);
+    }
+    else if (dx > 0)
+        GoToGrid(s, false);
+    else if (!GoToDetail(s, s.winNanoKeyRing))
+        GoToGrid(s, true);
 }
 
 // Place the cursor on an item's top-left tile. Used when focus is set
@@ -379,12 +470,28 @@ function bool HandleDPad(int dx, int dy)
     }
 
     s = PersonaScreenInventory(screen);
-    if (s == None || focused == None)
+    if (s == None)
         return true;
+    if (focused == None)        // nothing in the grid
+    {
+        GoToDetail(s, s.winNanoKeyRing);
+        return true;
+    }
+    if (PersonaItemDetailButton(focused) != None)
+    {
+        MoveFromDetail(s, dx);
+        return true;
+    }
 
     next = FindNearestInDirection(s, focused, dx, dy);
     if (next == None)
+    {
+        if ((dx > 0) && (GoToDetail(s, s.winNanoKeyRing) || GoToDetail(s, s.winAmmo)))
+            return true;
+        if ((dx < 0) && (GoToDetail(s, s.winAmmo) || GoToDetail(s, s.winNanoKeyRing)))
+            return true;
         next = FindWrapTarget(s, focused, dx, dy);
+    }
 
     if (next != None && next != focused)
     {
@@ -540,6 +647,18 @@ function bool HandleActivate(byte button)
     s = PersonaScreenInventory(screen);
     if (s == None)
         return true;
+
+    // Key ring, ammo box: nothing to equip, move or drop.
+    if (PersonaItemDetailButton(focused) != None)
+    {
+        if ((button == 200) && OnAmmoBox(s))
+        {
+            s.player.bShowAmmoDescriptions = !s.player.bShowAmmoDescriptions;
+            s.player.SaveConfig();
+            s.UpdateAmmoDisplay();
+        }
+        return true;
+    }
 
     if (button == 200)        // IK_Joy1 (A)
     {
@@ -1079,6 +1198,21 @@ function BuildHints()
     // entirely when nothing is actionable rather than advertise a
     // dead button.
     s = PersonaScreenInventory(screen);
+    if (PersonaItemDetailButton(focused) != None)
+    {
+        if (OnAmmoBox(s))
+        {
+            if (s.player.bShowAmmoDescriptions)
+                AddHint("a", "Hide descriptions");
+            else
+                AddHint("a", "Show descriptions");
+        }
+        AddHint("rs", "Scroll info");
+        AddHint("lb", "Prev tab");
+        AddHint("rb", "Next tab");
+        AddHint("b", "Close");
+        return;
+    }
     aLabel = "";
     if (s != None && s.selectedItem != None)
     {
