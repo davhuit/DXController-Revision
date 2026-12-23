@@ -3,8 +3,8 @@
 //
 // The Human Revolution style has its own, made of augmentations: there, the option
 // can only hide a part of it. In the other styles (DXCHUD) this one is drawn here,
-// after the radar of the game Human Revolution: only those the player has seen, on
-// his floor, as arrows pointing where they look. Allies green; enemies grey, orange
+// after the radar of the game Human Revolution: those the player has seen, and those
+// who search or attack him, on his floor, as arrows pointing where they look. Allies green; enemies grey, orange
 // when they search, red when they attack.
 //
 // Textures: assets/gen-radar.py. The sizes MUST match it.
@@ -14,15 +14,18 @@ class DXCHUDRadarDisplay extends RevHUDRadarDisplay;
 const RADAR_SEEN    = 1;
 const RADAR_HIDDEN  = 2;
 
-const BOX_W         = 124.0;
-const BOX_H         = 86.0;
+const BOX_W         = 180.0;
+const BOX_H         = 124.0;
 const LABEL_H       = 13.0;     // above the box
 const CELL          = 16;       // one arrow in the texture, 8 on each line
 const PLAYER_CELL   = 20;       // the player's, under them
 const EDGE          = 8.0;      // nobody closer to the frame
-const UNITS_PER_DOT = 17.0;     // 20 m to each side, 14 m ahead (53 units = 1 m)
+const UNITS_PER_DOT = 30.0;     // 46 m to each side, 30 m ahead (53 units = 1 m)
+const NEAR_DOTS     = 12.0;     // nobody closer to the player's arrow: they would hide each other
+const ALERT_RANGE   = 3200.0;   // those who are after the player: shown on the edge up to 60 m
 const FLOOR_HEIGHT  = 160.0;    // farther up or down: another floor
-const SEEN_TIME     = 20.0;     // seconds since they were last on screen
+const ALERT_HEIGHT  = 400.0;    // the same, for those who are after the player
+const SEEN_TIME     = 60.0;     // seconds since they were last on screen
 
 const ALERT_NONE    = 0;
 const ALERT_SEARCH  = 1;
@@ -77,7 +80,7 @@ function DrawRadar(GC gc)
     local vector offset;
     local rotator view;
     local color col;
-    local float x, y;
+    local float x, y, dots;
     local int alert, highest;
 
     gc.SetStyle(DSTY_Modulated);
@@ -85,28 +88,35 @@ function DrawRadar(GC gc)
 
     gc.SetStyle(DSTY_Translucent);
     view.Yaw = Player.ViewRotation.Yaw;
-    foreach Player.RadiusActors(Class'ScriptedPawn', P, BOX_W * UNITS_PER_DOT)
+    foreach Player.RadiusActors(Class'ScriptedPawn', P, ALERT_RANGE)
     {
-        if (IsShown(P))
+        alert = ALERT_NONE;
+        if (IsHostile(P))
+            alert = GetAlert(P);
+        if (IsShown(P, alert))
         {
             offset = (P.Location - Player.Location) << view;    // X ahead, Y to the right
+            offset.Z = 0;
+            dots = VSize(offset) / UNITS_PER_DOT;
+            if ((dots > 0.0) && (dots < NEAR_DOTS))
+                offset *= NEAR_DOTS / dots;
             x = BOX_W * 0.5 + offset.Y / UNITS_PER_DOT;
             y = LABEL_H + BOX_H * 0.5 - offset.X / UNITS_PER_DOT;
+            if (alert != ALERT_NONE)
+            {
+                x = FClamp(x, EDGE + 1.0, BOX_W - EDGE - 1.0);
+                y = FClamp(y, LABEL_H + EDGE + 1.0, LABEL_H + BOX_H - EDGE - 1.0);
+            }
             if ((x > EDGE) && (x < BOX_W - EDGE) && (y > LABEL_H + EDGE) && (y < LABEL_H + BOX_H - EDGE))
             {
-                alert = ALERT_NONE;
-                if (!IsHostile(P))
-                    col = colAlly;
+                if (alert == ALERT_ATTACK)
+                    col = colAttack;
+                else if (alert == ALERT_SEARCH)
+                    col = colSearch;
+                else if (IsHostile(P))
+                    col = colCalm;
                 else
-                {
-                    alert = GetAlert(P);
-                    if (alert == ALERT_ATTACK)
-                        col = colAttack;
-                    else if (alert == ALERT_SEARCH)
-                        col = colSearch;
-                    else
-                        col = colCalm;
-                }
+                    col = colAlly;
                 highest = Max(highest, alert);
                 DrawArrow(gc, x, y, P.Rotation.Yaw - view.Yaw, col);
             }
@@ -151,13 +161,21 @@ function DrawArrow(GC gc, float x, float y, int angle, color col)
         (i & 7) * CELL, (i / 8) * CELL, Texture'DXController.RadarArrows');
 }
 
-function bool IsShown(ScriptedPawn P)
+function bool IsShown(ScriptedPawn P, int alert)
 {
+    local float height;
+
     if ((P.Health <= 0) || P.bHidden || P.IsInState('Dying'))
         return False;
-    if (P.IsA('Animal') && !IsHostile(P))
-        return False;       // rats, birds...
-    return (P.LastRendered() < SEEN_TIME) && (Abs(P.Location.Z - Player.Location.Z) < FLOOR_HEIGHT);
+    height = Abs(P.Location.Z - Player.Location.Z);
+    // Those who are after the player: always, he hears them.
+    if (alert != ALERT_NONE)
+        return (height < ALERT_HEIGHT);
+    if (height >= FLOOR_HEIGHT)
+        return False;
+    if (!IsHostile(P))
+        return !P.IsA('Animal') && (P.LastRendered() < SEEN_TIME);  // no rats, no birds
+    return (P.LastRendered() < SEEN_TIME);
 }
 
 function bool IsHostile(ScriptedPawn P)

@@ -4,10 +4,10 @@
 # ///
 """Generate the radar's textures (DXCHUDRadarDisplay.uc), Revision port.
 
-  RadarFrame.png   128x128, the outline in the top left BOX_W x BOX_H
+  RadarFrame.png   256x128, the outline in the top left BOX_W x BOX_H
   RadarBack.png    same shape, filled: a modulation veil (128 = unchanged, see gen-veil.py)
   RadarArrows.png  128x128. Top half, 8 x 4 cells: the arrow turned clockwise by 11.25
-                   degrees. Below, on the left: the player's, bigger
+                   degrees. Below, on the left: the player's
 
 The arrows are drawn 1:1, the game does not smooth them. The frame and the arrows are white on black, drawn DSTY_Translucent with the tile
 colour. BOX_W, BOX_H and the cells MUST match the constants of the class.
@@ -20,7 +20,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-BOX_W, BOX_H = 124, 86
+BOX_W, BOX_H = 180, 124
 RADIUS = 9
 LINE = 1.6
 CELL = 16
@@ -28,16 +28,16 @@ PLAYER_CELL = 20
 SS = 8                  # supersampling
 BACK = 32               # x0.25
 # Pointing up, around the centre, in pixels.
-ARROW = [(0, -4.9), (4.4, 4.2), (0, 2.4), (-4.4, 4.2)]
-PLAYER_ARROW = [(0, -6.4), (6, 5.6), (0, 3.2), (-6, 5.6)]
+ARROW = [(0, -5.4), (4.9, 4.7), (0, 2.6), (-4.9, 4.7)]
+PLAYER_ARROW = [(0, -6.2), (5.8, 5.4), (0, 3.1), (-5.8, 5.4)]
 
 
 def box(fill, outline, ground):
-    im = Image.new("L", (128 * SS, 128 * SS), ground)
+    im = Image.new("L", (256 * SS, 128 * SS), ground)
     d = ImageDraw.Draw(im)
     d.rounded_rectangle((SS, SS, (BOX_W - 1) * SS, (BOX_H - 1) * SS), RADIUS * SS,
                         fill=fill, outline=outline, width=round(LINE * SS))
-    return im.resize((128, 128), Image.BOX)
+    return im.resize((256, 128), Image.BOX)
 
 
 def arrows():

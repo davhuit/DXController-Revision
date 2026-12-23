@@ -67,5 +67,5 @@ defaultproperties
     enumText(2)="Off"
     enumText(3)="On"
     actionText="Radar"
-    helpText="Those you have spotted, on your floor. Grey: calm, orange: searching, red: attacking, green: ally. Human Revolution style: its own radar."
+    helpText="Those you have spotted or who are after you, on your floor. Grey: calm, orange: searching, red: attacking, green: ally."
 }

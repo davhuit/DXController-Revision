@@ -13,6 +13,21 @@ event InitWindow()
         radarDisplay = RevHUDRadarDisplay(NewChild(Class'DXCHUDRadarDisplay'));
 }
 
+// The damage icons and the direction of the hits have the same place: put them under
+// the radar.
+function ConfigurationChanged()
+{
+    local float w, h;
+
+    Super.ConfigurationChanged();
+    if ((radarDisplay != None) && (damageDisplay != None) && (Class'GameplaySettings'.Default.RadarMode == 1)
+        && !Class'DXCHUDRadarDisplay'.static.HasOwnRadar(DeusExPlayer(GetPlayerPawn())))
+    {
+        damageDisplay.QueryPreferredSize(w, h);
+        damageDisplay.ConfigureChild(0, radarDisplay.y + radarDisplay.height + 4, w, h);
+    }
+}
+
 defaultproperties
 {
 }
