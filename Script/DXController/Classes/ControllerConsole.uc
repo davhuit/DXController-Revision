@@ -572,6 +572,9 @@ function OnGamepadRightTrigger(DeusExPlayer p, float value)
         p.ParseLeftClick();
         p.bFire = 1;
         p.Fire(0.0);
+        // Looking round a corner: a dart starts beside it, not in the wall.
+        if (DXCPlayer(p) != None)
+            DXCPlayer(p).MoveLeanProjectiles();
     }
     else
     {

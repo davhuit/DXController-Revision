@@ -130,6 +130,202 @@ const BackHitTorsoLow   = 0.05;  // x CollisionHeight, just above the waist
 const BackHitDepth      = 0.30;  // x CollisionRadius, behind the body's centre
 const BackHitTorsoShare = 0.05;  // 5% of the target's base torso (or head) health
 
+// --- Third-person cover (GameplaySettings, off by default) -------------------
+// D-pad left / right held: only the view goes round the corner, the player stays
+// hidden. Everything then starts from that point beside the player: the camera, the
+// shots and the aim assist, so the crosshair is always right. RT alone fires blind,
+// less accurate; with LT the player really leans out, and aims.
+const LeanViewBack  = 72.0;     // behind the eye
+const LeanViewSide  = 45.0;     // to the open side: the player at the edge of the screen
+const LeanViewDown  = 8.0;
+const LeanViewOut   = 20.0;     // with LT, how far the player comes out (the game: 40)
+const LeanTurnYaw   = 24576.0;  // hidden: the player's body turned by 135 degrees, back to the wall
+const LeanTurnTime  = 0.25;
+const LeanBlindAim  = 0.05;     // blind fire: up to about 3 degrees off
+const LeanViewFirst = 0.4;      // closer than that the camera would be inside the head
+var bool  bLeanBehind;
+var float LeanView;             // 0..1, how far the camera is
+var float LeanViewDir;          // -1 left, +1 right
+var float LeanTurn;             // added to the yaw while the player is drawn
+var bool  bLeanTurned;
+var rotator LeanRealRotation;
+
+function bool WantsLeanView()
+{
+    if (!Class'GameplaySettings'.Default.ThirdPersonCover || (Level.NetMode != NM_Standalone) || !IsInState('PlayerWalking')
+        || ((GetGamepadLean() == 0) && (Abs(curLeanDist) < 8.0)) || bSpyDroneActive || InConversation())
+        return False;
+    // The scope needs the first-person view.
+    return (DeusExWeapon(Weapon) == None) || !DeusExWeapon(Weapon).bZoomed;
+}
+
+// Hidden and still: back to the wall, looking to the open side. Turns round again to
+// lean, to shoot or to walk. Only while the world is drawn (PlayerCalcView, then
+// PostRenderFlash): movement, the compass and the rest keep the real direction.
+function UpdateLeanTurn(float DeltaTime)
+{
+    local float wanted, step;
+
+    if (!bLeanBehind)
+    {
+        LeanTurn = 0;
+        return;
+    }
+    if ((Abs(curLeanDist) < 1.0) && !IsSnapButtonHeld() && (bFire == 0)
+        && (GetGamepadStickMag() <= 0) && (VSize(Velocity) < 10.0))
+        wanted = LeanTurnYaw * LeanViewDir;
+    step = LeanTurnYaw * DeltaTime / LeanTurnTime;
+    if (wanted == 0)
+        step *= 2.5;
+    if (LeanTurn < wanted)
+        LeanTurn = FMin(wanted, LeanTurn + step);
+    else
+        LeanTurn = FMax(wanted, LeanTurn - step);
+}
+
+function UpdateLeanView(float DeltaTime)
+{
+    EndLeanTurn();
+    MoveLeanProjectiles();
+    UpdateLeanTurn(DeltaTime);
+
+    if (WantsLeanView())
+    {
+        if (!bLeanBehind)
+        {
+            if (bBehindView)
+                return;
+            bLeanBehind = True;
+            bBehindView = True;     // or the engine does not draw the player
+            LeanView = LeanViewFirst;
+        }
+        if (GetGamepadLean() != 0)
+            LeanViewDir = GetGamepadLean();
+        else if (curLeanDist < 0)
+            LeanViewDir = -1.0;
+        else
+            LeanViewDir = 1.0;
+        LeanView = FMin(1.0, LeanView + DeltaTime * 3.0);
+    }
+    else if (bLeanBehind)
+    {
+        LeanView -= DeltaTime * 6.0;
+        if ((LeanView < LeanViewFirst) || (Abs(curLeanDist) >= 8.0))
+        {
+            bLeanBehind = False;
+            bBehindView = False;
+        }
+    }
+}
+
+// From the eye to the point beside the player, short of any wall in between.
+function vector GetLeanShift()
+{
+    local vector eye, X, Y, Z, wanted, hitLoc, hitNormal;
+
+    if (!bLeanBehind)
+        return vect(0,0,0);
+    eye = Location;
+    eye.Z += EyeHeight;
+    GetAxes(ViewRotation, X, Y, Z);
+    wanted = eye + Y * LeanViewSide * LeanViewDir * LeanView;
+    wanted.Z -= LeanViewDown * LeanView;
+    if (Trace(hitLoc, hitNormal, wanted, eye, False, vect(6,6,6)) != None)
+        wanted = hitLoc;
+    return wanted - eye;
+}
+
+function bool IsBlindFire()
+{
+    return bLeanBehind && !IsSnapButtonHeld();
+}
+
+// Projectiles (darts, plasma, rockets, knives, grenades) are created at the weapon,
+// behind the wall. Move the new ones before they fly (this pawn ticks first). Their
+// Tag marks those already done.
+function MoveLeanProjectiles()
+{
+    local DeusExProjectile proj;
+
+    foreach ChildActors(Class'DeusExProjectile', proj)
+    {
+        if (proj.Tag != 'DXCLean')
+        {
+            proj.Tag = 'DXCLean';
+            if (bLeanBehind)
+                MoveLeanProjectile(proj);
+        }
+    }
+}
+
+function MoveLeanProjectile(DeusExProjectile proj)
+{
+    local vector shift, way;
+    local bool bMoved;
+
+    shift = GetLeanShift();
+    if (!proj.bDeleteMe && !proj.bStuck)
+        bMoved = proj.SetLocation(proj.Location + shift);
+    if (bMoved && IsBlindFire() && (VSize(proj.Velocity) > 1.0))
+    {
+        way = Normal(Normal(proj.Velocity) + VRand() * LeanBlindAim);
+        proj.Velocity = way * VSize(proj.Velocity);
+        proj.SetRotation(rotator(way));
+    }
+    // TEMPORARY (tests)
+    Log("DXC-LEANPROJ " $ string(proj) $ ", moved " $ string(bMoved) $ ", stuck " $ string(proj.bStuck)
+        $ ", shift " $ string(VSize(shift)) $ ", from player " $ string(VSize(proj.Location - Location))
+        $ ", speed " $ string(VSize(proj.Velocity)));
+}
+
+event PlayerCalcView(out Actor ViewActor, out vector CameraLocation, out rotator CameraRotation)
+{
+    local vector eye, X, Y, Z, wanted, hitLoc, hitNormal;
+    local rotator turned;
+
+    if (!bLeanBehind || !bBehindView || InConversation())
+    {
+        Super.PlayerCalcView(ViewActor, CameraLocation, CameraRotation);
+        return;
+    }
+
+    // Straight behind the point the shots start from. Not through the walls.
+    ViewActor = Self;
+    eye = GetEyeLocation();
+    GetAxes(ViewRotation, X, Y, Z);
+    wanted = eye - X * LeanViewBack * LeanView;
+    if (Trace(hitLoc, hitNormal, wanted, eye, False, vect(8,8,8)) != None)
+        wanted = hitLoc;
+    CameraLocation = wanted;
+    CameraRotation = ViewRotation;
+    CameraRotation.Roll = 0;
+
+    if ((LeanTurn != 0) && !bLeanTurned)
+    {
+        LeanRealRotation = Rotation;
+        turned = Rotation;
+        turned.Yaw += int(LeanTurn);
+        SetRotation(turned);
+        bLeanTurned = True;
+    }
+}
+
+// The world is drawn, the HUD (compass) comes next.
+simulated event PostRenderFlash(Canvas C)
+{
+    EndLeanTurn();
+    Super.PostRenderFlash(C);
+}
+
+function EndLeanTurn()
+{
+    if (bLeanTurned)
+    {
+        bLeanTurned = False;
+        SetRotation(LeanRealRotation);
+    }
+}
+
 // D-pad left / right held (ControllerConsole): -1, +1, or 0.
 function int GetGamepadLean()
 {
@@ -244,6 +440,7 @@ function UpdateRotation(float DeltaTime, float maxPitch)
     // The game turns them off when a save is loaded.
     if (!bCheatsEnabled && Class'GameplaySettings'.Default.CheatsEnabled && (Level.NetMode == NM_Standalone))
         bCheatsEnabled = True;
+    UpdateLeanView(DeltaTime);
     AddSnapKick();
     MeasureRecoil(DeltaTime);
     if (!bHitDebugOff)
@@ -314,9 +511,19 @@ state PlayerWalking
         local int lean;
 
         // D-pad held: same axis as the keyboard's lean keys.
+        // With the third-person view, only the camera moves until LT is held.
         lean = GetGamepadLean();
-        if (lean != 0)
+        if ((lean != 0) && !Class'GameplaySettings'.Default.ThirdPersonCover)
             aExtra0 = lean;
+        else if ((lean != 0) && IsSnapButtonHeld())
+        {
+            // The shots start beside the corner: half the game's lean is enough. Close
+            // to 0 holds the position (0 would straighten up).
+            if (Abs(curLeanDist) < LeanViewOut)
+                aExtra0 = lean;
+            else
+                aExtra0 = lean * 0.001;
+        }
         Super.ProcessMove(DeltaTime, newAccel, DodgeMove, DeltaRot);
         GroundSpeed = ApplyGamepadSpeedScale(GroundSpeed);
     }
@@ -355,6 +562,8 @@ function vector GetEyeLocation()
 
     eye = Location;
     eye.Z += EyeHeight;
+    if (bLeanBehind)
+        eye += GetLeanShift();
     return eye;
 }
 
@@ -391,6 +600,9 @@ function StartAimSnap()
                 limit = SnapFlameNear;
         }
         else if (IsMelee(DeusExWeapon(Weapon)))
+            limit = SnapMeleeCos;
+        // Round a corner the crosshair is often still on the wall.
+        if (bLeanBehind)
             limit = SnapMeleeCos;
         if ((aim > limit) && IsInSnapRange(P) && CanSnapTo(P))
         {
@@ -944,8 +1156,32 @@ function GiveStartingBaton()
 function Actor TraceShot(out vector HitLocation, out vector HitNormal, vector EndTrace, vector StartTrace)
 {
     local Actor Other;
+    local vector shift, eye;
+    local bool bFromWeapon;
 
+    // Looking round a corner: from the point beside the player, not through the wall.
+    // Only the shot itself: the weapon also traces on from where it hit (glass,
+    // ricochets).
+    eye = Location;
+    eye.Z += BaseEyeHeight;
+    bFromWeapon = (VSize(StartTrace - eye) < 2.0) && !IsMelee(DeusExWeapon(Weapon));
+    if (bLeanBehind && bFromWeapon)
+    {
+        shift = GetLeanShift();
+        StartTrace += shift;
+        EndTrace += shift;
+        if (IsBlindFire())
+            EndTrace += VRand() * (VSize(EndTrace - StartTrace) * LeanBlindAim);
+    }
     Other = Super.TraceShot(HitLocation, HitNormal, EndTrace, StartTrace);
+    // TEMPORARY (tests)
+    if (bLeanBehind && bFromWeapon)
+    {
+        Log("DXC-LEANSHOT hit " $ string(Other) $ " at " $ HitMetres(VSize(HitLocation - Location)) $ " m, shift "
+            $ string(VSize(shift)) $ ", blind " $ string(IsBlindFire()));
+        if (!bHitDebugOff)
+            ClientMessage("Balle : " $ string(Other) $ ", " $ HitMetres(VSize(HitLocation - Location)) $ " m");
+    }
     if (!bHitDebugOff && IsMelee(DeusExWeapon(Weapon)))
         NoticeSwing(Other, HitLocation);
     if (bBackHitDebug || IsBackAssistOn())
