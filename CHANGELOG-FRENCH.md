@@ -752,9 +752,9 @@ La page reste dans le mod ; le choix des lignes gardées se fera pour la version
 
 Tout ce qui va de la v1.6 à la v1.9 est terminé ici, avec quelques nouveautés. La branche `gameplay-assists` a
 été fusionnée dans la branche principale. Les options de la page Gameplay Assists sont toujours toutes
-**désactivées par défaut**, et la page a maintenant dix lignes.
+**désactivées par défaut**, et la page a maintenant onze lignes.
 
-![La page Gameplay Assists, avant l'ajout de Loot broken crates](docs/screenshots/v2.0/gameplay-assists.jpg)
+![La page Gameplay Assists, avant l'ajout des deux dernières options](docs/screenshots/v2.0/gameplay-assists.jpg)
 
 **Ce qui change depuis la v1.5**
 
@@ -764,6 +764,7 @@ Tout ce qui va de la v1.6 à la v1.9 est terminé ici, avec quelques nouveautés
 | Les coins de mur | impossible de se pencher à la manette | croix gauche / droite ; *Third-person cover* pour le faire caché, vu de l'extérieur |
 | Radar | seulement dans le style Human Revolution | *Radar* dans tous les styles |
 | Medkit, biocell | à prendre en main, puis à utiliser | *Quick medkit and cell* : LB tenu, puis X ou Y |
+| Les objets par terre | un appui chacun | *Walk over to pick up* : ramassés en marchant |
 | Contenu d'une caisse cassée | à ramasser par terre | *Loot broken crates* : directement dans l'inventaire |
 | Roues des armes et des augmentations | LB et RB, fixes | *Swap wheels* : l'inverse |
 | Coup de mêlée dans le dos | une zone étroite du dos | *Melee back assist* |
@@ -884,6 +885,24 @@ weapon in hand*, X ne fait plus que ramasser et utiliser, et pose toujours un co
 droit** range l'arme, et un deuxième la ressort. Avec LT tenu, ce clic ouvre toujours la lunette
 ajoutée. Manette seulement : rien ne change à la souris.
 
+### Ramasser en marchant
+
+Hiei- ratait toujours des objets, et sa première idée était de tenir X pour tout ramasser. Le premier essai demandait de
+viser chaque objet : impossible, X et le stick droit sont sous le même pouce. Le deuxième prenait tout ce qui est devant le
+joueur, et marchait, une fois ceci trouvé : quand le jeu reçoit l'appui d'un bouton, il le croit relâché à l'image
+suivante, même s'il est toujours tenu.
+
+Puis il a eu une meilleure idée, sans aucun bouton : marcher sur un objet au sol, ou juste devant, le ramasse, comme dans
+d'autres jeux de tir (option *Walk over to pick up*). Elle remplace la première.
+
+- Pas ce qui est sur une table : X, comme avant. Les corps sont toujours à fouiller.
+- Ce que le joueur vient de lâcher ne revient pas tout de suite.
+- Ce qui appartient à quelqu'un est laissé, pour ne pas voler sans le vouloir.
+- Le menu Item Refusal de Revision s'applique : cochez-y les sodas, et ils restent par terre.
+- S'il n'y a plus de place, le message du jeu s'affiche une fois, pas en boucle.
+
+Ça marche aussi au clavier et à la souris.
+
 ### Ramasser le contenu des caisses
 
 Une idée de Hiei- : casser une caisse, et ce qu'il y a dedans va directement dans l'inventaire (option *Loot broken
@@ -940,6 +959,20 @@ droit fait défiler la liste, et **A** cache ou affiche les descriptions des mun
 - Une grenade en main, garder RT les lançait toutes, l'une après l'autre. C'est maintenant une grenade par appui.
 
 Le jeu fait la même chose à la souris, où rien n'a été changé.
+
+### Deux bugs du jeu : la nouvelle partie, et les objets superposés
+
+**Les objets de la partie d'avant.** Hiei- a lancé une nouvelle partie depuis une partie en cours, et a retrouvé les
+objets de l'ancienne dans son inventaire : trois pistolets, trois aiguillons, trois matraques et le fusil de précision.
+Le jeu vide l'inventaire, mais garde des liens vers la dernière arme tenue. Ils passent à la carte suivante, et l'arme
+emporte tout ce qui vient après elle dans l'inventaire. Les mains vides, il ne se passe rien, d'où un bug facile à
+manquer. Il a ensuite essayé sans le mod, arme en main : le bug est dans Revision, **et aussi dans le Deus Ex
+d'origine**. Avec le mod, ces liens sont effacés. Toujours actif, sans option. À force de tester, on a
+fini par corriger un bug du jeu original, celui de 2000.
+
+**Les objets superposés.** Le jeu place les objets de départ sans marquer leurs cases comme prises : les suivants
+pouvaient tomber sur les mêmes cases, avec ou sans le mod. Dans les sauvegardes de Hiei-, la matraque était sur le
+pistolet, et un soda sur l'aiguillon. Les cases sont maintenant marquées.
 
 ### Les cheats, refaits
 

@@ -109,6 +109,9 @@ aussi cette ligne.
 
 Rien à voir avec la manette ; les fichiers de Revision ne sont pas modifiés.
 
+Hiei- a tellement testé le mod qu'il est aussi tombé sur des bugs du jeu lui-même : plusieurs dans
+Revision, et même un qui était déjà dans le Deus Ex d'origine, en 2000. Ils sont corrigés ici.
+
 - Dans Revision, « Reset to Defaults » sur les écrans de réglages met la sensibilité de la
   souris à 8 (un bug du réglage de sensibilité de Revision). Avec le mod, elle revient à 3, la
   valeur d'une installation neuve de Revision.
@@ -116,6 +119,11 @@ Rien à voir avec la manette ; les fichiers de Revision ne sont pas modifiés.
   ligne surlignée. Avec le mod, les deux correspondent.
 - Wave Select du mode Survival : Restore Defaults ne faisait rien, Cancel gardait la nouvelle
   vague, et le curseur affichait toujours 0 à la réouverture. Les trois marchent avec le mod.
+- (Prévu pour la 2.0) Une nouvelle partie lancée depuis une partie en cours, une arme en main,
+  gardait des objets de l'ancienne (un bug du Deus Ex d'origine aussi). Avec le mod, la nouvelle
+  partie repart de zéro.
+- (Prévu pour la 2.0) Les objets ramassés pouvaient tomber sur les cases des objets de départ
+  dans l'inventaire. Avec le mod, ces cases sont marquées comme prises.
 
 ## Rapports de bugs
 
@@ -161,6 +169,7 @@ Elles sont toutes **désactivées par défaut** : sans elles, le jeu se joue com
 | Quick medkit and cell | Roue des armes ouverte (LB tenu), X utilise un medkit et Y une biocell |
 | Swap wheels | LB ouvre la roue des augmentations et RB celle des armes, au lieu de l'inverse. Quick medkit and cell suit la roue des armes. Rien ne change dans les menus |
 | Keep weapon in hand | X ne range plus l'arme quand rien n'est à portée : on peut le marteler pour ramasser les objets. Un clic du stick droit range l'arme, un autre la ressort |
+| Walk over to pick up | Marcher sur un objet au sol, ou juste devant, le ramasse. Pas ce qui est sur une table, ce que vous venez de lâcher, ce qui appartient à quelqu'un, ni ce qui est exclu dans le menu Item Refusal de Revision : X les prend toujours. Les corps sont toujours à fouiller. Aussi au clavier et à la souris |
 | Loot broken crates | Le contenu d'une caisse, d'un carton ou d'une poubelle cassés à portée de main, avec n'importe quelle arme, va directement dans l'inventaire. Il reste par terre s'il n'y a pas la place, ou si vous l'avez cassée de plus loin. Aussi au clavier et à la souris |
 | Radar | Ceux que vous avez déjà vus et ceux qui en ont après vous, à votre étage. Gris : calme, orange : cherche, rouge : attaque, vert : allié. Dans le style HumanRev, qui a le sien : On, No sonar ou Off |
 

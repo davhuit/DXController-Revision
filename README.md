@@ -102,6 +102,9 @@ Anything else is experimental, not recommended and untested:
 
 Not related to the gamepad; Revision's files are not modified.
 
+Hiei- tested the mod so much that he also ran into bugs of the game itself: several in Revision, and
+even one that was already in the original Deus Ex, back in 2000. They are fixed here.
+
 - In Revision, "Reset to Defaults" on the settings screens sets the
   mouse sensitivity to 8 (a bug in Revision's sensitivity setting). With the mod, it is reset
   to 3, the value of a fresh Revision install.
@@ -109,6 +112,10 @@ Not related to the gamepad; Revision's files are not modified.
   row's. With the mod, the two match.
 - Survival's Wave Select: Restore Defaults did nothing, Cancel kept the new wave, and the slider
   always showed 0 when opened again. All three work with the mod.
+- (Coming in 2.0) New Game from a game in progress, with a weapon in hand, kept items of the old
+  game (a bug of the original Deus Ex too). With the mod, the new game starts clean.
+- (Coming in 2.0) Items picked up could land on the squares of the starting items in the
+  inventory. With the mod, those squares are marked as taken.
 
 ## Bug reports
 
@@ -153,6 +160,7 @@ all **off by default**: without them, the game plays as before.
 | Quick medkit and cell | With the weapon wheel open (LB held), X uses a medkit and Y a bioelectric cell |
 | Swap wheels | LB opens the augmentation wheel and RB the weapon wheel, instead of the other way round. Quick medkit and cell follows the weapon wheel. Nothing changes in the menus |
 | Keep weapon in hand | X no longer puts your weapon away when nothing is in reach, so you can mash it to pick things up. A click of the right stick puts the weapon away, another takes it back |
+| Walk over to pick up | Walk over an item on the floor, or right up to it, to pick it up. Not what is on a table, what you have just dropped, what belongs to someone, nor what Revision's own Item Refusal settings exclude: X still takes those. Bodies still have to be searched. Keyboard and mouse too |
 | Loot broken crates | Break a crate, a box or a trash can within reach, with any weapon, and what was inside goes straight to your inventory. It stays on the floor if there is no room, or if you broke it from farther away. Keyboard and mouse too |
 | Radar | People already seen, and those who are after you, on your floor. Grey: calm, orange: searching, red: attacking, green: ally. In the HumanRev style, which has its own: On, No sonar or Off |
 

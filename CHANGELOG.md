@@ -683,9 +683,9 @@ The page stays in the mod; which lines are kept will be decided for the final ve
 
 Everything from v1.6 to v1.9 is finished here, along with a few new things. The `gameplay-assists` branch
 has been merged into the main one. The options of the Gameplay Assists page are still all **off by
-default**, and the page now has ten lines.
+default**, and the page now has eleven lines.
 
-![The Gameplay Assists page, before Loot broken crates was added](docs/screenshots/v2.0/gameplay-assists.jpg)
+![The Gameplay Assists page, before the last two options were added](docs/screenshots/v2.0/gameplay-assists.jpg)
 
 **What changes since v1.5**
 
@@ -695,6 +695,7 @@ default**, and the page now has ten lines.
 | Corners | no way to lean with the pad | D-pad left / right; *Third-person cover* to do it hidden, seen from the outside |
 | Radar | Human Revolution style only | *Radar* in every style |
 | Medkit, bioelectric cell | take it in hand, then use it | *Quick medkit and cell*: LB held, then X or Y |
+| Items on the floor | one press each | *Walk over to pick up*: picked up by walking |
 | Content of a broken crate | to pick up from the floor | *Loot broken crates*: straight to the inventory |
 | Weapon and augmentation wheels | LB and RB, fixed | *Swap wheels*: the other way round |
 | Melee from behind | a narrow area of the back | *Melee back assist* |
@@ -813,6 +814,24 @@ X only picks up and uses, and still puts down a body or a crate. A click of the 
 and a second click takes it back. With LT held, that click still opens the added scope. Pad only: the
 mouse has not changed.
 
+### Walk over to pick up
+
+Hiei- was still missing items, and his first idea was to hold X to pick up everything. The first try asked to aim at each
+item: impossible, as X and the right stick are under the same thumb. The second one took everything in front of the player,
+and worked, once this was found: when the game gets a button press, it reports the button as released on the next frame,
+even if it is still held.
+
+Then he had a better idea, with no button at all: walk over an item on the floor, or right up to it, and it is picked up,
+as in other shooters. It replaces the first one.
+
+- Not what is on a table: X, as before. Bodies still have to be searched.
+- What the player has just dropped does not come straight back.
+- What belongs to someone is left alone, so as not to steal by accident.
+- Revision's own Item Refusal menu applies: tick the sodas there, and they stay on the floor.
+- With no room left, the game's message shows once, not again and again.
+
+It also works with keyboard and mouse.
+
 ### Loot broken crates
 
 Hiei-'s idea: break a crate, and what was inside goes straight to the inventory. The first plan was melee weapons only.
@@ -865,6 +884,19 @@ scrolls the list, and **A** hides or shows the descriptions of the ammo.
 - With a grenade in hand, holding RT threw all of them, one after the other. It is now one grenade each time.
 
 The game does the same with the mouse, where nothing was changed.
+
+### Two bugs of the game: New Game, and items on top of each other
+
+**Items of the previous game.** Hiei- started a new game from a game in progress, and found the items of the old one
+in his inventory: three pistols, three prods, three batons, and the sniper rifle. The game empties the inventory, but
+keeps links to the last weapon held. They go along to the next map, and that weapon takes with it everything that comes
+after it in the inventory. With empty hands, nothing happens, which is why it is easy to miss. He then tried without
+the mod, weapon in hand: the bug is in Revision, **and in the original Deus Ex too**. With the mod, those links are
+cleared. Always on, no option. All that testing ended up fixing a bug of the original game, from 2000.
+
+**Items on top of each other.** The game places the starting items without marking their squares as taken: the next
+ones could land on the same squares, with or without the mod. In Hiei-'s saves, the baton was on the pistol, and a soda
+on the prod. The squares are now marked.
 
 ### Cheats, done again
 

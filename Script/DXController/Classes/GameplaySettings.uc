@@ -37,6 +37,10 @@ var config bool SwapWheels;
 // click does, see ControllerConsole.KeyEvent.
 var config bool KeepInHand;
 
+// Walking over an item on the floor picks it up, see DXCPlayer.UpdateWalkPickUp. Keyboard
+// and mouse too.
+var config bool WalkPickUp;
+
 // What is in a crate broken within reach goes to the inventory, see
 // DXCPlayer.LootBrokenCrate. Keyboard and mouse too.
 var config bool LootCrates;
@@ -59,6 +63,7 @@ defaultproperties
     QuickItems=False
     SwapWheels=False
     KeepInHand=False
+    WalkPickUp=False
     LootCrates=False
     RadarMode=0
     CheatsEnabled=False

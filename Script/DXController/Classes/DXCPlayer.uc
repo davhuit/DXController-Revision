@@ -104,6 +104,10 @@ const SnapSwitchMax   = 10923;   // 60 degrees on each side of the current targe
 var bool  bBackHitDebug;      // BackHitDebug: shows each melee hit on screen
 var float LastBackHitTime;    // one bonus per swing (the nano sword traces twice)
 
+const WalkPickUpMargin  = 10;    // around the player
+const WalkPickUpAhead   = 40;    // in front
+const WalkPickUpHeight  = 30;    // above the feet: the floor, not the tables
+const WalkForgetDist    = 200;   // items left there can be taken again from this far
 const LootReach         = 112;   // crates: as far as an item can be picked up
 const BackHitMaxRange   = 96;    // melee weapons only (they use 80)
 const BackHitTorsoHalf  = 0.30;  // x CollisionRadius; the game's limit is 0.35
@@ -143,6 +147,11 @@ var transient Containers LootCrate;
 var transient bool bLootCrate;
 var transient vector LootSpot;
 var transient float LootRadius;
+
+// Items on the floor (GameplaySettings.WalkPickUp): see UpdateWalkPickUp.
+var transient float WalkPickUpTime;
+var transient Inventory WalkLeft[16];   // refused by the game or dropped by the player
+var transient int WalkLeftNext;
 
 function bool WantsLeanView()
 {
@@ -412,6 +421,24 @@ function PlayRunning()
 
 // Travel is scheduled: let the root window drop window-held actor refs before
 // Browse hard-deletes the player's aug/skill actors.
+// Revision bug: New Game from a game in progress destroys the inventory, but these still
+// point to the last item held. They travel to the next map, and that item takes along all
+// those that came after it in the inventory: the new game started with the old items.
+function ForgetHeldItems()
+{
+    LastInHand = None;
+    ClientInHandPending = None;
+    SelectedItem = None;
+    PendingWeapon = None;
+    PutAwayItem = None;
+}
+
+function ResetPlayerToDefaults()
+{
+    Super.ResetPlayerToDefaults();
+    ForgetHeldItems();
+}
+
 function PreTravel()
 {
     if (ControllerRootWindow(rootWindow) != None)
@@ -443,6 +470,8 @@ function UpdateRotation(float DeltaTime, float maxPitch)
         LootBrokenCrate();
     if (Class'GameplaySettings'.Default.LootCrates)
         NoteCrate(Containers(FrobTarget));
+    if (Class'GameplaySettings'.Default.WalkPickUp)
+        UpdateWalkPickUp(DeltaTime);
     if (bAmphibious && bCheatsEnabled)
         swimTimer = swimDuration;
     if (bSnapHoldStick && (SnapTarget != None))
@@ -1124,8 +1153,20 @@ function UseWheelItem(bool bMedkit)
 function ResetPlayer(optional bool bTraining, optional bool bChallengeRetry)
 {
     Super.ResetPlayer(bTraining, bChallengeRetry);
+    MarkStartingItems();
     if (!bTraining && Class'GameplaySettings'.Default.StartWithBaton)
         GiveStartingBaton();
+}
+
+// The game gives the starting items their place without marking it as taken in the grid:
+// the baton, then anything picked up, could land on top of them.
+function MarkStartingItems()
+{
+    local Inventory item;
+
+    ClearInventorySlots();
+    for (item = Inventory; item != None; item = item.Inventory)
+        SetInvSlots(item, 1);
 }
 
 function GiveStartingBaton()
@@ -1228,6 +1269,97 @@ function LootBrokenCrate()
         PickUpItem(found[i]);
     if (count > 0)
         FrobTarget = None;
+}
+
+// Items on the floor under the player's feet or just in front, ten times a second. Not those the player
+// just dropped, nor those that belong to someone, nor those of the game's Item Refusal
+// settings: X still takes them.
+function UpdateWalkPickUp(float DeltaTime)
+{
+    local Inventory item;
+    local Inventory found[8];
+    local vector offset, ahead;
+    local float reach, feet;
+    local int count, i;
+
+    WalkPickUpTime += DeltaTime;
+    if (WalkPickUpTime < 0.1)
+        return;
+    WalkPickUpTime = 0;
+    if ((Level.NetMode != NM_Standalone) || RestrictInput() || (CarriedDecoration != None)
+        || ((inHand != None) && inHand.IsA('POVCorpse')))
+        return;
+
+    for (i = 0; i < ArrayCount(WalkLeft); i++)
+        if ((WalkLeft[i] != None) && (VSize(WalkLeft[i].Location - Location) > WalkForgetDist))
+            WalkLeft[i] = None;
+
+    feet = Location.Z - CollisionHeight;
+    ahead = vector(ViewRotation);
+    ahead.Z = 0;
+    ahead = Normal(ahead);
+    foreach RadiusActors(Class'Inventory', item, CollisionHeight + 100)
+    {
+        offset = item.Location - Location;
+        offset.Z = 0;
+        reach = CollisionRadius + item.CollisionRadius + WalkPickUpMargin;
+        if ((Normal(offset) dot ahead) > 0.7)
+            reach += WalkPickUpAhead;
+        if ((count < ArrayCount(found)) && (item.Owner == None) && !item.bDeleteMe && !item.bOwned
+            && IsFrobbable(item) && (VSize(offset) < reach) && (Abs(item.Location.Z - feet) < WalkPickUpHeight)
+            && !WasWalkLeft(item) && !GetItemRefusalSetting(item) && FastTrace(item.Location, Location))
+        {
+            found[count] = item;
+            count++;
+        }
+    }
+    for (i = 0; i < count; i++)
+    {
+        PickUpItem(found[i]);
+        // No room, too much ammo: one message, until the player has walked away.
+        if ((found[i] != None) && !found[i].bDeleteMe && (found[i].Owner == None))
+            NoteWalkLeft(found[i]);
+    }
+    if (count > 0)
+        FrobTarget = None;
+}
+
+function NoteWalkLeft(Inventory item)
+{
+    WalkLeft[WalkLeftNext] = item;
+    WalkLeftNext++;
+    if (WalkLeftNext >= ArrayCount(WalkLeft))
+        WalkLeftNext = 0;
+}
+
+function bool WasWalkLeft(Inventory item)
+{
+    local int i;
+
+    for (i = 0; i < ArrayCount(WalkLeft); i++)
+        if (WalkLeft[i] == item)
+            return True;
+    return False;
+}
+
+// What the player drops must not come straight back. A stack drops a new item, so mark all
+// those of that class around.
+exec function bool DropItem(optional Inventory inv, optional bool bDrop)
+{
+    local Class<Inventory> dropped;
+    local Inventory item;
+    local bool bResult;
+
+    if (inv != None)
+        dropped = inv.Class;
+    else if (inHand != None)
+        dropped = inHand.Class;
+    bResult = Super.DropItem(inv, bDrop);
+    if (Class'GameplaySettings'.Default.WalkPickUp && (dropped != None))
+        foreach RadiusActors(Class'Inventory', item, WalkForgetDist)
+            if ((item.Class == dropped) && (item.Owner == None) && !WasWalkLeft(item))
+                NoteWalkLeft(item);
+    return bResult;
 }
 
 // Same steps as ParseRightClick on an item, with the game's own messages. Left on the

@@ -125,12 +125,24 @@ function OpenWheel(ControllerRootWindow root, bool bLB)
         root.radial.Open(root.radial.WM_Aug);
 }
 
-// GameplaySettings.KeepInHand: something in hand that can be put away. Not a body or an
-// object being carried, which X still puts down.
+// Something in hand that can be put away. Not a body or an object being carried, which X
+// still puts down.
 function bool HasItemToPutAway(DeusExPlayer p)
 {
-    return Class'GameplaySettings'.Default.KeepInHand && (p.inHand != None)
-        && !p.inHand.IsA('POVCorpse') && (p.CarriedDecoration == None);
+    return (p.inHand != None) && !p.inHand.IsA('POVCorpse') && (p.CarriedDecoration == None);
+}
+
+// X (ParseRightClick) with nothing highlighted puts the item in hand away: missing an
+// object while mashing X loses the weapon. With GameplaySettings.KeepInHand, it no longer
+// does, the R-stick click does instead. True if the key was used.
+function bool HandleUseKey(DeusExPlayer p, EInputAction Action)
+{
+    local ControllerRootWindow root;
+
+    root = ControllerRootWindow(p.rootWindow);
+    return Class'GameplaySettings'.Default.KeepInHand && (Action == IST_Press)
+        && (p.FrobTarget == None) && HasItemToPutAway(p) && !p.RestrictInput()
+        && (root != None) && !root.IsAnyUIForeground();
 }
 
 // KeepInHand, R-stick click: puts the item in hand away, and the next click takes it back
@@ -426,14 +438,10 @@ event bool KeyEvent(EInputKey Key, EInputAction Action, FLOAT Delta)
         if (HandleLeanKey(p, GetLeanSide(Key), Action))
             return true;
     }
-    else if (Key == IK_Joy3 && Action == IST_Press && p.FrobTarget == None && HasItemToPutAway(p)
-        && !p.RestrictInput() && ControllerRootWindow(p.rootWindow) != None
-        && !ControllerRootWindow(p.rootWindow).IsAnyUIForeground())
+    else if (Key == IK_Joy3)
     {
-        // Revision port: X (ParseRightClick) with nothing highlighted puts the item in
-        // hand away, so missing an object while mashing X loses the weapon. With
-        // GameplaySettings.KeepInHand, the R-stick click puts away instead.
-        return true;
+        if (HandleUseKey(p, Action))
+            return true;
     }
     else if (Key == IK_Joy10)
     {
