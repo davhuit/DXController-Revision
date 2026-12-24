@@ -163,7 +163,7 @@ all **off by default**: without them, the game plays as before.
 | Walk over to pick up | Walk over an item on the floor, or right up to it, to pick it up. Not what is on a table, what you have just dropped, what belongs to someone, nor what Revision's own Item Refusal settings exclude: X still takes those. Bodies still have to be searched. Keyboard and mouse too |
 | Loot broken crates | Break a crate, a box or a trash can within reach, with any weapon, and what was inside goes straight to your inventory. It stays on the floor if there is no room, or if you broke it from farther away. Keyboard and mouse too |
 | Automatic keys | A locked door opens directly if you have its key, without taking the key ring in hand. The key ring can still lock it again. Keyboard and mouse too |
-| Radar | People already seen, and those who are after you, on your floor. Grey: calm, orange: searching, red: attacking, green: ally. In the HumanRev style, which has its own: On, No sonar or Off |
+| Radar | People already seen, and those who are after you, on your floor. Grey: calm, orange: searching, red: attacking, green: ally. Cameras and turrets too. In the HumanRev style, which has its own: Revision (its own look), On (this one, with the limits of your augmentations), No sonar or Off |
 
 The **Cheats** button of that page (Y) opens the game's cheats in menus: god mode, ghost, weapons, items,
 augmentations one by one, levels... Using one blocks the achievements for the current game, as with the console.

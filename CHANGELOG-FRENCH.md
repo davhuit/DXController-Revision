@@ -855,8 +855,14 @@ calme, en recherche, en attaque.
   trop petit. La portée et le cadre ont été agrandis, et un ennemi tout proche ne se cache plus sous la flèche
   du joueur.
 - Les flèches rouges qui montrent d'où viennent les tirs sont maintenant sous le radar.
-- Dans le style Human Revolution, le radar de Revision reste, avec ses augmentations. L'option permet de couper le
-  sonar une fois acheté (*No sonar*), ou de cacher le radar.
+- **Les caméras et les tourelles** (idée de Hiei-, qui a trouvé leurs icônes dans une vidéo de Human Revolution) : un
+  anneau avec l'objectif qui dépasse pour une caméra, un corps et deux canons pour une tourelle, tournés vers ce
+  qu'elles regardent. Gris au calme. Une caméra est orange tant qu'elle voit le joueur, et rouge quand l'alarme
+  sonne. Une tourelle est rouge quand elle le vise, et verte si elle a été retournée contre les autres. Celles qui
+  sont coupées ne s'affichent pas.
+- Dans le style Human Revolution, le radar de Revision reste par défaut (*Revision*). *On* met celui-ci à la place
+  (encore une idée de Hiei-), et rien n'est gratuit : la portée, les couleurs, les caméras et tourelles, la mémoire et
+  le sonar s'achètent toujours avec les augmentations. *No sonar* coupe le sonar une fois acheté, *Off* cache le radar.
 
 | Première taille | Taille finale |
 |---|---|
@@ -865,6 +871,11 @@ calme, en recherche, en attaque.
 Quatre ennemis autour, quatre flèches (l'un d'eux est dans l'escalier, à gauche) :
 
 ![Quatre ennemis et quatre flèches rouges sur le radar](docs/screenshots/v2.0/radar-hostile.jpg)
+
+Une caméra voit le joueur (orange), puis l'alarme sonne et la tourelle le vise (rouge). Enfin, depuis un ordinateur
+de sécurité, la caméra est coupée et la tourelle est de son côté (verte) :
+
+![Sur le radar : une caméra en orange, puis la caméra et la tourelle en rouge, puis la tourelle en vert](docs/screenshots/v2.0/radar-camera-turret.jpg)
 
 ### Medkit et biocell rapides
 
@@ -960,6 +971,13 @@ modification, en vert.
 Le **porte-clés** et la **boîte de munitions**, en bas à droite, n'étaient accessibles qu'à la souris. Ils sont
 maintenant au bout de la grille : droite mène au porte-clés, puis aux munitions, puis ramène à la grille. Le stick
 droit fait défiler la liste, et **A** cache ou affiche les descriptions des munitions.
+
+### Start dans les menus
+
+Dans tous les écrans qui ont un bouton OK (options, manette, Biomod et Shifter, HDTP, Revision, clavier...), **Start**
+appuie maintenant dessus : il enregistre et revient à l'écran d'avant (idée de Hiei-). En jeu, Start fermait jusque-là
+tous les menus d'un coup depuis ces écrans ; Back le fait toujours. Les écrans sans bouton OK, comme Load Game, n'ont
+pas changé.
 
 ### Tirer en gardant RT
 

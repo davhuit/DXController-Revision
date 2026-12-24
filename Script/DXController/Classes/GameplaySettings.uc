@@ -49,8 +49,8 @@ var config bool AutoKeys;
 // DXCPlayer.LootBrokenCrate. Keyboard and mouse too.
 var config bool LootCrates;
 
-// The Human Revolution style's radar, see DXCHUDRadarDisplay. 0: the game's own (that
-// style only), 1: those already seen, 2: hidden.
+// See DXCHUDRadarDisplay. 0: the game's own (Human Revolution style only), 1: the mod's,
+// only those already seen, 2: hidden, 3: the mod's, with the sonar augmentation of that style.
 var config int RadarMode;
 
 // Cheats page, first row. The game turns cheats off when a save is loaded:

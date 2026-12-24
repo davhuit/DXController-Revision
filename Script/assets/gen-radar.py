@@ -8,6 +8,8 @@
   RadarBack.png    same shape, filled: a modulation veil (128 = unchanged, see gen-veil.py)
   RadarArrows.png  128x128. Top half, 8 x 4 cells: the arrow turned clockwise by 11.25
                    degrees. Below, on the left: the player's
+  RadarDevices.png 128x128, the same 8 x 4 cells twice: security camera (a ring, the
+                   lens sticking out), then turret (full body, two short barrels, a small fork behind)
 
 The arrows are drawn 1:1, the game does not smooth them. The frame and the arrows are white on black, drawn DSTY_Translucent with the tile
 colour. BOX_W, BOX_H and the cells MUST match the constants of the class.
@@ -54,12 +56,44 @@ def arrows():
     return im.resize((128, 128), Image.BOX)
 
 
+def devices():
+    im = Image.new("L", (128 * SS, 128 * SS), 0)
+    d = ImageDraw.Draw(im)
+
+    def turned(cx, cy, a, points):
+        return [((cx + x * math.cos(a) - y * math.sin(a)) * SS,
+                 (cy + x * math.sin(a) + y * math.cos(a)) * SS) for x, y in points]
+
+    def disc(cx, cy, a, y, radius, fill):
+        (x0, y0), = turned(cx, cy, a, [(0, y)])
+        d.ellipse((x0 - radius * SS, y0 - radius * SS, x0 + radius * SS, y0 + radius * SS), fill=fill)
+
+    for i in range(32):
+        a = math.radians(i * 11.25)
+        cx = (i % 8 + 0.5) * CELL
+        cy = (i // 8 + 0.5) * CELL
+        disc(cx, cy, a, 1.9, 4.4, 255)
+        disc(cx, cy, a, 1.9, 3.1, 0)
+        disc(cx, cy, a, 1.7, 1.7, 255)
+        d.polygon(turned(cx, cy, a, [(-1.7, 1.7), (-1.9, -5.0), (-1.0, -6.6), (1.0, -6.6), (1.9, -5.0), (1.7, 1.7)]), fill=255)
+        cy += 4 * CELL
+        # A full body, two short barrels in front, a small fork behind.
+        d.polygon(turned(cx, cy, a, [(-3.4, -2.2), (0.0, -3.4), (3.4, -2.2), (4.6, 1.6), (2.6, 3.8), (-2.6, 3.8), (-4.6, 1.6)]), fill=255)
+        for side in (-1, 1):
+            d.polygon(turned(cx, cy, a, [(side * x, y) for x, y in
+                      [(2.0, 0.0), (3.0, -5.6), (4.9, -5.6), (4.9, 1.6), (3.4, 2.8)]]), fill=255)
+            d.polygon(turned(cx, cy, a, [(side * x, y) for x, y in
+                      [(0.0, 3.0), (0.0, 5.0), (0.8, 6.6), (2.1, 6.6), (1.8, 3.0)]]), fill=255)
+    return im.resize((128, 128), Image.BOX)
+
+
 def main():
     out = Path(sys.argv[1]) if len(sys.argv) > 1 else (Path(__file__).parent / "radar-gen")
     out.mkdir(parents=True, exist_ok=True)
     box(None, 255, 0).save(out / "RadarFrame.png")
     box(BACK, BACK, 128).save(out / "RadarBack.png")
     arrows().save(out / "RadarArrows.png")
+    devices().save(out / "RadarDevices.png")
 
 
 if __name__ == "__main__":

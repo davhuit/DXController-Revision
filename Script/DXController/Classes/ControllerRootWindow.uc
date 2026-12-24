@@ -987,6 +987,11 @@ event bool VirtualKeyPressed(EInputKey key, bool bRepeat)
             return true;
         }
 
+        // Every screen with an OK button (the options and their pages): Start
+        // presses it.
+        if (PressOKButton())
+            return true;
+
         if (activeNav != None && !activeNav.AllowsMenuToggle())
         {
             class'DXControllerDebug'.static.NavLog(
@@ -1066,6 +1071,31 @@ event bool VirtualKeyPressed(EInputKey key, bool bRepeat)
         "DXC-VKP key=" $ string(bkey) $ " unmatched, Super returned="
         $ string(superResult));
     return superResult;
+}
+
+// Presses the OK button of the screen on top. False if it has none.
+function bool PressOKButton()
+{
+    local MenuUIScreenWindow s;
+    local int i, action;
+
+    s = MenuUIScreenWindow(GetTopWindow());
+    if (s == None)
+        return false;
+    // Keyboard / Mouse, waiting for the key to assign.
+    if ((MenuScreenCustomizeKeys(s) != None) && MenuScreenCustomizeKeys(s).bWaitingForInput)
+        return true;
+    for (i = 0; i < ArrayCount(s.actionButtons); i++)
+    {
+        action = s.actionButtons[i].action;
+        if ((action == 1) && (s.actionButtons[i].btn != None))     // MenuUIWindow's AB_OK
+        {
+            if (s.actionButtons[i].btn.bIsSensitive)
+                s.actionButtons[i].btn.PressButton();
+            return true;
+        }
+    }
+    return false;
 }
 
 function int FindPersonaScreenIndex(Class<PersonaScreenBaseWindow> c)

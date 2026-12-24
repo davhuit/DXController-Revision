@@ -784,8 +784,13 @@ drawn again, after pictures he took in the real Human Revolution: allies, calm, 
   frame that was too small. The range and the frame were made larger, and an enemy close by no longer hides
   under the player's arrow.
 - The red arrows that show where shots come from are now under the radar.
-- In the Human Revolution style, Revision's own radar stays, with its augmentations. The option can turn off
-  the sonar once bought (*No sonar*), or hide the radar.
+- **Cameras and turrets** (Hiei-'s idea, who found their icons in a video of Human Revolution): a ring with the
+  lens sticking out for a camera, a body with two barrels for a turret, turned where they look. Grey when calm.
+  A camera is orange while it sees the player, and red once the alarm rings. A turret is red when it aims at him,
+  and green when it was turned against the others. Those that are off are not shown.
+- In the Human Revolution style, Revision's own radar stays by default (*Revision*). *On* draws this one instead
+  (Hiei-'s idea too), and nothing is free: range, colours, cameras and turrets, memory and sonar still have to be
+  bought as augmentations. *No sonar* turns off the sonar once bought, *Off* hides the radar.
 
 | First size | Final size |
 |---|---|
@@ -794,6 +799,11 @@ drawn again, after pictures he took in the real Human Revolution: allies, calm, 
 Four enemies around, four arrows (one of them is on the stairs, on the left):
 
 ![Four enemies and four red arrows on the radar](docs/screenshots/v2.0/radar-hostile.jpg)
+
+A camera sees the player (orange), then the alarm rings and the turret aims at him (red). Last, from a security
+computer, the camera is off and the turret on his side (green):
+
+![On the radar: a camera in orange, then the camera and the turret in red, then the turret in green](docs/screenshots/v2.0/radar-camera-turret.jpg)
 
 ### Quick medkit and cell
 
@@ -884,6 +894,12 @@ grid (in v1.5 too). Fixed, and the D-pad now only moves between the weapons that
 The **key ring** and the **ammo box**, at the bottom right, could only be clicked with the mouse. They are now at
 the end of the grid: right goes to the key ring, then to the ammo box, then back to the grid. The right stick
 scrolls the list, and **A** hides or shows the descriptions of the ammo.
+
+### Start in the menus
+
+In every screen with an OK button (options, controller, Biomod and Shifter, HDTP, Revision, keyboard...), **Start** now
+presses it: it saves, and goes back one screen (Hiei-'s idea). In game, Start used to close all the menus at once from
+there; Back still does. Screens without an OK button, such as Load Game, did not change.
 
 ### Shooting with RT held
 

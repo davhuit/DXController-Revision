@@ -20,8 +20,8 @@ function ConfigurationChanged()
     local float w, h;
 
     Super.ConfigurationChanged();
-    if ((radarDisplay != None) && (damageDisplay != None) && (Class'GameplaySettings'.Default.RadarMode == 1)
-        && !Class'DXCHUDRadarDisplay'.static.HasOwnRadar(DeusExPlayer(GetPlayerPawn())))
+    if ((radarDisplay != None) && (damageDisplay != None)
+        && (DXCHUDRadarDisplay(radarDisplay) != None) && DXCHUDRadarDisplay(radarDisplay).bOurs)
     {
         damageDisplay.QueryPreferredSize(w, h);
         damageDisplay.ConfigureChild(0, radarDisplay.y + radarDisplay.height + 4, w, h);
