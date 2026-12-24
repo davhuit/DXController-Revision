@@ -29,6 +29,10 @@ var config bool ThirdPersonCover;
 // ControllerConsole.HandleWheelItem.
 var config bool QuickItems;
 
+// Gamepad: LB opens the augmentation wheel and RB the weapon wheel, see
+// ControllerConsole.OpenWheel.
+var config bool SwapWheels;
+
 // The Human Revolution style's radar, see DXCHUDRadarDisplay. 0: the game's own (that
 // style only), 1: those already seen, 2: hidden.
 var config int RadarMode;
@@ -45,6 +49,7 @@ defaultproperties
     AimSnap=False
     ThirdPersonCover=False
     QuickItems=False
+    SwapWheels=False
     RadarMode=0
     CheatsEnabled=False
 }

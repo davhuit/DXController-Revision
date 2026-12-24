@@ -752,9 +752,9 @@ La page reste dans le mod ; le choix des lignes gardées se fera pour la version
 
 Tout ce qui va de la v1.6 à la v1.9 est terminé ici, avec quelques nouveautés. La branche `gameplay-assists` a
 été fusionnée dans la branche principale. Les options de la page Gameplay Assists sont toujours toutes
-**désactivées par défaut**, et la page a maintenant sept lignes.
+**désactivées par défaut**, et la page a maintenant huit lignes.
 
-![La page Gameplay Assists et ses sept options](docs/screenshots/v2.0/gameplay-assists.jpg)
+![La page Gameplay Assists, avant l'ajout de Swap wheels](docs/screenshots/v2.0/gameplay-assists.jpg)
 
 **Ce qui change depuis la v1.5**
 
@@ -764,6 +764,7 @@ Tout ce qui va de la v1.6 à la v1.9 est terminé ici, avec quelques nouveautés
 | Les coins de mur | impossible de se pencher à la manette | croix gauche / droite ; *Third-person cover* pour le faire caché, vu de l'extérieur |
 | Radar | seulement dans le style Human Revolution | *Radar* dans tous les styles |
 | Medkit, biocell | à prendre en main, puis à utiliser | *Quick medkit and cell* : LB tenu, puis X ou Y |
+| Roues des armes et des augmentations | LB et RB, fixes | *Swap wheels* : l'inverse |
 | Coup de mêlée dans le dos | une zone étroite du dos | *Melee back assist* |
 | Début de partie | pas de matraque pour assommer | *Start with a baton* |
 | Fusil de précision et LAW | un seul zoom | *Sniper zoom levels* : trois |
@@ -866,6 +867,13 @@ Quatre ennemis autour, quatre flèches (l'un d'eux est dans l'escalier, à gauch
 
 Roue des armes ouverte (LB tenu), **X** utilise un medkit et **Y** une biocell, et l'arme reste en main. La
 légende sous la roue indique combien il en reste. En choisir un dans la roue l'utilise aussi.
+
+### Inverser les roues
+
+Demandé par un joueur du mod d'origine, et transmis par Hiei-. Avec l'option *Swap wheels*, **LB** ouvre la roue
+des augmentations et **RB** celle des armes. *Quick medkit and cell* suit la roue des armes : RB tenu, puis X ou Y.
+Seules les roues changent : dans les menus, LB et RB changent toujours d'onglet. Testé par Hiei- dans le style
+Vanilla, y compris en changeant l'option en pleine partie.
 
 ### Aim assist : chaque arme a ses réglages
 

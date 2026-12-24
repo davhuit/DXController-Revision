@@ -151,6 +151,7 @@ all **off by default**: without them, the game plays as before.
 | Aim assist | Hold LT to aim at the closest target and follow it. Each weapon has its own settings: see the [aim assist page](AIM-ASSIST.md) |
 | Third-person cover | Standing still by a corner, hold D-pad left / right to look around it while hidden, seen from the outside as in Human Revolution. LT leans out and aims, RT alone fires blind |
 | Quick medkit and cell | With the weapon wheel open (LB held), X uses a medkit and Y a bioelectric cell |
+| Swap wheels | LB opens the augmentation wheel and RB the weapon wheel, instead of the other way round. Quick medkit and cell follows the weapon wheel. Nothing changes in the menus |
 | Radar | People already seen, and those who are after you, on your floor. Grey: calm, orange: searching, red: attacking, green: ally. In the HumanRev style, which has its own: On, No sonar or Off |
 
 The **Cheats** button of that page (Y) opens the game's cheats in menus: god mode, ghost, weapons, items,
@@ -168,8 +169,8 @@ DXController's controls, plus the additions of this port (marked *port*).
 | Right stick | Look |
 | A / B / X / Y | Jump / Reload / Use / Switch ammo |
 | RT / LT | Fire / Scope (hold) or laser (toggle; a tap if the weapon also has a scope, or with the aim assist on) |
-| LB (hold) | Weapon / item wheel; with the Quick medkit and cell option, X uses a medkit and Y a bioelectric cell (*port*) |
-| RB (hold) | Augmentation wheel |
+| LB (hold) | Weapon / item wheel; with the Quick medkit and cell option, X uses a medkit and Y a bioelectric cell (*port*). With the Swap wheels option: augmentation wheel (*port*) |
+| RB (hold) | Augmentation wheel. With the Swap wheels option: weapon / item wheel (*port*) |
 | L-stick click | Crouch (hold, or toggle if the game's own crouch option is set that way) |
 | R-stick click | In the inventory, drop the selected item; in game, with LT held and the aim assist on, open / close a scope added to the weapon (*port*) |
 | D-pad | Belt slots 1-4; standing still, hold left / right to lean, in first person or, with the Third-person cover option, seen from the outside (*port*) |

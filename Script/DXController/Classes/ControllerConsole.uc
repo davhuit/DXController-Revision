@@ -113,7 +113,19 @@ function int GetLeanSide(EInputKey Key)
     return 0;
 }
 
-// Weapon wheel open (LB held): X uses a medkit, Y a bioelectric cell, without taking
+// LB opens the weapon wheel and RB the augmentation wheel, or the other way round
+// (GameplaySettings.SwapWheels). Only the wheels: in the menus LB / RB stay the same.
+function OpenWheel(ControllerRootWindow root, bool bLB)
+{
+    if (root.radial == None)
+        return;
+    if (bLB != Class'GameplaySettings'.Default.SwapWheels)
+        root.radial.Open(root.radial.WM_Weapon);
+    else
+        root.radial.Open(root.radial.WM_Aug);
+}
+
+// Weapon wheel open (its button held): X uses a medkit, Y a bioelectric cell, without taking
 // them in hand (GameplaySettings.QuickItems). True if the key was
 // taken: its release must not reach the game.
 function bool HandleWheelItem(DeusExPlayer p, EInputKey Key, EInputAction Action)
@@ -132,7 +144,8 @@ function bool HandleWheelItem(DeusExPlayer p, EInputKey Key, EInputAction Action
             return True;
     }
     root = ControllerRootWindow(p.rootWindow);
-    if (!Class'GameplaySettings'.Default.QuickItems || (Action != IST_Press) || !bGamepadLBHeld
+    if (!Class'GameplaySettings'.Default.QuickItems || (Action != IST_Press)
+        || !(bGamepadLBHeld || bGamepadRBHeld)
         || (root == None) || (root.radial == None)
         || !root.radial.bOpen || (root.radial.mode != root.radial.WM_Weapon)
         || root.IsAnyUIForeground() || p.RestrictInput())
@@ -423,8 +436,7 @@ event bool KeyEvent(EInputKey Key, EInputAction Action, FLOAT Delta)
                 && root != None && !root.IsAnyUIForeground())
             {
                 bGamepadLBHeld = true;
-                if (root.radial != None)
-                    root.radial.Open(root.radial.WM_Weapon);
+                OpenWheel(root, True);
                 return true;
             }
             // A UI screen owns the foreground: LB is not the weapon
@@ -472,8 +484,7 @@ event bool KeyEvent(EInputKey Key, EInputAction Action, FLOAT Delta)
                 && root != None && !root.IsAnyUIForeground())
             {
                 bGamepadRBHeld = true;
-                if (root.radial != None)
-                    root.radial.Open(root.radial.WM_Aug);
+                OpenWheel(root, False);
                 return true;
             }
             // UI foreground: RB belongs to the active nav controller,

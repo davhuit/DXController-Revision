@@ -39,5 +39,5 @@ defaultproperties
     enumText(0)="Off"
     enumText(1)="On"
     actionText="Quick medkit and cell"
-    helpText="Controller only. While holding LB, X uses a medkit and Y a bioelectric cell, and your weapon stays in your hands."
+    helpText="Controller only. With the weapon wheel open, X uses a medkit and Y a bioelectric cell, and your weapon stays in your hands."
 }

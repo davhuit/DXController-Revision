@@ -683,9 +683,9 @@ The page stays in the mod; which lines are kept will be decided for the final ve
 
 Everything from v1.6 to v1.9 is finished here, along with a few new things. The `gameplay-assists` branch
 has been merged into the main one. The options of the Gameplay Assists page are still all **off by
-default**, and the page now has seven lines.
+default**, and the page now has eight lines.
 
-![The Gameplay Assists page, with its seven options](docs/screenshots/v2.0/gameplay-assists.jpg)
+![The Gameplay Assists page, before Swap wheels was added](docs/screenshots/v2.0/gameplay-assists.jpg)
 
 **What changes since v1.5**
 
@@ -695,6 +695,7 @@ default**, and the page now has seven lines.
 | Corners | no way to lean with the pad | D-pad left / right; *Third-person cover* to do it hidden, seen from the outside |
 | Radar | Human Revolution style only | *Radar* in every style |
 | Medkit, bioelectric cell | take it in hand, then use it | *Quick medkit and cell*: LB held, then X or Y |
+| Weapon and augmentation wheels | LB and RB, fixed | *Swap wheels*: the other way round |
 | Melee from behind | a narrow area of the back | *Melee back assist* |
 | Start of the game | no stealth weapon to knock out with | *Start with a baton* |
 | Sniper rifle and LAW | one zoom level | *Sniper zoom levels*: three |
@@ -795,6 +796,13 @@ Four enemies around, four arrows (one of them is on the stairs, on the left):
 
 With the weapon wheel open (LB held), **X** uses a medkit and **Y** a bioelectric cell, and the weapon stays in
 hand. The legend under the wheel shows how many are left. Picking one of them on the wheel uses it too.
+
+### Swap wheels
+
+Asked for by a player of the original mod, and passed on by Hiei-. With this option, **LB** opens the
+augmentation wheel and **RB** the weapon wheel. *Quick medkit and cell* follows the weapon wheel: RB held, then X or
+Y. Only the wheels change: in the menus, LB and RB still switch tabs. Tested by Hiei- in the Vanilla style,
+switching it in the middle of a game too.
 
 ### Aim assist: every weapon has its own settings
 

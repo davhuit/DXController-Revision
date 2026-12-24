@@ -159,6 +159,7 @@ Elles sont toutes **désactivées par défaut** : sans elles, le jeu se joue com
 | Aim assist | Maintenir LT pour viser la cible la plus proche et la suivre. Chaque arme a ses réglages : voir la [page de l'aim assist](AIM-ASSIST-FRENCH.md) |
 | Third-person cover | À l'arrêt près d'un coin, maintenir la croix à gauche ou à droite pour regarder derrière en restant caché, vu de l'extérieur comme dans Human Revolution. LT sort et vise, RT seul tire à l'aveugle |
 | Quick medkit and cell | Roue des armes ouverte (LB tenu), X utilise un medkit et Y une biocell |
+| Swap wheels | LB ouvre la roue des augmentations et RB celle des armes, au lieu de l'inverse. Quick medkit and cell suit la roue des armes. Rien ne change dans les menus |
 | Radar | Ceux que vous avez déjà vus et ceux qui en ont après vous, à votre étage. Gris : calme, orange : cherche, rouge : attaque, vert : allié. Dans le style HumanRev, qui a le sien : On, No sonar ou Off |
 
 Le bouton **Cheats** de cette page (Y) ouvre les cheats du jeu dans des menus : god mode, ghost, armes, objets,
@@ -176,8 +177,8 @@ Les commandes de DXController, plus les ajouts de ce portage (marqués *portage*
 | Stick droit | Regarder |
 | A / B / X / Y | Sauter / Recharger / Utiliser / Changer de munitions |
 | RT / LT | Tirer / Lunette (maintenir) ou laser (bascule ; appui bref si l'arme a aussi une lunette, ou avec l'aim assist) |
-| LB (maintenir) | Roue des armes et objets ; avec l'option Quick medkit and cell, X utilise un medkit et Y une biocell (*portage*) |
-| RB (maintenir) | Roue des augmentations |
+| LB (maintenir) | Roue des armes et objets ; avec l'option Quick medkit and cell, X utilise un medkit et Y une biocell (*portage*). Avec l'option Swap wheels : roue des augmentations (*portage*) |
+| RB (maintenir) | Roue des augmentations. Avec l'option Swap wheels : roue des armes et objets (*portage*) |
 | Clic stick gauche | S'accroupir (maintenir, ou bascule selon le réglage du jeu) |
 | Clic stick droit | Dans l'inventaire, lâcher l'objet sélectionné ; en jeu, en tenant LT avec l'aim assist activé, ouvrir / fermer une lunette ajoutée à l'arme (*portage*) |
 | Croix directionnelle | Emplacements 1 à 4 de la ceinture ; à l'arrêt, maintenir gauche / droite pour se pencher, en première personne ou, avec l'option Third-person cover, vu de l'extérieur (*portage*) |
