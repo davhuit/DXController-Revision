@@ -120,10 +120,26 @@ Rien à voir avec la manette ; les fichiers de Revision ne sont pas modifiés.
 ## Rapports de bugs
 
 Signalez les bugs dans les [issues GitHub](https://github.com/davhuit/DXController-Revision/issues)
-de ce dépôt (pas sur le projet DXController d'origine), en indiquant ce que vous avez fait,
-ce qui s'est passé, une capture d'écran si utile, et le fichier
-`Revision\System\Revision.log`. Seules les sauvegardes d'une nouvelle partie lancée avec le
-mod, sur la version anglaise du jeu, sont prises en charge (voir [Sauvegardes](#sauvegardes)).
+de ce dépôt (pas sur le projet DXController d'origine), avec :
+
+- ce que vous avez fait, ce qui s'est passé, et une capture d'écran si utile ;
+- le **style de jeu** (Normal, HumanRev, BioMod, Shifter ou Vanilla) et le **type de cartes** (Map Type :
+  Vanilla, Revision ou Revision 2) ;
+- le fichier `Revision\System\Revision.log`.
+
+> [!IMPORTANT]
+> **Pour avoir un log complet :**
+> 1. Si vous jouez dans un autre style que Normal, ou si vous venez de changer de style, quittez le jeu une fois
+>    et relancez-le. Le jeu redémarre tout seul après un changement de style, et cette session-là n'est pas
+>    écrite dans le log.
+> 2. Reproduisez le bug.
+> 3. **Quittez le jeu**, puis copiez `Revision.log` avant de le relancer : chaque lancement le remplace.
+>
+> Les premières lignes du log contiennent le nom de votre ordinateur et de votre utilisateur Windows. Vous pouvez
+> les effacer.
+
+Seules les sauvegardes d'une nouvelle partie lancée avec le mod, sur la **version anglaise** du jeu, sont prises en
+charge (voir [Sauvegardes](#sauvegardes)).
 
 ## Gameplay Assists
 

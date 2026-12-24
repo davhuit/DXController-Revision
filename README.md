@@ -113,9 +113,24 @@ Not related to the gamepad; Revision's files are not modified.
 ## Bug reports
 
 Please report bugs in the [GitHub issues](https://github.com/davhuit/DXController-Revision/issues)
-of this repository (not on the original DXController project), with what you did, what
-happened, a screenshot if useful, and `Revision\System\Revision.log`. Only saves from a new
-game started with the mod, on the English version of the game, are supported (see
+of this repository (not on the original DXController project), with:
+
+- what you did, what happened, and a screenshot if useful;
+- the **gameplay style** (Normal, HumanRev, BioMod, Shifter or Vanilla) and the **map type** (Vanilla,
+  Revision or Revision 2);
+- the file `Revision\System\Revision.log`.
+
+> [!IMPORTANT]
+> **To get a complete log:**
+> 1. If you play in a style other than Normal, or if you have just changed the style, quit the game once and
+>    start it again. The game restarts by itself after a change of style, and that session is not written to
+>    the log.
+> 2. Make the bug happen again.
+> 3. **Quit the game**, then copy `Revision.log` before starting it again: each start replaces it.
+>
+> The first lines of the log show the names of your computer and of your Windows user. You can remove them.
+
+Only saves from a new game started with the mod, on the **English version** of the game, are supported (see
 [Saves](#saves)).
 
 ## Gameplay Assists
