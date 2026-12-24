@@ -155,7 +155,7 @@ Only saves from a new game started with the mod, on the **English version** of t
 Options on their own page: Settings > Controller > **Gameplay Assists** (**Y** on the Controller page). They are
 all **off by default**: without them, the game plays as before.
 
-![JC in cover, with the radar](docs/screenshots/v2.0/radar-first-frame.jpg)
+![Adam Jensen in Human Revolution and JC Denton in Revision with the mod, both in cover](docs/screenshots/v2.0/adam-and-jc.jpg)
 
 ![The Gameplay Assists page, here with almost everything on](docs/screenshots/v2.0/gameplay-assists.jpg)
 

@@ -164,7 +164,7 @@ charge (voir [Sauvegardes](#sauvegardes)).
 Des options sur leur propre page : Settings > Controller > **Gameplay Assists** (**Y** sur la page Controller).
 Elles sont toutes **désactivées par défaut** : sans elles, le jeu se joue comme avant.
 
-![JC à couvert, avec le radar](docs/screenshots/v2.0/radar-first-frame.jpg)
+![Adam Jensen dans Human Revolution et JC Denton dans Revision avec le mod, tous deux à couvert](docs/screenshots/v2.0/adam-and-jc.jpg)
 
 ![La page Gameplay Assists, ici avec presque tout activé](docs/screenshots/v2.0/gameplay-assists.jpg)
 
