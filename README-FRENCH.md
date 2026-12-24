@@ -166,6 +166,8 @@ Elles sont toutes **désactivées par défaut** : sans elles, le jeu se joue com
 
 ![JC à couvert, avec le radar](docs/screenshots/v2.0/radar-first-frame.jpg)
 
+![La page Gameplay Assists, ici avec presque tout activé](docs/screenshots/v2.0/gameplay-assists.jpg)
+
 | Option | Effet |
 |---|---|
 | Melee back assist | Les coups dans le dos de quelqu'un qui ne vous a pas remarqué ne demandent plus de viser avec précision. Petites armes de mêlée seulement, pas sur les boss. Aussi au clavier et à la souris |

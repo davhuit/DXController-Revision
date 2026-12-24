@@ -157,6 +157,8 @@ all **off by default**: without them, the game plays as before.
 
 ![JC in cover, with the radar](docs/screenshots/v2.0/radar-first-frame.jpg)
 
+![The Gameplay Assists page, here with almost everything on](docs/screenshots/v2.0/gameplay-assists.jpg)
+
 | Option | What it does |
 |---|---|
 | Melee back assist | Hits from behind on someone who has not noticed you no longer need precise aim. Small melee weapons only, not on bosses. Keyboard and mouse too |
