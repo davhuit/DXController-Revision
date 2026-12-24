@@ -685,7 +685,7 @@ Everything from v1.6 to v1.9 is finished here, along with a few new things. The 
 has been merged into the main one. The options of the Gameplay Assists page are still all **off by
 default**, and the page now has eight lines.
 
-![The Gameplay Assists page, before Swap wheels was added](docs/screenshots/v2.0/gameplay-assists.jpg)
+![The Gameplay Assists page, with its eight options](docs/screenshots/v2.0/gameplay-assists.jpg)
 
 **What changes since v1.5**
 
