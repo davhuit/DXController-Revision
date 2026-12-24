@@ -13,7 +13,7 @@ const CHEAT_INVISIBLE  = 3;
 const CHEAT_AMPHIBIOUS = 4;
 const CHEAT_BEHIND     = 5;
 const CHEAT_UNLIMITED  = 6;     // last Off/On row
-const CHEAT_HEAL       = 7;
+const CHEAT_SKILLS     = 7;
 const CHEAT_POINTS     = 8;
 const CHEAT_CREDITS    = 9;
 const CHEAT_LEVELS     = 10;
@@ -83,11 +83,8 @@ function ToggleCheat(int which)
 
 function UseCheat()
 {
-    if (cheat == CHEAT_HEAL)
-    {
-        Player.AllHealth();
-        Player.AllEnergy();
-    }
+    if (cheat == CHEAT_SKILLS)
+        Player.AllSkills();
     else if (cheat == CHEAT_POINTS)
         Player.AllSkillPoints();
     else if (cheat == CHEAT_CREDITS)

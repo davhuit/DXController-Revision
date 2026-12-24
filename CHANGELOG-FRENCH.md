@@ -1017,12 +1017,15 @@ trois boutons en bas, sur **Y**, **X** et **RB** :
   que celles qu'on porte déjà), et quelques bricoles pour s'amuser.
 - **Augs** : toutes les augmentations du style en cours, une par une. Droite l'ajoute et monte son niveau, gauche le
   baisse puis la retire.
-- **Retirés** : All skills (Skill points le remplace) et Spawn an enemy.
+- **Retirés** : Heal and recharge (les medkits et les biocells de la page Items suffisent) et Spawn an enemy.
 
-Hiei- les a tous testés, un par un : chaque cheat, chaque arme, chaque objet, chaque augmentation. C'est comme ça qu'il a
+Hiei- les a tous testés dans le style Normal, un par un : chaque cheat, chaque arme, chaque objet, chaque augmentation. C'est comme ça qu'il a
 vu qu'il manquait une case à EMP Shield dans l'écran Augs du jeu. Synthetic Heart prête un niveau aux autres
 augmentations, même à certaines qui ne sont pas encore installées, et le retirer avec le cheat ne reprenait pas ce
 niveau. Corrigé.
+
+Ce qui n'existe que dans un autre style, comme les augmentations de HumanRev, n'a pas été testé une par une : celles qu'il
+a essayées marchent, et les autres passent par le même code.
 
 ### Vanilla, encore
 

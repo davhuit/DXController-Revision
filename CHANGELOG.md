@@ -938,11 +938,14 @@ buttons at the bottom, on **Y**, **X** and **RB**:
   already carried), and a few things for fun.
 - **Augs**: every augmentation of the current style, one by one. Right adds it and raises its level, left lowers
   it and removes it.
-- **Removed**: All skills (Skill points does it) and Spawn an enemy.
+- **Removed**: Heal and recharge (the medkits and bioelectric cells of the Items page do it) and Spawn an enemy.
 
-Hiei- tested them all, one by one: each cheat, each weapon, each item, each augmentation. That is how he saw that EMP
+Hiei- tested them all in the Normal style, one by one: each cheat, each weapon, each item, each augmentation. That is how he saw that EMP
 Shield had one box too few in the game's Augs screen. Synthetic Heart lends a level to the others, even to some that
 are not installed yet, and removing it with the cheat did not take that level back. Fixed.
+
+What only exists in another style, such as the augmentations of HumanRev, was not tested one by one: the few he tried
+work, and the others go through the same code.
 
 ### Vanilla, once more
 
