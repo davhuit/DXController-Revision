@@ -50,7 +50,12 @@ gestionnaire d'entrées de Revision (`Extension.InputExt`), choisie par une lign
 > Steam Cloud, `RevisionUser.ini` peut déjà exister depuis une installation précédente.
 
 1. Copiez `DXCRev.dll`, `SDL3.dll` et `DXController.u` dans `Deus Ex\Revision\System\`.
-2. Jeu fermé, modifiez les fichiers ini de `Deus Ex\Revision\System\` :
+2. **Le plus rapide (prévu pour la 2.0) :** jeu fermé, double-cliquez sur `DXController-On.bat`, dans le
+   même dossier. Il change les lignes ci-dessous pour vous, et garde une copie des fichiers ini.
+   `DXController-Off.bat` remet les lignes d'origine. Les deux sont [ici](Install), si vous voulez les
+   lire avant.
+
+   **À la main :** jeu fermé, modifiez les fichiers ini de `Deus Ex\Revision\System\` :
    - **À la fois** `Revision.ini` **et** `RevisionDefault.ini` (le jeu reconstruit
      `Revision.ini` à partir de ce dernier après une réinitialisation des réglages), section
      `[Engine.Engine]`, remplacez
@@ -76,7 +81,7 @@ gestionnaire d'entrées de Revision (`Extension.InputExt`), choisie par une lign
 3. Dans Steam, désactivez Steam Input pour Deus Ex (Propriétés → Manette), sinon Steam
    traduit la manette en clavier/souris en plus du mod.
 
-Pour désinstaller, remettez les lignes d'origine.
+Pour désinstaller, remettez les lignes d'origine (ou utilisez `DXController-Off.bat`).
 
 **Mettre à jour depuis une version précédente :** jeu fermé, remplacez les trois fichiers de l'étape 1 ;
 les lignes ini ne changent pas.

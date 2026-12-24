@@ -24,3 +24,16 @@ var config float  StickCurveSigmoidMidpointLeft,  StickCurveSigmoidMidpointRight
 var config float  StickCurveSigmoidStrengthLeft,  StickCurveSigmoidStrengthRight;
 var config float  StickScaleRight;
 var config bool   InvertLookY;
+
+// Revision port: on the very first launch, DXCRev.dll writes the defaults in the ini after
+// this class has read it: everything is 0 here, and changing one row of the Controller page
+// saved all the zeros. These two are never 0 otherwise. The command writes the defaults and
+// reads them again; it also repairs the settings of those who had saved the zeros.
+static function Repair(PlayerPawn p)
+{
+    if ((p != None) && ((Default.StickCurvePowerLeft < 0.05) || (Default.StickScaleRight < 0.05)))
+    {
+        Log("DXController: stick settings missing, defaults restored");
+        p.ConsoleCommand("GamepadResetDefaults");
+    }
+}

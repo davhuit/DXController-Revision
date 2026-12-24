@@ -895,6 +895,17 @@ The **key ring** and the **ammo box**, at the bottom right, could only be clicke
 the end of the grid: right goes to the key ring, then to the ammo box, then back to the grid. The right stick
 scrolls the list, and **A** hides or shows the descriptions of the ammo.
 
+### On a new installation
+
+Hiei- installed the mod on another PC, connected to a TV, to check that the text can be read from a distance. He found
+a bug that could not be seen on his own PC, where the settings have existed since the first days of the project: on the
+very first launch, the Controller page showed zeros everywhere. The sticks worked, but changing a single row saved all
+the zeros, and only Restore Defaults repaired them. In v1.5 too. The right values are now there from the start, and
+settings damaged that way are repaired by themselves.
+
+The installation is also easier (his idea): `DXController-On.bat` changes the ini files for the player, and
+`DXController-Off.bat` puts them back. The manual way still works.
+
 ### Start in the menus
 
 In every screen with an OK button (options, controller, Biomod and Shifter, HDTP, Revision, keyboard...), **Start** now

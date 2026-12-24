@@ -103,6 +103,7 @@ event InitWindow()
     autoSaveToast.SetWindowAlignments(HALIGN_Full, VALIGN_Full, 0, 0);
 
     RegisterNavControllers();
+    Class'ControllerSettings'.static.Repair(parentPawn);
     cursorMode = CM_Gamepad;
 
     // Unconditional, once per root creation: proof in a user's ticket log

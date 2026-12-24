@@ -46,6 +46,8 @@ var int dividerRightY;
 
 function CreateChoices()
 {
+    Class'ControllerSettings'.static.Repair(player);
+
     rowDeadzoneL   = MenuChoice_StickDeadzone(  winClient.NewChild(Class'MenuChoice_StickDeadzoneLeft' ));
     rowCurveTypeL  = MenuChoice_StickCurveType( winClient.NewChild(Class'MenuChoice_StickCurveTypeLeft'));
     rowPowerL      = MenuChoice_StickFloatParam(winClient.NewChild(Class'MenuChoice_StickCurvePowerLeft'));

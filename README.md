@@ -47,7 +47,12 @@ handler (`Extension.InputExt`), selected with one ini line.
 > `RevisionUser.ini` may already be there from an earlier install.
 
 1. Copy `DXCRev.dll`, `SDL3.dll` and `DXController.u` into `Deus Ex\Revision\System\`.
-2. With the game closed, edit the ini files in `Deus Ex\Revision\System\`:
+2. **The quick way (coming in 2.0):** with the game closed, double-click `DXController-On.bat`, in the
+   same folder. It changes the lines below for you, and keeps a copy of the ini files.
+   `DXController-Off.bat` puts the original lines back. Both are [here](Install), if you want to read
+   them first.
+
+   **By hand:** with the game closed, edit the ini files in `Deus Ex\Revision\System\`:
    - **Both** `Revision.ini` **and** `RevisionDefault.ini` (the game rebuilds `Revision.ini`
      from it after a settings reset), section `[Engine.Engine]`, replace
      ```
@@ -70,7 +75,7 @@ handler (`Extension.InputExt`), selected with one ini line.
 3. In Steam, disable Steam Input for Deus Ex (Properties → Controller), otherwise Steam
    translates the pad to keyboard/mouse on top of the mod.
 
-To uninstall, put the original lines back.
+To uninstall, put the original lines back (or use `DXController-Off.bat`).
 
 **Updating from an earlier version:** with the game closed, replace the three files of step 1; the
 ini lines do not change.

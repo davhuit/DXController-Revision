@@ -972,6 +972,17 @@ Le **porte-clés** et la **boîte de munitions**, en bas à droite, n'étaient a
 maintenant au bout de la grille : droite mène au porte-clés, puis aux munitions, puis ramène à la grille. Le stick
 droit fait défiler la liste, et **A** cache ou affiche les descriptions des munitions.
 
+### Sur une installation neuve
+
+Hiei- a installé le mod sur un autre PC, branché à une télé, pour vérifier que le texte se lit de loin. Il y a trouvé un
+bug invisible sur son propre PC, où les réglages existent depuis les premiers jours du projet : au tout premier
+lancement, la page Controller affichait des zéros partout. Les sticks marchaient, mais changer une seule ligne
+enregistrait tous les zéros, et seul Restore Defaults réparait. Dans la v1.5 aussi. Les bonnes valeurs sont maintenant là
+dès le début, et les réglages abîmés de cette façon se réparent tout seuls.
+
+L'installation est aussi plus simple (son idée) : `DXController-On.bat` modifie les fichiers ini à la place du joueur, et
+`DXController-Off.bat` les remet comme avant. La méthode à la main marche toujours.
+
 ### Start dans les menus
 
 Dans tous les écrans qui ont un bouton OK (options, manette, Biomod et Shifter, HDTP, Revision, clavier...), **Start**
