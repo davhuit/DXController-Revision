@@ -685,7 +685,7 @@ Everything from v1.6 to v1.9 is finished here, along with a few new things. The 
 has been merged into the main one. The options of the Gameplay Assists page are still all **off by
 default**, and the page now has twelve lines.
 
-![The Gameplay Assists page, before the last three options were added](docs/screenshots/v2.0/gameplay-assists.jpg)
+![The Gameplay Assists page, with its twelve options](docs/screenshots/v2.0/gameplay-assists.jpg)
 
 **What changes since v1.5**
 
