@@ -752,9 +752,9 @@ La page reste dans le mod ; le choix des lignes gardées se fera pour la version
 
 Tout ce qui va de la v1.6 à la v1.9 est terminé ici, avec quelques nouveautés. La branche `gameplay-assists` a
 été fusionnée dans la branche principale. Les options de la page Gameplay Assists sont toujours toutes
-**désactivées par défaut**, et la page a maintenant huit lignes.
+**désactivées par défaut**, et la page a maintenant neuf lignes.
 
-![La page Gameplay Assists et ses huit options](docs/screenshots/v2.0/gameplay-assists.jpg)
+![La page Gameplay Assists et ses neuf options](docs/screenshots/v2.0/gameplay-assists.jpg)
 
 **Ce qui change depuis la v1.5**
 
@@ -769,7 +769,7 @@ Tout ce qui va de la v1.6 à la v1.9 est terminé ici, avec quelques nouveautés
 | Début de partie | pas de matraque pour assommer | *Start with a baton* |
 | Fusil de précision et LAW | un seul zoom | *Sniper zoom levels* : trois |
 | Lunette et laser sur la même arme | laser inaccessible à la manette | appui bref sur LT pour le laser, maintenu pour la lunette |
-| Clic du stick droit en jeu | lâchait l'arme | ne lâche plus rien |
+| Clic du stick droit en jeu | lâchait l'arme | ne lâche plus rien ; *Keep weapon in hand* : la range, ou la ressort |
 | Cheats | à taper dans la console | cinq pages de menus |
 
 ### Se pencher aux coins : du miroir au couvert d'Adam Jensen
@@ -874,6 +874,14 @@ Demandé par un joueur du mod d'origine, et transmis par Hiei-. Avec l'option *S
 des augmentations et **RB** celle des armes. *Quick medkit and cell* suit la roue des armes : RB tenu, puis X ou Y.
 Seules les roues changent : dans les menus, LB et RB changent toujours d'onglet. Testé par Hiei- dans le style
 Vanilla, y compris en changeant l'option en pleine partie.
+
+### Garder l'arme en main
+
+Dans le jeu d'origine, le bouton pour utiliser (clic droit, X à la manette) range l'objet en main quand rien n'est
+visé. Hiei- martelait X pour ramasser des objets, les ratait, et se retrouvait les mains vides. Avec l'option *Keep
+weapon in hand*, X ne fait plus que ramasser et utiliser, et pose toujours un corps ou une caisse. Un clic du **stick
+droit** range l'arme, et un deuxième la ressort. Avec LT tenu, ce clic ouvre toujours la lunette
+ajoutée. Manette seulement : rien ne change à la souris.
 
 ### Aim assist : chaque arme a ses réglages
 

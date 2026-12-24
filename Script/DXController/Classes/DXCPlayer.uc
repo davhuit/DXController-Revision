@@ -133,6 +133,10 @@ var float LeanTurn;             // added to the yaw while the player is drawn
 var bool  bLeanTurned;
 var rotator LeanRealRotation;
 
+// Put away with the R-stick click, for the next click to take it back: see
+// ControllerConsole.TogglePutAway.
+var transient Inventory PutAwayItem;
+
 function bool WantsLeanView()
 {
     if (!Class'GameplaySettings'.Default.ThirdPersonCover || (Level.NetMode != NM_Standalone) || !IsInState('PlayerWalking')

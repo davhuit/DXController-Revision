@@ -683,9 +683,9 @@ The page stays in the mod; which lines are kept will be decided for the final ve
 
 Everything from v1.6 to v1.9 is finished here, along with a few new things. The `gameplay-assists` branch
 has been merged into the main one. The options of the Gameplay Assists page are still all **off by
-default**, and the page now has eight lines.
+default**, and the page now has nine lines.
 
-![The Gameplay Assists page, with its eight options](docs/screenshots/v2.0/gameplay-assists.jpg)
+![The Gameplay Assists page, with its nine options](docs/screenshots/v2.0/gameplay-assists.jpg)
 
 **What changes since v1.5**
 
@@ -700,7 +700,7 @@ default**, and the page now has eight lines.
 | Start of the game | no stealth weapon to knock out with | *Start with a baton* |
 | Sniper rifle and LAW | one zoom level | *Sniper zoom levels*: three |
 | Scope and laser on the same weapon | the laser could not be reached with the pad | a tap on LT for the laser, hold for the scope |
-| Right stick click in game | dropped the weapon | drops nothing |
+| Right stick click in game | dropped the weapon | drops nothing; *Keep weapon in hand*: puts it away, or takes it back |
 | Cheats | typed in the console | five pages of menus |
 
 ### Leaning around corners, from the mirror to Adam Jensen's cover
@@ -803,6 +803,14 @@ Asked for by a player of the original mod, and passed on by Hiei-. With this opt
 augmentation wheel and **RB** the weapon wheel. *Quick medkit and cell* follows the weapon wheel: RB held, then X or
 Y. Only the wheels change: in the menus, LB and RB still switch tabs. Tested by Hiei- in the Vanilla style,
 switching it in the middle of a game too.
+
+### Keep weapon in hand
+
+In the original game, the use button (right click, X on the pad) puts the item in hand away when nothing is
+highlighted. Hiei- kept mashing X to pick things up, missed them, and ended up with empty hands. With this option,
+X only picks up and uses, and still puts down a body or a crate. A click of the **right stick** puts the weapon away,
+and a second click takes it back. With LT held, that click still opens the added scope. Pad only: the
+mouse has not changed.
 
 ### Aim assist: every weapon has its own settings
 

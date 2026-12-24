@@ -33,6 +33,10 @@ var config bool QuickItems;
 // ControllerConsole.OpenWheel.
 var config bool SwapWheels;
 
+// Gamepad: X with nothing highlighted no longer puts the item in hand away, the R-stick
+// click does, see ControllerConsole.KeyEvent.
+var config bool KeepInHand;
+
 // The Human Revolution style's radar, see DXCHUDRadarDisplay. 0: the game's own (that
 // style only), 1: those already seen, 2: hidden.
 var config int RadarMode;
@@ -50,6 +54,7 @@ defaultproperties
     ThirdPersonCover=False
     QuickItems=False
     SwapWheels=False
+    KeepInHand=False
     RadarMode=0
     CheatsEnabled=False
 }

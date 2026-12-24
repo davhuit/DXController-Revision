@@ -125,6 +125,35 @@ function OpenWheel(ControllerRootWindow root, bool bLB)
         root.radial.Open(root.radial.WM_Aug);
 }
 
+// GameplaySettings.KeepInHand: something in hand that can be put away. Not a body or an
+// object being carried, which X still puts down.
+function bool HasItemToPutAway(DeusExPlayer p)
+{
+    return Class'GameplaySettings'.Default.KeepInHand && (p.inHand != None)
+        && !p.inHand.IsA('POVCorpse') && (p.CarriedDecoration == None);
+}
+
+// KeepInHand, R-stick click: puts the item in hand away, and the next click takes it back
+// if the player still has it. inHandPending: also while the item is going down.
+function TogglePutAway(DeusExPlayer p)
+{
+    local DXCPlayer dp;
+
+    if (!Class'GameplaySettings'.Default.KeepInHand)
+        return;
+    dp = DXCPlayer(p);
+    if (HasItemToPutAway(p) && (p.inHandPending != None))
+    {
+        if (dp != None)
+            dp.PutAwayItem = p.inHand;
+        p.PutInHand(None);
+    }
+    else if ((dp != None) && (p.inHandPending == None) && (p.CarriedDecoration == None)
+        && ((p.inHand == None) || (p.inHand == dp.PutAwayItem))
+        && (dp.PutAwayItem != None) && (dp.PutAwayItem.Owner == p))
+        p.PutInHand(dp.PutAwayItem);
+}
+
 // Weapon wheel open (its button held): X uses a medkit, Y a bioelectric cell, without taking
 // them in hand (GameplaySettings.QuickItems). True if the key was
 // taken: its release must not reach the game.
@@ -397,17 +426,35 @@ event bool KeyEvent(EInputKey Key, EInputAction Action, FLOAT Delta)
         if (HandleLeanKey(p, GetLeanSide(Key), Action))
             return true;
     }
+    else if (Key == IK_Joy3 && Action == IST_Press && p.FrobTarget == None && HasItemToPutAway(p)
+        && !p.RestrictInput() && ControllerRootWindow(p.rootWindow) != None
+        && !ControllerRootWindow(p.rootWindow).IsAnyUIForeground())
+    {
+        // Revision port: X (ParseRightClick) with nothing highlighted puts the item in
+        // hand away, so missing an object while mashing X loses the weapon. With
+        // GameplaySettings.KeepInHand, the R-stick click puts away instead.
+        return true;
+    }
     else if (Key == IK_Joy10)
     {
         // Revision port: R-stick click. DXCRev.dll binds it to DropItem, but it is
         // too easy to press while aiming and lose the weapon: never drop here, only
-        // from the inventory. With LT held and a scope added to the weapon, it
-        // opens and closes the scope.
+        // from the inventory. With KeepInHand, it puts the item in hand away or takes it
+        // back. With LT held and a scope added to the weapon, it opens and closes the
+        // scope instead.
         root = ControllerRootWindow(p.rootWindow);
         if (root != None && root.IsAnyUIForeground())
             return Super.KeyEvent(Key, Action, Delta);
-        if (Action == IST_Press && bGamepadLeftTriggerHeld && HasAimedScope(p) && !p.RestrictInput())
-            ToggleAimedScope(DeusExWeapon(p.Weapon));
+        if (Action == IST_Press && !p.RestrictInput())
+        {
+            if (bGamepadLeftTriggerHeld)
+            {
+                if (HasAimedScope(p))
+                    ToggleAimedScope(DeusExWeapon(p.Weapon));
+            }
+            else if (!bGamepadLBHeld && !bGamepadRBHeld)
+                TogglePutAway(p);
+        }
         return true;
     }
     else if (Key == IK_Joy9)
