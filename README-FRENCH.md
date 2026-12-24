@@ -183,10 +183,10 @@ Elles sont toutes **désactivées par défaut** : sans elles, le jeu se joue com
 | Automatic keys | Une porte verrouillée s'ouvre directement si vous avez sa clé, sans prendre le porte-clés en main. Il peut toujours servir à la reverrouiller. Aussi au clavier et à la souris |
 | Radar | Ceux que vous avez déjà vus et ceux qui en ont après vous, à votre étage. Gris : calme, orange : cherche, rouge : attaque, vert : allié. Les caméras et les tourelles aussi. Dans le style HumanRev, qui a le sien : Revision (son propre dessin), On (celui-ci, avec les limites de vos augmentations), No sonar ou Off |
 
+![Le couvert à la troisième personne et le radar : un garde, une caméra et une tourelle](docs/screenshots/v2.0/cover-and-radar.jpg)
+
 Le bouton **Cheats** de cette page (Y) ouvre les cheats du jeu dans des menus : god mode, ghost, armes, objets,
 augmentations une par une, niveaux... En utiliser un bloque les succès pour la partie en cours, comme avec la console.
-
-![Le couvert à la troisième personne et le radar : un garde, une caméra et une tourelle](docs/screenshots/v2.0/cover-and-radar.jpg)
 
 ## Jouer depuis un canapé
 

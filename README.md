@@ -174,10 +174,10 @@ all **off by default**: without them, the game plays as before.
 | Automatic keys | A locked door opens directly if you have its key, without taking the key ring in hand. The key ring can still lock it again. Keyboard and mouse too |
 | Radar | People already seen, and those who are after you, on your floor. Grey: calm, orange: searching, red: attacking, green: ally. Cameras and turrets too. In the HumanRev style, which has its own: Revision (its own look), On (this one, with the limits of your augmentations), No sonar or Off |
 
+![Third-person cover and the radar: a guard, a camera and a turret](docs/screenshots/v2.0/cover-and-radar.jpg)
+
 The **Cheats** button of that page (Y) opens the game's cheats in menus: god mode, ghost, weapons, items,
 augmentations one by one, levels... Using one blocks the achievements for the current game, as with the console.
-
-![Third-person cover and the radar: a guard, a camera and a turret](docs/screenshots/v2.0/cover-and-radar.jpg)
 
 ## Playing from a couch
 
