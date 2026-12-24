@@ -124,6 +124,8 @@ Revision, et même un qui était déjà dans le Deus Ex d'origine, en 2000. Ils 
   partie repart de zéro.
 - (Prévu pour la 2.0) Les objets ramassés pouvaient tomber sur les cases des objets de départ
   dans l'inventaire. Avec le mod, ces cases sont marquées comme prises.
+- (Prévu pour la 2.0) Les sous-titres de l'intro étaient toujours à la plus petite taille, quel
+  que soit le réglage UI Scaling. Avec le mod, ils suivent la résolution.
 
 ## Rapports de bugs
 
@@ -176,6 +178,14 @@ Elles sont toutes **désactivées par défaut** : sans elles, le jeu se joue com
 
 Le bouton **Cheats** de cette page (Y) ouvre les cheats du jeu dans des menus : god mode, ghost, armes, objets,
 augmentations une par une, niveaux... En utiliser un bloque les succès pour la partie en cours, comme avec la console.
+
+## Jouer depuis un canapé
+
+Le texte est trop petit de là où vous êtes ? Mettez **Settings > Display > UI Scaling** sur **Dynamic**. Cette option de
+Revision agrandit les menus, le HUD et les dialogues, le double en 1920x1080 (la légende du bas cache alors une partie des
+boutons des pages les plus longues).
+
+![L'inventaire avec UI Scaling sur Dynamic, en 1920x1080](docs/screenshots/v2.0/ui-scaling-inventory.jpg)
 
 ## Commandes par défaut
 

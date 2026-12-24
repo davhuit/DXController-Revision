@@ -116,6 +116,8 @@ even one that was already in the original Deus Ex, back in 2000. They are fixed 
   game (a bug of the original Deus Ex too). With the mod, the new game starts clean.
 - (Coming in 2.0) Items picked up could land on the squares of the starting items in the
   inventory. With the mod, those squares are marked as taken.
+- (Coming in 2.0) The subtitles of the intro were always at the smallest size, whatever the UI
+  Scaling option. With the mod, they follow the resolution.
 
 ## Bug reports
 
@@ -167,6 +169,14 @@ all **off by default**: without them, the game plays as before.
 
 The **Cheats** button of that page (Y) opens the game's cheats in menus: god mode, ghost, weapons, items,
 augmentations one by one, levels... Using one blocks the achievements for the current game, as with the console.
+
+## Playing from a couch
+
+Is the text too small from where you sit? Set **Settings > Display > UI Scaling** to **Dynamic**. This option of Revision
+enlarges the menus, the HUD and the dialogues, twice as large in 1920x1080 (the legend at the bottom then covers a part of
+the buttons of the longest pages).
+
+![The inventory with UI Scaling on Dynamic, in 1920x1080](docs/screenshots/v2.0/ui-scaling-inventory.jpg)
 
 ## Default controls
 
