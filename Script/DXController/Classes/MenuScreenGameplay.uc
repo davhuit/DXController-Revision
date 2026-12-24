@@ -22,6 +22,7 @@ function ResetToDefaults()
     Class'GameplaySettings'.Default.KeepInHand = False;
     Class'GameplaySettings'.Default.WalkPickUp = False;
     Class'GameplaySettings'.Default.LootCrates = False;
+    Class'GameplaySettings'.Default.AutoKeys = False;
     Class'GameplaySettings'.Default.RadarMode = 0;
     Class'GameplaySettings'.static.StaticSaveConfig();
     for (c = winClient.GetBottomChild(False); c != None; c = c.GetHigherSibling(False))
@@ -42,9 +43,9 @@ defaultproperties
 {
     Title="Gameplay Assists"
     ClientWidth=400
-    ClientHeight=452
+    ClientHeight=480
     choiceStartY=14
-    helpPosY=412
+    helpPosY=440
     actionButtons(0)=(Action=AB_Reset)
     actionButtons(1)=(Align=HALIGN_Right,Action=AB_OK)
     actionButtons(2)=(Action=AB_Other,Text="|&Cheats",Key="CHEATS")
@@ -58,7 +59,8 @@ defaultproperties
     choices(7)=Class'DXController.MenuChoice_KeepInHand'
     choices(8)=Class'DXController.MenuChoice_WalkPickUp'
     choices(9)=Class'DXController.MenuChoice_LootCrates'
-    choices(10)=Class'DXController.MenuChoice_Radar'
+    choices(10)=Class'DXController.MenuChoice_AutoKeys'
+    choices(11)=Class'DXController.MenuChoice_Radar'
     clientTextures(0)=Texture'DXController.MenuGameplayBackground_1'
     clientTextures(1)=Texture'DXController.MenuGameplayBackground_2'
     clientTextures(2)=Texture'DXController.MenuGameplayBackground_3'

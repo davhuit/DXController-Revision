@@ -39,5 +39,5 @@ defaultproperties
     enumText(0)="Off"
     enumText(1)="On"
     actionText="Walk over to pick up"
-    helpText="Walk over an item on the floor to pick it up, unless your Item Refusal settings exclude it. Keyboard and mouse too."
+    helpText="Walk over items on the floor to pick them up. Bodies still have to be searched, and Item Refusal applies. Keyboard and mouse too."
 }

@@ -1271,6 +1271,59 @@ function LootBrokenCrate()
         FrobTarget = None;
 }
 
+// X or right click. AutoKeys: a locked door is first unlocked if its key is on the key
+// ring, then opens as usual. The key ring in hand still works, also to lock it again.
+exec function ParseRightClick()
+{
+    local DeusExMover door;
+
+    door = DeusExMover(FrobTarget);
+    if (Class'GameplaySettings'.Default.AutoKeys && (door != None) && !RestrictInput()
+        && (Level.NetMode == NM_Standalone) && HasKeyFor(door))
+    {
+        UnlockDoor(door);
+        if (door.bSlave && (DeusExMover(door.Leader) != None) && HasKeyFor(DeusExMover(door.Leader)))
+            UnlockDoor(DeusExMover(door.Leader));
+        PlaySound(KeyRing.useSound, SLOT_None);
+        ClientMessage(door.msgKeyUnlocked);
+    }
+    Super.ParseRightClick();
+}
+
+// Same conditions as DeusExMover.Frob with the key ring.
+function bool HasKeyFor(DeusExMover door)
+{
+    local vector X, Y, Z;
+
+    if (!door.bLocked || !door.bFrobbable || door.bDestroyed || door.bPicking || (door.KeyIDNeeded == '')
+        || (door.lockStrength <= 0) || (KeyRing == None) || !KeyRing.HasKey(door.KeyIDNeeded))
+        return False;
+    if ((door.KeyNum != 0) || (door.PrevKeyNum != 0))
+        return False;       // not closed
+    if (door.bOneWay)
+    {
+        GetAxes(door.Rotation, X, Y, Z);
+        if (((door.Location - Location) dot X) > 0)
+            return False;   // wrong side
+    }
+    return True;
+}
+
+function UnlockDoor(DeusExMover door)
+{
+    local DeusExMover other;
+
+    door.bLocked = False;
+    door.TimeSinceReset = 0;
+    // Double doors and such.
+    if ((door.Tag != '') && (door.Tag != 'DeusExMover'))
+        foreach AllActors(Class'DeusExMover', other, door.Tag)
+        {
+            other.bLocked = False;
+            other.TimeSinceReset = 0;
+        }
+}
+
 // Items on the floor under the player's feet or just in front, ten times a second. Not those the player
 // just dropped, nor those that belong to someone, nor those of the game's Item Refusal
 // settings: X still takes them.

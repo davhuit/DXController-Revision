@@ -683,9 +683,9 @@ The page stays in the mod; which lines are kept will be decided for the final ve
 
 Everything from v1.6 to v1.9 is finished here, along with a few new things. The `gameplay-assists` branch
 has been merged into the main one. The options of the Gameplay Assists page are still all **off by
-default**, and the page now has eleven lines.
+default**, and the page now has twelve lines.
 
-![The Gameplay Assists page, before the last two options were added](docs/screenshots/v2.0/gameplay-assists.jpg)
+![The Gameplay Assists page, before the last three options were added](docs/screenshots/v2.0/gameplay-assists.jpg)
 
 **What changes since v1.5**
 
@@ -697,6 +697,7 @@ default**, and the page now has eleven lines.
 | Medkit, bioelectric cell | take it in hand, then use it | *Quick medkit and cell*: LB held, then X or Y |
 | Items on the floor | one press each | *Walk over to pick up*: picked up by walking |
 | Content of a broken crate | to pick up from the floor | *Loot broken crates*: straight to the inventory |
+| Locked door, with its key | take the key ring in hand, unlock, then open | *Automatic keys*: opens directly |
 | Weapon and augmentation wheels | LB and RB, fixed | *Swap wheels*: the other way round |
 | Melee from behind | a narrow area of the back | *Melee back assist* |
 | Start of the game | no stealth weapon to knock out with | *Start with a baton* |
@@ -839,6 +840,13 @@ Not everyone carries one, so any weapon now works, as long as the crate is withi
 can be picked up (about 2 m). Broken from farther away, it leaves its content on the floor. The game's own rules and
 messages apply: inventory full, too much ammo... and the item then stays on the floor too. What was already lying next
 to the crate is not touched. It also works with keyboard and mouse.
+
+### Automatic keys
+
+Hiei- had the key, pressed X on the door, and it stayed locked: the game wants the key ring in hand first. With this
+option, the door is unlocked and opened with one press if its key is on the ring, weapon in hand. The rules are the
+game's own: doors that only open from the other side, or have no key, do not change. The key ring still has its use, to
+lock a door again and to see the list of keys. It also works with keyboard and mouse.
 
 ### Aim assist: every weapon has its own settings
 

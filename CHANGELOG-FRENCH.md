@@ -752,9 +752,9 @@ La page reste dans le mod ; le choix des lignes gardées se fera pour la version
 
 Tout ce qui va de la v1.6 à la v1.9 est terminé ici, avec quelques nouveautés. La branche `gameplay-assists` a
 été fusionnée dans la branche principale. Les options de la page Gameplay Assists sont toujours toutes
-**désactivées par défaut**, et la page a maintenant onze lignes.
+**désactivées par défaut**, et la page a maintenant douze lignes.
 
-![La page Gameplay Assists, avant l'ajout des deux dernières options](docs/screenshots/v2.0/gameplay-assists.jpg)
+![La page Gameplay Assists, avant l'ajout des trois dernières options](docs/screenshots/v2.0/gameplay-assists.jpg)
 
 **Ce qui change depuis la v1.5**
 
@@ -766,6 +766,7 @@ Tout ce qui va de la v1.6 à la v1.9 est terminé ici, avec quelques nouveautés
 | Medkit, biocell | à prendre en main, puis à utiliser | *Quick medkit and cell* : LB tenu, puis X ou Y |
 | Les objets par terre | un appui chacun | *Walk over to pick up* : ramassés en marchant |
 | Contenu d'une caisse cassée | à ramasser par terre | *Loot broken crates* : directement dans l'inventaire |
+| Porte verrouillée, avec sa clé | prendre le porte-clés, déverrouiller, puis ouvrir | *Automatic keys* : s'ouvre directement |
 | Roues des armes et des augmentations | LB et RB, fixes | *Swap wheels* : l'inverse |
 | Coup de mêlée dans le dos | une zone étroite du dos | *Melee back assist* |
 | Début de partie | pas de matraque pour assommer | *Start with a baton* |
@@ -911,6 +912,14 @@ marchent maintenant, tant que la caisse est à portée de main, à la distance o
 de plus loin, elle laisse son contenu par terre. Les règles et les messages du jeu s'appliquent : inventaire plein, trop
 de munitions... et l'objet reste alors par terre aussi. Ce qui était déjà posé à côté de la caisse n'est pas touché. Ça
 marche aussi au clavier et à la souris.
+
+### Les clés automatiques
+
+Hiei- avait la clé, a appuyé sur X devant la porte, et elle est restée verrouillée : le jeu veut d'abord le porte-clés en
+main. Avec l'option *Automatic keys*, la porte se déverrouille et s'ouvre d'un seul appui si sa clé est dans le
+porte-clés, l'arme en main. Les règles restent celles du jeu : les portes qui ne s'ouvrent que de l'autre côté, ou sans
+clé, ne changent pas. Le porte-clés garde son utilité, pour reverrouiller une porte et voir la liste des clés. Ça marche
+aussi au clavier et à la souris.
 
 ### Aim assist : chaque arme a ses réglages
 

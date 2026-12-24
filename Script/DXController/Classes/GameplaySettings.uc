@@ -41,6 +41,10 @@ var config bool KeepInHand;
 // and mouse too.
 var config bool WalkPickUp;
 
+// A locked door opens if the player has its key, key ring in hand or not, see
+// DXCPlayer.ParseRightClick. Keyboard and mouse too.
+var config bool AutoKeys;
+
 // What is in a crate broken within reach goes to the inventory, see
 // DXCPlayer.LootBrokenCrate. Keyboard and mouse too.
 var config bool LootCrates;
@@ -65,6 +69,7 @@ defaultproperties
     KeepInHand=False
     WalkPickUp=False
     LootCrates=False
+    AutoKeys=False
     RadarMode=0
     CheatsEnabled=False
 }
