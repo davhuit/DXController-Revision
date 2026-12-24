@@ -901,6 +901,23 @@ In every screen with an OK button (options, controller, Biomod and Shifter, HDTP
 presses it: it saves, and goes back one screen (Hiei-'s idea). In game, Start used to close all the menus at once from
 there; Back still does. Screens without an OK button, such as Load Game, did not change.
 
+### Subtitles of the intro
+
+Revision has a *UI Scaling* option, but always shows the intro at the smallest size: tiny subtitles, even close to
+the screen. They are now scaled with the resolution, twice as large in 1920x1080, whatever the option says. The menus and
+the game do not change.
+
+| Before | After |
+|---|---|
+| ![The intro, with small subtitles](docs/screenshots/v2.0/intro-subtitles-before.jpg) | ![The same scene, with subtitles twice as large](docs/screenshots/v2.0/intro-subtitles-after.jpg) |
+
+The long ones also have a margin on each side, and Hiei- chose himself where eight of them go to the next line, in
+English. In the other languages, the game does it.
+
+| Cut by the game | Cut by hand |
+|---|---|
+| ![Two subtitles with the end of the sentence on the second line](docs/screenshots/v2.0/intro-lines-before.jpg) | ![The same two, cut after a comma and a full stop](docs/screenshots/v2.0/intro-lines-after.jpg) |
+
 ### Shooting with RT held
 
 - When a clip was empty, the weapon reloaded by itself, then waited for RT to be pressed again. If RT is still

@@ -16,6 +16,49 @@
 //=============================================================================
 class DXCConWindowActive extends RFConWindowActive;
 
+const CINEMATIC_MARGIN = 0.15;      // of the width, on each side
+
+var string cutAfter[32];            // see CutLine
+
+// Scenes the player only watches (the intro): the subtitles went from one edge of the
+// screen to the other before going to the next line, with a word or two left there.
+function CreateSpeechWindow()
+{
+    if (bForcePlay && (winSpeech == None) && (lowerConWindow != None))
+        lowerConWindow.SetMargins(GetRootWindow().width * CINEMATIC_MARGIN, 2);
+    Super.CreateSpeechWindow();
+}
+
+function DisplayText(string text, Actor speakingActor)
+{
+    if (bForcePlay)
+        text = CutLine(text);
+    Super.DisplayText(text, speakingActor);
+}
+
+// Where to go to the next line in the long subtitles of the intro, chosen by hand. The
+// others, and the translations, are left to the game.
+function string CutLine(string text)
+{
+    local int i, pos;
+    local string rest;
+
+    for (i = 0; (i < ArrayCount(cutAfter)) && (cutAfter[i] != ""); i++)
+    {
+        pos = InStr(text, cutAfter[i]);
+        if (pos >= 0)
+        {
+            pos += Len(cutAfter[i]);
+            rest = Mid(text, pos);
+            while (Left(rest, 1) == " ")
+                rest = Mid(rest, 1);
+            if (rest != "")
+                text = Left(text, pos) $ CR() $ rest;
+        }
+    }
+    return text;
+}
+
 event bool VirtualKeyPressed(EInputKey Key, bool bRepeat)
 {
     local int k;
@@ -45,4 +88,16 @@ event DestroyWindow()
 {
     Super.DestroyWindow();
     RehideCursorOnGamepad();
+}
+
+defaultproperties
+{
+    cutAfter(0)="for the Ambrosia vaccine,"
+    cutAfter(1)="pile up in the streets."
+    cutAfter(2)="enough vaccine to go around,"
+    cutAfter(3)="They can smell their death,"
+    cutAfter(4)="go as quietly as you think --"
+    cutAfter(5)="I have someone in place, though."
+    cutAfter(6)="as is our electronic sentience."
+    cutAfter(7)="order again, a new age."
 }

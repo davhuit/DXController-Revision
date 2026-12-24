@@ -979,6 +979,23 @@ appuie maintenant dessus : il enregistre et revient à l'écran d'avant (idée d
 tous les menus d'un coup depuis ces écrans ; Back le fait toujours. Les écrans sans bouton OK, comme Load Game, n'ont
 pas changé.
 
+### Les sous-titres de l'intro
+
+Revision a une option *UI Scaling*, mais affiche toujours l'intro à la plus petite taille : des sous-titres minuscules,
+même de près. Leur taille suit maintenant la résolution, le double en 1920x1080, quel que soit le réglage. Les menus et le
+jeu ne changent pas.
+
+| Avant | Après |
+|---|---|
+| ![L'intro, avec de petits sous-titres](docs/screenshots/v2.0/intro-subtitles-before.jpg) | ![La même scène, avec des sous-titres deux fois plus grands](docs/screenshots/v2.0/intro-subtitles-after.jpg) |
+
+Les plus longs ont aussi une marge de chaque côté, et Hiei- a choisi lui-même où huit d'entre eux passent à la ligne, en
+anglais. Dans les autres langues, c'est le jeu qui le fait.
+
+| Coupés par le jeu | Coupés à la main |
+|---|---|
+| ![Deux sous-titres avec la fin de la phrase sur la deuxième ligne](docs/screenshots/v2.0/intro-lines-before.jpg) | ![Les deux mêmes, coupés après une virgule et un point](docs/screenshots/v2.0/intro-lines-after.jpg) |
+
 ### Tirer en gardant RT
 
 - Quand le chargeur était vide, l'arme se rechargeait toute seule, puis attendait un nouvel appui. Si RT est

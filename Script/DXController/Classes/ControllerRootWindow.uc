@@ -111,6 +111,30 @@ event InitWindow()
         $ " navCount=" $ string(navCount));
 }
 
+// Revision forces the UI Scaling to 1x in the intro (RFRootWindow.ResizeRoot): on a high
+// resolution, its subtitles are tiny from a couch. There is nothing else on screen, so scale
+// it with the resolution, like the Dynamic setting (2x in 1920x1080), whatever the player's
+// own. The other maps are left to Revision.
+event ResizeRoot(Canvas Canvas)
+{
+    local PlayerPawnExt P;
+    local int mult;
+
+    P = GetPlayerPawn();
+    if ((P == None) || (InStr(Caps(string(P.Level)), "00_INTRO.") != 0))
+    {
+        Super.ResizeRoot(Canvas);
+        return;
+    }
+
+    mult = Max(1, Min(int(Canvas.ClipX / HorizontalDivisor), int(Canvas.ClipY / VerticalDivisor)));
+    ApplyRootWindowSettings(mult, mult, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, HALIGN_Left, VALIGN_Top,
+        Canvas.ClipX / mult, Canvas.ClipY / mult);
+    if ((hardcodedWidth != width) || (hardcodedHeight != height))
+        ConfigureChild(0.0, 0.0, hardcodedWidth, hardcodedHeight);
+    ClampMousePosition();
+}
+
 function RegisterNavControllers()
 {
     // Concrete nav controller classes are added per-task as controllers
