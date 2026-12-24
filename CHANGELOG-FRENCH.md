@@ -752,9 +752,9 @@ La page reste dans le mod ; le choix des lignes gardées se fera pour la version
 
 Tout ce qui va de la v1.6 à la v1.9 est terminé ici, avec quelques nouveautés. La branche `gameplay-assists` a
 été fusionnée dans la branche principale. Les options de la page Gameplay Assists sont toujours toutes
-**désactivées par défaut**, et la page a maintenant neuf lignes.
+**désactivées par défaut**, et la page a maintenant dix lignes.
 
-![La page Gameplay Assists et ses neuf options](docs/screenshots/v2.0/gameplay-assists.jpg)
+![La page Gameplay Assists, avant l'ajout de Loot broken crates](docs/screenshots/v2.0/gameplay-assists.jpg)
 
 **Ce qui change depuis la v1.5**
 
@@ -764,6 +764,7 @@ Tout ce qui va de la v1.6 à la v1.9 est terminé ici, avec quelques nouveautés
 | Les coins de mur | impossible de se pencher à la manette | croix gauche / droite ; *Third-person cover* pour le faire caché, vu de l'extérieur |
 | Radar | seulement dans le style Human Revolution | *Radar* dans tous les styles |
 | Medkit, biocell | à prendre en main, puis à utiliser | *Quick medkit and cell* : LB tenu, puis X ou Y |
+| Contenu d'une caisse cassée | à ramasser par terre | *Loot broken crates* : directement dans l'inventaire |
 | Roues des armes et des augmentations | LB et RB, fixes | *Swap wheels* : l'inverse |
 | Coup de mêlée dans le dos | une zone étroite du dos | *Melee back assist* |
 | Début de partie | pas de matraque pour assommer | *Start with a baton* |
@@ -882,6 +883,15 @@ visé. Hiei- martelait X pour ramasser des objets, les ratait, et se retrouvait 
 weapon in hand*, X ne fait plus que ramasser et utiliser, et pose toujours un corps ou une caisse. Un clic du **stick
 droit** range l'arme, et un deuxième la ressort. Avec LT tenu, ce clic ouvre toujours la lunette
 ajoutée. Manette seulement : rien ne change à la souris.
+
+### Ramasser le contenu des caisses
+
+Une idée de Hiei- : casser une caisse, et ce qu'il y a dedans va directement dans l'inventaire (option *Loot broken
+crates*). C'était d'abord prévu pour les armes de mêlée seulement. Tout le monde n'en a pas une, donc toutes les armes
+marchent maintenant, tant que la caisse est à portée de main, à la distance où on ramasse un objet (environ 2 m). Cassée
+de plus loin, elle laisse son contenu par terre. Les règles et les messages du jeu s'appliquent : inventaire plein, trop
+de munitions... et l'objet reste alors par terre aussi. Ce qui était déjà posé à côté de la caisse n'est pas touché. Ça
+marche aussi au clavier et à la souris.
 
 ### Aim assist : chaque arme a ses réglages
 

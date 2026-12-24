@@ -683,9 +683,9 @@ The page stays in the mod; which lines are kept will be decided for the final ve
 
 Everything from v1.6 to v1.9 is finished here, along with a few new things. The `gameplay-assists` branch
 has been merged into the main one. The options of the Gameplay Assists page are still all **off by
-default**, and the page now has nine lines.
+default**, and the page now has ten lines.
 
-![The Gameplay Assists page, with its nine options](docs/screenshots/v2.0/gameplay-assists.jpg)
+![The Gameplay Assists page, before Loot broken crates was added](docs/screenshots/v2.0/gameplay-assists.jpg)
 
 **What changes since v1.5**
 
@@ -695,6 +695,7 @@ default**, and the page now has nine lines.
 | Corners | no way to lean with the pad | D-pad left / right; *Third-person cover* to do it hidden, seen from the outside |
 | Radar | Human Revolution style only | *Radar* in every style |
 | Medkit, bioelectric cell | take it in hand, then use it | *Quick medkit and cell*: LB held, then X or Y |
+| Content of a broken crate | to pick up from the floor | *Loot broken crates*: straight to the inventory |
 | Weapon and augmentation wheels | LB and RB, fixed | *Swap wheels*: the other way round |
 | Melee from behind | a narrow area of the back | *Melee back assist* |
 | Start of the game | no stealth weapon to knock out with | *Start with a baton* |
@@ -811,6 +812,14 @@ highlighted. Hiei- kept mashing X to pick things up, missed them, and ended up w
 X only picks up and uses, and still puts down a body or a crate. A click of the **right stick** puts the weapon away,
 and a second click takes it back. With LT held, that click still opens the added scope. Pad only: the
 mouse has not changed.
+
+### Loot broken crates
+
+Hiei-'s idea: break a crate, and what was inside goes straight to the inventory. The first plan was melee weapons only.
+Not everyone carries one, so any weapon now works, as long as the crate is within reach, at the distance where items
+can be picked up (about 2 m). Broken from farther away, it leaves its content on the floor. The game's own rules and
+messages apply: inventory full, too much ammo... and the item then stays on the floor too. What was already lying next
+to the crate is not touched. It also works with keyboard and mouse.
 
 ### Aim assist: every weapon has its own settings
 

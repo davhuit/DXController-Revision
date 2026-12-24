@@ -37,6 +37,10 @@ var config bool SwapWheels;
 // click does, see ControllerConsole.KeyEvent.
 var config bool KeepInHand;
 
+// What is in a crate broken within reach goes to the inventory, see
+// DXCPlayer.LootBrokenCrate. Keyboard and mouse too.
+var config bool LootCrates;
+
 // The Human Revolution style's radar, see DXCHUDRadarDisplay. 0: the game's own (that
 // style only), 1: those already seen, 2: hidden.
 var config int RadarMode;
@@ -55,6 +59,7 @@ defaultproperties
     QuickItems=False
     SwapWheels=False
     KeepInHand=False
+    LootCrates=False
     RadarMode=0
     CheatsEnabled=False
 }

@@ -161,6 +161,7 @@ Elles sont toutes **désactivées par défaut** : sans elles, le jeu se joue com
 | Quick medkit and cell | Roue des armes ouverte (LB tenu), X utilise un medkit et Y une biocell |
 | Swap wheels | LB ouvre la roue des augmentations et RB celle des armes, au lieu de l'inverse. Quick medkit and cell suit la roue des armes. Rien ne change dans les menus |
 | Keep weapon in hand | X ne range plus l'arme quand rien n'est à portée : on peut le marteler pour ramasser les objets. Un clic du stick droit range l'arme, un autre la ressort |
+| Loot broken crates | Le contenu d'une caisse, d'un carton ou d'une poubelle cassés à portée de main, avec n'importe quelle arme, va directement dans l'inventaire. Il reste par terre s'il n'y a pas la place, ou si vous l'avez cassée de plus loin. Aussi au clavier et à la souris |
 | Radar | Ceux que vous avez déjà vus et ceux qui en ont après vous, à votre étage. Gris : calme, orange : cherche, rouge : attaque, vert : allié. Dans le style HumanRev, qui a le sien : On, No sonar ou Off |
 
 Le bouton **Cheats** de cette page (Y) ouvre les cheats du jeu dans des menus : god mode, ghost, armes, objets,

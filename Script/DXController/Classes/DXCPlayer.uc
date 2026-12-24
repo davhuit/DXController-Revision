@@ -104,6 +104,7 @@ const SnapSwitchMax   = 10923;   // 60 degrees on each side of the current targe
 var bool  bBackHitDebug;      // BackHitDebug: shows each melee hit on screen
 var float LastBackHitTime;    // one bonus per swing (the nano sword traces twice)
 
+const LootReach         = 112;   // crates: as far as an item can be picked up
 const BackHitMaxRange   = 96;    // melee weapons only (they use 80)
 const BackHitTorsoHalf  = 0.30;  // x CollisionRadius; the game's limit is 0.35
 const BackHitHeadLimit  = 0.70;  // x CollisionHeight, same as the game
@@ -136,6 +137,12 @@ var rotator LeanRealRotation;
 // Put away with the R-stick click, for the next click to take it back: see
 // ControllerConsole.TogglePutAway.
 var transient Inventory PutAwayItem;
+
+// Crate within reach, aimed at or hit: see NoteCrate and LootBrokenCrate.
+var transient Containers LootCrate;
+var transient bool bLootCrate;
+var transient vector LootSpot;
+var transient float LootRadius;
 
 function bool WantsLeanView()
 {
@@ -432,6 +439,10 @@ function UpdateRotation(float DeltaTime, float maxPitch)
     if (bUnlimitedAmmo && bCheatsEnabled)
         RefillAmmo();
     ResumeFire();
+    if (bLootCrate)
+        LootBrokenCrate();
+    if (Class'GameplaySettings'.Default.LootCrates)
+        NoteCrate(Containers(FrobTarget));
     if (bAmphibious && bCheatsEnabled)
         swimTimer = swimDuration;
     if (bSnapHoldStick && (SnapTarget != None))
@@ -1163,7 +1174,75 @@ function Actor TraceShot(out vector HitLocation, out vector HitNormal, vector En
     Other = Super.TraceShot(HitLocation, HitNormal, EndTrace, StartTrace);
     if (bBackHitDebug || IsBackAssistOn())
         AdjustBackHit(ScriptedPawn(Other), HitLocation);
+    if (Class'GameplaySettings'.Default.LootCrates)
+    {
+        eye = Location;
+        eye.Z += BaseEyeHeight;
+        if (VSize(HitLocation - eye) <= LootReach)
+            NoteCrate(Containers(Other));
+    }
     return Other;
+}
+
+// Any weapon, but only a crate within reach: the highlighted one (darts and other
+// projectiles too), or the one just hit. LootBrokenCrate checks on the next tick if it
+// broke.
+function NoteCrate(Containers C)
+{
+    if ((C == None) || C.bDeleteMe || (Level.NetMode != NM_Standalone))
+        return;
+    // Shotgun: the first pellets broke a crate, the next ones hit the one behind.
+    if (bLootCrate && ((LootCrate == None) || LootCrate.bDeleteMe))
+        return;
+    LootCrate = C;
+    LootSpot = C.Location;
+    LootRadius = C.CollisionRadius + 40;
+    bLootCrate = True;
+}
+
+// The game has just thrown the content of the crate around it. Only what is still falling:
+// what was already lying there stays.
+function LootBrokenCrate()
+{
+    local Inventory item;
+    local Inventory found[8];
+    local int count, i;
+
+    bLootCrate = False;
+    if ((LootCrate != None) && !LootCrate.bDeleteMe)
+    {
+        LootCrate = None;       // still in one piece
+        return;
+    }
+    LootCrate = None;
+    if (RestrictInput())
+        return;
+
+    foreach RadiusActors(Class'Inventory', item, LootRadius, LootSpot)
+        if ((count < 8) && (item.Owner == None) && !item.bDeleteMe && (item.Physics == PHYS_Falling))
+        {
+            found[count] = item;
+            count++;
+        }
+    for (i = 0; i < count; i++)
+        PickUpItem(found[i]);
+    if (count > 0)
+        FrobTarget = None;
+}
+
+// Same steps as ParseRightClick on an item, with the game's own messages. Left on the
+// floor if it cannot be taken.
+function PickUpItem(Inventory item)
+{
+    if (item.IsA('NanoKey'))
+    {
+        PickupNanoKey(NanoKey(item));
+        item.Destroy();
+        return;
+    }
+    FrobTarget = item;
+    if (HandleItemPickup(item, True) && (item != None) && !item.bDeleteMe && (item.Owner == Self))
+        FindInventorySlot(item);
 }
 
 // Not tied to the gamepad: it must not vanish if the pad fails mid-game.
