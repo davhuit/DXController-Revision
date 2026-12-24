@@ -747,8 +747,8 @@ La page reste dans le mod ; le choix des lignes gardées se fera pour la version
 ## v2.0 (en cours, pas encore sortie) : la vue à couvert, le radar, et tout ce qui a commencé depuis la v1.5
 
 > [!NOTE]
-> **Pas encore sortie.** Les derniers tests restent à faire, à commencer par la page Augs des
-> cheats : des détails peuvent changer. La dernière release est la v1.5.0.
+> **Pas encore sortie.** Les derniers tests restent à faire : l'entraînement, un niveau entier et
+> les autres styles de jeu. Des détails peuvent changer. La dernière release est la v1.5.0.
 
 Tout ce qui va de la v1.6 à la v1.9 est terminé ici, avec quelques nouveautés. La branche `gameplay-assists` a
 été fusionnée dans la branche principale. Les options de la page Gameplay Assists sont toujours toutes
@@ -931,6 +931,11 @@ trois boutons en bas, sur **Y**, **X** et **RB** :
 - **Augs** : toutes les augmentations du style en cours, une par une. Droite l'ajoute et monte son niveau, gauche le
   baisse puis la retire.
 - **Retirés** : All skills (Skill points le remplace) et Spawn an enemy.
+
+Hiei- les a tous testés, un par un : chaque cheat, chaque arme, chaque objet, chaque augmentation. C'est comme ça qu'il a
+vu qu'il manquait une case à EMP Shield dans l'écran Augs du jeu. Synthetic Heart prête un niveau aux autres
+augmentations, même à certaines qui ne sont pas encore installées, et le retirer avec le cheat ne reprenait pas ce
+niveau. Corrigé.
 
 ### Vanilla, encore
 

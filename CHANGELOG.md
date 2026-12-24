@@ -678,8 +678,8 @@ The page stays in the mod; which lines are kept will be decided for the final ve
 ## v2.0 (in progress, not released yet): third-person cover, radar, and everything since v1.5 finished
 
 > [!NOTE]
-> **Not released yet.** The final tests are still to be done, starting with the Augs page of the
-> cheats: details may still change. The latest release is v1.5.0.
+> **Not released yet.** The final tests are still to be done: the training, a whole level, and the
+> other gameplay styles. Details may still change. The latest release is v1.5.0.
 
 Everything from v1.6 to v1.9 is finished here, along with a few new things. The `gameplay-assists` branch
 has been merged into the main one. The options of the Gameplay Assists page are still all **off by
@@ -858,6 +858,10 @@ buttons at the bottom, on **Y**, **X** and **RB**:
 - **Augs**: every augmentation of the current style, one by one. Right adds it and raises its level, left lowers
   it and removes it.
 - **Removed**: All skills (Skill points does it) and Spawn an enemy.
+
+Hiei- tested them all, one by one: each cheat, each weapon, each item, each augmentation. That is how he saw that EMP
+Shield had one box too few in the game's Augs screen. Synthetic Heart lends a level to the others, even to some that
+are not installed yet, and removing it with the cheat did not take that level back. Fixed.
 
 ### Vanilla, once more
 

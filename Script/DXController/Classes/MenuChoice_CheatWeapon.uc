@@ -144,6 +144,8 @@ function int GiveItem()
 
 function UseAction()
 {
+    local Augmentation a;
+
     if (action == "AllWeapons")
         Player.AllWeapons();
     else if (action == "AllAmmo")
@@ -157,20 +159,40 @@ function UseAction()
     else if (action == "AllAugs")
     {
         Player.AllAugs();
+        // At the maximum, nothing is lent any more (see GetAugLevel).
+        foreach Player.AllActors(Class'Augmentation', a)
+            if ((a.Player == Player) && a.bBoosted && (a.CurrentLevel >= a.MaxLevel))
+                a.bBoosted = False;
         page.LoadSettings();
     }
 }
 
+// Without the level that Synthetic Heart lends.
+function int GetAugLevel()
+{
+    if (aug.bBoosted)
+        return aug.CurrentLevel - 1;
+    return aug.CurrentLevel;
+}
+
 function SetAugLevel(int level)
 {
-    local bool bWasActive;
+    local bool bWasActive, bWasBoosted;
 
     bWasActive = aug.bIsActive;
+    bWasBoosted = aug.bBoosted;
     if (bWasActive)
         aug.Deactivate();
+    aug.bBoosted = False;
     aug.CurrentLevel = level;
     if (bWasActive)
         aug.Activate();
+    // Those that are always active do not go through the two calls above.
+    if (bWasBoosted && !aug.bBoosted && (aug.CurrentLevel < aug.MaxLevel))
+    {
+        aug.CurrentLevel++;
+        aug.bBoosted = True;
+    }
 }
 
 // Not the game's AugRemove command: it leaves the keys of the others wrong, and does
@@ -189,8 +211,22 @@ function RemoveAug()
     Player.RemoveAugmentationDisplay(aug);
     key = aug.HotKeyNum;
     aug.CurrentLevel = 0;
+    aug.bBoosted = False;
     aug.bHasIt = False;
     aug.HotKeyNum = -1;
+
+    // It lent a level to the others, even to some that the player does not have.
+    if (aug.IsA('AugHeartLung'))
+    {
+        foreach Player.AllActors(Class'Augmentation', other)
+        {
+            if ((other.Player == Player) && other.bBoosted)
+            {
+                other.CurrentLevel--;
+                other.bBoosted = False;
+            }
+        }
+    }
 
     if (Player.AugmentationSystem.IsA('HRAugmentationManager'))
     {
@@ -213,6 +249,8 @@ function ChangeAug(int dir)
     {
         if (dir < 0)
             return;
+        aug.CurrentLevel = 0;       // see RemoveAug
+        aug.bBoosted = False;
         Player.AugAdd(aug.Class);
         LoadSetting();
         if (!aug.bHasIt)
@@ -221,11 +259,11 @@ function ChangeAug(int dir)
     }
     if (dir > 0)
     {
-        if (aug.CurrentLevel < aug.MaxLevel)
-            SetAugLevel(aug.CurrentLevel + 1);
+        if (GetAugLevel() < aug.MaxLevel)
+            SetAugLevel(GetAugLevel() + 1);
     }
-    else if (aug.CurrentLevel > 0)
-        SetAugLevel(aug.CurrentLevel - 1);
+    else if (GetAugLevel() > 0)
+        SetAugLevel(GetAugLevel() - 1);
     else
         RemoveAug();
     LoadSetting();
@@ -263,10 +301,10 @@ function LoadSetting()
         SetValue(VALUE_EMPTY);
     else if (!aug.bHasIt)
         SetValue(VALUE_OFF);
-    else if (aug.CurrentLevel >= aug.MaxLevel)
+    else if (GetAugLevel() >= aug.MaxLevel)
         SetValue(VALUE_MAX);
     else
-        btnInfo.SetButtonText("Level" @ string(aug.CurrentLevel + 1));
+        btnInfo.SetButtonText("Level" @ string(GetAugLevel() + 1));
     btnAction.SetSensitivity(CanUse());
     SetSensitivity(CanUse());
     btnAction.Show((action != "") || (itemClass != None) || (aug != None) || (map != ""));
