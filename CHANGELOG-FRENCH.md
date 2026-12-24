@@ -994,8 +994,10 @@ pas changé.
 
 Dans Display, Brightness, il fallait souvent deux appuis sur la croix pour déplacer le curseur d'un cran (trouvé par
 Hiei-). Revision recharge toutes les textures à chaque cran, et un appui rapide pendant ce gel était perdu ; ceux du clavier
-sont gardés. Elles ne sont maintenant rechargées qu'une fois, juste après le dernier cran, et c'est aussi plus fluide au
-clavier et à la souris.
+sont gardés. Elles ne sont maintenant rechargées qu'une fois, une seconde après le dernier cran, et c'est aussi plus
+fluide au clavier et à la souris. En pleine partie, le gel est plus long : un message dit quand attendre.
+
+![La page Brightness en pleine partie, avec un grand message PLEASE WAIT](docs/screenshots/v2.0/brightness-wait.jpg)
 
 ### Les sous-titres de l'intro
 

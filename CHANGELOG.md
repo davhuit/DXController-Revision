@@ -916,7 +916,10 @@ there; Back still does. Screens without an OK button, such as Load Game, did not
 
 In Display, Brightness, it often took two presses of the D-pad to move the slider by one step (found by Hiei-). Revision
 reloads all the textures at each step, and a quick press during that freeze was lost; the keyboard's are kept. They are now
-reloaded once, just after the last step, which is also smoother with the keyboard and the mouse.
+reloaded once, a second after the last step, which is also smoother with the keyboard and the mouse. In a level, the
+freeze is longer, so a message says when to wait.
+
+![The Brightness page in a level, with a large PLEASE WAIT message](docs/screenshots/v2.0/brightness-wait.jpg)
 
 ### Subtitles of the intro
 
