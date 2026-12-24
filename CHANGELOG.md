@@ -842,7 +842,7 @@ hit by hand gives how far LT locks. The table and the measures are on the [aim a
 - Scope added to a weapon, with the aim assist on: LT locks without zooming, a click of the right stick opens or
   closes the scope while LT is held.
 - **The right stick click no longer drops the weapon in game**, to avoid losing it by mistake. This was an
-  addition of this port. It still drops the selected item in the inventory.
+  addition of this port. It still drops the selected item in the inventory. The *Keep weapon in hand* option, above, gives it another use.
 - The LAW has the same three zoom levels as the sniper rifle.
 
 ### Inventory
@@ -891,4 +891,5 @@ are not installed yet, and removing it with the cheat did not take that level ba
 ### Vanilla, once more
 
 The script that compares the mod with the five styles found a function missing in Vanilla, in the crosshair of
-the third-person cover. The mod would not have loaded there. Rewritten without it before anyone ran into it.
+the third-person cover. The mod would not have loaded there. Rewritten without it before anyone ran into it. Hiei- then
+tried the wheels, the third-person cover and saving in each of the five styles.

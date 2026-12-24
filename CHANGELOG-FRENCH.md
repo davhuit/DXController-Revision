@@ -915,7 +915,8 @@ distance à laquelle elle touche à la main donne celle à laquelle LT accroche.
 - Lunette ajoutée à une arme, avec l'aim assist : LT accroche sans zoomer, et un clic du stick droit ouvre ou
   ferme la lunette tant que LT est tenu.
 - **Le clic du stick droit ne lâche plus l'arme en jeu**, pour éviter de la perdre par erreur. C'était un ajout de
-  ce portage. Il lâche toujours l'objet sélectionné dans l'inventaire.
+  ce portage. Il lâche toujours l'objet sélectionné dans l'inventaire. L'option *Keep weapon in hand*, plus haut, lui
+  donne un autre usage.
 - Le LAW a les mêmes trois niveaux de zoom que le fusil de précision.
 
 ### Inventaire
@@ -966,4 +967,5 @@ niveau. Corrigé.
 ### Vanilla, encore
 
 Le script qui compare le mod aux cinq styles a trouvé une fonction absente de Vanilla, dans le viseur de la vue à
-couvert. Le mod ne s'y serait pas chargé. Réécrit sans elle avant que quelqu'un ne tombe dessus.
+couvert. Le mod ne s'y serait pas chargé. Réécrit sans elle avant que quelqu'un ne tombe dessus. Hiei-
+a ensuite essayé les roues, la vue à couvert et la sauvegarde dans chacun des cinq styles.
