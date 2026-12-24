@@ -1321,6 +1321,9 @@ event MutateNewChild(Window NewParent, out Class<Window> DesignatedClass)
     // Revision bug fix: its mouse sensitivity reset gave 8 instead of 3.
     else if (DesignatedClass == Class'RF.RFMenuChoice_MouseSensitivity')
         DesignatedClass = Class'DXCMenuChoice_MouseSensitivity';
+    // Brightness: quick presses of the D-pad were lost.
+    else if (DesignatedClass == Class'RF.RFMenuChoice_AdjustBrightness')
+        DesignatedClass = Class'DXCMenuChoice_AdjustBrightness';
     // Revision bug fix: Wave Select's Restore Defaults and Cancel did nothing.
     else if (DesignatedClass == Class'Revision.RevMenuChoice_SurvivalStart')
         DesignatedClass = Class'DXCMenuChoice_SurvivalStart';

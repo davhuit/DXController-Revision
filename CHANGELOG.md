@@ -901,6 +901,12 @@ In every screen with an OK button (options, controller, Biomod and Shifter, HDTP
 presses it: it saves, and goes back one screen (Hiei-'s idea). In game, Start used to close all the menus at once from
 there; Back still does. Screens without an OK button, such as Load Game, did not change.
 
+### Brightness with the D-pad
+
+In Display, Brightness, it often took two presses of the D-pad to move the slider by one step (found by Hiei-). Revision
+reloads all the textures at each step, and a quick press during that freeze was lost; the keyboard's are kept. They are now
+reloaded once, just after the last step, which is also smoother with the keyboard and the mouse.
+
 ### Subtitles of the intro
 
 Revision has a *UI Scaling* option, but always shows the intro at the smallest size: tiny subtitles, even close to

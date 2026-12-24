@@ -979,6 +979,13 @@ appuie maintenant dessus : il enregistre et revient à l'écran d'avant (idée d
 tous les menus d'un coup depuis ces écrans ; Back le fait toujours. Les écrans sans bouton OK, comme Load Game, n'ont
 pas changé.
 
+### La luminosité à la croix
+
+Dans Display, Brightness, il fallait souvent deux appuis sur la croix pour déplacer le curseur d'un cran (trouvé par
+Hiei-). Revision recharge toutes les textures à chaque cran, et un appui rapide pendant ce gel était perdu ; ceux du clavier
+sont gardés. Elles ne sont maintenant rechargées qu'une fois, juste après le dernier cran, et c'est aussi plus fluide au
+clavier et à la souris.
+
 ### Les sous-titres de l'intro
 
 Revision a une option *UI Scaling*, mais affiche toujours l'intro à la plus petite taille : des sous-titres minuscules,
