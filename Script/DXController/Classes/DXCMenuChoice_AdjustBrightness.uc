@@ -9,7 +9,7 @@
 //=============================================================================
 class DXCMenuChoice_AdjustBrightness extends RFMenuChoice_AdjustBrightness;
 
-const FLUSH_DELAY = 0.4;        // seconds after the last step
+const FLUSH_DELAY = 1.0;        // seconds after the last step: in a level, the freeze is long
 
 var float shownValue;
 var float flushTimer;           // 0: nothing to reload
