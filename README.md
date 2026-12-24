@@ -177,6 +177,8 @@ all **off by default**: without them, the game plays as before.
 The **Cheats** button of that page (Y) opens the game's cheats in menus: god mode, ghost, weapons, items,
 augmentations one by one, levels... Using one blocks the achievements for the current game, as with the console.
 
+![Third-person cover and the radar: a guard, a camera and a turret](docs/screenshots/v2.0/cover-and-radar.jpg)
+
 ## Playing from a couch
 
 Is the text too small from where you sit? Set **Settings > Display > UI Scaling** to **Dynamic**. This option of Revision
