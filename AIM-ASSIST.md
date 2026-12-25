@@ -60,6 +60,8 @@ Keyboard and mouse, and gamepad shots without LT, play exactly as in the base ga
 
 **Shooting ranges** (training, UNATCO headquarters): LT locks on their targets too, at the same distances. Not with melee weapons.
 
+**Mines on the walls** (LAM, gas and EMP grenades): LT turns to them up to 12 m and stays on them, to walk up and disarm them with X. With empty hands too, but not with the weapons that have no aim assist. An enemy always comes first. The time before they explode does not change.
+
 **Grenades:** no aim assist on purpose. They fall as soon as they are thrown and bounce off whatever they hit, so they are aimed at a spot on the ground, not at someone. Aiming straight ahead, they land about 9 m away (computed from the game's own values).
 
 **Mini-Crossbow:** darts are slow, so a running target is hard to hit. The aim assist does not lead the target.

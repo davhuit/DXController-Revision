@@ -1010,6 +1010,12 @@ LT ne faisait rien non plus au stand de tir, le premier endroit où un joueur l'
 rail, pas des personnages. L'aim assist les accroche maintenant, et un petit coup de stick droit passe à la suivante.
 Seulement celles-là : aucune porte ni fenêtre ne peut être accrochée. Le stand du QG de l'UNATCO a les mêmes cibles.
 
+Puis il y a eu la salle des mines. Une LAM au mur bipe dès qu'on approche, et laisse quelques secondes pour la désamorcer :
+au stick, viser quelque chose d'aussi petit sous pression, c'est dur. LT se tourne maintenant vers les mines posées aux
+murs, jusqu'à 12 m, avec toute arme compatible avec l'aim assist ou les mains vides, et reste dessus pendant que le joueur
+avance. Le reste, c'est à lui : le bouton X pour la désamorcer, X encore pour la prendre, et le temps restant est le même.
+Un ennemi passe toujours avant, et les mines du joueur sont ignorées. Verdict de Hiei- : aucun raté.
+
 ### Les sous-titres de l'intro
 
 Revision a une option *UI Scaling*, mais affiche toujours l'intro à la plus petite taille : des sous-titres minuscules,

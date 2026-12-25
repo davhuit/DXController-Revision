@@ -585,7 +585,12 @@ function OnGamepadLeftTrigger(DeusExPlayer p, float value)
     bGamepadLeftTriggerHeld = nowHeld;
     w = DeusExWeapon(p.Weapon);
     if (w == None)
+    {
+        // No weapon in hand: mines on the walls only.
+        if (nowHeld && Class'GameplaySettings'.Default.AimSnap && (DXCPlayer(p) != None))
+            DXCPlayer(p).StartAimSnap();
         return;
+    }
 
     if (nowHeld)
         LeftTriggerTime = p.Level.TimeSeconds;

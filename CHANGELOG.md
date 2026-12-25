@@ -932,6 +932,12 @@ LT also did nothing at the shooting range, the first place where a player tries 
 rail, not characters. The aim assist now locks on them, and a flick of the right stick goes to the next one. Only on
 those: no door or window can be locked. The range of the UNATCO headquarters has the same targets.
 
+Then came the room of the mines. A LAM on a wall beeps as soon as someone comes close, and leaves a few seconds to disarm
+it: with a stick, aiming at something that small under pressure is hard. LT now turns to the mines set on the walls, up
+to 12 m, with any weapon the aim assist works with or with empty hands, and stays on them while the player walks up. The
+rest is up to him: the X button to disarm it, X again to take it, and the time left is the same. An enemy always comes
+first, and the player's own mines are ignored. Hiei-'s verdict: not a single miss.
+
 ### Subtitles of the intro
 
 Revision has a *UI Scaling* option, but always shows the intro at the smallest size: tiny subtitles, even close to

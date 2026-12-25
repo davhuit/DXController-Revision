@@ -36,7 +36,7 @@ var DeusExWeapon ReloadingWeapon;   // see ResumeFire
 
 // --- Snap to target (GameplaySettings.AimSnap, off by default) --------------
 var ScriptedPawn SnapTarget;
-var BreakableGlass SnapBoard;    // or a target of a shooting range: see PickBoard
+var Actor        SnapThing;      // or a target of a shooting range, or a mine on a wall
 var float        SnapTimeLeft;
 var float        SnapHiddenTime; // how long the target has been out of sight
 var rotator      SnapLastAim;    // direction of the target on the last frame
@@ -93,6 +93,8 @@ const SnapJoltBack    = 0.07;    // then back before the next one (a shell every
 const SnapPlasmaTime  = 0.10;    // plasma rifle: the same, about 12 degrees
 const SnapPlasmaBack  = 0.20;
 const SnapAfterTime   = 0.5;     // the shot that kills: its recoil comes after the death
+const SnapMineDist    = 640.0;   // mines on the walls: 12 m, they beep at 2.4 (see PickMine)
+const SnapMineKeep    = 800.0;   // 15 m
 const SnapFlickOn     = 0.70;    // R-stick flick: share of the full deflection
 const SnapFlickOff    = 0.25;    // back to the centre, ready for another flick
 const SnapSwitchMax   = 10923;   // 60 degrees on each side of the current target
@@ -475,7 +477,7 @@ function UpdateRotation(float DeltaTime, float maxPitch)
         UpdateWalkPickUp(DeltaTime);
     if (bAmphibious && bCheatsEnabled)
         swimTimer = swimDuration;
-    if (bSnapHoldStick && ((SnapTarget != None) || (SnapBoard != None)))
+    if (bSnapHoldStick && ((SnapTarget != None) || (SnapThing != None)))
     {
         aTurn = 0;
         aLookUp = 0;
@@ -507,8 +509,8 @@ function UpdateRotation(float DeltaTime, float maxPitch)
 
     RecoverSnapKick(DeltaTime);
     ApplyAimSnap(DeltaTime);
-    if (SnapBoard != None)
-        ApplyBoardSnap(DeltaTime);
+    if (SnapThing != None)
+        ApplyThingSnap(DeltaTime);
 
     ViewShake(DeltaTime);
     ViewFlash(DeltaTime);
@@ -607,9 +609,13 @@ function StartAimSnap()
     local int alliance;
 
     SnapTarget = None;
-    SnapBoard = None;
+    SnapThing = None;
     bSnapHeld = False;
-    if ((Level.NetMode != NM_Standalone) || !CanSnapWith(Weapon) || RestrictInput())
+    if ((Level.NetMode != NM_Standalone) || RestrictInput())
+        return;
+    if (Weapon == None)
+        SetSnapThing(PickMine());       // to disarm it, no weapon is needed
+    if (!CanSnapWith(Weapon))
         return;
 
     eye = GetEyeLocation();
@@ -655,16 +661,18 @@ function StartAimSnap()
 
     if (bestHostile != None)
         SetSnapTarget(bestHostile);
-    else
+    else if (!SetSnapThing(PickMine()))
+    {
         SetSnapTarget(bestOther);
-    if (SnapTarget == None)
-        SetSnapBoard(PickBoard(0));
+        if (SnapTarget == None)
+            SetSnapThing(PickBoard(0));
+    }
 }
 
 function SetSnapTarget(ScriptedPawn P)
 {
     SnapTarget = P;
-    SnapBoard = None;
+    SnapThing = None;
     bSnapHeld = (P != None);
     SnapTimeLeft = SnapTime;
     SnapHiddenTime = 0;
@@ -736,8 +744,8 @@ function bool SwitchAimSnap(bool bRight)
     if ((best == None) && (SnapTarget == None))
     {
         if (bRight)
-            return SetSnapBoard(PickBoard(1));
-        return SetSnapBoard(PickBoard(-1));
+            return SetSnapThing(PickBoard(1));
+        return SetSnapThing(PickBoard(-1));
     }
     if (best == None)
         return False;
@@ -779,14 +787,14 @@ function BreakableGlass PickBoard(int way)
     bestSide = SnapSwitchMax;
     foreach AllActors(Class'BreakableGlass', B)
     {
-        if ((B != SnapBoard) && IsShootingTarget(B))
+        if ((B != SnapThing) && IsShootingTarget(B))
         {
             spot = GetBoardPoint(B);
             dir = Normal(spot - eye);
             aim = dir dot vector(ViewRotation);
             turn = rotator(dir);
             side = SnapDelta(ViewRotation.Yaw, turn.Yaw) * way;
-            if ((VSize(spot - eye) <= GetSnapRange(False)) && IsBoardInSight(spot, eye)
+            if ((VSize(spot - eye) <= GetSnapRange(False)) && IsThingInSight(spot, eye, 40.0)
                 && (((way == 0) && (aim > bestAim)) || ((way != 0) && (side > 0) && (side < bestSide))))
             {
                 bestAim = aim;
@@ -798,61 +806,128 @@ function BreakableGlass PickBoard(int way)
     return best;
 }
 
-// No wall or door in between, up to a little before the pane itself and its rail.
-function bool IsBoardInSight(vector spot, vector eye)
+// --- Mines on the walls ------------------------------------------------------
+// LAM, gas and EMP grenades set by someone else, armed or just disarmed (X again takes
+// them). They are tiny and leave a few seconds: LT turns to one and stays on it, X is up
+// to the player. An enemy always comes first.
+function bool IsWallMine(ThrownProjectile M)
+{
+    return M.bProximityTriggered && M.bStuck && !M.bHidden && !M.bDeleteMe && (M.Owner != Self);
+}
+
+// The point the game looks from to find what X would use.
+function vector GetHandEye()
+{
+    local vector eye;
+
+    eye = Location;
+    eye.Z += BaseEyeHeight;
+    return eye;
+}
+
+function ThrownProjectile PickMine()
+{
+    local ThrownProjectile M, best;
+    local vector eye;
+    local float aim, bestAim, limit;
+
+    eye = GetHandEye();
+    bestAim = 0;
+    foreach RadiusActors(Class'ThrownProjectile', M, SnapMineDist)
+    {
+        if (IsWallMine(M))
+        {
+            aim = Normal(M.Location - eye) dot vector(ViewRotation);
+            limit = SnapHostileCos;
+            if (VSize(M.Location - eye) < SnapCloseDist)
+                limit = SnapCloseCos;
+            if ((aim > limit) && (aim > bestAim) && IsThingInSight(M.Location, eye, 10.0))
+            {
+                bestAim = aim;
+                best = M;
+            }
+        }
+    }
+    return best;
+}
+
+// --- Both ----------------------------------------------------------------------
+// No wall or door in between, up to a little before the thing itself.
+function bool IsThingInSight(vector spot, vector eye, float before)
 {
     local vector hitLoc, hitNormal;
 
-    return (Trace(hitLoc, hitNormal, spot - Normal(spot - eye) * 40.0, eye, False) == None);
+    before = FMin(before, VSize(spot - eye) * 0.5);
+    return (Trace(hitLoc, hitNormal, spot - Normal(spot - eye) * before, eye, False) == None);
 }
 
-function bool SetSnapBoard(BreakableGlass B)
+function bool SetSnapThing(Actor A)
 {
-    if (B == None)
+    if (A == None)
         return False;
     SetSnapTarget(None);
-    SnapBoard = B;
+    SnapThing = A;
     bSnapHeld = True;
     return True;
 }
 
-// The same as ApplyAimSnap, for these targets.
-function ApplyBoardSnap(float DeltaTime)
+// The same as ApplyAimSnap, for these things.
+function ApplyThingSnap(float DeltaTime)
 {
     local vector eye, spot;
     local rotator wanted, aimed;
-    local float part;
+    local float part, keepDist;
+    local bool bKeep, bMine;
 
-    eye = GetEyeLocation();
-    spot = GetBoardPoint(SnapBoard);
+    bMine = (ThrownProjectile(SnapThing) != None);
+    if (bMine)
+    {
+        bKeep = IsWallMine(ThrownProjectile(SnapThing));
+        eye = GetHandEye();
+        spot = SnapThing.Location;
+        keepDist = SnapMineKeep;
+    }
+    else
+    {
+        bKeep = (BreakableGlass(SnapThing) != None) && IsShootingTarget(BreakableGlass(SnapThing))
+            && CanSnapWith(Weapon);
+        eye = GetEyeLocation();
+        if (bKeep)
+            spot = GetBoardPoint(BreakableGlass(SnapThing));
+        keepDist = GetSnapRange(True);
+    }
+
     aimed = ViewRotation;
     aimed.Pitch -= int(SnapKickPitch);
     aimed.Yaw -= int(SnapKickYaw);
-    if (!IsShootingTarget(SnapBoard) || !IsSnapButtonHeld() || !CanSnapWith(Weapon)
-        || (VSize(spot - eye) > GetSnapRange(True))
+    if (!bKeep || !IsSnapButtonHeld() || (VSize(spot - eye) > keepDist)
         || ((SnapTimeLeft <= 0) && ((Normal(spot - eye) dot vector(aimed)) < SnapKeepCos)))
     {
-        SnapBoard = None;
+        SnapThing = None;
         SnapKickAfter = SnapAfterTime;
         return;
     }
 
     wanted = rotator(spot - eye);
     aimed = ViewRotation;
+    part = 0;
     if (SnapTimeLeft > 0)
     {
         part = 1.0;
         if (DeltaTime < SnapTimeLeft)
             part = DeltaTime / SnapTimeLeft;
-        aimed.Yaw += int(SnapDelta(ViewRotation.Yaw, wanted.Yaw) * part);
-        aimed.Pitch += int(SnapDelta(ViewRotation.Pitch, wanted.Pitch) * part);
         SnapTimeLeft -= DeltaTime;
     }
     else
     {
         aimed.Yaw += SnapDelta(SnapLastAim.Yaw, wanted.Yaw);
         aimed.Pitch += SnapDelta(SnapLastAim.Pitch, wanted.Pitch);
+        // So small that the view goes back to it as soon as the stick is let go.
+        if (bMine && (aTurn == 0) && (aLookUp == 0))
+            part = FMin(1.0, DeltaTime / SnapTime);
     }
+    aimed.Yaw += int(SnapDelta(aimed.Yaw, wanted.Yaw) * part);
+    aimed.Pitch += int(SnapDelta(aimed.Pitch, wanted.Pitch) * part);
     SnapLastAim = wanted;
     ViewRotation.Yaw = aimed.Yaw;
     ViewRotation.Pitch = aimed.Pitch & 65535;

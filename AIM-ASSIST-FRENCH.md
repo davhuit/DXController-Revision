@@ -60,6 +60,8 @@ Au clavier et à la souris, ou à la manette sans LT, tout se joue exactement co
 
 **Stands de tir** (entraînement, QG de l'UNATCO) : LT accroche aussi leurs cibles, aux mêmes distances. Pas avec les armes de mêlée.
 
+**Mines aux murs** (LAM, grenades à gaz et EMP) : LT se tourne vers elles jusqu'à 12 m et reste dessus, pour avancer et les désamorcer avec X. Les mains vides aussi, mais pas avec les armes sans aim assist. Un ennemi passe toujours avant. Le temps avant l'explosion ne change pas.
+
 **Grenades :** pas d'aim assist, exprès. Elles retombent dès qu'on les lance et rebondissent sur ce qu'elles touchent : on vise un endroit au sol, pas quelqu'un. En visant droit devant, elles tombent à environ 9 m (calculé d'après les valeurs du jeu).
 
 **Mini-Crossbow :** les carreaux sont lents, donc une cible qui court est difficile à toucher. L'aim assist ne vise pas en avant de sa course.
