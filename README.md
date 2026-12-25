@@ -123,6 +123,8 @@ even one that was already in the original Deus Ex, back in 2000. They are fixed 
   inventory. With the mod, those squares are marked as taken.
 - (Coming in 2.0) The subtitles of the intro were always at the smallest size, whatever the UI
   Scaling option. With the mod, they follow the resolution.
+- (Coming in 2.0) Gameplay Style and Map Type changed at the same time: one of the two was lost.
+  With the mod, both are saved, with a single Restart message.
 
 ## Bug reports
 

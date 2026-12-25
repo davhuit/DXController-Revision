@@ -984,6 +984,17 @@ cleared. Always on, no option. All that testing ended up fixing a bug of the ori
 ones could land on the same squares, with or without the mod. In Hiei-'s saves, the baton was on the pistol, and a soda
 on the prod. The squares are now marked.
 
+### Gameplay Style and Map Type, changed together
+
+Hiei- went from Shifter to HumanRev and from the Vanilla maps to the Revision ones in one go, restarted, and was still in
+Shifter. It had happened to him the day before, and he had blamed himself. It is a bug of Revision, with or without the
+mod: each of the two settings rewrites the whole list of the game's folders with the old value of the other one, and
+each has its own Restart message. One of the two changes was lost. They are now saved together, with a single message.
+Changing only one works as before.
+
+Going back and forth between the Revision and Revision 2 maps also added the same folder to that list each time. Fixed
+too.
+
 ### Cheats, done again
 
 Hiei- went through the list of every console command and picked what stays. The page has 12 lines, and three

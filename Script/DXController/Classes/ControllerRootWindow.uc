@@ -1330,6 +1330,11 @@ event MutateNewChild(Window NewParent, out Class<Window> DesignatedClass)
     // Revision bug fix: Wave Select's Restore Defaults and Cancel did nothing.
     else if (DesignatedClass == Class'Revision.RevMenuChoice_SurvivalStart')
         DesignatedClass = Class'DXCMenuChoice_SurvivalStart';
+    // Revision bug fix: Gameplay Style and Map Type changed together, one was lost.
+    else if (DesignatedClass == Class'Revision.RevMenuChoice_GameplayMode')
+        DesignatedClass = Class'DXCMenuChoice_GameplayMode';
+    else if (DesignatedClass == Class'Revision.RevMenuChoice_Maps')
+        DesignatedClass = Class'DXCMenuChoice_Maps';
 }
 
 function ControllerConsole GetControllerConsole()

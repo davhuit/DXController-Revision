@@ -1063,6 +1063,17 @@ fini par corriger un bug du jeu original, celui de 2000.
 pouvaient tomber sur les mêmes cases, avec ou sans le mod. Dans les sauvegardes de Hiei-, la matraque était sur le
 pistolet, et un soda sur l'aiguillon. Les cases sont maintenant marquées.
 
+### Gameplay Style et Map Type, changés ensemble
+
+Hiei- est passé de Shifter à HumanRev et des cartes Vanilla à celles de Revision d'un seul coup, a redémarré, et s'est
+retrouvé toujours en Shifter. Ça lui était arrivé la veille, et il avait cru que c'était sa faute. C'est un bug de
+Revision, avec ou sans le mod : chacun des deux réglages réécrit toute la liste des dossiers du jeu avec l'ancienne
+valeur de l'autre, et chacun a son propre message Restart. Un des deux changements était perdu. Ils sont maintenant
+enregistrés ensemble, avec un seul message. N'en changer qu'un marche comme avant.
+
+Passer des cartes Revision à Revision 2 et inversement ajoutait aussi le même dossier à cette liste à chaque fois.
+Corrigé aussi.
+
 ### Les cheats, refaits
 
 Hiei- a parcouru la liste de toutes les commandes de la console et choisi ce qui reste. La page a 12 lignes, et

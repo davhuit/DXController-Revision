@@ -131,6 +131,8 @@ Revision, et même un qui était déjà dans le Deus Ex d'origine, en 2000. Ils 
   dans l'inventaire. Avec le mod, ces cases sont marquées comme prises.
 - (Prévu pour la 2.0) Les sous-titres de l'intro étaient toujours à la plus petite taille, quel
   que soit le réglage UI Scaling. Avec le mod, ils suivent la résolution.
+- (Prévu pour la 2.0) Gameplay Style et Map Type changés en même temps : un des deux était perdu.
+  Avec le mod, les deux sont enregistrés, avec un seul message Restart.
 
 ## Rapports de bugs
 
