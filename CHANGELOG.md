@@ -921,6 +921,17 @@ freeze is longer, so a message says when to wait.
 
 ![The Brightness page in a level, with a large PLEASE WAIT message](docs/screenshots/v2.0/brightness-wait.jpg)
 
+### The training, with the gamepad
+
+Hiei- played the training with the pad, and the instructors kept naming the keys of the keyboard and the mouse buttons.
+With the gamepad in use, the text on screen now names its buttons: *"Open the door by pressing the X button"*, the RB
+button for the light, the LT button for the scope... The voices are those of the game and still say "right mouse button".
+Nothing changes with the keyboard and the mouse, nor in the other languages.
+
+LT also did nothing at the shooting range, the first place where a player tries it: the targets are panes of glass on a
+rail, not characters. The aim assist now locks on them, and a flick of the right stick goes to the next one. Only on
+those: no door or window can be locked. The range of the UNATCO headquarters has the same targets.
+
 ### Subtitles of the intro
 
 Revision has a *UI Scaling* option, but always shows the intro at the smallest size: tiny subtitles, even close to

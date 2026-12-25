@@ -58,6 +58,8 @@ Au clavier et à la souris, ou à la manette sans LT, tout se joue exactement co
 
 **Third-person cover** (Gameplay Assists, désactivé par défaut) : en se penchant à un coin, LT accroche aussi, jusqu'à 30° du viseur. Sans LT, RT tire à l'aveugle : le tir part jusqu'à environ 3° à côté du viseur, avec toutes les armes sauf celles de mêlée.
 
+**Stands de tir** (entraînement, QG de l'UNATCO) : LT accroche aussi leurs cibles, aux mêmes distances. Pas avec les armes de mêlée.
+
 **Grenades :** pas d'aim assist, exprès. Elles retombent dès qu'on les lance et rebondissent sur ce qu'elles touchent : on vise un endroit au sol, pas quelqu'un. En visant droit devant, elles tombent à environ 9 m (calculé d'après les valeurs du jeu).
 
 **Mini-Crossbow :** les carreaux sont lents, donc une cible qui court est difficile à toucher. L'aim assist ne vise pas en avant de sa course.

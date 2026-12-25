@@ -36,6 +36,7 @@ var DeusExWeapon ReloadingWeapon;   // see ResumeFire
 
 // --- Snap to target (GameplaySettings.AimSnap, off by default) --------------
 var ScriptedPawn SnapTarget;
+var BreakableGlass SnapBoard;    // or a target of a shooting range: see PickBoard
 var float        SnapTimeLeft;
 var float        SnapHiddenTime; // how long the target has been out of sight
 var rotator      SnapLastAim;    // direction of the target on the last frame
@@ -474,7 +475,7 @@ function UpdateRotation(float DeltaTime, float maxPitch)
         UpdateWalkPickUp(DeltaTime);
     if (bAmphibious && bCheatsEnabled)
         swimTimer = swimDuration;
-    if (bSnapHoldStick && (SnapTarget != None))
+    if (bSnapHoldStick && ((SnapTarget != None) || (SnapBoard != None)))
     {
         aTurn = 0;
         aLookUp = 0;
@@ -506,6 +507,8 @@ function UpdateRotation(float DeltaTime, float maxPitch)
 
     RecoverSnapKick(DeltaTime);
     ApplyAimSnap(DeltaTime);
+    if (SnapBoard != None)
+        ApplyBoardSnap(DeltaTime);
 
     ViewShake(DeltaTime);
     ViewFlash(DeltaTime);
@@ -604,6 +607,7 @@ function StartAimSnap()
     local int alliance;
 
     SnapTarget = None;
+    SnapBoard = None;
     bSnapHeld = False;
     if ((Level.NetMode != NM_Standalone) || !CanSnapWith(Weapon) || RestrictInput())
         return;
@@ -653,11 +657,14 @@ function StartAimSnap()
         SetSnapTarget(bestHostile);
     else
         SetSnapTarget(bestOther);
+    if (SnapTarget == None)
+        SetSnapBoard(PickBoard(0));
 }
 
 function SetSnapTarget(ScriptedPawn P)
 {
     SnapTarget = P;
+    SnapBoard = None;
     bSnapHeld = (P != None);
     SnapTimeLeft = SnapTime;
     SnapHiddenTime = 0;
@@ -726,10 +733,129 @@ function bool SwitchAimSnap(bool bRight)
         }
     }
 
+    if ((best == None) && (SnapTarget == None))
+    {
+        if (bRight)
+            return SetSnapBoard(PickBoard(1));
+        return SetSnapBoard(PickBoard(-1));
+    }
     if (best == None)
         return False;
     SetSnapTarget(best);
     return True;
+}
+
+// --- Shooting ranges: the training and the UNATCO headquarters ---------------
+// Their targets are panes of glass attached to a rail, not characters. Nothing else in
+// the game has these names: doors and windows are never locked.
+function bool IsShootingTarget(BreakableGlass B)
+{
+    local string rail;
+
+    if (B.bDestroyed || B.bDeleteMe)
+        return False;
+    rail = Caps(string(B.AttachTag));
+    return (InStr(rail, "GUNTARGET") == 0) || (InStr(rail, "RIFLETARGET") == 0);
+}
+
+function vector GetBoardPoint(BreakableGlass B)
+{
+    return B.Location - (B.PrePivot >> B.Rotation);
+}
+
+// way 0: the target closest to the crosshair. -1, +1: the next one to the left, right.
+function BreakableGlass PickBoard(int way)
+{
+    local BreakableGlass B, best;
+    local vector eye, spot, dir;
+    local rotator turn;
+    local float aim, bestAim;
+    local int side, bestSide;
+
+    if (IsMelee(DeusExWeapon(Weapon)))
+        return None;
+    eye = GetEyeLocation();
+    bestAim = SnapHostileCos;
+    bestSide = SnapSwitchMax;
+    foreach AllActors(Class'BreakableGlass', B)
+    {
+        if ((B != SnapBoard) && IsShootingTarget(B))
+        {
+            spot = GetBoardPoint(B);
+            dir = Normal(spot - eye);
+            aim = dir dot vector(ViewRotation);
+            turn = rotator(dir);
+            side = SnapDelta(ViewRotation.Yaw, turn.Yaw) * way;
+            if ((VSize(spot - eye) <= GetSnapRange(False)) && IsBoardInSight(spot, eye)
+                && (((way == 0) && (aim > bestAim)) || ((way != 0) && (side > 0) && (side < bestSide))))
+            {
+                bestAim = aim;
+                bestSide = side;
+                best = B;
+            }
+        }
+    }
+    return best;
+}
+
+// No wall or door in between, up to a little before the pane itself and its rail.
+function bool IsBoardInSight(vector spot, vector eye)
+{
+    local vector hitLoc, hitNormal;
+
+    return (Trace(hitLoc, hitNormal, spot - Normal(spot - eye) * 40.0, eye, False) == None);
+}
+
+function bool SetSnapBoard(BreakableGlass B)
+{
+    if (B == None)
+        return False;
+    SetSnapTarget(None);
+    SnapBoard = B;
+    bSnapHeld = True;
+    return True;
+}
+
+// The same as ApplyAimSnap, for these targets.
+function ApplyBoardSnap(float DeltaTime)
+{
+    local vector eye, spot;
+    local rotator wanted, aimed;
+    local float part;
+
+    eye = GetEyeLocation();
+    spot = GetBoardPoint(SnapBoard);
+    aimed = ViewRotation;
+    aimed.Pitch -= int(SnapKickPitch);
+    aimed.Yaw -= int(SnapKickYaw);
+    if (!IsShootingTarget(SnapBoard) || !IsSnapButtonHeld() || !CanSnapWith(Weapon)
+        || (VSize(spot - eye) > GetSnapRange(True))
+        || ((SnapTimeLeft <= 0) && ((Normal(spot - eye) dot vector(aimed)) < SnapKeepCos)))
+    {
+        SnapBoard = None;
+        SnapKickAfter = SnapAfterTime;
+        return;
+    }
+
+    wanted = rotator(spot - eye);
+    aimed = ViewRotation;
+    if (SnapTimeLeft > 0)
+    {
+        part = 1.0;
+        if (DeltaTime < SnapTimeLeft)
+            part = DeltaTime / SnapTimeLeft;
+        aimed.Yaw += int(SnapDelta(ViewRotation.Yaw, wanted.Yaw) * part);
+        aimed.Pitch += int(SnapDelta(ViewRotation.Pitch, wanted.Pitch) * part);
+        SnapTimeLeft -= DeltaTime;
+    }
+    else
+    {
+        aimed.Yaw += SnapDelta(SnapLastAim.Yaw, wanted.Yaw);
+        aimed.Pitch += SnapDelta(SnapLastAim.Pitch, wanted.Pitch);
+    }
+    SnapLastAim = wanted;
+    ViewRotation.Yaw = aimed.Yaw;
+    ViewRotation.Pitch = aimed.Pitch & 65535;
 }
 
 // The game's recoil turns the view up between two frames and never brings it

@@ -58,6 +58,8 @@ Keyboard and mouse, and gamepad shots without LT, play exactly as in the base ga
 
 **Third-person cover** (Gameplay Assists, off by default): when leaning around a corner, LT also locks, up to 30° from the crosshair. Without LT, RT fires blind: the shot goes up to about 3° off the crosshair, with every weapon except melee.
 
+**Shooting ranges** (training, UNATCO headquarters): LT locks on their targets too, at the same distances. Not with melee weapons.
+
 **Grenades:** no aim assist on purpose. They fall as soon as they are thrown and bounce off whatever they hit, so they are aimed at a spot on the ground, not at someone. Aiming straight ahead, they land about 9 m away (computed from the game's own values).
 
 **Mini-Crossbow:** darts are slow, so a running target is hard to hit. The aim assist does not lead the target.

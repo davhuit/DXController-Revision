@@ -999,6 +999,17 @@ fluide au clavier et à la souris. En pleine partie, le gel est plus long : un m
 
 ![La page Brightness en pleine partie, avec un grand message PLEASE WAIT](docs/screenshots/v2.0/brightness-wait.jpg)
 
+### L'entraînement, à la manette
+
+Hiei- a fait l'entraînement à la manette, et les instructeurs parlaient toujours des touches du clavier et des boutons de
+la souris. Quand la manette est utilisée, le texte à l'écran donne maintenant ses boutons, en anglais comme le reste du
+mod : *« Open the door by pressing the X button »*, le bouton RB pour la lampe, LT pour la lunette... Les voix sont celles
+du jeu et disent toujours « right mouse button ». Rien ne change au clavier et à la souris, ni dans les autres langues.
+
+LT ne faisait rien non plus au stand de tir, le premier endroit où un joueur l'essaie : les cibles sont des vitres sur un
+rail, pas des personnages. L'aim assist les accroche maintenant, et un petit coup de stick droit passe à la suivante.
+Seulement celles-là : aucune porte ni fenêtre ne peut être accrochée. Le stand du QG de l'UNATCO a les mêmes cibles.
+
 ### Les sous-titres de l'intro
 
 Revision a une option *UI Scaling*, mais affiche toujours l'intro à la plus petite taille : des sous-titres minuscules,
