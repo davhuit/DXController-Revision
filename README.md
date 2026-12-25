@@ -128,6 +128,84 @@ even one that was already in the original Deus Ex, back in 2000. They are fixed 
 - (Coming in 2.0) Restore Defaults did nothing, or not the right thing, on seven rows of the
   Options screen and eleven of other screens. With the mod, they get the values of a new installation.
 
+## Everything the mod adds
+
+The whole list, even the smallest things, on top of what DXController already does. The bug fixes are [above](#revision-bugs-fixed-by-the-mod), and the details in the [changelog](CHANGELOG.md).
+
+**(2.0)**: coming in 2.0, not released yet.
+
+**In game**
+
+- Leaning round corners: D-pad left / right held while standing still, crouched or not **(2.0)**
+- RT held: the weapon goes on shooting after a reload **(2.0)**
+- RT held with grenades: only one is thrown for each press **(2.0)**
+- A weapon with a scope and a laser: tap LT for the laser, hold it for the scope **(2.0)**
+- Scope added to a weapon, with the aim assist: R-stick click while holding LT opens or closes it **(2.0)**
+- The R-stick click no longer drops the weapon in game **(2.0)**
+- Training: the instructors' text names the buttons of the gamepad (in English) **(2.0)**
+
+**Gameplay Assists (optional, all off by default)**
+
+- More reliable melee hits in the back **(2.0)**
+- A baton from the start of the game **(2.0)**
+- Three zoom levels for the sniper rifle and the LAW **(2.0)**
+- Aim assist with LT, set weapon by weapon; a flick of the right stick goes to the next target **(2.0)**
+- The aim assist also works on the targets of the shooting ranges and on the mines on the walls **(2.0)**
+- Third-person cover, with blind fire **(2.0)**
+- Medkits and bioelectric cells used from the wheel, weapon still in hand **(2.0)**
+- Weapon and augmentation wheels the other way round **(2.0)**
+- X no longer puts the weapon away; the R-stick click does, and takes it back **(2.0)**
+- Items on the floor picked up by walking over them **(2.0)**
+- Contents of broken crates picked up at once **(2.0)**
+- Doors opened at once when the player has the key **(2.0)**
+- Radar in every gameplay style, with the cameras and the turrets **(2.0)**
+- HumanRev style: its own radar, the mod's, no sonar, or hidden **(2.0)**
+
+**Wheels**
+
+- Choosing an item that is on (Tech Goggles, HazMat suit, armours...) turns it off, except in Vanilla **(2.0)**
+- The augmentation wheel also works in HumanRev
+
+**Inventory and character menu**
+
+- Key ring and ammo box reached with the D-pad, at the end of the grid **(2.0)**
+- Ammo: A hides or shows the descriptions, the right stick scrolls **(2.0)**
+- Installing a weapon mod: the D-pad only goes to the weapons that can take it **(2.0)**
+- Notes: add, edit and delete with the gamepad, with lowercase on the virtual keyboard
+- Notes: filters (Datacubes, Literature, Emails, Other) with the D-pad
+- HumanRev: the whole augmentation screen with the gamepad, Skills tab skipped
+
+**Computers, ATMs and medical bot**
+
+- Y starts the hack, with its icon next to the Hack button
+- A adds an email or a bulletin to the datavault
+- Start confirms a field and goes to the next one, and closes the virtual keyboard
+- Medical bot: LB / RB or the D-pad to change tabs, Exit included
+- Medical bot: choice of the augmentation to replace
+
+**Menus**
+
+- Every Revision screen with the gamepad, except key bindings and multiplayer: Game Options, HDTP, Revision, Biomod / Shifter, Custom Difficulty, Stats, Achievements, Challenges, Survival...
+- Start presses OK: saves, and goes back one screen **(2.0)**
+- LB / RB change pages in the options, even backwards in Custom Difficulty
+- Long lists: LT / RT move by page, Y goes to the buttons at the bottom, X sorts, R-stick click reverses the order
+- Reset to Defaults on the Controller, Autosave, Gameplay Modifiers and Lay-D Denton pages
+- Unrealistic difficulty reached with X, on Realistic (Biomod and Shifter)
+- Brightness: smoother setting, with a message when to wait **(2.0)**
+- Y goes from the Controller page to Gameplay Assists, then to Cheats **(2.0)**
+- Legend of the buttons on all these screens
+
+**Cheats, without the console**
+
+- God mode, Ghost, Invisible, Amphibious, third-person view, unlimited ammo, skills, skill points and credits **(2.0)**
+- Go to any level of the story **(2.0)**
+- Choice of the wave in Survival **(2.0)**
+- Weapons, mods, items and augmentations one by one, or all at once **(2.0)**
+
+**Installation**
+
+- DXController-On.bat changes the settings by itself, DXController-Off.bat puts them back **(2.0)**
+
 ## Bug reports
 
 Please report bugs in the [GitHub issues](https://github.com/davhuit/DXController-Revision/issues)

@@ -137,6 +137,84 @@ Revision, et même un qui était déjà dans le Deus Ex d'origine, en 2000. Ils 
   l'écran Options et onze d'autres écrans. Avec le mod, elles reprennent les valeurs d'une
   installation neuve.
 
+## Tous les ajouts
+
+La liste complète, même les plus petits, en plus de ce que fait déjà DXController. Les corrections de bugs sont [plus haut](#bugs-de-revision-corrigés-par-le-mod), et les détails dans l'[historique](CHANGELOG-FRENCH.md).
+
+**(2.0)** : prévu pour la 2.0, pas encore sortie.
+
+**En jeu**
+
+- Se pencher aux coins : croix gauche / droite tenue à l'arrêt, debout ou accroupi **(2.0)**
+- RT tenu : le tir reprend tout seul après le rechargement **(2.0)**
+- RT tenu avec des grenades : une seule est lancée par appui **(2.0)**
+- Une arme avec lunette et laser : appui bref sur LT pour le laser, maintenu pour la lunette **(2.0)**
+- Lunette ajoutée à une arme, avec l'aim assist : clic du stick droit en tenant LT pour l'ouvrir ou la fermer **(2.0)**
+- Le clic du stick droit ne lâche plus l'arme en jeu **(2.0)**
+- Entraînement : le texte des instructeurs donne les boutons de la manette (en anglais) **(2.0)**
+
+**Gameplay Assists (au choix, tout est désactivé par défaut)**
+
+- Coups de mêlée dans le dos plus fiables **(2.0)**
+- Matraque dès le début de la partie **(2.0)**
+- Trois niveaux de zoom pour le fusil de précision et le LAW **(2.0)**
+- Aim assist avec LT, réglé arme par arme ; un coup de stick droit passe à la cible suivante **(2.0)**
+- L'aim assist vise aussi les cibles des stands de tir et les mines posées aux murs **(2.0)**
+- Couvert à la troisième personne, avec tir à l'aveugle **(2.0)**
+- Medkit et biocell utilisés depuis la roue, sans lâcher l'arme **(2.0)**
+- Roues des armes et des augmentations inversées **(2.0)**
+- X ne range plus l'arme ; le clic du stick droit la range et la ressort **(2.0)**
+- Objets au sol ramassés en marchant dessus **(2.0)**
+- Contenu des caisses cassées ramassé directement **(2.0)**
+- Portes ouvertes directement quand on a la clé **(2.0)**
+- Radar dans tous les styles de jeu, avec les caméras et les tourelles **(2.0)**
+- Style HumanRev : choix entre son radar, celui du mod, sans sonar, ou caché **(2.0)**
+
+**Roues**
+
+- Choisir un objet allumé (Tech Goggles, HazMat, armures...) l'éteint, sauf en Vanilla **(2.0)**
+- La roue des augmentations marche aussi en HumanRev
+
+**Inventaire et menu du personnage**
+
+- Porte-clés et boîte de munitions accessibles à la croix, au bout de la grille **(2.0)**
+- Munitions : A cache ou affiche les descriptions, le stick droit fait défiler **(2.0)**
+- Pose d'une modification : la croix ne passe que sur les armes qui l'acceptent **(2.0)**
+- Notes : créer, modifier et effacer à la manette, avec des minuscules sur le clavier virtuel
+- Notes : filtres (Datacubes, Literature, Emails, Other) à la croix
+- HumanRev : écran des augmentations entièrement à la manette, onglet Skills sauté
+
+**Ordinateurs, ATM et robot médical**
+
+- Y lance le piratage, avec son icône à côté du bouton Hack
+- A ajoute un e-mail ou un bulletin au datavault
+- Start valide un champ et passe au suivant, et ferme le clavier virtuel
+- Robot médical : LB / RB ou la croix pour changer d'onglet, Exit compris
+- Robot médical : choix de l'augmentation à remplacer
+
+**Menus**
+
+- Tous les écrans de Revision à la manette, sauf l'affectation des touches et le multijoueur : Game Options, HDTP, Revision, Biomod / Shifter, Custom Difficulty, Stats, Achievements, Challenges, Survival...
+- Start appuie sur OK : enregistre et revient à l'écran d'avant **(2.0)**
+- LB / RB changent de page dans les options, même en arrière dans Custom Difficulty
+- Longues listes : LT / RT avancent par page, Y va aux boutons du bas, X trie, clic du stick droit inverse l'ordre
+- Reset to Defaults sur les pages Controller, Autosave, Gameplay Modifiers et Lay-D Denton
+- Difficulté Unrealistic accessible avec X, sur Realistic (Biomod et Shifter)
+- Luminosité : réglage plus fluide, avec un message quand il faut attendre **(2.0)**
+- Y passe de la page Controller à Gameplay Assists, puis à Cheats **(2.0)**
+- Légende des boutons sur tous ces écrans
+
+**Cheats, sans la console**
+
+- God mode, Ghost, Invisible, Amphibious, vue à la troisième personne, munitions illimitées, compétences, points et crédits **(2.0)**
+- Aller à n'importe quel niveau de l'histoire **(2.0)**
+- Choix de la vague en Survival **(2.0)**
+- Armes, modifications, objets et augmentations un par un, ou tous d'un coup **(2.0)**
+
+**Installation**
+
+- DXController-On.bat installe les réglages tout seul, DXController-Off.bat les enlève **(2.0)**
+
 ## Rapports de bugs
 
 Signalez les bugs dans les [issues GitHub](https://github.com/davhuit/DXController-Revision/issues)
