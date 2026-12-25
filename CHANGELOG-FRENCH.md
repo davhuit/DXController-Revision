@@ -972,6 +972,15 @@ Le **porte-clés** et la **boîte de munitions**, en bas à droite, n'étaient a
 maintenant au bout de la grille : droite mène au porte-clés, puis aux munitions, puis ramène à la grille. Le stick
 droit fait défiler la liste, et **A** cache ou affiche les descriptions des munitions.
 
+### Cadre plus tolérant sur les petits objets
+
+Au tout début de l'entraînement, une clé minuscule est posée sur une table à côté d'une lampe, et Hiei- a demandé une zone
+un poil plus grande autour des objets aussi petits, à condition de ne rien casser. À la manette, les clés, multitools,
+crochets, munitions et autres sont maintenant sélectionnés en visant jusqu'à environ 6 cm à côté. Le cadre garde la taille
+de l'objet, et montre toujours ce que X va prendre. Le jeu choisit d'abord : un personnage, une porte, un bouton, un
+ordinateur ou un objet pile sous le viseur garde la priorité. S'il y en a plusieurs côte à côte, c'est le plus proche du
+viseur. Rien ne change à la souris.
+
 ### La roue range aussi, et éteint
 
 En Biomod, les Tech Goggles, le Thermoptic Camo et les armures quittent la main dès qu'on les allume, et le jeu refuse de

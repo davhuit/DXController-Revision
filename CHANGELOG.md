@@ -895,6 +895,14 @@ The **key ring** and the **ammo box**, at the bottom right, could only be clicke
 the end of the grid: right goes to the key ring, then to the ammo box, then back to the grid. The right stick
 scrolls the list, and **A** hides or shows the descriptions of the ammo.
 
+### A more forgiving frame on small items
+
+At the very start of the training, a tiny key lies on a table next to a lamp, and Hiei- asked for a slightly larger area
+around things that small, as long as it breaks nothing. With the gamepad, keys, multitools, lockpicks, ammo and the like
+are now selected when aiming up to about 6 cm beside them. The frame keeps the size of the item, and still shows what X
+will take. The game chooses first: a person, a door, a button, a computer or an item right under the crosshair keeps the
+priority. Of several items side by side, the nearest to the crosshair wins. Nothing changes with the mouse.
+
 ### The wheel also puts away, and turns off
 
 In Biomod, the Tech Goggles, the Thermoptic Camo and the armours leave the hand as soon as they are on, and the game does

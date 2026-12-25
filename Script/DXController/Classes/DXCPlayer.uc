@@ -145,6 +145,13 @@ var rotator LeanRealRotation;
 // ControllerConsole.TogglePutAway.
 var transient Inventory PutAwayItem;
 
+// Small item next to the crosshair: see HighlightCenterObject.
+var transient Inventory NearItem;
+var transient float NearItemTime;
+
+const SmallItemRadius = 12.0;   // lockpicks and smaller
+const SmallItemMargin = 3.0;    // about 6 cm more on every side
+
 // Crate within reach, aimed at or hit: see NoteCrate and LootBrokenCrate.
 var transient Containers LootCrate;
 var transient bool bLootCrate;
@@ -420,6 +427,79 @@ function PlayRunning()
             humanAnimRate = Default.humanAnimRate;
     }
     Super.PlayRunning();
+}
+
+// Gamepad: aiming at a key or a multitool on a table is hard with a stick. They can be
+// highlighted from a little farther than their real size. The game chooses first: a person,
+// a door, a button, a computer, a book or another item under the crosshair keeps the
+// priority. Of several small items side by side, the nearest to the crosshair is taken.
+function HighlightCenterObject()
+{
+    local Inventory item;
+    local vector eye, dir;
+    local float gap, best;
+
+    Super.HighlightCenterObject();
+
+    if (bSpyDroneActive || (CarriedDecoration != None) || RestrictInput() || !CanPreferSmallItem(FrobTarget)
+        || (ControllerRootWindow(rootWindow) == None) || !ControllerRootWindow(rootWindow).IsGamepadCursorMode())
+    {
+        NearItem = None;
+        return;
+    }
+
+    eye = Location;
+    eye.Z += BaseEyeHeight;
+    dir = vector(ViewRotation);
+
+    // This runs on every frame: look around ten times a second only.
+    if (Abs(Level.TimeSeconds - NearItemTime) >= 0.1)
+    {
+        NearItemTime = Level.TimeSeconds;
+        NearItem = None;
+        best = 9999.0;
+        foreach RadiusActors(Class'Inventory', item, MaxFrobDistance + SmallItemRadius, eye)
+        {
+            gap = SmallItemGap(item, eye, dir);
+            if ((gap >= 0.0) && (gap < best) && FastTrace(item.Location, eye))
+            {
+                best = gap;
+                NearItem = item;
+            }
+        }
+    }
+    if (SmallItemGap(NearItem, eye, dir) >= 0.0)
+        FrobTarget = NearItem;
+}
+
+// Nothing under the crosshair, or only a large object: a lamp, a crate, a piece of furniture.
+function bool CanPreferSmallItem(Actor target)
+{
+    if (target == None)
+        return True;
+    return target.IsA('DeusExDecoration') && (target.CollisionRadius > SmallItemRadius)
+        && !target.IsA('ElectronicDevices') && !target.IsA('InformationDevices');
+}
+
+// Distance between the line of sight and the centre of the item, -1 if it is too far.
+function float SmallItemGap(Inventory item, vector eye, vector dir)
+{
+    local vector offset, flat;
+    local float along;
+
+    if ((item == None) || (item.Owner != None) || !IsFrobbable(item) || (item.CollisionRadius > SmallItemRadius))
+        return -1.0;
+    offset = item.Location - eye;
+    along = offset dot dir;
+    if ((along <= 0.0) || (along > MaxFrobDistance))
+        return -1.0;
+    offset -= along * dir;
+    flat = offset;
+    flat.Z = 0;
+    if ((VSize(flat) > item.CollisionRadius + SmallItemMargin)
+        || (Abs(offset.Z) > item.CollisionHeight + SmallItemMargin))
+        return -1.0;
+    return VSize(offset);
 }
 
 // Travel is scheduled: let the root window drop window-held actor refs before
