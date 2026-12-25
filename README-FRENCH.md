@@ -187,6 +187,8 @@ Elles sont toutes **désactivées par défaut** : sans elles, le jeu se joue com
 
 Le bouton **Cheats** de cette page (Y) ouvre les cheats du jeu dans des menus : god mode, ghost, armes, objets,
 augmentations une par une, niveaux... En utiliser un bloque les succès pour la partie en cours, comme avec la console.
+**Enable cheats** tout seul ne bloque rien, mais tant qu'il est sur On, les nouvelles sauvegardes portent la mention
+« CHEATS ENABLED », même sans aucun cheat utilisé : pensez à le remettre sur Off ensuite.
 
 ## Jouer depuis un canapé
 

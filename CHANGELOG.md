@@ -998,6 +998,10 @@ Hiei- tested them all in the Normal style, one by one: each cheat, each weapon, 
 Shield had one box too few in the game's Augs screen. Synthetic Heart lends a level to the others, even to some that
 are not installed yet, and removing it with the cheat did not take that level back. Fixed.
 
+**Good to know**: the "CHEATS ENABLED" mark in the list of saves is Revision's own. It only says that Enable cheats was On when the
+game was saved, even if no cheat was used; the Gameplay Assists have nothing to do with it. What blocks the achievements
+is using a cheat.
+
 What only exists in another style, such as the augmentations of HumanRev, was not tested one by one: the few he tried
 work, and the others go through the same code.
 

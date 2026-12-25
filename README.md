@@ -178,6 +178,8 @@ all **off by default**: without them, the game plays as before.
 
 The **Cheats** button of that page (Y) opens the game's cheats in menus: god mode, ghost, weapons, items,
 augmentations one by one, levels... Using one blocks the achievements for the current game, as with the console.
+**Enable cheats** alone blocks nothing, but while it is On your new saves are marked "CHEATS ENABLED", even if no cheat
+was used: turn it back Off when you are done.
 
 ## Playing from a couch
 

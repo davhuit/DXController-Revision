@@ -1078,6 +1078,10 @@ vu qu'il manquait une case à EMP Shield dans l'écran Augs du jeu. Synthetic He
 augmentations, même à certaines qui ne sont pas encore installées, et le retirer avec le cheat ne reprenait pas ce
 niveau. Corrigé.
 
+**Bon à savoir** : la mention « CHEATS ENABLED » dans la liste des sauvegardes vient de Revision. Elle dit seulement qu'Enable
+cheats était sur On au moment de sauvegarder, même sans aucun cheat utilisé ; les Gameplay Assists n'y sont pour rien. Ce
+qui bloque les succès, c'est d'utiliser un cheat.
+
 Ce qui n'existe que dans un autre style, comme les augmentations de HumanRev, n'a pas été testé une par une : celles qu'il
 a essayées marchent, et les autres passent par le même code.
 
