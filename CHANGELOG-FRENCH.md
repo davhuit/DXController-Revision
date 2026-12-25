@@ -976,8 +976,9 @@ droit fait défiler la liste, et **A** cache ou affiche les descriptions des mun
 
 En Biomod, les Tech Goggles, le Thermoptic Camo et les armures quittent la main dès qu'on les allume, et le jeu refuse de
 les reprendre tant qu'ils sont allumés : seul l'inventaire pouvait les éteindre. En choisir un dans la roue pendant qu'il
-est allumé l'éteint maintenant. Pareil en Shifter, une fois l'objet rangé. En Normal et en HumanRev, le jeu les reprend en
-main, donc rien ne change, et en Vanilla on ne peut pas les éteindre, comme dans le jeu d'origine.
+est allumé l'éteint maintenant. Pareil en Shifter, une fois l'objet rangé. Dans les styles où il reste en main, le choisir à
+nouveau dans la roue l'éteint aussi, comme RT. En Normal et en HumanRev, un objet rangé revient d'abord en main. En Vanilla,
+on ne peut pas les éteindre, comme dans le jeu d'origine.
 
 ### Sur une installation neuve
 

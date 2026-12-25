@@ -180,13 +180,14 @@ function PopulateAugSlots()
 
 // Biomod and Shifter do not take a charged item (Tech Goggles, Thermoptic Camo, armours...)
 // back in hand while it is on: only the inventory could turn it off. Choosing it in the
-// wheel does it too. Not in Vanilla, where they cannot be turned off (bOneUseOnly).
-function bool TurnOffCharged(Inventory item)
+// wheel does it too, and so does choosing the one already in hand (all but Biomod leave it
+// there). Not in Vanilla, where they cannot be turned off (bOneUseOnly).
+function bool TurnOffCharged(Inventory item, bool bWasHeld)
 {
     local ChargedPickup charged;
 
     charged = ChargedPickup(item);
-    if ((charged == None) || !charged.IsActive() || charged.bOneUseOnly || (player.inHandPending == item)
+    if ((charged == None) || !charged.IsActive() || charged.bOneUseOnly || (!bWasHeld && (player.inHandPending == item))
         || (player.CarriedDecoration != None) || player.bSpyDroneActive || player.RestrictInput())
         return False;
     charged.Activate();
@@ -257,7 +258,7 @@ function Close(bool bApply)
                     bWasHeld = (player.inHand == inv) || (player.inHandPending == inv);
                     player.ActivateBelt(highlightedSlot);
                     actionLog = "equip";
-                    if (!bWasHeld && TurnOffCharged(inv))
+                    if (TurnOffCharged(inv, bWasHeld))
                         actionLog = "turn off";
                 }
                 else
