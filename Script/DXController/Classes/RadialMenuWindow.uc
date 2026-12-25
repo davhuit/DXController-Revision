@@ -178,16 +178,31 @@ function PopulateAugSlots()
     }
 }
 
-// Biomod and Shifter do not take a charged item (Tech Goggles, Thermoptic Camo, armours...)
-// back in hand while it is on: only the inventory could turn it off. Choosing it in the
-// wheel does it too, and so does choosing the one already in hand (all but Biomod leave it
-// there). Not in Vanilla, where they cannot be turned off (bOneUseOnly).
-function bool TurnOffCharged(Inventory item, bool bWasHeld)
+// In hand, and not on its way down: choosing it in the wheel puts it away, the way choosing
+// an active augmentation turns it off.
+function bool IsHeld(Inventory item)
+{
+    return (item != None) && (player != None) && (player.inHand == item) && (player.inHandPending == item);
+}
+
+function PutAway(Inventory item)
+{
+    // For the R-stick click to take it back, see ControllerConsole.TogglePutAway.
+    if (DXCPlayer(player) != None)
+        DXCPlayer(player).PutAwayItem = item;
+    player.PutInHand(None);
+}
+
+// A charged item that is on (Tech Goggles, HazMat Suit, armours): choosing it in the wheel
+// turns it off, in hand or put away, in one go. Biomod and Shifter do not take it back in
+// hand while it is on: only the inventory could turn it off. Not in Vanilla, where they
+// cannot be turned off (bOneUseOnly).
+function bool TurnOffCharged(Inventory item)
 {
     local ChargedPickup charged;
 
     charged = ChargedPickup(item);
-    if ((charged == None) || !charged.IsActive() || charged.bOneUseOnly || (!bWasHeld && (player.inHandPending == item))
+    if ((charged == None) || !charged.IsActive() || charged.bOneUseOnly
         || (player.CarriedDecoration != None) || player.bSpyDroneActive || player.RestrictInput())
         return False;
     charged.Activate();
@@ -197,7 +212,6 @@ function bool TurnOffCharged(Inventory item, bool bWasHeld)
 function Close(bool bApply)
 {
     local DeusExRootWindow root;
-    local bool bWasHeld;
     local HUDObjectBelt belt;
     local Inventory inv;
     local Augmentation aug;
@@ -255,11 +269,18 @@ function Close(bool bApply)
                 }
                 else if (inv != None)
                 {
-                    bWasHeld = (player.inHand == inv) || (player.inHandPending == inv);
-                    player.ActivateBelt(highlightedSlot);
-                    actionLog = "equip";
-                    if (TurnOffCharged(inv, bWasHeld))
+                    if (TurnOffCharged(inv))
                         actionLog = "turn off";
+                    else if (IsHeld(inv))
+                    {
+                        PutAway(inv);
+                        actionLog = "put away";
+                    }
+                    else
+                    {
+                        player.ActivateBelt(highlightedSlot);
+                        actionLog = "equip";
+                    }
                 }
                 else
                 {
@@ -831,6 +852,14 @@ function DrawCentreReadout(GC gc, float cx, float cy, Color tintText)
                 statusLine = "Use (" $ string(CountItem(inv.Class)) $ " left)";
             else
                 statusLine = "";
+            if ((ChargedPickup(inv) != None) && ChargedPickup(inv).IsActive() && !ChargedPickup(inv).bOneUseOnly)
+                statusLine = "TURN OFF";
+            else if (IsHeld(inv) && !IsQuickItem(inv))
+            {
+                if (statusLine != "")
+                    statusLine = statusLine $ "  ";
+                statusLine = statusLine $ "PUT AWAY";
+            }
         }
     }
     else if (mode == WM_Aug)

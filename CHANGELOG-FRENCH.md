@@ -972,13 +972,15 @@ Le **porte-clés** et la **boîte de munitions**, en bas à droite, n'étaient a
 maintenant au bout de la grille : droite mène au porte-clés, puis aux munitions, puis ramène à la grille. Le stick
 droit fait défiler la liste, et **A** cache ou affiche les descriptions des munitions.
 
-### Éteindre les Tech Goggles
+### La roue range aussi, et éteint
 
 En Biomod, les Tech Goggles, le Thermoptic Camo et les armures quittent la main dès qu'on les allume, et le jeu refuse de
 les reprendre tant qu'ils sont allumés : seul l'inventaire pouvait les éteindre. En choisir un dans la roue pendant qu'il
-est allumé l'éteint maintenant. Pareil en Shifter, une fois l'objet rangé. Dans les styles où il reste en main, le choisir à
-nouveau dans la roue l'éteint aussi, comme RT. En Normal et en HumanRev, un objet rangé revient d'abord en main. En Vanilla,
-on ne peut pas les éteindre, comme dans le jeu d'origine.
+est allumé l'éteint maintenant, en main ou non, dans tous les styles sauf Vanilla, où le jeu d'origine ne le permet pas.
+
+Puis Hiei- a voulu ranger sa combinaison HazMat avec la roue, et il ne se passait rien : le jeu ignore un objet déjà en
+main. Son idée : faire comme les augmentations, où choisir celle qui est active l'éteint. Choisir l'arme ou l'objet en main
+le range maintenant, et le centre de la roue dit ce qui va se passer : *PUT AWAY* ou *TURN OFF*.
 
 ### Sur une installation neuve
 
@@ -1023,6 +1025,8 @@ au stick, viser quelque chose d'aussi petit sous pression, c'est dur. LT se tour
 murs, jusqu'à 12 m, avec toute arme compatible avec l'aim assist ou les mains vides, et reste dessus pendant que le joueur
 avance. Le reste, c'est à lui : le bouton X pour la désamorcer, X encore pour la prendre, et le temps restant est le même.
 Un ennemi passe toujours avant, et les mines du joueur sont ignorées. Verdict de Hiei- : aucun raté.
+Avec l'aim assist activé, l'instructeur de cette salle le dit maintenant aussi : *« Hold the LT button to lock your aim on
+a LAM »*.
 
 ### Les sous-titres de l'intro
 

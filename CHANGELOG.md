@@ -895,13 +895,15 @@ The **key ring** and the **ammo box**, at the bottom right, could only be clicke
 the end of the grid: right goes to the key ring, then to the ammo box, then back to the grid. The right stick
 scrolls the list, and **A** hides or shows the descriptions of the ammo.
 
-### Turning off the Tech Goggles
+### The wheel also puts away, and turns off
 
 In Biomod, the Tech Goggles, the Thermoptic Camo and the armours leave the hand as soon as they are on, and the game does
 not take them back until they are off: only the inventory could turn them off. Choosing one in the wheel while it is on
-now turns it off. The same goes for Shifter, once the item is put away. In the styles where it stays in hand, choosing it
-again in the wheel turns it off too, as RT does. In Normal and HumanRev, one that was put away comes back in hand first. In
-Vanilla they cannot be turned off, as in the original game.
+now turns it off, in hand or not, in every style but Vanilla, where the original game does not allow it.
+
+Then Hiei- tried to put his HazMat suit away with the wheel, and nothing happened: the game ignores an item that is
+already in hand. His idea: the same as the augmentations, where choosing an active one turns it off. Choosing the weapon
+or the item in hand now puts it away, and the centre of the wheel says what will happen: *PUT AWAY* or *TURN OFF*.
 
 ### On a new installation
 
@@ -945,6 +947,7 @@ it: with a stick, aiming at something that small under pressure is hard. LT now 
 to 12 m, with any weapon the aim assist works with or with empty hands, and stays on them while the player walks up. The
 rest is up to him: the X button to disarm it, X again to take it, and the time left is the same. An enemy always comes
 first, and the player's own mines are ignored. Hiei-'s verdict: not a single miss.
+With the aim assist on, the instructor of that room now says so too: *"Hold the LT button to lock your aim on a LAM"*.
 
 ### Subtitles of the intro
 

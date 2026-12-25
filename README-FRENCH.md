@@ -152,6 +152,7 @@ La liste complète, même les plus petits, en plus de ce que fait déjà DXContr
 - Lunette ajoutée à une arme, avec l'aim assist : clic du stick droit en tenant LT pour l'ouvrir ou la fermer **(2.0)**
 - Le clic du stick droit ne lâche plus l'arme en jeu **(2.0)**
 - Entraînement : le texte des instructeurs donne les boutons de la manette (en anglais) **(2.0)**
+- Entraînement, salle des mines : le texte dit aussi que LT peut viser les mines, si l'aim assist est activé **(2.0)**
 
 **Gameplay Assists (au choix, tout est désactivé par défaut)**
 
@@ -172,7 +173,9 @@ La liste complète, même les plus petits, en plus de ce que fait déjà DXContr
 
 **Roues**
 
+- Choisir l'arme ou l'objet déjà en main le range **(2.0)**
 - Choisir un objet allumé (Tech Goggles, HazMat, armures...) l'éteint, sauf en Vanilla **(2.0)**
+- Le centre de la roue l'indique : PUT AWAY ou TURN OFF **(2.0)**
 - La roue des augmentations marche aussi en HumanRev
 
 **Inventaire et menu du personnage**
@@ -293,7 +296,7 @@ Les commandes de DXController, plus les ajouts de ce portage (marqués *portage*
 | Stick droit | Regarder |
 | A / B / X / Y | Sauter / Recharger / Utiliser / Changer de munitions |
 | RT / LT | Tirer / Lunette (maintenir) ou laser (bascule ; appui bref si l'arme a aussi une lunette, ou avec l'aim assist) |
-| LB (maintenir) | Roue des armes et objets ; avec l'option Quick medkit and cell, X utilise un medkit et Y une biocell (*portage*). Avec l'option Swap wheels : roue des augmentations (*portage*) |
+| LB (maintenir) | Roue des armes et objets ; choisir ce qui est déjà en main le range, ou l'éteint s'il est allumé (*portage*) ; avec l'option Quick medkit and cell, X utilise un medkit et Y une biocell (*portage*). Avec l'option Swap wheels : roue des augmentations (*portage*) |
 | RB (maintenir) | Roue des augmentations. Avec l'option Swap wheels : roue des armes et objets (*portage*) |
 | Clic stick gauche | S'accroupir (maintenir, ou bascule selon le réglage du jeu) |
 | Clic stick droit | Dans l'inventaire, lâcher l'objet sélectionné ; en jeu, en tenant LT avec l'aim assist activé, ouvrir / fermer une lunette ajoutée à l'arme ; avec l'option Keep weapon in hand, ranger l'objet en main ou le ressortir (*portage*) |

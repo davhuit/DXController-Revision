@@ -143,6 +143,7 @@ The whole list, even the smallest things, on top of what DXController already do
 - Scope added to a weapon, with the aim assist: R-stick click while holding LT opens or closes it **(2.0)**
 - The R-stick click no longer drops the weapon in game **(2.0)**
 - Training: the instructors' text names the buttons of the gamepad (in English) **(2.0)**
+- Training, room of the mines: the text also says that LT can aim at them, if the aim assist is on **(2.0)**
 
 **Gameplay Assists (optional, all off by default)**
 
@@ -163,7 +164,9 @@ The whole list, even the smallest things, on top of what DXController already do
 
 **Wheels**
 
+- Choosing the weapon or item already in hand puts it away **(2.0)**
 - Choosing an item that is on (Tech Goggles, HazMat suit, armours...) turns it off, except in Vanilla **(2.0)**
+- The centre of the wheel says so: PUT AWAY or TURN OFF **(2.0)**
 - The augmentation wheel also works in HumanRev
 
 **Inventory and character menu**
@@ -283,7 +286,7 @@ DXController's controls, plus the additions of this port (marked *port*).
 | Right stick | Look |
 | A / B / X / Y | Jump / Reload / Use / Switch ammo |
 | RT / LT | Fire / Scope (hold) or laser (toggle; a tap if the weapon also has a scope, or with the aim assist on) |
-| LB (hold) | Weapon / item wheel; with the Quick medkit and cell option, X uses a medkit and Y a bioelectric cell (*port*). With the Swap wheels option: augmentation wheel (*port*) |
+| LB (hold) | Weapon / item wheel; choosing what is already in hand puts it away, or turns it off if it is on (*port*); with the Quick medkit and cell option, X uses a medkit and Y a bioelectric cell (*port*). With the Swap wheels option: augmentation wheel (*port*) |
 | RB (hold) | Augmentation wheel. With the Swap wheels option: weapon / item wheel (*port*) |
 | L-stick click | Crouch (hold, or toggle if the game's own crouch option is set that way) |
 | R-stick click | In the inventory, drop the selected item; in game, with LT held and the aim assist on, open / close a scope added to the weapon; with the Keep weapon in hand option, put the item in hand away or take it back (*port*) |

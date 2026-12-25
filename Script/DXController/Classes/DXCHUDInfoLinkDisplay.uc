@@ -32,6 +32,11 @@ function string NameButtons(string text)
     for (i = 0; (i < ArrayCount(keyText)) && (keyText[i] != ""); i++)
         text = SwapText(text, keyText[i], padText[i]);
 
+    // The room of the mines: LT turns to them, see DXCPlayer.PickMine.
+    if (Class'GameplaySettings'.Default.AimSnap)
+        text = SwapText(text, "You will need to move up to the LAM quickly",
+            "Hold the LT button to lock your aim on a LAM.  You will need to move up to it quickly");
+
     // The scope key is between quotes, the light depends on the Swap wheels option.
     text = SwapText(text, "pressing the left bracket key " $ Chr(34) $ "[" $ Chr(34) $ " to turn the scope on",
         "holding the LT button");
