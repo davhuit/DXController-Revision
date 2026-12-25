@@ -1311,6 +1311,8 @@ event MutateNewChild(Window NewParent, out Class<Window> DesignatedClass)
         DesignatedClass = Class'DXCMenuSettings';
     else if (DesignatedClass == Class'Revision.RevHUD')
         DesignatedClass = Class'DXCHUD';
+    else if (DesignatedClass == Class'DeusEx.HUDInfoLinkDisplay')
+        DesignatedClass = Class'DXCHUDInfoLinkDisplay';
     else if (DesignatedClass == Class'Revision.RevHUDRadarDisplay')
         DesignatedClass = Class'DXCHUDRadarDisplay';
     else if (DesignatedClass == Class'Revision.RevAugmentationDisplayWindow')
