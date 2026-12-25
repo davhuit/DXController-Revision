@@ -1335,6 +1335,32 @@ event MutateNewChild(Window NewParent, out Class<Window> DesignatedClass)
         DesignatedClass = Class'DXCMenuChoice_GameplayMode';
     else if (DesignatedClass == Class'Revision.RevMenuChoice_Maps')
         DesignatedClass = Class'DXCMenuChoice_Maps';
+
+    // Restore Defaults did nothing on these rows, or not the right thing.
+    if (DesignatedClass == Class'DeusEx.MenuChoice_AlwaysRun')
+        DesignatedClass = Class'DXCMenuChoice_AlwaysRun';
+    else if (DesignatedClass == Class'DeusEx.MenuChoice_ToggleCrouch')
+        DesignatedClass = Class'DXCMenuChoice_ToggleCrouch';
+    else if (DesignatedClass == Class'DeusEx.MenuChoice_InvertMouse')
+        DesignatedClass = Class'DXCMenuChoice_InvertMouse';
+    else if (DesignatedClass == Class'Revision.RevMenuChoice_Handedness')
+        DesignatedClass = Class'DXCMenuChoice_Handedness';
+    else if (DesignatedClass == Class'Revision.RevMenuChoice_SpydroneView')
+        DesignatedClass = Class'DXCMenuChoice_SpydroneView';
+    else if (DesignatedClass == Class'RF.RFMenuChoice_AlternativeKeypad')
+        DesignatedClass = Class'DXCMenuChoice_AlternativeKeypad';
+    else if (DesignatedClass == Class'RF.RFMenuChoice_EUTimeStamps')
+        DesignatedClass = Class'DXCMenuChoice_EUTimeStamps';
+    else if (DesignatedClass == Class'RF.RFMenuChoice_UIScaling')
+        DesignatedClass = Class'DXCMenuChoice_UIScaling';
+    else if (DesignatedClass == Class'RF.RFMenuChoice_NewVision')
+        DesignatedClass = Class'DXCMenuChoice_NewVision';
+    else if (DesignatedClass == Class'RF.RFMenuChoice_FOV')
+        DesignatedClass = Class'DXCMenuChoice_FOV';
+    else if (DesignatedClass == Class'Revision.RevMenuChoice_Soundtrack')
+        DesignatedClass = Class'DXCMenuChoice_Soundtrack';
+    else if (DesignatedClass == Class'Revision.RevMenuScreenOptions')
+        DesignatedClass = Class'DXCMenuScreenOptions';
 }
 
 function ControllerConsole GetControllerConsole()

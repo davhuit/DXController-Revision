@@ -1074,6 +1074,24 @@ enregistrés ensemble, avec un seul message. N'en changer qu'un marche comme ava
 Passer des cartes Revision à Revision 2 et inversement ajoutait aussi le même dossier à cette liste à chaque fois.
 Corrigé aussi.
 
+### Restore Defaults
+
+« Tu sais que Restore Defaults est bizarre dans ce menu ? » (Hiei-). Il l'était : dans l'écran Options, sept lignes sur
+neuf étaient fausses. Gameplay Style et Map Type ne bougeaient pas. Weapon Auto-Reload, Crosshairs et Player Bob
+revenaient au dernier réglage enregistré au lieu de la valeur par défaut. New Game Plus et Weather Effects passaient sur
+Off, alors qu'ils sont sur On dans une installation neuve. Chaque ligne reprend maintenant la valeur d'une installation
+neuve, et rien n'est enregistré avant OK.
+
+Onze lignes d'autres écrans avaient le même genre de problème, corrigé aussi : Always Run, Toggle Crouch, Invert Mouse,
+Handedness, Inverted Spydrone View, Keypad Layout, le format de la date, UI Scaling, New Vision, le champ de vision et
+Soundtrack.
+
+### Gauche et droite dans les messages Oui / Non
+
+Dans tous les messages à deux boutons, la croix était à l'envers : droite pour aller sur le bouton de gauche, et gauche
+pour celui de droite. Depuis toujours, dès la v1.0 ; Hiei- l'a remarqué avec Restart et Revert. Elle va maintenant sur le
+bouton qui est de ce côté.
+
 ### Les cheats, refaits
 
 Hiei- a parcouru la liste de toutes les commandes de la console et choisi ce qui reste. La page a 12 lignes, et

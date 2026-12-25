@@ -995,6 +995,23 @@ Changing only one works as before.
 Going back and forth between the Revision and Revision 2 maps also added the same folder to that list each time. Fixed
 too.
 
+### Restore Defaults
+
+"You know that Restore Defaults is weird in this menu?" (Hiei-). It was: on the Options screen, seven rows out of nine
+were wrong. Gameplay Style and Map Type did not move. Weapon Auto-Reload, Crosshairs and Player Bob went back to the
+last saved setting instead of the default. New Game Plus and Weather Effects went Off, although they are On in a new
+installation. Every row now gets the value of a new installation, and nothing is saved before OK.
+
+Eleven rows of other screens had the same kind of problem, and are fixed too: Always Run, Toggle Crouch, Invert Mouse,
+Handedness, Inverted Spydrone View, Keypad Layout, the date format, UI Scaling, New Vision, the field of view and
+Soundtrack.
+
+### Left and right in the Yes / No messages
+
+In every message with two buttons, the D-pad was the wrong way round: right to go to the button on the left, and left
+for the one on the right. Always so, since v1.0; Hiei- noticed it with Restart and Revert. It now goes to the button on
+that side.
+
 ### Cheats, done again
 
 Hiei- went through the list of every console command and picked what stays. The page has 12 lines, and three

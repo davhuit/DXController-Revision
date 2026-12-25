@@ -125,6 +125,8 @@ even one that was already in the original Deus Ex, back in 2000. They are fixed 
   Scaling option. With the mod, they follow the resolution.
 - (Coming in 2.0) Gameplay Style and Map Type changed at the same time: one of the two was lost.
   With the mod, both are saved, with a single Restart message.
+- (Coming in 2.0) Restore Defaults did nothing, or not the right thing, on seven rows of the
+  Options screen and eleven of other screens. With the mod, they get the values of a new installation.
 
 ## Bug reports
 

@@ -52,16 +52,16 @@ function bool HandleDPad(int dx, int dy)
     if (s == None || s.btnNo == None || s.btnYes == None)
         return true;        // OK-only mode: nothing to cycle between
 
-    // Two-button cycle. Left → No, right → Yes — natural reading order.
-    if (dx < 0)
-    {
-        SetFocus(s.btnNo);
-        side = "no";
-    }
-    else
+    // Go to the button on that side of the screen: the game puts Yes on the left.
+    if ((dx < 0) == (s.btnYes.x < s.btnNo.x))
     {
         SetFocus(s.btnYes);
         side = "yes";
+    }
+    else
+    {
+        SetFocus(s.btnNo);
+        side = "no";
     }
     class'DXControllerDebug'.static.NavLog("DXC-NAV FOCUS msgbox=" $ side);
     return true;

@@ -133,6 +133,9 @@ Revision, et même un qui était déjà dans le Deus Ex d'origine, en 2000. Ils 
   que soit le réglage UI Scaling. Avec le mod, ils suivent la résolution.
 - (Prévu pour la 2.0) Gameplay Style et Map Type changés en même temps : un des deux était perdu.
   Avec le mod, les deux sont enregistrés, avec un seul message Restart.
+- (Prévu pour la 2.0) Restore Defaults ne faisait rien, ou pas ce qu'il faut, sur sept lignes de
+  l'écran Options et onze d'autres écrans. Avec le mod, elles reprennent les valeurs d'une
+  installation neuve.
 
 ## Rapports de bugs
 
