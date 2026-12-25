@@ -206,6 +206,13 @@ function bool HandleLeanKey(DeusExPlayer p, int side, EInputAction Action)
     root = ControllerRootWindow(p.rootWindow);
     if (LeanSide != 0)
     {
+        // Thumb rolled to the other side: its press can come before this one's release.
+        if ((Action == IST_Press) && (side != LeanSide))
+        {
+            LeanSide = side;
+            LeanPressTime = p.Level.TimeSeconds;
+            return True;
+        }
         if ((Action == IST_Release) && (side == LeanSide))
         {
             bTap = (p.Level.TimeSeconds - LeanPressTime < LeanHoldTime);

@@ -825,6 +825,9 @@ maintenant plus haute.
 |---|---|---|
 | ![JC cache presque tout l'écran](docs/screenshots/v2.0/cover-crouched-before.jpg) | ![Accroupi, dos au mur](docs/screenshots/v2.0/cover-crouched.jpg) | ![Accroupi, penché](docs/screenshots/v2.0/cover-crouched-lt.jpg) |
 
+**6. D'un côté à l'autre.** Basculer vite de gauche à droite pouvait être ignoré : la croix peut signaler le nouveau côté
+avant que l'ancien soit relâché. La vue change maintenant de côté tout de suite.
+
 **Côte à côte avec Human Revolution**
 
 | Human Revolution | Deus Ex: Revision, avec le mod |

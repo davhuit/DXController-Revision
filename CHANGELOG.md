@@ -755,6 +755,9 @@ is now higher.
 |---|---|---|
 | ![JC hides most of the screen](docs/screenshots/v2.0/cover-crouched-before.jpg) | ![Crouched, back to the wall](docs/screenshots/v2.0/cover-crouched.jpg) | ![Crouched, leaning out](docs/screenshots/v2.0/cover-crouched-lt.jpg) |
 
+**6. From one side to the other.** Rolling the thumb quickly from left to right could be ignored: the D-pad may report the
+new side before the old one is released. The view now changes sides at once.
+
 **Side by side with Human Revolution**
 
 | Human Revolution | Deus Ex: Revision, with the mod |
