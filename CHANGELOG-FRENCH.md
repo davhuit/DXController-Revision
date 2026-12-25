@@ -972,6 +972,13 @@ Le **porte-clés** et la **boîte de munitions**, en bas à droite, n'étaient a
 maintenant au bout de la grille : droite mène au porte-clés, puis aux munitions, puis ramène à la grille. Le stick
 droit fait défiler la liste, et **A** cache ou affiche les descriptions des munitions.
 
+### Éteindre les Tech Goggles
+
+En Biomod, les Tech Goggles, le Thermoptic Camo et les armures quittent la main dès qu'on les allume, et le jeu refuse de
+les reprendre tant qu'ils sont allumés : seul l'inventaire pouvait les éteindre. En choisir un dans la roue pendant qu'il
+est allumé l'éteint maintenant. Pareil en Shifter, une fois l'objet rangé. En Normal et en HumanRev, le jeu les reprend en
+main, donc rien ne change, et en Vanilla on ne peut pas les éteindre, comme dans le jeu d'origine.
+
 ### Sur une installation neuve
 
 Hiei- a installé le mod sur un autre PC, branché à une télé, pour vérifier que le texte se lit de loin. Il y a trouvé un

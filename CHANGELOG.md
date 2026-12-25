@@ -895,6 +895,13 @@ The **key ring** and the **ammo box**, at the bottom right, could only be clicke
 the end of the grid: right goes to the key ring, then to the ammo box, then back to the grid. The right stick
 scrolls the list, and **A** hides or shows the descriptions of the ammo.
 
+### Turning off the Tech Goggles
+
+In Biomod, the Tech Goggles, the Thermoptic Camo and the armours leave the hand as soon as they are on, and the game does
+not take them back until they are off: only the inventory could turn them off. Choosing one in the wheel while it is on
+now turns it off. The same goes for Shifter, once the item is put away. In Normal and HumanRev the game takes them back in
+hand, so nothing changes, and in Vanilla they cannot be turned off, as in the original game.
+
 ### On a new installation
 
 Hiei- installed the mod on another PC, connected to a TV, to check that the text can be read from a distance. He found

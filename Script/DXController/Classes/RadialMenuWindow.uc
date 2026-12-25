@@ -178,9 +178,25 @@ function PopulateAugSlots()
     }
 }
 
+// Biomod and Shifter do not take a charged item (Tech Goggles, Thermoptic Camo, armours...)
+// back in hand while it is on: only the inventory could turn it off. Choosing it in the
+// wheel does it too. Not in Vanilla, where they cannot be turned off (bOneUseOnly).
+function bool TurnOffCharged(Inventory item)
+{
+    local ChargedPickup charged;
+
+    charged = ChargedPickup(item);
+    if ((charged == None) || !charged.IsActive() || charged.bOneUseOnly || (player.inHandPending == item)
+        || (player.CarriedDecoration != None) || player.bSpyDroneActive || player.RestrictInput())
+        return False;
+    charged.Activate();
+    return True;
+}
+
 function Close(bool bApply)
 {
     local DeusExRootWindow root;
+    local bool bWasHeld;
     local HUDObjectBelt belt;
     local Inventory inv;
     local Augmentation aug;
@@ -238,8 +254,11 @@ function Close(bool bApply)
                 }
                 else if (inv != None)
                 {
+                    bWasHeld = (player.inHand == inv) || (player.inHandPending == inv);
                     player.ActivateBelt(highlightedSlot);
                     actionLog = "equip";
+                    if (!bWasHeld && TurnOffCharged(inv))
+                        actionLog = "turn off";
                 }
                 else
                 {
