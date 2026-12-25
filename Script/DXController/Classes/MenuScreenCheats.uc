@@ -17,6 +17,11 @@ function CreateChoices()
     local Window c;
     local int i;
 
+    // The game turns them off on each map, and DXCPlayer only turns them back on once you
+    // move: without this, the title screen showed Off for a setting that was On.
+    if (Class'GameplaySettings'.Default.CheatsEnabled && (player.Level.NetMode == NM_Standalone))
+        player.bCheatsEnabled = True;
+
     Super.CreateChoices();
     for (c = winClient.GetBottomChild(False); c != None; c = c.GetHigherSibling(False))
     {
@@ -90,7 +95,7 @@ defaultproperties
     cheatText(9)="Credits"
     cheatText(10)="Go to a level"
     cheatText(11)="Survival wave"
-    cheatHelp(0)="Allows the cheats below, until you turn it off. Using one turns off achievements for the current playthrough."
+    cheatHelp(0)="Allows the cheats below. While it is On, your saves say CHEATS ENABLED. Using a cheat blocks the achievements."
     cheatHelp(1)="You take no damage."
     cheatHelp(2)="Fly and go through walls. Turn it off in an open area, or you may get stuck."
     cheatHelp(3)="Nobody can see or hear you."

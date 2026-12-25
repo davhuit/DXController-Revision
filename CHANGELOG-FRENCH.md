@@ -1082,6 +1082,9 @@ niveau. Corrigé.
 cheats était sur On au moment de sauvegarder, même sans aucun cheat utilisé ; les Gameplay Assists n'y sont pour rien. Ce
 qui bloque les succès, c'est d'utiliser un cheat.
 
+**Corrigé** : au menu principal, la page Cheats montrait Enable cheats sur Off même quand il était sur On, et il était de
+nouveau sur On une fois en jeu. Elle montre maintenant le vrai réglage partout (vu par Hiei-).
+
 Ce qui n'existe que dans un autre style, comme les augmentations de HumanRev, n'a pas été testé une par une : celles qu'il
 a essayées marchent, et les autres passent par le même code.
 

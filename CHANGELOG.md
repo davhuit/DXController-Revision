@@ -1002,6 +1002,9 @@ are not installed yet, and removing it with the cheat did not take that level ba
 game was saved, even if no cheat was used; the Gameplay Assists have nothing to do with it. What blocks the achievements
 is using a cheat.
 
+**Fixed**: in the main menu, the Cheats page showed Enable cheats Off even when it was On, and it was On again once in a game.
+It now shows the real setting everywhere (seen by Hiei-).
+
 What only exists in another style, such as the augmentations of HumanRev, was not tested one by one: the few he tried
 work, and the others go through the same code.
 
