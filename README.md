@@ -166,6 +166,7 @@ The whole list, even the smallest things, on top of what DXController already do
 - X no longer puts the weapon away; the R-stick click does, and takes it back **(2.0)**
 - Items on the floor picked up by walking over them, except those set to False in Revision's Item Refusal menu **(2.0)**
 - Contents of broken crates picked up at once **(2.0)**
+- Items refused in Revision's Item Refusal menu never taken, not even with a second press **(2.0)**
 - Doors opened at once when the player has the key **(2.0)**
 - Radar in every gameplay style, with the cameras and the turrets **(2.0)**
 - HumanRev style: its own radar, the mod's, no sonar, or hidden **(2.0)**
@@ -253,7 +254,11 @@ all **off by default**: without them, the game plays as before.
 
 ![Adam Jensen in Human Revolution and JC Denton in Revision with the mod, both in cover](docs/screenshots/v2.0/adam-and-jc.jpg)
 
-![The Gameplay Assists page, here with almost everything on](docs/screenshots/v2.0/gameplay-assists.jpg)
+Two pages, LB / RB go from one to the other:
+
+| Page 1 | Page 2 |
+|---|---|
+| ![The first Gameplay Assists page, here with almost everything on](docs/screenshots/v2.0/gameplay-assists.jpg) | ![The second page: what goes to the inventory](docs/screenshots/v2.0/gameplay-assists-2.jpg) |
 
 | Option | What it does |
 |---|---|
@@ -265,14 +270,15 @@ all **off by default**: without them, the game plays as before.
 | Quick medkit and cell | With the weapon wheel open (LB held), X uses a medkit and Y a bioelectric cell |
 | Swap wheels | LB opens the augmentation wheel and RB the weapon wheel, instead of the other way round. Quick medkit and cell follows the weapon wheel. Nothing changes in the menus |
 | Keep weapon in hand | X no longer puts your weapon away when nothing is in reach, so you can mash it to pick things up. A click of the right stick puts the weapon away, another takes it back |
-| Walk over to pick up | Walk over an item on the floor, or right up to it, to pick it up. Not what is on a table, what you have just dropped, what belongs to someone, nor what Revision's own Item Refusal settings exclude: X still takes those. Bodies still have to be searched. Keyboard and mouse too |
-| Loot broken crates | Break a crate, a box or a trash can within reach, with any weapon, and what was inside goes straight to your inventory. It stays on the floor if there is no room, or if you broke it from farther away. Keyboard and mouse too |
 | Automatic keys | A locked door opens directly if you have its key, without taking the key ring in hand. The key ring can still lock it again. Keyboard and mouse too |
 | Radar | People already seen, and those who are after you, on your floor. Grey: calm, orange: searching, red: attacking, green: ally. Cameras and turrets too. In the HumanRev style, which has its own: Revision (its own look), On (this one, with the limits of your augmentations), No sonar or Off |
+| Walk over to pick up | Walk over an item on the floor, or right up to it, to pick it up. Not what is on a table, what you have just dropped, what belongs to someone, nor what Revision's own Item Refusal settings exclude: X still takes those (see Strict Item Refusal). Bodies still have to be searched. Keyboard and mouse too |
+| Loot broken crates | Break a crate, a box or a trash can within reach, with any weapon, and what was inside goes straight to your inventory. It stays on the floor if there is no room, or if you broke it from farther away. Keyboard and mouse too |
+| Strict Item Refusal | For Revision's own Item Refusal settings (Settings > Revision). The game still takes a refused item at the second press, or at once if you already have one. With this option, never: X leaves it there, and so does searching a body. A refused weapon you already have still gives its ammo. Keyboard and mouse too |
 
 ![Third-person cover and the radar: a guard, a camera and a turret](docs/screenshots/v2.0/cover-and-radar.jpg)
 
-The **Cheats** button of that page (Y) opens the game's cheats in menus: god mode, ghost, weapons, items,
+The **Cheats** button of these pages (Y) opens the game's cheats in menus: god mode, ghost, weapons, items,
 augmentations one by one, levels... Using one blocks the achievements for the current game, as with the console.
 **Enable cheats** alone blocks nothing, but while it is On your new saves are marked "CHEATS ENABLED", even if no cheat
 was used: turn it back Off when you are done.

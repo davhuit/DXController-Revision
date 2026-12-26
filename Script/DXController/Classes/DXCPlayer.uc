@@ -158,6 +158,9 @@ var transient bool bLootCrate;
 var transient vector LootSpot;
 var transient float LootRadius;
 
+// GameplaySettings.StrictRefusal: the game's own message says to try again.
+var localized string StrictRefusedString;
+
 // Items on the floor (GameplaySettings.WalkPickUp): see UpdateWalkPickUp.
 var transient float WalkPickUpTime;
 var transient Inventory WalkLeft[16];   // refused by the game or dropped by the player
@@ -1544,7 +1547,8 @@ function LootBrokenCrate()
         return;
 
     foreach RadiusActors(Class'Inventory', item, LootRadius, LootSpot)
-        if ((count < 8) && (item.Owner == None) && !item.bDeleteMe && (item.Physics == PHYS_Falling))
+        if ((count < 8) && (item.Owner == None) && !item.bDeleteMe && (item.Physics == PHYS_Falling)
+            && !GetItemRefusalSetting(item))
         {
             found[count] = item;
             count++;
@@ -1561,6 +1565,17 @@ exec function ParseRightClick()
 {
     local DeusExMover door;
 
+    if (Class'GameplaySettings'.Default.StrictRefusal && (Level.NetMode == NM_Standalone)
+        && !RestrictInput() && !bSpyDroneActive)
+    {
+        if (IsStrictlyRefused(Inventory(FrobTarget)))
+        {
+            ClientMessage(Sprintf(StrictRefusedString, Inventory(FrobTarget).itemName));
+            return;
+        }
+        DropRefusedItems(DeusExCarcass(FrobTarget));
+    }
+
     door = DeusExMover(FrobTarget);
     if (Class'GameplaySettings'.Default.AutoKeys && (door != None) && !RestrictInput()
         && (Level.NetMode == NM_Standalone) && HasKeyFor(door))
@@ -1572,6 +1587,39 @@ exec function ParseRightClick()
         ClientMessage(door.msgKeyUnlocked);
     }
     Super.ParseRightClick();
+}
+
+// GameplaySettings.StrictRefusal. A weapon the player already has still gives its ammo.
+function bool IsStrictlyRefused(Inventory item)
+{
+    if ((item == None) || item.bDeleteMe || !GetItemRefusalSetting(item))
+        return False;
+    return (DeusExPickup(item) != None)
+        || ((DeusExWeapon(item) != None) && (FindInventoryType(item.Class) == None));
+}
+
+// The game leaves the refused items of a body on the floor, except those the player already
+// has some of: do the same with these, before it searches the body.
+function DropRefusedItems(DeusExCarcass body)
+{
+    local Inventory item, nextItem;
+    local vector spot;
+
+    if (body == None)
+        return;
+    for (item = body.Inventory; item != None; item = nextItem)
+    {
+        nextItem = item.Inventory;
+        if ((DeusExPickup(item) != None) && (FindInventoryType(item.Class) != None) && IsStrictlyRefused(item))
+        {
+            ClientMessage(Sprintf(StrictRefusedString, item.itemName));
+            body.DeleteInventory(item);
+            spot = body.Location;
+            spot.X += FRand() * body.CollisionRadius;
+            spot.Y += FRand() * body.CollisionRadius;
+            item.DropFrom(spot);
+        }
+    }
 }
 
 // Same conditions as DeusExMover.Frob with the key ring.
@@ -1824,4 +1872,9 @@ exec function BackHitDebug()
         ClientMessage("Back hit messages: ON");
     else
         ClientMessage("Back hit messages: OFF");
+}
+
+defaultproperties
+{
+    StrictRefusedString="You refuse the %s. To change this, go to Settings > Revision > Item Refusal."
 }

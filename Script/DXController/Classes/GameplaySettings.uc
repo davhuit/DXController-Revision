@@ -49,6 +49,10 @@ var config bool AutoKeys;
 // DXCPlayer.LootBrokenCrate. Keyboard and mouse too.
 var config bool LootCrates;
 
+// Items refused in Revision's Item Refusal screen are never taken, even at the second press,
+// see DXCPlayer.ParseRightClick. Keyboard and mouse too.
+var config bool StrictRefusal;
+
 // See DXCHUDRadarDisplay. 0: the game's own (Human Revolution style only), 1: the mod's,
 // only those already seen, 2: hidden, 3: the mod's, with the sonar augmentation of that style.
 var config int RadarMode;
@@ -70,6 +74,7 @@ defaultproperties
     WalkPickUp=False
     LootCrates=False
     AutoKeys=False
+    StrictRefusal=False
     RadarMode=0
     CheatsEnabled=False
 }

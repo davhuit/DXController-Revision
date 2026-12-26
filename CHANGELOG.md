@@ -683,9 +683,11 @@ The page stays in the mod; which lines are kept will be decided for the final ve
 
 Everything from v1.6 to v1.9 is finished here, along with a few new things. The `gameplay-assists` branch
 has been merged into the main one. The options of the Gameplay Assists page are still all **off by
-default**, and the page now has twelve lines.
+default**, and there are now thirteen of them, on two pages.
 
-![The Gameplay Assists page, with its twelve options](docs/screenshots/v2.0/gameplay-assists.jpg)
+| Page 1 | Page 2 |
+|---|---|
+| ![The first Gameplay Assists page](docs/screenshots/v2.0/gameplay-assists.jpg) | ![The second page: what goes to the inventory](docs/screenshots/v2.0/gameplay-assists-2.jpg) |
 
 **What changes since v1.5**
 
@@ -858,6 +860,19 @@ Not everyone carries one, so any weapon now works, as long as the crate is withi
 can be picked up (about 2 m). Broken from farther away, it leaves its content on the floor. The game's own rules and
 messages apply: inventory full, too much ammo... and the item then stays on the floor too. What was already lying next
 to the crate is not touched. It also works with keyboard and mouse.
+
+### Strict Item Refusal, and a second page
+
+Hiei- had told Revision to refuse the sodas. The first press on X says that the Soda is refused, the second one takes it:
+"that's silly". With the *Strict Item Refusal* option, X never takes it, however many times it is pressed, and a refused item
+stays on the floor when a body is searched, even if you already carry one. The message changes too: the game's own says to
+try again, and names the wrong menu.
+
+![Five presses on the Soda, five on the Candy Bar: both still on the desk](docs/screenshots/v2.0/strict-refusal.jpg)
+
+The Gameplay Assists page was full, with twelve lines. A second page was needed, and it also leaves room for later: *Walk
+over to pick up*, *Loot broken crates* and this one are there, since all three are about what goes to the inventory. LB / RB
+change pages.
 
 ### Automatic keys
 

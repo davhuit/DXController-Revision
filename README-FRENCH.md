@@ -175,6 +175,7 @@ La liste complète, même les plus petits, en plus de ce que fait déjà DXContr
 - X ne range plus l'arme ; le clic du stick droit la range et la ressort **(2.0)**
 - Objets au sol ramassés en marchant dessus, sauf ceux mis sur False dans le menu Item Refusal de Revision **(2.0)**
 - Contenu des caisses cassées ramassé directement **(2.0)**
+- Objets refusés dans le menu Item Refusal de Revision jamais pris, même au deuxième appui **(2.0)**
 - Portes ouvertes directement quand on a la clé **(2.0)**
 - Radar dans tous les styles de jeu, avec les caméras et les tourelles **(2.0)**
 - Style HumanRev : choix entre son radar, celui du mod, sans sonar, ou caché **(2.0)**
@@ -263,7 +264,11 @@ Elles sont toutes **désactivées par défaut** : sans elles, le jeu se joue com
 
 ![Adam Jensen dans Human Revolution et JC Denton dans Revision avec le mod, tous deux à couvert](docs/screenshots/v2.0/adam-and-jc.jpg)
 
-![La page Gameplay Assists, ici avec presque tout activé](docs/screenshots/v2.0/gameplay-assists.jpg)
+Deux pages, LB / RB passent de l'une à l'autre :
+
+| Page 1 | Page 2 |
+|---|---|
+| ![La première page de Gameplay Assists, ici avec presque tout activé](docs/screenshots/v2.0/gameplay-assists.jpg) | ![La deuxième page : ce qui va dans l'inventaire](docs/screenshots/v2.0/gameplay-assists-2.jpg) |
 
 | Option | Effet |
 |---|---|
@@ -275,14 +280,15 @@ Elles sont toutes **désactivées par défaut** : sans elles, le jeu se joue com
 | Quick medkit and cell | Roue des armes ouverte (LB tenu), X utilise un medkit et Y une biocell |
 | Swap wheels | LB ouvre la roue des augmentations et RB celle des armes, au lieu de l'inverse. Quick medkit and cell suit la roue des armes. Rien ne change dans les menus |
 | Keep weapon in hand | X ne range plus l'arme quand rien n'est à portée : on peut le marteler pour ramasser les objets. Un clic du stick droit range l'arme, un autre la ressort |
-| Walk over to pick up | Marcher sur un objet au sol, ou juste devant, le ramasse. Pas ce qui est sur une table, ce que vous venez de lâcher, ce qui appartient à quelqu'un, ni ce qui est exclu dans le menu Item Refusal de Revision : X les prend toujours. Les corps sont toujours à fouiller. Aussi au clavier et à la souris |
-| Loot broken crates | Le contenu d'une caisse, d'un carton ou d'une poubelle cassés à portée de main, avec n'importe quelle arme, va directement dans l'inventaire. Il reste par terre s'il n'y a pas la place, ou si vous l'avez cassée de plus loin. Aussi au clavier et à la souris |
 | Automatic keys | Une porte verrouillée s'ouvre directement si vous avez sa clé, sans prendre le porte-clés en main. Il peut toujours servir à la reverrouiller. Aussi au clavier et à la souris |
 | Radar | Ceux que vous avez déjà vus et ceux qui en ont après vous, à votre étage. Gris : calme, orange : cherche, rouge : attaque, vert : allié. Les caméras et les tourelles aussi. Dans le style HumanRev, qui a le sien : Revision (son propre dessin), On (celui-ci, avec les limites de vos augmentations), No sonar ou Off |
+| Walk over to pick up | Marcher sur un objet au sol, ou juste devant, le ramasse. Pas ce qui est sur une table, ce que vous venez de lâcher, ce qui appartient à quelqu'un, ni ce qui est exclu dans le menu Item Refusal de Revision : X les prend toujours (voir Strict Item Refusal). Les corps sont toujours à fouiller. Aussi au clavier et à la souris |
+| Loot broken crates | Le contenu d'une caisse, d'un carton ou d'une poubelle cassés à portée de main, avec n'importe quelle arme, va directement dans l'inventaire. Il reste par terre s'il n'y a pas la place, ou si vous l'avez cassée de plus loin. Aussi au clavier et à la souris |
+| Strict Item Refusal | Pour les réglages Item Refusal de Revision (Settings > Revision). Le jeu prend quand même un objet refusé au deuxième appui, ou tout de suite si vous en avez déjà un. Avec cette option, jamais : X le laisse là, et la fouille d'un corps aussi. Une arme refusée que vous avez déjà donne quand même ses munitions. Aussi au clavier et à la souris |
 
 ![Le couvert à la troisième personne et le radar : un garde, une caméra et une tourelle](docs/screenshots/v2.0/cover-and-radar.jpg)
 
-Le bouton **Cheats** de cette page (Y) ouvre les cheats du jeu dans des menus : god mode, ghost, armes, objets,
+Le bouton **Cheats** de ces pages (Y) ouvre les cheats du jeu dans des menus : god mode, ghost, armes, objets,
 augmentations une par une, niveaux... En utiliser un bloque les succès pour la partie en cours, comme avec la console.
 **Enable cheats** tout seul ne bloque rien, mais tant qu'il est sur On, les nouvelles sauvegardes portent la mention
 « CHEATS ENABLED », même sans aucun cheat utilisé : pensez à le remettre sur Off ensuite.

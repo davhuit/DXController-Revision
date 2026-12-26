@@ -752,9 +752,11 @@ La page reste dans le mod ; le choix des lignes gardées se fera pour la version
 
 Tout ce qui va de la v1.6 à la v1.9 est terminé ici, avec quelques nouveautés. La branche `gameplay-assists` a
 été fusionnée dans la branche principale. Les options de la page Gameplay Assists sont toujours toutes
-**désactivées par défaut**, et la page a maintenant douze lignes.
+**désactivées par défaut**, et il y en a maintenant treize, sur deux pages.
 
-![La page Gameplay Assists, avec ses douze options](docs/screenshots/v2.0/gameplay-assists.jpg)
+| Page 1 | Page 2 |
+|---|---|
+| ![La première page de Gameplay Assists](docs/screenshots/v2.0/gameplay-assists.jpg) | ![La deuxième page : ce qui va dans l'inventaire](docs/screenshots/v2.0/gameplay-assists-2.jpg) |
 
 **Ce qui change depuis la v1.5**
 
@@ -931,6 +933,19 @@ marchent maintenant, tant que la caisse est à portée de main, à la distance o
 de plus loin, elle laisse son contenu par terre. Les règles et les messages du jeu s'appliquent : inventaire plein, trop
 de munitions... et l'objet reste alors par terre aussi. Ce qui était déjà posé à côté de la caisse n'est pas touché. Ça
 marche aussi au clavier et à la souris.
+
+### Strict Item Refusal, et une deuxième page
+
+Hiei- avait dit à Revision de refuser les sodas. Le premier appui sur X répond que le Soda est refusé, le deuxième le prend :
+« c'est con ». Avec l'option *Strict Item Refusal*, X ne le prend jamais, quel que soit le nombre d'appuis, et un objet refusé
+reste par terre quand on fouille un corps, même si on en porte déjà un. Le message change aussi : celui du jeu dit de
+réessayer, et donne le mauvais menu.
+
+![Cinq appuis sur le Soda, cinq sur la Candy Bar : les deux sont toujours sur le bureau](docs/screenshots/v2.0/strict-refusal.jpg)
+
+La page Gameplay Assists était pleine, avec douze lignes. Il en fallait une deuxième, qui laisse aussi de la place pour la
+suite : *Walk over to pick up*, *Loot broken crates* et celle-ci y sont, puisque les trois concernent ce qui va dans
+l'inventaire. LB / RB changent de page.
 
 ### Les clés automatiques
 
