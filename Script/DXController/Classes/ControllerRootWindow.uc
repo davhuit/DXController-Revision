@@ -738,6 +738,11 @@ function Tick(float deltaSeconds)
     SwitchActiveNav(topNav, topScreen);
     SyncScopeZoom();
 
+    // D-pad held to look round a corner and let go in a menu: the menu gets the release,
+    // not the console, and the third-person view stayed on while walking.
+    if (IsAnyUIForeground() && (GetControllerConsole() != None))
+        GetControllerConsole().LeanSide = 0;
+
     // 2. Mouse-grab detection while cursor is hidden.
     if (cursorMode == CM_Gamepad && activeNav != None)
     {

@@ -829,6 +829,10 @@ qu'il occupe vraiment, et les gardes ne regardent que cette place.
 **6. D'un côté à l'autre.** Basculer vite de gauche à droite pouvait être ignoré : la croix peut signaler le nouveau côté
 avant que l'ancien soit relâché. La vue change maintenant de côté tout de suite.
 
+**7. En s'éloignant.** Croix toujours tenue, JC quittait le couvert et la vue restait à l'extérieur : on le regardait
+marcher. Elle repasse maintenant à la première personne dès qu'il bouge, et revient à couvert s'il s'arrête, croix toujours
+tenue. Elle pouvait aussi rester à l'extérieur quand on relâchait la croix dans un menu ; corrigé aussi.
+
 **Côte à côte avec Human Revolution**
 
 | Human Revolution | Deus Ex: Revision, avec le mod |

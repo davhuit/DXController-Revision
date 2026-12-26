@@ -759,6 +759,10 @@ he really takes up, and guards only look at that space.
 **6. From one side to the other.** Rolling the thumb quickly from left to right could be ignored: the D-pad may report the
 new side before the old one is released. The view now changes sides at once.
 
+**7. Walking away.** With the D-pad still held, JC left cover and the view stayed outside: you watched him walk. It now goes
+back to first person as soon as he moves, and returns to cover if he stops with the D-pad still held. The view could also
+stay outside after letting go of the D-pad in a menu; fixed too.
+
 **Side by side with Human Revolution**
 
 | Human Revolution | Deus Ex: Revision, with the mod |

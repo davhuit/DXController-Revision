@@ -168,6 +168,9 @@ function bool WantsLeanView()
     if (!Class'GameplaySettings'.Default.ThirdPersonCover || (Level.NetMode != NM_Standalone) || !IsInState('PlayerWalking')
         || ((GetGamepadLean() == 0) && (Abs(curLeanDist) < 8.0)) || bSpyDroneActive || InConversation())
         return False;
+    // Walking away with the D-pad still held: out of cover, like the game's own lean.
+    if (VSize(Velocity) >= 10.0)
+        return False;
     // The scope needs the first-person view.
     return (DeusExWeapon(Weapon) == None) || !DeusExWeapon(Weapon).bZoomed;
 }
