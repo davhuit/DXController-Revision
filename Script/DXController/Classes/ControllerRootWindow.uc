@@ -1341,6 +1341,12 @@ event MutateNewChild(Window NewParent, out Class<Window> DesignatedClass)
     else if (DesignatedClass == Class'Revision.RevMenuChoice_Maps')
         DesignatedClass = Class'DXCMenuChoice_Maps';
 
+    // Revision bug fix: these two buttons could crash the game.
+    if (DesignatedClass == Class'Revision.RevMenuChoice_ItemRefusal')
+        DesignatedClass = Class'DXCMenuChoice_ItemRefusal';
+    else if (DesignatedClass == Class'Revision.RevMenuChoice_LayD')
+        DesignatedClass = Class'DXCMenuChoice_LayD';
+
     // Restore Defaults did nothing on these rows, or not the right thing.
     if (DesignatedClass == Class'DeusEx.MenuChoice_AlwaysRun')
         DesignatedClass = Class'DXCMenuChoice_AlwaysRun';

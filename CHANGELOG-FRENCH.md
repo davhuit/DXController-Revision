@@ -1119,6 +1119,13 @@ Onze lignes d'autres écrans avaient le même genre de problème, corrigé aussi
 Handedness, Inverted Spydrone View, Keypad Layout, le format de la date, UI Scaling, New Vision, le champ de vision et
 Soundtrack.
 
+### Item Refusal, et un plantage
+
+Hiei- n'avait plus de place pour une augmentation, est allé dans Item Refusal pour laisser les sodas par terre, et le jeu a
+planté. À chaque fois. Le bouton ferme sa propre page pour ouvrir la suivante, mais ne dit pas au jeu que l'appui a été
+traité : le jeu continue à chercher une fenêtre pour s'en occuper, à partir d'une qui n'existe plus. Lay-D Denton Settings
+a la même erreur ; ce sont les deux seuls dans tous les menus de Revision. Les deux sont corrigés.
+
 ### Gauche et droite dans les messages Oui / Non
 
 Dans tous les messages à deux boutons, la croix était à l'envers : droite pour aller sur le bouton de gauche, et gauche

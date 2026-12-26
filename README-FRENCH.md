@@ -136,6 +136,8 @@ Revision, et même un qui était déjà dans le Deus Ex d'origine, en 2000. Ils 
 - (Prévu pour la 2.0) Restore Defaults ne faisait rien, ou pas ce qu'il faut, sur sept lignes de
   l'écran Options et onze d'autres écrans. Avec le mod, elles reprennent les valeurs d'une
   installation neuve.
+- (Prévu pour la 2.0) Ouvrir Item Refusal en pleine partie pouvait planter le jeu. Lay-D Denton Settings avait la
+  même erreur. Avec le mod, les deux s'ouvrent normalement.
 
 ## Tous les ajouts
 

@@ -1036,6 +1036,13 @@ Eleven rows of other screens had the same kind of problem, and are fixed too: Al
 Handedness, Inverted Spydrone View, Keypad Layout, the date format, UI Scaling, New Vision, the field of view and
 Soundtrack.
 
+### Item Refusal, and a crash
+
+Hiei- had no room left for an augmentation canister, went to Item Refusal to leave the sodas on the floor, and the game
+crashed. Every time. The button closes its own page to open the next one, but does not tell the game that the click has been
+handled: the game goes on looking for a window to handle it, from one that no longer exists. Lay-D Denton Settings has the
+same mistake; they are the only two in all of Revision's menus. Both are fixed.
+
 ### Left and right in the Yes / No messages
 
 In every message with two buttons, the D-pad was the wrong way round: right to go to the button on the left, and left

@@ -127,6 +127,8 @@ even one that was already in the original Deus Ex, back in 2000. They are fixed 
   With the mod, both are saved, with a single Restart message.
 - (Coming in 2.0) Restore Defaults did nothing, or not the right thing, on seven rows of the
   Options screen and eleven of other screens. With the mod, they get the values of a new installation.
+- (Coming in 2.0) Opening Item Refusal in the middle of a game could crash it. Lay-D Denton Settings had the same
+  mistake. With the mod, both open normally.
 
 ## Everything the mod adds
 
