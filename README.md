@@ -159,7 +159,7 @@ The whole list, even the smallest things, on top of what DXController already do
 - Medkits and bioelectric cells used from the wheel, weapon still in hand **(2.0)**
 - Weapon and augmentation wheels the other way round **(2.0)**
 - X no longer puts the weapon away; the R-stick click does, and takes it back **(2.0)**
-- Items on the floor picked up by walking over them **(2.0)**
+- Items on the floor picked up by walking over them, except those set to False in Revision's Item Refusal menu **(2.0)**
 - Contents of broken crates picked up at once **(2.0)**
 - Doors opened at once when the player has the key **(2.0)**
 - Radar in every gameplay style, with the cameras and the turrets **(2.0)**

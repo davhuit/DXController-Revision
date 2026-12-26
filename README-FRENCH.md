@@ -168,7 +168,7 @@ La liste complète, même les plus petits, en plus de ce que fait déjà DXContr
 - Medkit et biocell utilisés depuis la roue, sans lâcher l'arme **(2.0)**
 - Roues des armes et des augmentations inversées **(2.0)**
 - X ne range plus l'arme ; le clic du stick droit la range et la ressort **(2.0)**
-- Objets au sol ramassés en marchant dessus **(2.0)**
+- Objets au sol ramassés en marchant dessus, sauf ceux mis sur False dans le menu Item Refusal de Revision **(2.0)**
 - Contenu des caisses cassées ramassé directement **(2.0)**
 - Portes ouvertes directement quand on a la clé **(2.0)**
 - Radar dans tous les styles de jeu, avec les caméras et les tourelles **(2.0)**
