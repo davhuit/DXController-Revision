@@ -204,7 +204,7 @@ La liste complète, même les plus petits, en plus de ce que fait déjà DXContr
 - Tous les écrans de Revision à la manette, sauf l'affectation des touches et le multijoueur : Game Options, HDTP, Revision, Biomod / Shifter, Custom Difficulty, Stats, Achievements, Challenges, Survival...
 - Start appuie sur OK : enregistre et revient à l'écran d'avant **(2.0)**
 - LB / RB changent de page dans les options, même en arrière dans Custom Difficulty
-- Longues listes : LT / RT avancent par page, Y va aux boutons du bas (All True, All False...), X trie, clic du stick droit inverse l'ordre
+- Longues listes : le stick droit fait défiler, LT / RT avancent par page, Y va aux boutons du bas (All True, All False...), X trie, clic du stick droit inverse l'ordre
 - Reset to Defaults sur les pages Controller, Autosave, Gameplay Modifiers et Lay-D Denton
 - Difficulté Unrealistic accessible avec X, sur Realistic (Biomod et Shifter)
 - Luminosité : réglage plus fluide, avec un message quand il faut attendre **(2.0)**
@@ -317,8 +317,8 @@ Les commandes de DXController, plus les ajouts de ce portage (marqués *portage*
 | Stick droit | Faire défiler le texte |
 | Écrans d'options à plusieurs pages | LB / RB page précédente / suivante (*portage*) |
 | New Game, sur Realistic | X pour Unrealistic et retour (*portage*, BioMod et Shifter seulement) |
-| Écrans Stats, Challenges | LB / RB catégorie ou difficulté, X trier par la colonne suivante, clic du stick droit inverser l'ordre, LT / RT page vers le haut / le bas, Y boutons du bas et retour (*portage*) |
-| Modifiers, Item Refusal, Lay-D Denton | A changer, X trier par valeur / nom, LT / RT page vers le haut / le bas, Y boutons du bas (Switch, All True, All False) et retour (*portage*) |
+| Écrans Stats, Challenges | LB / RB catégorie ou difficulté, X trier par la colonne suivante, clic du stick droit inverser l'ordre, stick droit défiler, LT / RT page vers le haut / le bas, Y boutons du bas et retour (*portage*) |
+| Modifiers, Item Refusal, Lay-D Denton | A changer, X trier par valeur / nom, stick droit défiler, LT / RT page vers le haut / le bas, Y boutons du bas (Switch, All True, All False) et retour (*portage*) |
 | Robot médical | LB / RB autre onglet ; croix gauche / droite Health, Augmentations, Exit ; si l'emplacement est pris, croix puis A pour choisir l'augmentation à remplacer (*portage*) |
 | Augmentations (HumanRev) | Croix et A pour ouvrir une catégorie ; sur sa page, A activer, X améliorer, B retour (*portage*) |
 | Y sur un terminal | Pirater (*portage* ; LB/RB vers le panneau Hack + A marche aussi) |
