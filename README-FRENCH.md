@@ -161,6 +161,11 @@ Revision, et même un qui était déjà dans le Deus Ex d'origine, en 2000. Ils 
   fois. Avec le mod, « Add to datavault » est grisé quand le texte est déjà dans vos notes.
 - (Prévu pour la 2.0) Avec Password Manager, la liste des comptes connus ne revenait pas après une déconnexion : il
   fallait quitter l'ordinateur et le rouvrir. Avec le mod, elle revient.
+- (Prévu pour la 2.0) Après un changement de style ou de cartes, le jeu redémarrait sans écrire de log. Avec le mod, cette
+  session a le sien, `Revision-restart1.log`, `2` ou `3`.
+- (Prévu pour la 2.0) En BioMod, Shifter et Vanilla, le gaz, le poison et l'alcool annulaient le zoom des lunettes (le Deus Ex
+  d'origine aussi ; Revision ne l'a corrigé qu'en Normal et en HumanRev). Avec le mod, le zoom reste, si Sniper zoom
+  levels est sur On.
 
 ## Tous les ajouts
 

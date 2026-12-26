@@ -152,6 +152,10 @@ even one that was already in the original Deus Ex, back in 2000. They are fixed 
   datavault" is greyed out when the text is already in your notes.
 - (Coming in 2.0) With Password Manager on, the list of known accounts did not come back after logging out: you had to
   leave the computer and use it again. With the mod, it comes back.
+- (Coming in 2.0) After a change of gameplay style or maps, the game restarted without writing any log. With the mod, that
+  session has its own, `Revision-restart1.log`, `2` or `3`.
+- (Coming in 2.0) In BioMod, Shifter and Vanilla, gas, poison and alcohol cancelled the zoom of the scopes (the original Deus
+  Ex did it too; Revision only fixed it in Normal and HumanRev). With the mod, the zoom stays, if Sniper zoom levels is on.
 
 ## Everything the mod adds
 
