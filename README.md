@@ -195,7 +195,7 @@ The whole list, even the smallest things, on top of what DXController already do
 - Every Revision screen with the gamepad, except key bindings and multiplayer: Game Options, HDTP, Revision, Biomod / Shifter, Custom Difficulty, Stats, Achievements, Challenges, Survival...
 - Start presses OK: saves, and goes back one screen **(2.0)**
 - LB / RB change pages in the options, even backwards in Custom Difficulty
-- Long lists: LT / RT move by page, Y goes to the buttons at the bottom, X sorts, R-stick click reverses the order
+- Long lists: LT / RT move by page, Y goes to the buttons at the bottom (All True, All False...), X sorts, R-stick click reverses the order
 - Reset to Defaults on the Controller, Autosave, Gameplay Modifiers and Lay-D Denton pages
 - Unrealistic difficulty reached with X, on Realistic (Biomod and Shifter)
 - Brightness: smoother setting, with a message when to wait **(2.0)**
@@ -308,7 +308,7 @@ DXController's controls, plus the additions of this port (marked *port*).
 | Options screens with several pages | LB / RB previous / next page (*port*) |
 | New Game, on Realistic | X for Unrealistic and back (*port*, BioMod and Shifter only) |
 | Stats screens, Challenges | LB / RB category or difficulty, X sort by the next column, right stick click reverse the order, LT / RT page up / down, Y bottom buttons and back (*port*) |
-| Modifiers, Item Refusal, Lay-D Denton | A switch, X sort by value / name, LT / RT page up / down, Y bottom buttons and back (*port*) |
+| Modifiers, Item Refusal, Lay-D Denton | A switch, X sort by value / name, LT / RT page up / down, Y bottom buttons (Switch, All True, All False) and back (*port*) |
 | Medical bot | LB / RB other tab; D-pad left / right Health, Augmentations, Exit; when the slot is taken, D-pad, then A, to pick the augmentation to replace (*port*) |
 | Augmentations (HumanRev) | D-pad and A to open a category; on its page, A toggle, X upgrade, B back (*port*) |
 | Y on a terminal | Hack (*port*; LB/RB to the Hack pane + A also works) |
