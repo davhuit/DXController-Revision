@@ -749,7 +749,8 @@ game looked from JC's eyes, so into the wall. Fixed too.
 ![With LT, JC leans out and aims](docs/screenshots/v2.0/cover-right-lt.jpg)
 
 **5. Crouched.** Forgotten until the last evening. The camera was so low that JC filled the screen; it
-is now higher.
+is now higher. His head may stick out above a low wall on screen: that is only the drawing, taller than the space
+he really takes up, and guards only look at that space.
 
 | Before | After, hidden | After, with LT |
 |---|---|---|

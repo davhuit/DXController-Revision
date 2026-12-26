@@ -819,7 +819,8 @@ au rouge sur les ennemis : le jeu regardait depuis les yeux de JC, donc dans le 
 ![Avec LT, JC se penche et vise](docs/screenshots/v2.0/cover-right-lt.jpg)
 
 **5. Accroupi.** Oublié jusqu'au dernier soir. La caméra était si basse que JC remplissait l'écran ; elle est
-maintenant plus haute.
+maintenant plus haute. Sa tête peut dépasser d'un muret à l'écran : c'est seulement le dessin, plus grand que la place
+qu'il occupe vraiment, et les gardes ne regardent que cette place.
 
 | Avant | Après, caché | Après, avec LT |
 |---|---|---|

@@ -261,7 +261,7 @@ Elles sont toutes **désactivées par défaut** : sans elles, le jeu se joue com
 | Start with a baton | Les nouvelles parties commencent avec une matraque |
 | Sniper zoom levels | Trois niveaux de zoom pour le fusil de précision et le LAW, avec la croix haut / bas ou la molette |
 | Aim assist | Maintenir LT pour viser la cible la plus proche et la suivre. Chaque arme a ses réglages : voir la [page de l'aim assist](AIM-ASSIST-FRENCH.md) |
-| Third-person cover | À l'arrêt près d'un coin, maintenir la croix à gauche ou à droite pour regarder derrière en restant caché, vu de l'extérieur comme dans Human Revolution. LT sort et vise, RT seul tire à l'aveugle |
+| Third-person cover | À l'arrêt près d'un coin, maintenir la croix à gauche ou à droite pour regarder derrière en restant caché, vu de l'extérieur comme dans Human Revolution. LT sort et vise, RT seul tire à l'aveugle. Accroupi, la tête de JC peut dépasser d'un muret à l'écran : les gardes ne se fient pas au dessin, seulement à la place qu'il occupe vraiment, qui est plus basse |
 | Quick medkit and cell | Roue des armes ouverte (LB tenu), X utilise un medkit et Y une biocell |
 | Swap wheels | LB ouvre la roue des augmentations et RB celle des armes, au lieu de l'inverse. Quick medkit and cell suit la roue des armes. Rien ne change dans les menus |
 | Keep weapon in hand | X ne range plus l'arme quand rien n'est à portée : on peut le marteler pour ramasser les objets. Un clic du stick droit range l'arme, un autre la ressort |

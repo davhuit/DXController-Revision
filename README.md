@@ -251,7 +251,7 @@ all **off by default**: without them, the game plays as before.
 | Start with a baton | New games start with a baton |
 | Sniper zoom levels | Three zoom levels for the sniper rifle and the LAW, with D-pad up / down or the mouse wheel |
 | Aim assist | Hold LT to aim at the closest target and follow it. Each weapon has its own settings: see the [aim assist page](AIM-ASSIST.md) |
-| Third-person cover | Standing still by a corner, hold D-pad left / right to look around it while hidden, seen from the outside as in Human Revolution. LT leans out and aims, RT alone fires blind |
+| Third-person cover | Standing still by a corner, hold D-pad left / right to look around it while hidden, seen from the outside as in Human Revolution. LT leans out and aims, RT alone fires blind. Crouched, JC's head may stick out above a low wall on screen: guards do not go by the drawing, only by the space he really takes up, which is lower |
 | Quick medkit and cell | With the weapon wheel open (LB held), X uses a medkit and Y a bioelectric cell |
 | Swap wheels | LB opens the augmentation wheel and RB the weapon wheel, instead of the other way round. Quick medkit and cell follows the weapon wheel. Nothing changes in the menus |
 | Keep weapon in hand | X no longer puts your weapon away when nothing is in reach, so you can mash it to pick things up. A click of the right stick puts the weapon away, another takes it back |
