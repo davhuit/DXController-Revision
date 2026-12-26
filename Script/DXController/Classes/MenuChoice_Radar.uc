@@ -1,43 +1,39 @@
 //=============================================================================
-// MenuChoice_Radar -- GameplaySettings.RadarMode (see DXCHUDRadarDisplay).
-// The Human Revolution style has its own radar: Revision leaves it alone, On draws the
-// mod's instead, with the same augmentations, No sonar also hides what only the sonar one
-// shows. The other styles have none: Off or On.
+// MenuChoice_Radar -- GameplaySettings.RadarMode (see DXCHUDRadarDisplay). Off or On.
+// In the Human Revolution style, the radar comes from the augmentations: nothing to choose,
+// the row is greyed out, and skipped by the D-pad.
 //=============================================================================
 class MenuChoice_Radar extends MenuUIChoiceEnum;
 
-const MODE_REVISION = 0;        // see DXCHUDRadarDisplay; 0 is Off in the other styles
-const MODE_SEEN     = 1;
-const MODE_HIDDEN   = 2;
-const MODE_OURS     = 3;
+const VALUE_OFF  = 0;
+const VALUE_ON   = 1;
+const VALUE_AUGS = 2;
 
-var string helpTextAugs;        // Human Revolution style
+const MODE_OFF = 0;             // see GameplaySettings
+const MODE_ON  = 3;
 
 function bool HasOwnRadar()
 {
     return Class'DXCHUDRadarDisplay'.static.HasOwnRadar(Player);
 }
 
-function bool IsOn(int mode)
+static function bool IsOn()
 {
-    return (mode == MODE_SEEN) || (mode == MODE_OURS);
+    return (Class'GameplaySettings'.Default.RadarMode == MODE_ON) || (Class'GameplaySettings'.Default.RadarMode == 1);
 }
 
 function LoadSetting()
 {
-    local int mode;
-
-    mode = Clamp(Class'GameplaySettings'.Default.RadarMode, 0, 3);
-    if (!HasOwnRadar())
+    if (HasOwnRadar())
     {
-        if (IsOn(mode))
-            mode = MODE_OURS;
-        else
-            mode = MODE_HIDDEN;
+        SetValue(VALUE_AUGS);
+        btnAction.SetSensitivity(False);
+        SetSensitivity(False);
     }
+    else if (IsOn())
+        SetValue(VALUE_ON);
     else
-        helpText = helpTextAugs;
-    SetValue(mode);
+        SetValue(VALUE_OFF);
 }
 
 // Live-apply: nothing to batch save.
@@ -45,62 +41,30 @@ function SaveSetting()
 {
 }
 
-// Revision, On, No sonar, Off.
-function int GetPlace(int mode)
+function CycleNextValue()
 {
-    if (mode == MODE_OURS)
-        return 1;
-    if (mode == MODE_SEEN)
-        return 2;
-    if (mode == MODE_HIDDEN)
-        return 3;
-    return 0;
-}
-
-function Step(int dir)
-{
-    local int mode, place;
-
-    mode = Clamp(Class'GameplaySettings'.Default.RadarMode, 0, 3);
     if (HasOwnRadar())
-    {
-        place = (GetPlace(mode) + dir) & 3;
-        if (place == 1)
-            mode = MODE_OURS;
-        else if (place == 2)
-            mode = MODE_SEEN;
-        else if (place == 3)
-            mode = MODE_HIDDEN;
-        else
-            mode = MODE_REVISION;
-    }
-    else if (IsOn(mode))
-        mode = 0;
+        return;
+    if (IsOn())
+        Class'GameplaySettings'.Default.RadarMode = MODE_OFF;
     else
-        mode = MODE_SEEN;
-    Class'GameplaySettings'.Default.RadarMode = mode;
+        Class'GameplaySettings'.Default.RadarMode = MODE_ON;
     Class'GameplaySettings'.static.StaticSaveConfig();
     LoadSetting();
     PlaySound(Sound'Menu_Press', 0.25);
 }
 
-function CycleNextValue()
-{
-    Step(1);
-}
-
+// Two-state toggle: previous == next.
 function CyclePreviousValue()
 {
-    Step(-1);
+    CycleNextValue();
 }
 
 defaultproperties
 {
-    enumText(0)="Revision"
-    enumText(1)="No sonar"
-    enumText(2)="Off"
-    enumText(3)="On"
+    enumText(0)="Off"
+    enumText(1)="On"
+    enumText(2)="With augs"
     actionText="Radar"
-    helpTextAugs="The radar of your augmentations. Revision: its own look. On: this mod's, with the same limits. No sonar: not through walls."
     helpText="Those you have spotted or who are after you, on your floor. Grey: calm, orange: searching, red: attacking, green: ally."
 }

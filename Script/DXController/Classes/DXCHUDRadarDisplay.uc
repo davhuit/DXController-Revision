@@ -1,10 +1,10 @@
 //=============================================================================
 // DXCHUDRadarDisplay -- the radar, with GameplaySettings.RadarMode.
 //
-// The Human Revolution style has its own, made of augmentations: there, the option can
-// draw this one instead, with what the player's augmentations give (range, colours,
-// cameras and turrets, memory, sonar) and nothing more. In the other styles (DXCHUD)
-// there is only this one.
+// The Human Revolution style has its own, made of augmentations: there, this one is always
+// drawn instead, with what the player's augmentations give (range, colours, cameras and
+// turrets, memory, sonar) and nothing more, but for the
+// memory, three times longer. In the other styles (DXCHUD), it is an option.
 //
 // Drawn after the radar of the game Human Revolution: those the player has seen, and
 // those who search or attack him, on his floor, as arrows pointing where they look.
@@ -14,10 +14,6 @@
 // Textures: assets/gen-radar.py. The sizes MUST match it.
 //=============================================================================
 class DXCHUDRadarDisplay extends RevHUDRadarDisplay;
-
-const RADAR_SEEN    = 1;
-const RADAR_HIDDEN  = 2;
-const RADAR_OURS    = 3;        // Human Revolution style: RADAR_SEEN, with the sonar
 
 const BOX_W         = 180.0;
 const BOX_H         = 124.0;
@@ -33,6 +29,7 @@ const FLOOR_HEIGHT  = 160.0;    // farther up or down: another floor
 const ALERT_HEIGHT  = 400.0;    // the same, for those who are after the player
 const DEVICE_HEIGHT = 260.0;    // cameras hang high on the walls
 const SEEN_TIME     = 60.0;     // seconds since they were last on screen
+const AUG_SEEN      = 3.0;      // Human Revolution style: 30 s, 60 with the memory augmentation, instead of 10 and 20
 
 const ALERT_NONE    = 0;
 const ALERT_SEARCH  = 1;
@@ -40,6 +37,8 @@ const ALERT_ATTACK  = 2;
 
 // This radar rather than Revision's.
 var bool bOurs;
+var bool bAugInfo;              // see UpdateAugInfo
+var string infoRange, infoColours, infoMemory;
 
 // What it shows. Human Revolution style: from the augmentations.
 var bool bAugs;                 // that style
@@ -61,28 +60,60 @@ event InitWindow()
         SetSize(BOX_W, BOX_H + LABEL_H);
 }
 
+// What the augmentations' screen says of the radar: the icon of the memory one (0:20 in the
+// game), and a few words the game does not have.
+function UpdateAugInfo()
+{
+    local Augmentation aug;
+
+    if (bAugInfo)
+        return;
+    foreach Player.AllActors(Class'Augmentation', aug)
+    {
+        if (aug.Player != Player)
+            continue;
+        if (aug.IsA('AugRadarRange1'))
+        {
+            AddInfo(aug, infoRange);
+            bAugInfo = True;
+        }
+        else if (aug.IsA('AugRadarFriendFoe'))
+            AddInfo(aug, infoColours);
+        else if (aug.IsA('AugRadarMemoryTime'))
+        {
+            AddInfo(aug, infoMemory);
+            aug.icon = Texture'DXController.RadarMinute';
+            aug.smallIcon = Texture'DXController.RadarMinute';
+        }
+    }
+}
+
+// The description is kept in the saves: only once.
+function AddInfo(Augmentation aug, string info)
+{
+    if (InStr(aug.Description, info) < 0)
+        aug.Description = aug.Description $ "|n|n" $ info;
+}
+
 // Every frame. The window is hidden while radarRealRange is 0.
 function GetProperties()
 {
-    local int mode;
     local bool bWasOurs;
 
-    mode = Class'GameplaySettings'.Default.RadarMode;
     bWasOurs = bOurs;
-    bOurs = ((mode == RADAR_SEEN) || (mode == RADAR_OURS)) && (Player.Level.NetMode == NM_Standalone);
     bAugs = HasOwnRadar(Player);
+    bOurs = (bAugs || Class'MenuChoice_Radar'.static.IsOn()) && (Player.Level.NetMode == NM_Standalone);
     if (bAugs)
     {
         Super.GetProperties();
-        if (mode == RADAR_HIDDEN)
-            radarRealRange = 0;
+        UpdateAugInfo();
         bOurs = bOurs && (radarRealRange > 0);      // no augmentation, no radar
         maxRange = radarRealRange * 16;
         unitsPerDot = FMax(1.0, maxRange / RANGE_DOTS);
-        seenTime = memoryTime;
+        seenTime = memoryTime * AUG_SEEN;
         bColours = bFriendFoe;
         bDevices = bCameraTurrets;
-        bSonar = bNoVision && (mode != RADAR_SEEN);
+        bSonar = bNoVision;
     }
     else
     {
@@ -319,6 +350,9 @@ function int GetAlert(ScriptedPawn P)
 
 defaultproperties
 {
+    infoRange="Shows those you have already seen, on every floor: darker when they are not on yours. Everyone is grey without Radar Identify Friend Foe."
+    infoColours="Grey: calm, orange: searching, red: attacking, green: ally."
+    infoMemory="From 30 to 60 seconds."
     colPlayer=(R=235,G=215,B=45,A=255)
     colAlly=(R=0,G=200,B=70,A=255)
     colCalm=(R=170,G=170,B=170,A=255)

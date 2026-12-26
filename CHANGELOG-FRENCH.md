@@ -870,9 +870,20 @@ calme, en recherche, en attaque.
   qu'elles regardent. Gris au calme. Une caméra est orange tant qu'elle voit le joueur, et rouge quand l'alarme
   sonne. Une tourelle est rouge quand elle le vise, et verte si elle a été retournée contre les autres. Celles qui
   sont coupées ne s'affichent pas.
-- Dans le style Human Revolution, le radar de Revision reste par défaut (*Revision*). *On* met celui-ci à la place
-  (encore une idée de Hiei-), et rien n'est gratuit : la portée, les couleurs, les caméras et tourelles, la mémoire et
-  le sonar s'achètent toujours avec les augmentations. *No sonar* coupe le sonar une fois acheté, *Off* cache le radar.
+- Dans le style Human Revolution, ce radar remplace celui de Revision (encore une idée de Hiei-), et rien n'est gratuit : la
+  portée, les couleurs, les caméras et tourelles, la mémoire et le sonar s'achètent toujours avec les augmentations. Au
+  début, l'option y avait quatre choix, dont le dessin de Revision. Aux derniers tests, Hiei- a trouvé que c'était trop :
+  il ne reste que le nôtre, sans rien à activer, et l'option est grisée dans ce style. Les
+  ennemis calmes restent 30 secondes au lieu de 10, et 60 au lieu de 20 avec l'augmentation de mémoire : avec les valeurs du
+  jeu, ce style était plus dur que les autres. Une fois améliorée, la mémoire est maintenant la même que dans les autres
+  styles, et l'icône de cette augmentation affiche 1:00 au lieu de 0:20. Les descriptions de trois augmentations du radar disent aussi
+  ce que le jeu ne dit pas : les autres étages sont plus foncés, le sens des couleurs, et la durée de la mémoire (en anglais).
+
+| Avant | Après |
+|---|---|
+| ![Les augmentations du radar dans le style Human Revolution : celle de la mémoire affiche 0:20](docs/screenshots/v2.0/radar-memory-before.jpg) | ![Le même écran : elle affiche maintenant 1:00](docs/screenshots/v2.0/radar-memory-after.jpg) |
+
+![Les descriptions des trois augmentations, avec les lignes ajoutées par le mod](docs/screenshots/v2.0/radar-descriptions.jpg)
 
 | Première taille | Taille finale |
 |---|---|

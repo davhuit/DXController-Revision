@@ -68,6 +68,7 @@ class DXControllerTextures extends Object;
 #exec TEXTURE IMPORT NAME=RadarBack FILE=Textures\RadarBack.pcx GROUP=Radar MIPS=Off
 #exec TEXTURE IMPORT NAME=RadarArrows FILE=Textures\RadarArrows.pcx GROUP=Radar MIPS=Off
 #exec TEXTURE IMPORT NAME=RadarDevices FILE=Textures\RadarDevices.pcx GROUP=Radar MIPS=Off
+#exec TEXTURE IMPORT NAME=RadarMinute FILE=Textures\RadarMinute.pcx GROUP=Radar MIPS=Off
 
 // --- Slice-highlight wedges (NON-masked greyscale, Group=Wheel) ---
 #exec TEXTURE IMPORT NAME=Wedge0 FILE=Textures\wedge0.pcx GROUP=Wheel MIPS=On

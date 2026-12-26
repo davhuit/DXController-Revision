@@ -798,9 +798,20 @@ drawn again, after pictures he took in the real Human Revolution: allies, calm, 
   lens sticking out for a camera, a body with two barrels for a turret, turned where they look. Grey when calm.
   A camera is orange while it sees the player, and red once the alarm rings. A turret is red when it aims at him,
   and green when it was turned against the others. Those that are off are not shown.
-- In the Human Revolution style, Revision's own radar stays by default (*Revision*). *On* draws this one instead
-  (Hiei-'s idea too), and nothing is free: range, colours, cameras and turrets, memory and sonar still have to be
-  bought as augmentations. *No sonar* turns off the sonar once bought, *Off* hides the radar.
+- In the Human Revolution style, this radar replaces Revision's (Hiei-'s idea too), and nothing is free: range, colours,
+  cameras and turrets, memory and sonar still have to be bought as augmentations. At first, the option had four choices
+  there, Revision's own look among them. At the last tests, Hiei- found that too much: only ours is left, without anything to
+  turn on, and the option is greyed out in that style. The calm ones stay for 30 seconds
+  instead of 10, and 60 instead of 20 with the memory augmentation: with the game's own values, this style was harder
+  than the others. Fully upgraded, the memory is now the same as in the other styles, and the icon of that augmentation
+  says 1:00 instead of 0:20. The descriptions of three radar augmentations also say what the game does not: the other
+  floors are darker, what the colours mean, and how long the memory lasts.
+
+| Before | After |
+|---|---|
+| ![The radar augmentations of the Human Revolution style: the memory one says 0:20](docs/screenshots/v2.0/radar-memory-before.jpg) | ![The same screen: it now says 1:00](docs/screenshots/v2.0/radar-memory-after.jpg) |
+
+![The descriptions of the three augmentations, with the lines added by the mod](docs/screenshots/v2.0/radar-descriptions.jpg)
 
 | First size | Final size |
 |---|---|

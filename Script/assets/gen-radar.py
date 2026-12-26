@@ -10,6 +10,8 @@
                    degrees. Below, on the left: the player's
   RadarDevices.png 128x128, the same 8 x 4 cells twice: security camera (a ring, the
                    lens sticking out), then turret (full body, two short barrels, a small fork behind)
+  RadarMinute.png  64x64, the icon of the memory augmentation (Human Revolution style), in the
+                   top left 52x52. Font: Noto Serif CJK Black (SIL Open Font License)
 
 The arrows are drawn 1:1, the game does not smooth them. The frame and the arrows are white on black, drawn DSTY_Translucent with the tile
 colour. BOX_W, BOX_H and the cells MUST match the constants of the class.
@@ -20,7 +22,9 @@ import math
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
+
+MINUTE_FONT = "/usr/share/fonts/opentype/noto/NotoSerifCJK-Black.ttc"
 
 BOX_W, BOX_H = 180, 124
 RADIUS = 9
@@ -87,6 +91,16 @@ def devices():
     return im.resize((128, 128), Image.BOX)
 
 
+def minute():
+    im = Image.new("L", (64 * SS, 64 * SS), 0)
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((3 * SS, 14 * SS, 50 * SS - 1, 38 * SS - 1), 4 * SS, outline=255, width=SS)
+    font = ImageFont.truetype(MINUTE_FONT, 150)
+    x0, y0, x1, y1 = d.textbbox((0, 0), "1:00", font=font)
+    d.text((26.5 * SS - (x0 + x1) / 2, 26 * SS - (y0 + y1) / 2), "1:00", font=font, fill=255)
+    return im.resize((64, 64), Image.BOX)
+
+
 def main():
     out = Path(sys.argv[1]) if len(sys.argv) > 1 else (Path(__file__).parent / "radar-gen")
     out.mkdir(parents=True, exist_ok=True)
@@ -94,6 +108,7 @@ def main():
     box(BACK, BACK, 128).save(out / "RadarBack.png")
     arrows().save(out / "RadarArrows.png")
     devices().save(out / "RadarDevices.png")
+    minute().save(out / "RadarMinute.png")
 
 
 if __name__ == "__main__":

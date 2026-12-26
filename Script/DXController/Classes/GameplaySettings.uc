@@ -56,8 +56,8 @@ var config bool LootCrates;
 // see DXCPlayer.ParseRightClick. Keyboard and mouse too.
 var config bool StrictRefusal;
 
-// See DXCHUDRadarDisplay. 0: the game's own (Human Revolution style only), 1: the mod's,
-// only those already seen, 2: hidden, 3: the mod's, with the sonar augmentation of that style.
+// See DXCHUDRadarDisplay. 0: off, 3: on. Not read in the Human Revolution style: its radar
+// comes from the augmentations. 1 and 2: on and off, from the first versions.
 var config int RadarMode;
 
 // Cheats page, first row. The game turns cheats off when a save is loaded:

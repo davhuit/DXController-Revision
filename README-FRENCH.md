@@ -199,7 +199,7 @@ La liste complète, même les plus petits, en plus de ce que fait déjà DXContr
 - Objets refusés dans le menu Item Refusal de Revision jamais pris, même au deuxième appui **(2.0)**
 - Portes ouvertes directement quand on a la clé **(2.0)**
 - Radar dans tous les styles de jeu, avec les caméras et les tourelles **(2.0)**
-- Style HumanRev : choix entre son radar, celui du mod, sans sonar, ou caché **(2.0)**
+- Style HumanRev : le radar du mod à la place de celui de Revision, dès que vous avez les augmentations, avec une mémoire plus longue : 30 secondes au lieu de 10, et 60 au lieu de 20 avec l'augmentation de mémoire, la même valeur que le radar des autres styles **(2.0)**
 
 **Roues**
 
@@ -221,7 +221,7 @@ La liste complète, même les plus petits, en plus de ce que fait déjà DXContr
 
 - Y lance le piratage, avec son icône à côté du bouton Hack
 - X remplit un identifiant ou un numéro de compte déjà dans vos notes, puis A connecte. Il faut activer Password Manager, dans la page Revision des options **(2.0)**
-- A ajoute un e-mail ou un bulletin au datavault
+- A ajoute un e-mail ou un bulletin au datavault (style HumanRev : avec l'augmentation Email Downloads, comme le demande le jeu)
 - Start valide un champ et passe au suivant, et ferme le clavier virtuel
 - Robot médical : LB / RB ou la croix pour changer d'onglet, Exit compris
 - Robot médical : choix de l'augmentation à remplacer
@@ -288,7 +288,8 @@ charge (voir [Sauvegardes](#sauvegardes)).
 > Prévu pour la version 2.0, en cours et pas encore sortie. La dernière release, la v1.5.0, n'a pas cette page.
 
 Des options sur leur propre page : Settings > Controller > **Gameplay Assists** (**Y** sur la page Controller).
-Elles sont toutes **désactivées par défaut** : sans elles, le jeu se joue comme avant.
+Elles sont toutes **désactivées par défaut** : sans elles, le jeu se joue comme avant (seul le radar du style HumanRev est
+remplacé dans tous les cas).
 
 ![Adam Jensen dans Human Revolution et JC Denton dans Revision avec le mod, tous deux à couvert](docs/screenshots/v2.0/adam-and-jc.jpg)
 
@@ -309,7 +310,7 @@ Deux pages, LB / RB passent de l'une à l'autre :
 | Swap wheels | LB ouvre la roue des augmentations et RB celle des armes, au lieu de l'inverse. Quick medkit and cell suit la roue des armes. Rien ne change dans les menus |
 | Keep weapon in hand | X ne range plus l'arme quand rien n'est à portée : on peut le marteler pour ramasser les objets. Un clic du stick droit range l'arme, un autre la ressort |
 | Automatic keys | Une porte verrouillée s'ouvre directement si vous avez sa clé, sans prendre le porte-clés en main. Il peut toujours servir à la reverrouiller. Aussi au clavier et à la souris |
-| Radar | Ceux que vous avez déjà vus et ceux qui en ont après vous, à votre étage. Gris : calme, orange : cherche, rouge : attaque, vert : allié. Les caméras et les tourelles aussi. Dans le style HumanRev, qui a le sien : Revision (son propre dessin), On (celui-ci, avec les limites de vos augmentations), No sonar ou Off |
+| Radar | Ceux que vous avez déjà vus et ceux qui en ont après vous, à votre étage. Gris : calme, orange : cherche, rouge : attaque, vert : allié. Les caméras et les tourelles aussi. Dans le style HumanRev, le radar vient des augmentations : celui-ci remplace celui de Revision dès que vous les avez, et il n'y a rien à choisir ici. Il montre aussi les autres étages, en plus foncé, et sans Radar Identify Friend Foe tout le monde est gris, alliés compris. Ceux qui sont calmes y restent 30 secondes au lieu de 10, et 60 au lieu de 20 avec Radar Memory Time Upgrade : une fois amélioré, il a la même mémoire que le radar des autres styles |
 | Walk over to pick up | Marcher sur un objet au sol, ou juste devant, le ramasse. Pas ce qui est sur une table, ce que vous venez de lâcher, ce qui appartient à quelqu'un, ni ce qui est exclu dans le menu Item Refusal de Revision : X les prend toujours (voir Strict Item Refusal). Les corps sont toujours à fouiller. Aussi au clavier et à la souris |
 | Loot broken crates | Le contenu d'une caisse, d'un carton ou d'une poubelle cassés à portée de main, avec n'importe quelle arme, va directement dans l'inventaire. Il reste par terre s'il n'y a pas la place, si vous l'avez cassée de plus loin, ou s'il est refusé dans le menu Item Refusal de Revision. Aussi au clavier et à la souris |
 | Strict Item Refusal | Pour les réglages Item Refusal de Revision (Settings > Revision). Le jeu prend quand même un objet refusé au deuxième appui, ou tout de suite si vous en avez déjà un. Avec cette option, jamais : X le laisse là, et la fouille d'un corps aussi. Une arme refusée que vous avez déjà donne quand même ses munitions. Aussi au clavier et à la souris |

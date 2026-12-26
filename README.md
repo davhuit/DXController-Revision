@@ -190,7 +190,7 @@ The whole list, even the smallest things, on top of what DXController already do
 - Items refused in Revision's Item Refusal menu never taken, not even with a second press **(2.0)**
 - Doors opened at once when the player has the key **(2.0)**
 - Radar in every gameplay style, with the cameras and the turrets **(2.0)**
-- HumanRev style: its own radar, the mod's, no sonar, or hidden **(2.0)**
+- HumanRev style: the mod's radar instead of Revision's, once you have the augmentations, with a longer memory: 30 seconds instead of 10, and 60 instead of 20 with the memory augmentation, the same as the radar of the other styles **(2.0)**
 
 **Wheels**
 
@@ -212,7 +212,7 @@ The whole list, even the smallest things, on top of what DXController already do
 
 - Y starts the hack, with its icon next to the Hack button
 - X fills in a login or an account number already in your notes, then A logs in. Password Manager must be on, in the Revision page of the options **(2.0)**
-- A adds an email or a bulletin to the datavault
+- A adds an email or a bulletin to the datavault (HumanRev style: with the Email Downloads augmentation, as the game requires)
 - Start confirms a field and goes to the next one, and closes the virtual keyboard
 - Medical bot: LB / RB or the D-pad to change tabs, Exit included
 - Medical bot: choice of the augmentation to replace
@@ -278,7 +278,7 @@ Only saves from a new game started with the mod, on the **English version** of t
 > Coming in version 2.0, in progress and not released yet. The latest release, v1.5.0, does not have this page.
 
 Options on their own page: Settings > Controller > **Gameplay Assists** (**Y** on the Controller page). They are
-all **off by default**: without them, the game plays as before.
+all **off by default**: without them, the game plays as before (only the HumanRev style's radar is replaced in any case).
 
 ![Adam Jensen in Human Revolution and JC Denton in Revision with the mod, both in cover](docs/screenshots/v2.0/adam-and-jc.jpg)
 
@@ -299,7 +299,7 @@ Two pages, LB / RB go from one to the other:
 | Swap wheels | LB opens the augmentation wheel and RB the weapon wheel, instead of the other way round. Quick medkit and cell follows the weapon wheel. Nothing changes in the menus |
 | Keep weapon in hand | X no longer puts your weapon away when nothing is in reach, so you can mash it to pick things up. A click of the right stick puts the weapon away, another takes it back |
 | Automatic keys | A locked door opens directly if you have its key, without taking the key ring in hand. The key ring can still lock it again. Keyboard and mouse too |
-| Radar | People already seen, and those who are after you, on your floor. Grey: calm, orange: searching, red: attacking, green: ally. Cameras and turrets too. In the HumanRev style, which has its own: Revision (its own look), On (this one, with the limits of your augmentations), No sonar or Off |
+| Radar | People already seen, and those who are after you, on your floor. Grey: calm, orange: searching, red: attacking, green: ally. Cameras and turrets too. In the HumanRev style, the radar comes from the augmentations: this one replaces Revision's as soon as you have them, and there is nothing to choose here. It also shows the other floors, in darker colours, and without Radar Identify Friend Foe everyone is grey, allies included. Calm people stay on it for 30 seconds instead of 10, and for 60 instead of 20 with Radar Memory Time Upgrade: once upgraded, it remembers as long as the radar of the other styles |
 | Walk over to pick up | Walk over an item on the floor, or right up to it, to pick it up. Not what is on a table, what you have just dropped, what belongs to someone, nor what Revision's own Item Refusal settings exclude: X still takes those (see Strict Item Refusal). Bodies still have to be searched. Keyboard and mouse too |
 | Loot broken crates | Break a crate, a box or a trash can within reach, with any weapon, and what was inside goes straight to your inventory. It stays on the floor if there is no room, if you broke it from farther away, or if Revision's own Item Refusal settings exclude it. Keyboard and mouse too |
 | Strict Item Refusal | For Revision's own Item Refusal settings (Settings > Revision). The game still takes a refused item at the second press, or at once if you already have one. With this option, never: X leaves it there, and so does searching a body. A refused weapon you already have still gives its ammo. Keyboard and mouse too |
