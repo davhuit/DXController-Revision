@@ -256,15 +256,13 @@ of this repository (not on the original DXController project), with:
 - the **version of the mod**, at the bottom of the main menu (from 2.0);
 - the **gameplay style** (Normal, HumanRev, BioMod, Shifter or Vanilla) and the **map type** (Vanilla,
   Revision or Revision 2);
-- the file `Revision\System\Revision.log`.
+- the most recent log in `Revision\System`: `Revision.log`, or `Revision-restart1.log`, `2` or `3` if the game
+  restarted by itself after a change of style or maps.
 
 > [!IMPORTANT]
 > **To get a complete log:**
-> 1. If you play in a style other than Normal, or if you have just changed the style, quit the game once and
->    start it again. The game restarts by itself after a change of style, and that session is not written to
->    the log.
-> 2. Make the bug happen again.
-> 3. **Quit the game**, then copy `Revision.log` before starting it again: each start replaces it.
+> 1. Make the bug happen again.
+> 2. **Quit the game**, then copy the log before starting it again: a new start can replace it.
 >
 > The first lines of the log show the names of your computer and of your Windows user. You can remove them.
 

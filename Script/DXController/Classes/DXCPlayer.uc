@@ -1350,6 +1350,24 @@ function RepairFOV()
     DesiredFOV = DefaultFOV;
 }
 
+// Same effect: in BioMod, Shifter and Vanilla it also overwrites the zoom of the scope
+// and of the binoculars, every frame and once more when it ends. Revision keeps the zoom
+// in its Normal style: do the same everywhere, with Sniper zoom levels on only.
+simulated function DrugEffects(float deltaTime)
+{
+    local DeusExRootWindow r;
+
+    Super.DrugEffects(deltaTime);
+
+    if ((Level.NetMode != NM_Standalone) || !Class'GameplaySettings'.Default.ScopeZoomLevels)
+        return;
+    r = DeusExRootWindow(rootWindow);
+    if ((r == None) || (r.scopeView == None) || !r.scopeView.bViewVisible)
+        return;
+    if (r.scopeView.bBinocs || ((DeusExWeapon(Weapon) != None) && DeusExWeapon(Weapon).bZoomed))
+        DesiredFOV = r.scopeView.desiredFOV;
+}
+
 // Same cause: the weapon in hand also vanishes during the effect. Make both values
 // match just while it is drawn. Not while a scope is up.
 simulated event RenderOverlays(Canvas C)

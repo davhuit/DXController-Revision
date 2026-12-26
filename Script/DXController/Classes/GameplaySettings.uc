@@ -15,6 +15,9 @@ var config bool MeleeBackAssist;
 // New games only: see DXCPlayer.ResetPlayer.
 var config bool StartWithBaton;
 
+// Not an option: see ControllerRootWindow.KeepLogOnRestart.
+var config int RestartLog;
+
 // Sniper rifle: see ControllerRootWindow.SyncScopeZoom.
 var config bool ScopeZoomLevels;
 

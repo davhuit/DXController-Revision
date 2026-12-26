@@ -1028,6 +1028,14 @@ environ deux et trois fois plus près.
 Vu dans le code au passage : avec *Third-person cover*, ouvrir les jumelles au coin d'un mur aurait pu passer en vue
 extérieure. Elles gardent maintenant la vue à la première personne, comme les lunettes de visée.
 
+### Le zoom du sniper, quand la vue tremble
+
+En BioMod, Hiei- a vu le zoom du sniper disparaître après des dégâts, pendant que la vue tremblait ; il est revenu ensuite.
+Le gaz, le poison et l'alcool resserrent le champ de vision, et le jeu le réécrit alors à chaque image, par-dessus le
+zoom de la lunette. Revision l'a corrigé en Normal et en HumanRev, mais pas en BioMod, Shifter et Vanilla. Avec Sniper zoom
+levels sur On, le mod garde maintenant le zoom dans tous les styles ; sur Off, ces trois-là restent comme avant. Testé par
+Hiei- en BioMod et en Vanilla.
+
 ### La roue range aussi, et éteint
 
 En Biomod, les Tech Goggles, le Thermoptic Camo et les armures quittent la main dès qu'on les allume, et le jeu refuse de
@@ -1168,6 +1176,13 @@ enregistrés ensemble, avec un seul message. N'en changer qu'un marche comme ava
 
 Passer des cartes Revision à Revision 2 et inversement ajoutait aussi le même dossier à cette liste à chaque fois.
 Corrigé aussi.
+
+### Le log après un Restart
+
+Après un changement de style, le jeu redémarrait sans aucun log : il fallait le lancer une deuxième fois. Revision lance le
+nouveau jeu avant que l'ancien ait lâché `Revision.log`, et le nouveau ne peut pas l'ouvrir. Il écrit maintenant dans son
+propre fichier, `Revision-restart1.log`, `2` ou `3` à tour de rôle. Hiei- trouvait pénible de lancer le jeu deux fois, et il
+avait raison : le conseil a aussi disparu du README.
 
 ### Restore Defaults
 

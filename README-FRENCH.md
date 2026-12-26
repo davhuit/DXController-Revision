@@ -265,15 +265,13 @@ de ce dépôt (pas sur le projet DXController d'origine), avec :
 - la **version du mod**, en bas du menu principal (à partir de la 2.0) ;
 - le **style de jeu** (Normal, HumanRev, BioMod, Shifter ou Vanilla) et le **type de cartes** (Map Type :
   Vanilla, Revision ou Revision 2) ;
-- le fichier `Revision\System\Revision.log`.
+- le log le plus récent de `Revision\System` : `Revision.log`, ou `Revision-restart1.log`, `2` ou `3` si le jeu a
+  redémarré tout seul après un changement de style ou de cartes.
 
 > [!IMPORTANT]
 > **Pour avoir un log complet :**
-> 1. Si vous jouez dans un autre style que Normal, ou si vous venez de changer de style, quittez le jeu une fois
->    et relancez-le. Le jeu redémarre tout seul après un changement de style, et cette session-là n'est pas
->    écrite dans le log.
-> 2. Reproduisez le bug.
-> 3. **Quittez le jeu**, puis copiez `Revision.log` avant de le relancer : chaque lancement le remplace.
+> 1. Reproduisez le bug.
+> 2. **Quittez le jeu**, puis copiez le log avant de le relancer : un nouveau lancement peut le remplacer.
 >
 > Les premières lignes du log contiennent le nom de votre ordinateur et de votre utilisateur Windows. Vous pouvez
 > les effacer.

@@ -737,6 +737,7 @@ function Tick(float deltaSeconds)
 
     SwitchActiveNav(topNav, topScreen);
     SyncScopeZoom();
+    KeepLogOnRestart(topScreen);
     SyncHDTPRows(topScreen);
 
     // D-pad held to look round a corner and let go in a menu: the menu gets the release,
@@ -1225,6 +1226,28 @@ function bool IsAnyUIForeground()
         c = c.GetLowerSibling();
     }
     return false;
+}
+
+// Revision: its Restart messages (gameplay style, maps...) start the new game before the old
+// one has closed Revision.log, so the new one could not open it and had no log at all. Give
+// it a file of its own: three names in turn, never the one still in use.
+function KeepLogOnRestart(Window topScreen)
+{
+    local RevMenuUICommandMessageBoxWindow box;
+    local int i;
+
+    box = RevMenuUICommandMessageBoxWindow(topScreen);
+    if (box == None)
+        return;
+    for (i = 0; i < ArrayCount(box.ConsoleCommands); i++)
+    {
+        if (box.ConsoleCommands[i] == "RELAUNCH -NEWWINDOW")
+        {
+            Class'GameplaySettings'.Default.RestartLog = (Class'GameplaySettings'.Default.RestartLog % 3) + 1;
+            Class'GameplaySettings'.static.StaticSaveConfig();
+            box.ConsoleCommands[i] = "RELAUNCH -NEWWINDOW LOG=Revision-restart" $ Class'GameplaySettings'.Default.RestartLog $ ".log";
+        }
+    }
 }
 
 // Revision: on the HDTP pages, with Global on None or All, the game ignores all the other

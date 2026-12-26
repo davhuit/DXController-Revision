@@ -949,6 +949,13 @@ game's own zoom. The binoculars do the opposite: they open with the game's zoom,
 Seen in the code on the way: with *Third-person cover*, opening the binoculars at the corner of a wall could have switched
 to the outside view. They now keep the first-person view, like the scopes.
 
+### The sniper zoom, while the view sways
+
+In BioMod, Hiei- found the sniper zoom gone after taking damage, while the view was swaying; it came back afterwards.
+Gas, poison and alcohol narrow the field of view, and there the game writes it again at every frame, over the zoom of the
+scope. Revision fixed that in Normal and HumanRev, but not in BioMod, Shifter and Vanilla. With Sniper zoom levels on, the
+mod now keeps the zoom in every style; off, those three behave as before. Tested by Hiei- in BioMod and Vanilla.
+
 ### The wheel also puts away, and turns off
 
 In Biomod, the Tech Goggles, the Thermoptic Camo and the armours leave the hand as soon as they are on, and the game does
@@ -1084,6 +1091,13 @@ Changing only one works as before.
 
 Going back and forth between the Revision and Revision 2 maps also added the same folder to that list each time. Fixed
 too.
+
+### The log after a Restart
+
+After a change of style, the game restarted without any log: it had to be started a second time. Revision starts the new game
+before the old one has let go of `Revision.log`, and the new one cannot open it. The new game now writes to a file of its
+own, `Revision-restart1.log`, `2` or `3` in turn. Hiei- found starting the game twice annoying, and he was right: the
+advice is gone from the README too.
 
 ### Restore Defaults
 
