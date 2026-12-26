@@ -861,6 +861,9 @@ can be picked up (about 2 m). Broken from farther away, it leaves its content on
 messages apply: inventory full, too much ammo... and the item then stays on the floor too. What was already lying next
 to the crate is not touched. It also works with keyboard and mouse.
 
+Items set to False in Revision's Item Refusal menu stay on the floor, even if you already have one: the game would have
+added it to the others. Hiei- checked it by refusing everything at once.
+
 ### Strict Item Refusal, and a second page
 
 Hiei- had told Revision to refuse the sodas. The first press on X says that the Soda is refused, the second one takes it:

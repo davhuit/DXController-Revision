@@ -192,7 +192,7 @@ La liste complète, même les plus petits, en plus de ce que fait déjà DXContr
 - Roues des armes et des augmentations inversées **(2.0)**
 - X ne range plus l'arme ; le clic du stick droit la range et la ressort **(2.0)**
 - Objets au sol ramassés en marchant dessus, sauf ceux mis sur False dans le menu Item Refusal de Revision **(2.0)**
-- Contenu des caisses cassées ramassé directement **(2.0)**
+- Contenu des caisses cassées ramassé directement, sauf les objets refusés dans Item Refusal **(2.0)**
 - Objets refusés dans le menu Item Refusal de Revision jamais pris, même au deuxième appui **(2.0)**
 - Portes ouvertes directement quand on a la clé **(2.0)**
 - Radar dans tous les styles de jeu, avec les caméras et les tourelles **(2.0)**
@@ -308,7 +308,7 @@ Deux pages, LB / RB passent de l'une à l'autre :
 | Automatic keys | Une porte verrouillée s'ouvre directement si vous avez sa clé, sans prendre le porte-clés en main. Il peut toujours servir à la reverrouiller. Aussi au clavier et à la souris |
 | Radar | Ceux que vous avez déjà vus et ceux qui en ont après vous, à votre étage. Gris : calme, orange : cherche, rouge : attaque, vert : allié. Les caméras et les tourelles aussi. Dans le style HumanRev, qui a le sien : Revision (son propre dessin), On (celui-ci, avec les limites de vos augmentations), No sonar ou Off |
 | Walk over to pick up | Marcher sur un objet au sol, ou juste devant, le ramasse. Pas ce qui est sur une table, ce que vous venez de lâcher, ce qui appartient à quelqu'un, ni ce qui est exclu dans le menu Item Refusal de Revision : X les prend toujours (voir Strict Item Refusal). Les corps sont toujours à fouiller. Aussi au clavier et à la souris |
-| Loot broken crates | Le contenu d'une caisse, d'un carton ou d'une poubelle cassés à portée de main, avec n'importe quelle arme, va directement dans l'inventaire. Il reste par terre s'il n'y a pas la place, ou si vous l'avez cassée de plus loin. Aussi au clavier et à la souris |
+| Loot broken crates | Le contenu d'une caisse, d'un carton ou d'une poubelle cassés à portée de main, avec n'importe quelle arme, va directement dans l'inventaire. Il reste par terre s'il n'y a pas la place, si vous l'avez cassée de plus loin, ou s'il est refusé dans le menu Item Refusal de Revision. Aussi au clavier et à la souris |
 | Strict Item Refusal | Pour les réglages Item Refusal de Revision (Settings > Revision). Le jeu prend quand même un objet refusé au deuxième appui, ou tout de suite si vous en avez déjà un. Avec cette option, jamais : X le laisse là, et la fouille d'un corps aussi. Une arme refusée que vous avez déjà donne quand même ses munitions. Aussi au clavier et à la souris |
 
 ![Le couvert à la troisième personne et le radar : un garde, une caméra et une tourelle](docs/screenshots/v2.0/cover-and-radar.jpg)

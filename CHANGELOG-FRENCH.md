@@ -934,6 +934,9 @@ de plus loin, elle laisse son contenu par terre. Les règles et les messages du 
 de munitions... et l'objet reste alors par terre aussi. Ce qui était déjà posé à côté de la caisse n'est pas touché. Ça
 marche aussi au clavier et à la souris.
 
+Les objets mis sur False dans le menu Item Refusal de Revision restent par terre, même si vous en avez déjà un : le jeu
+l'aurait ajouté aux autres. Hiei- l'a vérifié en refusant tout d'un coup.
+
 ### Strict Item Refusal, et une deuxième page
 
 Hiei- avait dit à Revision de refuser les sodas. Le premier appui sur X répond que le Soda est refusé, le deuxième le prend :
