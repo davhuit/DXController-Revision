@@ -157,7 +157,7 @@ La liste complète, même les plus petits, en plus de ce que fait déjà DXContr
 **En jeu**
 
 - Se pencher aux coins : croix gauche / droite tenue à l'arrêt, debout ou accroupi **(2.0)**
-- Cadre plus tolérant sur les petits objets (clés, multitools, crochets...) : viser jusqu'à environ 13 cm à côté suffit, et le cadre montre ce que X va prendre **(2.0)**
+- Cadre plus tolérant, seulement sur les petits objets (clés, multitools, crochets...) : viser jusqu'à environ 13 cm à côté suffit, et le cadre montre ce que X va prendre **(2.0)**
 - RT tenu : le tir reprend tout seul après le rechargement **(2.0)**
 - RT tenu avec des grenades : une seule est lancée par appui **(2.0)**
 - Une arme avec lunette et laser : appui bref sur LT pour le laser, maintenu pour la lunette **(2.0)**
