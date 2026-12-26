@@ -159,6 +159,8 @@ function NavTick(float deltaSeconds)
 
     if (activeSub != None)
         activeSub.OnTick(deltaSeconds);
+
+    RestoreAccounts(nt);
 }
 
 // ---- Computer-pane screen swap (engine-event driven) -----------------------
@@ -298,6 +300,25 @@ function SwitchPane(int newPane)
 // With its Password Manager on, Revision lists beside the login screen the accounts
 // found in the player's notes, for the mouse only: a click fills in both fields. X does
 // the same here, one account after the other, and lands on the Login button.
+
+// Revision bug: logging in closes the list of known accounts, and going back to the login
+// screen brings back the hack window but not the list. knownLogin is kept: after a visit to
+// one account, X goes on with the next.
+function RestoreAccounts(NetworkTerminal nt)
+{
+    if (nt.winComputer == None)
+        return;
+    if (NetworkTerminalATM(nt) != None)
+    {
+        if ((ComputerScreenATM(nt.winComputer) == None) || (NetworkTerminalATM(nt).winAccounts != None))
+            return;
+    }
+    else if ((ComputerScreenLogin(nt.winComputer) == None) || (nt.winAccounts != None))
+        return;
+
+    nt.CreateAccountsWindow();
+    nt.ConfigurationChanged();      // puts it in its place
+}
 
 // The list, or None if it is not on screen or empty.
 function MenuUIListWindow GetKnownLogins()

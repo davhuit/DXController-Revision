@@ -1047,6 +1047,11 @@ fonctionnent pareil. Trouvé devant une caméra de Liberty Island, à 4 secondes
 |---|---|
 | ![Cases vides, la liste de gauche hors d'atteinte](docs/screenshots/v2.0/known-login-before.jpg) | ![Les deux cases remplies, Login sélectionné](docs/screenshots/v2.0/known-login-after.jpg) |
 
+Plus tard, sur l'ordinateur d'Alex Jacobson au QG de l'UNATCO, avec trois comptes connus, Hiei- est entré avec le premier,
+est revenu avec B, et la liste avait disparu : il fallait quitter l'ordinateur et le rouvrir. Un oubli de Revision, qui ferme la
+liste à la connexion et, au retour, ne remet que la fenêtre de hack. La liste revient maintenant aussi, et X reprend au
+compte suivant, pour pouvoir tous les visiter à la suite.
+
 ### Sur une installation neuve
 
 Hiei- a installé le mod sur un autre PC, branché à une télé, pour vérifier que le texte se lit de loin. Il y a trouvé un

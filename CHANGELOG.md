@@ -967,6 +967,11 @@ camera on Liberty Island, with 4 seconds before the alarm: not the time to type 
 |---|---|
 | ![Empty fields, the list on the left out of reach](docs/screenshots/v2.0/known-login-before.jpg) | ![Both fields filled in, Login selected](docs/screenshots/v2.0/known-login-after.jpg) |
 
+Later, on Alex Jacobson's computer at the UNATCO HQ, with three known accounts, Hiei- went in with the first one, came back
+with B, and the list was gone: he had to leave the computer and use it again. A slip in Revision, which closes the list when you
+log in and, on the way back, only brings back the hack window. The list now comes back too, and X goes on with the next
+account, so that you can visit them all in a row.
+
 ### On a new installation
 
 Hiei- installed the mod on another PC, connected to a TV, to check that the text can be read from a distance. He found

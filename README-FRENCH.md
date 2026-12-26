@@ -147,6 +147,8 @@ Revision, et même un qui était déjà dans le Deus Ex d'origine, en 2000. Ils 
   en main ; Tab tout seul le lâche toujours.
 - (Prévu pour la 2.0) Un bulletin pouvait être ajouté au datavault encore et encore, avec une note de plus à chaque
   fois. Avec le mod, « Add to datavault » est grisé quand le texte est déjà dans vos notes.
+- (Prévu pour la 2.0) Avec Password Manager, la liste des comptes connus ne revenait pas après une déconnexion : il
+  fallait quitter l'ordinateur et le rouvrir. Avec le mod, elle revient.
 
 ## Tous les ajouts
 

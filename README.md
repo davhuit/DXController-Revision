@@ -138,6 +138,8 @@ even one that was already in the original Deus Ex, back in 2000. They are fixed 
   hand; Tab alone still drops it.
 - (Coming in 2.0) A bulletin could be added to the datavault again and again, one more note each time. With the mod, "Add to
   datavault" is greyed out when the text is already in your notes.
+- (Coming in 2.0) With Password Manager on, the list of known accounts did not come back after logging out: you had to
+  leave the computer and use it again. With the mod, it comes back.
 
 ## Everything the mod adds
 
