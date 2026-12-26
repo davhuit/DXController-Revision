@@ -293,7 +293,8 @@ remplacé dans tous les cas).
 
 ![Adam Jensen dans Human Revolution et JC Denton dans Revision avec le mod, tous deux à couvert](docs/screenshots/v2.0/adam-and-jc.jpg)
 
-Deux pages, LB / RB passent de l'une à l'autre :
+Deux pages, LB / RB passent de l'une à l'autre. Restore Defaults remet toutes les options sur Off d'un coup, depuis l'une
+ou l'autre :
 
 | Page 1 | Page 2 |
 |---|---|

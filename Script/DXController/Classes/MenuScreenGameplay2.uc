@@ -6,15 +6,6 @@
 //=============================================================================
 class MenuScreenGameplay2 extends MenuScreenGameplay;
 
-function ResetToDefaults()
-{
-    Class'GameplaySettings'.Default.WalkPickUp = False;
-    Class'GameplaySettings'.Default.LootCrates = False;
-    Class'GameplaySettings'.Default.StrictRefusal = False;
-    Class'GameplaySettings'.static.StaticSaveConfig();
-    ReloadRows();
-}
-
 defaultproperties
 {
     Title="Gameplay Assists (2/2)"

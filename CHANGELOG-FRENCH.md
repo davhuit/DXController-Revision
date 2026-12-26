@@ -959,7 +959,8 @@ réessayer, et donne le mauvais menu.
 
 La page Gameplay Assists était pleine, avec douze lignes. Il en fallait une deuxième, qui laisse aussi de la place pour la
 suite : *Walk over to pick up*, *Loot broken crates* et celle-ci y sont, puisque les trois concernent ce qui va dans
-l'inventaire. LB / RB changent de page.
+l'inventaire. LB / RB changent de page. Restore Defaults n'agissait d'abord que sur sa page ; « dans ma tête, ça doit
+tout restaurer », a dit Hiei-. Il remet maintenant les treize options sur Off d'un coup, depuis l'une ou l'autre page.
 
 ### Les clés automatiques
 

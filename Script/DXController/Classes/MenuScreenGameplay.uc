@@ -11,17 +11,8 @@ class MenuScreenGameplay extends MenuUIScreenWindow;
 
 function ResetToDefaults()
 {
-    Class'GameplaySettings'.Default.MeleeBackAssist = False;
-    Class'GameplaySettings'.Default.StartWithBaton = False;
-    Class'GameplaySettings'.Default.ScopeZoomLevels = False;
-    Class'GameplaySettings'.Default.AimSnap = False;
-    Class'GameplaySettings'.Default.ThirdPersonCover = False;
-    Class'GameplaySettings'.Default.QuickItems = False;
-    Class'GameplaySettings'.Default.SwapWheels = False;
-    Class'GameplaySettings'.Default.KeepInHand = False;
-    Class'GameplaySettings'.Default.AutoKeys = False;
-    Class'GameplaySettings'.Default.RadarMode = 0;
-    Class'GameplaySettings'.static.StaticSaveConfig();
+    // Both pages: the second one uses it too.
+    Class'GameplaySettings'.static.ResetAll();
     ReloadRows();
 }
 

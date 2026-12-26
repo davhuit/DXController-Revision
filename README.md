@@ -282,7 +282,7 @@ all **off by default**: without them, the game plays as before (only the HumanRe
 
 ![Adam Jensen in Human Revolution and JC Denton in Revision with the mod, both in cover](docs/screenshots/v2.0/adam-and-jc.jpg)
 
-Two pages, LB / RB go from one to the other:
+Two pages, LB / RB go from one to the other. Restore Defaults turns all the options off at once, from either page:
 
 | Page 1 | Page 2 |
 |---|---|

@@ -64,6 +64,26 @@ var config int RadarMode;
 // DXCPlayer.UpdateRotation turns them on again.
 var config bool CheatsEnabled;
 
+// Restore Defaults, from either page: the thirteen options. Not the cheats, which are not on
+// these pages.
+static function ResetAll()
+{
+    Default.MeleeBackAssist = False;
+    Default.StartWithBaton = False;
+    Default.ScopeZoomLevels = False;
+    Default.AimSnap = False;
+    Default.ThirdPersonCover = False;
+    Default.QuickItems = False;
+    Default.SwapWheels = False;
+    Default.KeepInHand = False;
+    Default.AutoKeys = False;
+    Default.RadarMode = 0;
+    Default.WalkPickUp = False;
+    Default.LootCrates = False;
+    Default.StrictRefusal = False;
+    StaticSaveConfig();
+}
+
 defaultproperties
 {
     MeleeBackAssist=False

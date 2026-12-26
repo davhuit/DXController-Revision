@@ -886,7 +886,8 @@ try again, and names the wrong menu.
 
 The Gameplay Assists page was full, with twelve lines. A second page was needed, and it also leaves room for later: *Walk
 over to pick up*, *Loot broken crates* and this one are there, since all three are about what goes to the inventory. LB / RB
-change pages.
+change pages. Restore Defaults first acted on its own page only; "in my head, it restores everything", said Hiei-. It now
+turns the thirteen options off at once, from either page.
 
 ### Automatic keys
 
