@@ -47,7 +47,7 @@ var MenuFocusOverlay focusOverlay;
 
 // Button-legend overlay (drawn above all menu content when in CM_Gamepad).
 var ControllerHintOverlay hintOverlay;
-var int scopeZoomLevel;     // sniper zoom: 1 weakest .. 3 the game's own
+var int scopeZoomLevel;     // 1 weakest .. 3 strongest, see SyncScopeZoom
 
 // Periodic autosave: a non-window manager (polled from Tick) plus a
 // read-only bottom-left notice overlay. See AutoSaveManager.
@@ -1242,10 +1242,44 @@ function DeusExWeapon GetSniperRifle()
     return DeusExWeapon(p.Weapon);
 }
 
+// Still true under a menu: the view is only hidden.
+function bool IsUsingBinoculars()
+{
+    return (scopeView != None) && scopeView.bViewVisible && scopeView.bBinocs;
+}
+
+// The binoculars have no property for their zoom: they always open the view with 20.
+// Level 1 is that zoom, 2 and 3 go about twice / three times closer.
+function SyncBinocularZoom()
+{
+    local int newFOV;
+
+    newFOV = 20;
+    if (Class'GameplaySettings'.Default.ScopeZoomLevels)
+    {
+        if (scopeZoomLevel == 2)
+            newFOV = 10;
+        else if (scopeZoomLevel >= 3)
+            newFOV = 7;
+    }
+    if (scopeView.desiredFOV == newFOV)
+        return;
+    if (IsAnyUIForeground())
+        scopeView.desiredFOV = newFOV;      // applied when the view comes back
+    else
+        scopeView.ActivateView(newFOV, True, False);
+}
+
 function SyncScopeZoom()
 {
     local DeusExWeapon w;
     local int newFOV;
+
+    if (IsUsingBinoculars())
+    {
+        SyncBinocularZoom();
+        return;
+    }
 
     w = GetSniperRifle();
 
@@ -1280,6 +1314,8 @@ function bool IsScopeZoomActive()
 
     if (!Class'GameplaySettings'.Default.ScopeZoomLevels)
         return False;
+    if (IsUsingBinoculars())
+        return !IsAnyUIForeground();
     w = GetSniperRifle();
     return (w != None) && w.bZoomed && !IsAnyUIForeground();
 }

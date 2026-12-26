@@ -174,7 +174,9 @@ function bool WantsLeanView()
     // Walking away with the D-pad still held: out of cover, like the game's own lean.
     if (VSize(Velocity) >= 10.0)
         return False;
-    // The scope needs the first-person view.
+    // The binoculars and the scopes need the first-person view.
+    if ((inHand != None) && inHand.IsA('Binoculars') && inHand.bActive)
+        return False;
     return (DeusExWeapon(Weapon) == None) || !DeusExWeapon(Weapon).bZoomed;
 }
 

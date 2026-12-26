@@ -161,7 +161,7 @@ The whole list, even the smallest things, on top of what DXController already do
 
 - More reliable melee hits in the back **(2.0)**
 - A baton from the start of the game **(2.0)**
-- Three zoom levels for the sniper rifle and the LAW **(2.0)**
+- Three zoom levels for the sniper rifle, the LAW and the binoculars **(2.0)**
 - Aim assist with LT, set weapon by weapon; a flick of the right stick goes to the next target **(2.0)**
 - The aim assist also works on the targets of the shooting ranges and on the mines on the walls **(2.0)**
 - Third-person cover, with blind fire **(2.0)**
@@ -268,7 +268,7 @@ Two pages, LB / RB go from one to the other:
 |---|---|
 | Melee back assist | Hits from behind on someone who has not noticed you no longer need precise aim. Small melee weapons only, not on bosses. Keyboard and mouse too |
 | Start with a baton | New games start with a baton |
-| Sniper zoom levels | Three zoom levels for the sniper rifle and the LAW, with D-pad up / down or the mouse wheel |
+| Sniper zoom levels | Three zoom levels for the sniper rifle, the LAW and the binoculars, with D-pad up / down or the mouse wheel |
 | Aim assist | Hold LT to aim at the closest target and follow it. Each weapon has its own settings: see the [aim assist page](AIM-ASSIST.md) |
 | Third-person cover | Standing still by a corner, hold D-pad left / right to look around it while hidden, seen from the outside as in Human Revolution. LT leans out and aims, RT alone fires blind. Crouched, JC's head may stick out above a low wall on screen: guards do not go by the drawing, only by the space he really takes up, which is lower |
 | Quick medkit and cell | With the weapon wheel open (LB held), X uses a medkit and Y a bioelectric cell |

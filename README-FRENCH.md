@@ -170,7 +170,7 @@ La liste complète, même les plus petits, en plus de ce que fait déjà DXContr
 
 - Coups de mêlée dans le dos plus fiables **(2.0)**
 - Matraque dès le début de la partie **(2.0)**
-- Trois niveaux de zoom pour le fusil de précision et le LAW **(2.0)**
+- Trois niveaux de zoom pour le fusil de précision, le LAW et les jumelles **(2.0)**
 - Aim assist avec LT, réglé arme par arme ; un coup de stick droit passe à la cible suivante **(2.0)**
 - L'aim assist vise aussi les cibles des stands de tir et les mines posées aux murs **(2.0)**
 - Couvert à la troisième personne, avec tir à l'aveugle **(2.0)**
@@ -278,7 +278,7 @@ Deux pages, LB / RB passent de l'une à l'autre :
 |---|---|
 | Melee back assist | Les coups dans le dos de quelqu'un qui ne vous a pas remarqué ne demandent plus de viser avec précision. Petites armes de mêlée seulement, pas sur les boss. Aussi au clavier et à la souris |
 | Start with a baton | Les nouvelles parties commencent avec une matraque |
-| Sniper zoom levels | Trois niveaux de zoom pour le fusil de précision et le LAW, avec la croix haut / bas ou la molette |
+| Sniper zoom levels | Trois niveaux de zoom pour le fusil de précision, le LAW et les jumelles, avec la croix haut / bas ou la molette |
 | Aim assist | Maintenir LT pour viser la cible la plus proche et la suivre. Chaque arme a ses réglages : voir la [page de l'aim assist](AIM-ASSIST-FRENCH.md) |
 | Third-person cover | À l'arrêt près d'un coin, maintenir la croix à gauche ou à droite pour regarder derrière en restant caché, vu de l'extérieur comme dans Human Revolution. LT sort et vise, RT seul tire à l'aveugle. Accroupi, la tête de JC peut dépasser d'un muret à l'écran : les gardes ne se fient pas au dessin, seulement à la place qu'il occupe vraiment, qui est plus basse |
 | Quick medkit and cell | Roue des armes ouverte (LB tenu), X utilise un medkit et Y une biocell |

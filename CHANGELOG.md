@@ -933,6 +933,19 @@ Hiei- had it widened.
 |---|---|
 | ![The crosshair beside the key: nothing is selected](docs/screenshots/v2.0/small-items-before.jpg) | ![The crosshair just as far from the key: it is selected](docs/screenshots/v2.0/small-items-after.jpg) |
 
+### Three zoom levels for the binoculars
+
+Hiei- opened the binoculars at the UNATCO HQ and found a single zoom, as in the original game. *Sniper zoom levels* now covers
+them too, with the same D-pad up / down (or mouse wheel) and the same legend. The sniper rifle starts from weaker levels, up to the
+game's own zoom. The binoculars do the opposite: they open with the game's zoom, then go about two and three times closer.
+
+| Level 1, the game's own | Level 2 | Level 3 |
+|---|---|---|
+| ![A corridor seen through the binoculars, the door at the end is small](docs/screenshots/v2.0/binoculars-zoom-1.jpg) | ![The same door, twice as large](docs/screenshots/v2.0/binoculars-zoom-2.jpg) | ![The same door, almost three times as large](docs/screenshots/v2.0/binoculars-zoom-3.jpg) |
+
+Seen in the code on the way: with *Third-person cover*, opening the binoculars at the corner of a wall could have switched
+to the outside view. They now keep the first-person view, like the scopes.
+
 ### The wheel also puts away, and turns off
 
 In Biomod, the Tech Goggles, the Thermoptic Camo and the armours leave the hand as soon as they are on, and the game does

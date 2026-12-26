@@ -39,5 +39,5 @@ defaultproperties
     enumText(0)="Off"
     enumText(1)="On"
     actionText="Sniper zoom levels"
-    helpText="Sniper rifle: three zoom levels instead of one. While scoped, use D-pad up / down or the mouse wheel."
+    helpText="Sniper rifle, LAW and binoculars: three zoom levels instead of one. While scoped, use D-pad up / down or the mouse wheel."
 }

@@ -1011,6 +1011,20 @@ de peu : Hiei- a fait élargir la zone.
 |---|---|
 | ![Le viseur à côté de la clé : rien n'est sélectionné](docs/screenshots/v2.0/small-items-before.jpg) | ![Le viseur aussi loin de la clé : elle est sélectionnée](docs/screenshots/v2.0/small-items-after.jpg) |
 
+### Trois niveaux de zoom pour les jumelles
+
+Hiei- a ouvert les jumelles au QG de l'UNATCO : un seul zoom, comme dans le jeu d'origine. *Sniper zoom levels* s'applique
+maintenant à elles aussi, avec la même croix haut / bas (ou la molette) et la même légende. Le fusil de précision part de
+niveaux plus faibles, jusqu'au zoom du jeu. Les jumelles font l'inverse : elles s'ouvrent avec le zoom du jeu, puis vont
+environ deux et trois fois plus près.
+
+| Niveau 1, celui du jeu | Niveau 2 | Niveau 3 |
+|---|---|---|
+| ![Un couloir vu aux jumelles, la porte du fond est petite](docs/screenshots/v2.0/binoculars-zoom-1.jpg) | ![La même porte, deux fois plus grande](docs/screenshots/v2.0/binoculars-zoom-2.jpg) | ![La même porte, presque trois fois plus grande](docs/screenshots/v2.0/binoculars-zoom-3.jpg) |
+
+Vu dans le code au passage : avec *Third-person cover*, ouvrir les jumelles au coin d'un mur aurait pu passer en vue
+extérieure. Elles gardent maintenant la vue à la première personne, comme les lunettes de visée.
+
 ### La roue range aussi, et éteint
 
 En Biomod, les Tech Goggles, le Thermoptic Camo et les armures quittent la main dès qu'on les allume, et le jeu refuse de
