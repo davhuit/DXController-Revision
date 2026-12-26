@@ -438,12 +438,14 @@ function BuildHints()
         {
             AddHint("x", "Sort by "
                 $ headers[(sortHeader + 1) % headerCount].buttonText);
-            if (sortHeader >= 0)
-                AddHint("rs", "Click: reverse");
         }
+        if ((headerCount > 0) && (sortHeader >= 0))
+            AddHint("rs", "Scroll / click: reverse");
+        else
+            AddHint("rs", "Scroll");
         AddHint("lt", "Page up");
         AddHint("rt", "Page down");
-        AddHint("y", "Buttons");
+        AddHint("y", "Go to buttons");
     }
     AddHint("b", "Back");
 }
