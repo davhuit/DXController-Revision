@@ -807,6 +807,21 @@ event PrePaintProgress(string URL, out Vector FlashFog, out Vector FlashScale)
     Super.PrePaintProgress(URL, FlashFog, FlashScale);
 }
 
+// LT / RT in a menu opened during a game: for the menu's own controller only (page up / down
+// in the long lists), never for the weapon. See state Menuing below.
+function SendMenuTrigger(int side, float value)
+{
+    local DeusExPlayer p;
+    local ControllerRootWindow root;
+
+    if (Viewport != None)
+        p = DeusExPlayer(Viewport.Actor);
+    if (p != None)
+        root = ControllerRootWindow(p.rootWindow);
+    if ((root != None) && (root.activeNav != None))
+        root.activeNav.HandleTrigger(side, value);
+}
+
 //=============================================================================
 // state Menuing — selective axis pass-through.
 //
@@ -825,7 +840,7 @@ event PrePaintProgress(string URL, out Vector FlashFog, out Vector FlashScale)
 //
 // Forward stick axes (X/Y/U/V) to the class-scoped (global) handler so
 // those consumers receive their events. Triggers (IK_JoyZ/IK_JoyR) are
-// deliberately not forwarded: OnGamepadRightTrigger raises bFire and
+// deliberately not forwarded there, only to the menu (SendMenuTrigger): OnGamepadRightTrigger raises bFire and
 // OnGamepadLeftTrigger drives scope (hold) / laser (toggle), and Fire()'s RestrictInput()
 // guard does not catch the menu-open case (it only fires for
 // Interpolating/Dying/Paralyzed). Non-axis events stay on stock Menuing
@@ -845,6 +860,10 @@ state Menuing
             && (Key == IK_JoyX || Key == IK_JoyY
              || Key == IK_JoyU || Key == IK_JoyV))
             return global.KeyEvent(Key, Action, Delta);
+        if (Action == IST_Axis && Key == IK_JoyZ)
+            SendMenuTrigger(0, Delta);
+        else if (Action == IST_Axis && Key == IK_JoyR)
+            SendMenuTrigger(1, Delta);
         return Super.KeyEvent(Key, Action, Delta);
     }
 }

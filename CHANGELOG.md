@@ -999,6 +999,16 @@ In every screen with an OK button (options, controller, Biomod and Shifter, HDTP
 presses it: it saves, and goes back one screen (Hiei-'s idea). In game, Start used to close all the menus at once from
 there; Back still does. Screens without an OK button, such as Load Game, did not change.
 
+### The list of saves
+
+The D-pad was the only way through Load Game and Save Game, one save at a time. With 80 saves, that is long, and Hiei- asked
+why the right stick did nothing there. First version: the stick scrolled the list, without changing the selected save. No use,
+he said, and he was right. It now goes from save to save, faster when pushed further, and LT / RT move by page.
+
+Then LT / RT did nothing any more. They worked in the main menu, but not in a menu opened during a game: the mod held the
+triggers back there, so that the weapon does not fire during the pause. The long lists, such as Item Refusal, promised
+LT / RT in their legend and never got them in game. The triggers now reach the menu, and only the menu.
+
 ### Brightness with the D-pad
 
 In Display, Brightness, it often took two presses of the D-pad to move the slider by one step (found by Hiei-). Revision

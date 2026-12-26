@@ -1080,6 +1080,17 @@ appuie maintenant dessus : il enregistre et revient à l'écran d'avant (idée d
 tous les menus d'un coup depuis ces écrans ; Back le fait toujours. Les écrans sans bouton OK, comme Load Game, n'ont
 pas changé.
 
+### La liste des sauvegardes
+
+Seule la croix permettait de parcourir Load Game et Save Game, une sauvegarde à la fois. Avec 80 sauvegardes, c'est long, et
+Hiei- a demandé pourquoi le stick droit ne faisait rien. Première version : le stick faisait défiler la liste, sans changer la
+sauvegarde choisie. Ça ne sert à rien, a-t-il dit, et il avait raison. Il passe maintenant d'une sauvegarde à l'autre, plus vite
+quand on le pousse plus loin, et LT / RT avancent par page.
+
+Puis LT / RT ne faisaient plus rien. Ils marchaient au menu principal, mais pas dans un menu ouvert en pleine partie : le mod y
+retenait les gâchettes, pour que l'arme ne tire pas pendant la pause. Les longues listes, comme Item Refusal, promettaient
+LT / RT dans leur légende et ne les avaient jamais eus en jeu. Les gâchettes arrivent maintenant au menu, et à lui seul.
+
 ### La luminosité à la croix
 
 Dans Display, Brightness, il fallait souvent deux appuis sur la croix pour déplacer le curseur d'un cran (trouvé par
