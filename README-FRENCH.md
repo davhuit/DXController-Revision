@@ -13,6 +13,13 @@ version au moment de la sortie. Les autres versions ne sont pas prises en charge
 **Styles de jeu :** les cinq sont pris en charge (Normal, BioMod, Shifter, HumanRev et Vanilla). Le mod
 a été adapté à chacun quand il le fallait, puis testé en jeu (voir le [journal](CHANGELOG-FRENCH.md)).
 
+**Vous préférez le Deus Ex d'origine ?** Vous pouvez y jouer à travers Revision, et profiter quand même de tout ce que ce mod
+ajoute et que DXController n'a pas ([la liste](#tous-les-ajouts)). Avant de commencer une nouvelle partie, réglez :
+
+- **Gameplay Style** sur *Vanilla* (Settings > Options)
+- **Map Type** sur *Vanilla* (Settings > Options)
+- **Soundtrack** sur *Deus Ex* (Settings > Sound)
+
 **Solo uniquement :** le multijoueur est laissé de côté volontairement, menus compris. Les serveurs de
 Revision vérifient l'interface de chaque joueur et déconnectent ceux dont elle est modifiée, ce que
 fait ce mod. Pour jouer en ligne, remettez d'abord les lignes ini d'origine (voir

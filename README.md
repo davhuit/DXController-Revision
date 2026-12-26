@@ -13,6 +13,13 @@ of release. Other versions are not supported.
 **Gameplay styles:** all five are supported (Normal, BioMod, Shifter, HumanRev and Vanilla). The mod was
 adapted to each where needed, then tested in game (see the [changelog](CHANGELOG.md)).
 
+**Prefer the original Deus Ex?** You can play it through Revision, and still get everything this mod adds and DXController
+does not have ([the list](#everything-the-mod-adds)). Before starting a new game, set:
+
+- **Gameplay Style** to *Vanilla* (Settings > Options)
+- **Map Type** to *Vanilla* (Settings > Options)
+- **Soundtrack** to *Deus Ex* (Settings > Sound)
+
 **Single player only:** multiplayer is left out on purpose, menus included. Revision's servers check
 each player's interface and disconnect anyone whose interface is modified, as this mod does. To play
 online, put the original ini lines back first (see [Installation](#installation)).
