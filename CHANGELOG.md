@@ -921,6 +921,17 @@ Then Hiei- tried to put his HazMat suit away with the wheel, and nothing happene
 already in hand. His idea: the same as the augmentations, where choosing an active one turns it off. Choosing the weapon
 or the item in hand now puts it away, and the centre of the wheel says what will happen: *PUT AWAY* or *TURN OFF*.
 
+### Known logins on the computers
+
+With its Password Manager option, Revision lists on the left of the login screen the accounts found in your notes. It does not
+type them: you had to click on the line with the mouse, and the gamepad could not reach that list. X now fills in both fields
+and goes to Login, so X then A is enough; X again takes the next account. The ATMs work the same way. Found in front of a
+camera on Liberty Island, with 4 seconds before the alarm: not the time to type "smashthestate" letter by letter.
+
+| Before | After X |
+|---|---|
+| ![Empty fields, the list on the left out of reach](docs/screenshots/v2.0/known-login-before.jpg) | ![Both fields filled in, Login selected](docs/screenshots/v2.0/known-login-after.jpg) |
+
 ### On a new installation
 
 Hiei- installed the mod on another PC, connected to a TV, to check that the text can be read from a distance. He found

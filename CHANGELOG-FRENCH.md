@@ -999,6 +999,18 @@ Puis Hiei- a voulu ranger sa combinaison HazMat avec la roue, et il ne se passai
 main. Son idée : faire comme les augmentations, où choisir celle qui est active l'éteint. Choisir l'arme ou l'objet en main
 le range maintenant, et le centre de la roue dit ce qui va se passer : *PUT AWAY* ou *TURN OFF*.
 
+### Les codes connus sur les ordinateurs
+
+Avec son option Password Manager, Revision liste à gauche de l'écran de connexion les comptes trouvés dans vos notes. Il ne les
+tape pas : il fallait cliquer sur la ligne à la souris, et la manette ne pouvait pas atteindre cette liste. X remplit maintenant
+les deux cases et se place sur Login : X puis A suffisent, et X encore passe au compte suivant. Les distributeurs de billets
+fonctionnent pareil. Trouvé devant une caméra de Liberty Island, à 4 secondes de l'alarme : pas le moment de taper
+« smashthestate » lettre par lettre.
+
+| Avant | Après X |
+|---|---|
+| ![Cases vides, la liste de gauche hors d'atteinte](docs/screenshots/v2.0/known-login-before.jpg) | ![Les deux cases remplies, Login sélectionné](docs/screenshots/v2.0/known-login-after.jpg) |
+
 ### Sur une installation neuve
 
 Hiei- a installé le mod sur un autre PC, branché à une télé, pour vérifier que le texte se lit de loin. Il y a trouvé un

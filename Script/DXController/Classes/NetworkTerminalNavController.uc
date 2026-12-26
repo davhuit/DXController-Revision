@@ -57,6 +57,9 @@ var Window paneHackFocused;          // points at winHack.btnHack
 var Window paneAccountsFocused;      // lstAccounts or btnChangeAccount
 var int    paneAccountsRowKind;      // 0 = list, 1 = btnChangeAccount
 
+// Known logins (Revision's Password Manager): row that X fills in next.
+var int    knownLogin;
+
 // ---- Lifecycle -------------------------------------------------------------
 
 function Attach(Window s)
@@ -68,6 +71,7 @@ function Attach(Window s)
     paneHackFocused = None;
     paneAccountsFocused = None;
     paneAccountsRowKind = 0;
+    knownLogin = 0;
     class'DXControllerDebug'.static.NavLog(
         "DXC-TERM ATTACH terminal=" $ string(s.Class));
 
@@ -289,6 +293,77 @@ function SwitchPane(int newPane)
         "DXC-TERM PANE-SWITCH from=" $ string(oldPane) $ " to=" $ string(newPane));
 }
 
+// ---- Known logins (Revision port) -------------------------------------------
+//
+// With its Password Manager on, Revision lists beside the login screen the accounts
+// found in the player's notes, for the mouse only: a click fills in both fields. X does
+// the same here, one account after the other, and lands on the Login button.
+
+// The list, or None if it is not on screen or empty.
+function MenuUIListWindow GetKnownLogins()
+{
+    local NetworkTerminal nt;
+    local Window panel;
+    local MenuUIListWindow lst;
+
+    nt = NetworkTerminal(screen);
+    if ((nt == None) || (nt.winComputer == None))
+        return None;
+    if (NetworkTerminalATM(nt) != None)
+    {
+        if ((ComputerScreenATM(nt.winComputer) != None) && (NetworkTerminalATM(nt).winAccounts != None))
+        {
+            panel = NetworkTerminalATM(nt).winAccounts;
+            lst = NetworkTerminalATM(nt).winAccounts.lstItems;
+        }
+    }
+    else if ((ComputerScreenLogin(nt.winComputer) != None) && (nt.winAccounts != None))
+    {
+        panel = nt.winAccounts;
+        lst = nt.winAccounts.lstItems;
+    }
+    if ((panel == None) || !panel.IsVisible() || (lst == None) || (lst.GetNumRows() < 1))
+        return None;
+    return lst;
+}
+
+function bool UseKnownLogin()
+{
+    local MenuUIListWindow lst;
+    local ComputerScreenLogin loginScr;
+    local ComputerScreenATM atmScr;
+    local int rowId;
+
+    lst = GetKnownLogins();
+    if (lst == None)
+        return false;
+    if (knownLogin >= lst.GetNumRows())
+        knownLogin = 0;
+    rowId = lst.IndexToRowId(knownLogin);
+    knownLogin++;
+    lst.SetRow(rowId, True, True);
+
+    loginScr = ComputerScreenLogin(NetworkTerminal(screen).winComputer);
+    atmScr = ComputerScreenATM(NetworkTerminal(screen).winComputer);
+    if (loginScr != None)
+    {
+        loginScr.editUserName.SetText(lst.GetField(rowId, 0));
+        loginScr.editPassword.SetText(lst.GetField(rowId, 1));
+        loginScr.EnableButtons();
+        if (ComputerScreenLoginNav(activeSub) != None)
+            ComputerScreenLoginNav(activeSub).MoveToRow(2);
+    }
+    else if (atmScr != None)
+    {
+        atmScr.editAccount.SetText(lst.GetField(rowId, 0));
+        atmScr.editPIN.SetText(lst.GetField(rowId, 1));
+        atmScr.EnableButtons();
+        if (ComputerScreenATMLoginNav(activeSub) != None)
+            ComputerScreenATMLoginNav(activeSub).MoveToRow(2);
+    }
+    return true;
+}
+
 // ---- D-pad delegation ------------------------------------------------------
 
 function bool HandleDPad(int dx, int dy)
@@ -433,6 +508,10 @@ function bool HandleActivate(byte button)
             return true;
         }
     }
+
+    // X (202): fill in a known login.
+    if ((button == 202) && (activePane == PANE_COMPUTER) && UseKnownLogin())
+        return true;
 
     // LB (204) = previous pane, RB (205) = next pane. Skips absent panes.
     // Revision port: on the Computer pane the active sub may use LB/RB
@@ -621,6 +700,8 @@ function BuildHints()
     }
 
     AddHint("a", "Select");
+    if ((activePane == PANE_COMPUTER) && (GetKnownLogins() != None))
+        AddHint("x", "Known login");
     if (bCanHack)
         AddHint("y", "Hack");
     if (IsPanePresent(PANE_HACK) || IsPanePresent(PANE_HACKACCOUNTS))

@@ -182,6 +182,7 @@ The whole list, even the smallest things, on top of what DXController already do
 **Computers, ATMs and medical bot**
 
 - Y starts the hack, with its icon next to the Hack button
+- X fills in a login or an account number already in your notes (Revision's Password Manager option), then A logs in **(2.0)**
 - A adds an email or a bulletin to the datavault
 - Start confirms a field and goes to the next one, and closes the virtual keyboard
 - Medical bot: LB / RB or the D-pad to change tabs, Exit included

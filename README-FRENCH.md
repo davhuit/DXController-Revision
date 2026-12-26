@@ -191,6 +191,7 @@ La liste complète, même les plus petits, en plus de ce que fait déjà DXContr
 **Ordinateurs, ATM et robot médical**
 
 - Y lance le piratage, avec son icône à côté du bouton Hack
+- X remplit un identifiant ou un numéro de compte déjà dans vos notes (option Password Manager de Revision), puis A connecte **(2.0)**
 - A ajoute un e-mail ou un bulletin au datavault
 - Start valide un champ et passe au suivant, et ferme le clavier virtuel
 - Robot médical : LB / RB ou la croix pour changer d'onglet, Exit compris
