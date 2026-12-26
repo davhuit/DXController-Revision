@@ -136,7 +136,8 @@ function BuildHints()
         AddHint("x", "Sort by value");
     AddHint("lt", "Page up");
     AddHint("rt", "Page down");
-    AddHint("y", "Buttons");
+    AddHint("rs", "Scroll");
+    AddHint("y", "Go to buttons");
     AddHint("b", "Back");
 }
 
