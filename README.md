@@ -3,6 +3,8 @@ Gamepad support for Deus Ex: Revision. Port of [DXController](https://github.com
 
 [Version française](README-FRENCH.md) · [Changelog](CHANGELOG.md)
 
+[![Watch the 2.0 trailer on YouTube](docs/screenshots/v2.0/trailer.jpg)](https://www.youtube.com/watch?v=H4j5eQ3DKWU)
+
 **Download:** [latest release](https://github.com/davhuit/DXController-Revision/releases/latest)
 (`DXCRev.dll`, `SDL3.dll`, `DXController.u`), then follow [Installation](#installation)
 or the [Steam guide](https://steamcommunity.com/sharedfiles/filedetails/?id=3855382507).
@@ -59,7 +61,7 @@ handler (`Extension.InputExt`), selected with one ini line.
 > `RevisionUser.ini` may already be there from an earlier install.
 
 1. Copy `DXCRev.dll`, `SDL3.dll` and `DXController.u` into `Deus Ex\Revision\System\`.
-2. **The quick way (coming in 2.0):** with the game closed, double-click `DXController-On.bat`, in the
+2. **The quick way:** with the game closed, double-click `DXController-On.bat`, in the
    same folder. It changes the lines below for you, and keeps a copy of the ini files.
    `DXController-Off.bat` puts the original lines back. Both are [here](Install), if you want to read
    them first.
@@ -87,8 +89,7 @@ handler (`Extension.InputExt`), selected with one ini line.
 3. In Steam, disable Steam Input for Deus Ex (Properties → Controller), otherwise Steam
    translates the pad to keyboard/mouse on top of the mod.
 
-**To check that it works:** the main menu shows `DXController-Revision v2.00` at the bottom, below the version of Revision
-(coming in 2.0).
+**To check that it works:** the main menu shows `DXController-Revision v2.00` at the bottom, below the version of Revision.
 
 ![The mod's version at the bottom of the main menu](docs/screenshots/v2.0/menu-version.jpg)
 
@@ -134,27 +135,27 @@ even one that was already in the original Deus Ex, back in 2000. They are fixed 
   row's. With the mod, the two match.
 - Survival's Wave Select: Restore Defaults did nothing, Cancel kept the new wave, and the slider
   always showed 0 when opened again. All three work with the mod.
-- (Coming in 2.0) New Game from a game in progress, with a weapon in hand, kept items of the old
+- New Game from a game in progress, with a weapon in hand, kept items of the old
   game (a bug of the original Deus Ex too). With the mod, the new game starts clean.
-- (Coming in 2.0) Items picked up could land on the squares of the starting items in the
+- Items picked up could land on the squares of the starting items in the
   inventory. With the mod, those squares are marked as taken.
-- (Coming in 2.0) The subtitles of the intro were always at the smallest size, whatever the UI
+- The subtitles of the intro were always at the smallest size, whatever the UI
   Scaling option. With the mod, they follow the resolution.
-- (Coming in 2.0) Gameplay Style and Map Type changed at the same time: one of the two was lost.
+- Gameplay Style and Map Type changed at the same time: one of the two was lost.
   With the mod, both are saved, with a single Restart message.
-- (Coming in 2.0) Restore Defaults did nothing, or not the right thing, on seven rows of the
+- Restore Defaults did nothing, or not the right thing, on seven rows of the
   Options screen and eleven of other screens. With the mod, they get the values of a new installation.
-- (Coming in 2.0) Opening Item Refusal in the middle of a game could crash it. Lay-D Denton Settings had the same
+- Opening Item Refusal in the middle of a game could crash it. Lay-D Denton Settings had the same
   mistake. With the mod, both open normally.
-- (Coming in 2.0) Next Page and Back Page could crash the game on the HDTP and Revision Settings pages, with the mouse
+- Next Page and Back Page could crash the game on the HDTP and Revision Settings pages, with the mouse
   too. With the mod, the pages turn normally.
-- (Coming in 2.0) Alt+Tab dropped the item in hand, since Revision binds Tab to that. With the mod, it stays in your
+- Alt+Tab dropped the item in hand, since Revision binds Tab to that. With the mod, it stays in your
   hand; Tab alone still drops it.
-- (Coming in 2.0) A bulletin could be added to the datavault again and again, one more note each time. With the mod, "Add to
+- A bulletin could be added to the datavault again and again, one more note each time. With the mod, "Add to
   datavault" is greyed out when the text is already in your notes.
-- (Coming in 2.0) With Password Manager on, the list of known accounts did not come back after logging out: you had to
+- With Password Manager on, the list of known accounts did not come back after logging out: you had to
   leave the computer and use it again. With the mod, it comes back.
-- (Coming in 2.0) After a change of gameplay style or maps, the game restarted without writing any log. With the mod, that
+- After a change of gameplay style or maps, the game restarted without writing any log. With the mod, that
   session has its own, `Revision-restart1.log`, `2` or `3`.
 
 **Not fixed: the mouse with several monitors.** With a mouse, a click can send the game to the background, as Alt+Tab
@@ -168,51 +169,49 @@ means playing for a while again to be sure, so no risk of breaking something jus
 
 The whole list, even the smallest things, on top of what DXController already does. The bug fixes are [above](#revision-bugs-fixed-by-the-mod), and the details in the [changelog](CHANGELOG.md).
 
-**(2.0)**: coming in 2.0, not released yet.
-
 **In game**
 
-- Leaning round corners: D-pad left / right held while standing still, crouched or not **(2.0)**
-- More forgiving frame, on small items only (keys, multitools, lockpicks...): aiming up to about 13 cm to the side is enough, and the frame shows what X will take **(2.0)**
-- RT held: the weapon goes on shooting after a reload **(2.0)**
-- RT held with grenades: only one is thrown for each press **(2.0)**
-- A weapon with a scope and a laser: tap LT for the laser, hold it for the scope **(2.0)**
-- Scope added to a weapon, with the aim assist: R-stick click while holding LT opens or closes it **(2.0)**
-- The R-stick click no longer drops the weapon in game **(2.0)**
-- Training: the instructors' text names the buttons of the gamepad (in English) **(2.0)**
-- Training, room of the mines: the text also says that LT can aim at them, if the aim assist is on **(2.0)**
+- Leaning round corners: D-pad left / right held while standing still, crouched or not
+- More forgiving frame, on small items only (keys, multitools, lockpicks...): aiming up to about 13 cm to the side is enough, and the frame shows what X will take
+- RT held: the weapon goes on shooting after a reload
+- RT held with grenades: only one is thrown for each press
+- A weapon with a scope and a laser: tap LT for the laser, hold it for the scope
+- Scope added to a weapon, with the aim assist: R-stick click while holding LT opens or closes it
+- The R-stick click no longer drops the weapon in game
+- Training: the instructors' text names the buttons of the gamepad (in English)
+- Training, room of the mines: the text also says that LT can aim at them, if the aim assist is on
 
 **Gameplay Assists (optional, all off by default)**
 
-- More reliable melee hits in the back **(2.0)**
-- A baton from the start of the game **(2.0)**
-- Three zoom levels for the sniper rifle, the LAW and the binoculars **(2.0)**
-- With these zoom levels on, the zoom stays while gas, poison or alcohol makes the view sway, in BioMod, Shifter and Vanilla too **(2.0)**
-- Aim assist with LT, set weapon by weapon; a flick of the right stick goes to the next target **(2.0)**
-- The aim assist also works on the targets of the shooting ranges and on the mines on the walls **(2.0)**
-- Third-person cover, with blind fire **(2.0)**
-- Medkits and bioelectric cells used from the wheel, weapon still in hand **(2.0)**
-- Weapon and augmentation wheels the other way round **(2.0)**
-- X no longer puts the weapon away; the R-stick click does, and takes it back **(2.0)**
-- Items on the floor picked up by walking over them, except those set to False in Revision's Item Refusal menu **(2.0)**
-- Contents of broken crates picked up at once, except the items refused in Item Refusal **(2.0)**
-- Items refused in Revision's Item Refusal menu never taken, not even with a second press **(2.0)**
-- Doors opened at once when the player has the key **(2.0)**
-- Radar in every gameplay style, with the cameras and the turrets **(2.0)**
-- HumanRev style: the mod's radar instead of Revision's, once you have the augmentations, with a longer memory: 30 seconds instead of 10, and 60 instead of 20 with the memory augmentation, the same as the radar of the other styles **(2.0)**
+- More reliable melee hits in the back
+- A baton from the start of the game
+- Three zoom levels for the sniper rifle, the LAW and the binoculars
+- With these zoom levels on, the zoom stays while gas, poison or alcohol makes the view sway, in BioMod, Shifter and Vanilla too
+- Aim assist with LT, set weapon by weapon; a flick of the right stick goes to the next target
+- The aim assist also works on the targets of the shooting ranges and on the mines on the walls
+- Third-person cover, with blind fire
+- Medkits and bioelectric cells used from the wheel, weapon still in hand
+- Weapon and augmentation wheels the other way round
+- X no longer puts the weapon away; the R-stick click does, and takes it back
+- Items on the floor picked up by walking over them, except those set to False in Revision's Item Refusal menu
+- Contents of broken crates picked up at once, except the items refused in Item Refusal
+- Items refused in Revision's Item Refusal menu never taken, not even with a second press
+- Doors opened at once when the player has the key
+- Radar in every gameplay style, with the cameras and the turrets
+- HumanRev style: the mod's radar instead of Revision's, once you have the augmentations, with a longer memory: 30 seconds instead of 10, and 60 instead of 20 with the memory augmentation, the same as the radar of the other styles
 
 **Wheels**
 
-- Choosing the weapon or item already in hand puts it away **(2.0)**
-- Choosing an item that is on (Tech Goggles, HazMat suit, armours...) turns it off, except in Vanilla **(2.0)**
-- The centre of the wheel says so: PUT AWAY or TURN OFF **(2.0)**
+- Choosing the weapon or item already in hand puts it away
+- Choosing an item that is on (Tech Goggles, HazMat suit, armours...) turns it off, except in Vanilla
+- The centre of the wheel says so: PUT AWAY or TURN OFF
 - The augmentation wheel also works in HumanRev
 
 **Inventory and character menu**
 
-- Key ring and ammo box reached with the D-pad, at the end of the grid **(2.0)**
-- Ammo: A hides or shows the descriptions, the right stick scrolls **(2.0)**
-- Installing a weapon mod: the D-pad only goes to the weapons that can take it **(2.0)**
+- Key ring and ammo box reached with the D-pad, at the end of the grid
+- Ammo: A hides or shows the descriptions, the right stick scrolls
+- Installing a weapon mod: the D-pad only goes to the weapons that can take it
 - Notes: add, edit and delete with the gamepad, with lowercase on the virtual keyboard
 - Notes: filters (Datacubes, Literature, Emails, Other) with the D-pad
 - HumanRev: the whole augmentation screen with the gamepad, Skills tab skipped
@@ -220,7 +219,7 @@ The whole list, even the smallest things, on top of what DXController already do
 **Computers, ATMs and medical bot**
 
 - Y starts the hack, with its icon next to the Hack button
-- X fills in a login or an account number already in your notes, then A logs in. Password Manager must be on, in the Revision page of the options **(2.0)**
+- X fills in a login or an account number already in your notes, then A logs in. Password Manager must be on, in the Revision page of the options
 - A adds an email or a bulletin to the datavault (HumanRev style: with the Email Downloads augmentation, as the game requires)
 - Start confirms a field and goes to the next one, and closes the virtual keyboard
 - Medical bot: LB / RB or the D-pad to change tabs, Exit included
@@ -229,29 +228,29 @@ The whole list, even the smallest things, on top of what DXController already do
 **Menus**
 
 - Every Revision screen with the gamepad, except key bindings and multiplayer: Game Options, HDTP, Revision, Biomod / Shifter, Custom Difficulty, Stats, Achievements, Challenges, Survival...
-- Start presses OK: saves, and goes back one screen **(2.0)**
+- Start presses OK: saves, and goes back one screen
 - LB / RB change pages in the options, even backwards in Custom Difficulty
 - Long lists: the right stick scrolls, LT / RT move by page, Y goes to the buttons at the bottom (All True, All False...), X sorts, R-stick click reverses the order
-- Load Game and Save Game: the right stick moves from save to save, faster when pushed further, and LT / RT move by page **(2.0)**
-- HDTP Options: with Global on None or All, the other lines show what really applies, greyed out **(2.0)**
-- The legend moves to a free place when the menu takes the whole height of the screen **(2.0)**
+- Load Game and Save Game: the right stick moves from save to save, faster when pushed further, and LT / RT move by page
+- HDTP Options: with Global on None or All, the other lines show what really applies, greyed out
+- The legend moves to a free place when the menu takes the whole height of the screen
 - Reset to Defaults on the Controller, Autosave, Gameplay Modifiers and Lay-D Denton pages
 - Unrealistic difficulty reached with X, on Realistic (Biomod and Shifter)
-- Brightness: smoother setting, with a message when to wait **(2.0)**
-- Y goes from the Controller page to Gameplay Assists, then to Cheats **(2.0)**
+- Brightness: smoother setting, with a message when to wait
+- Y goes from the Controller page to Gameplay Assists, then to Cheats
 - Legend of the buttons on all these screens
-- The mod's version at the bottom of the main menu **(2.0)**
+- The mod's version at the bottom of the main menu
 
 **Cheats, without the console**
 
-- God mode, Ghost, Invisible, Amphibious, third-person view, unlimited ammo, skills, skill points and credits **(2.0)**
-- Go to any level of the story **(2.0)**
-- Choice of the wave in Survival **(2.0)**
-- Weapons, mods, items and augmentations one by one, or all at once **(2.0)**
+- God mode, Ghost, Invisible, Amphibious, third-person view, unlimited ammo, skills, skill points and credits
+- Go to any level of the story
+- Choice of the wave in Survival
+- Weapons, mods, items and augmentations one by one, or all at once
 
 **Installation**
 
-- DXController-On.bat changes the settings by itself, DXController-Off.bat puts them back **(2.0)**
+- DXController-On.bat changes the settings by itself, DXController-Off.bat puts them back
 
 ## Coming next?
 
@@ -267,7 +266,7 @@ Please report bugs in the [GitHub issues](https://github.com/davhuit/DXControlle
 of this repository (not on the original DXController project), with:
 
 - what you did, what happened, and a screenshot if useful;
-- the **version of the mod**, at the bottom of the main menu (from 2.0);
+- the **version of the mod**, at the bottom of the main menu;
 - the **gameplay style** (Normal, HumanRev, BioMod, Shifter or Vanilla) and the **map type** (Vanilla,
   Revision or Revision 2);
 - the most recent log in `Revision\System`: `Revision.log`, or `Revision-restart1.log`, `2` or `3` if the game
@@ -284,9 +283,6 @@ Only saves from a new game started with the mod, on the **English version** of t
 [Saves](#saves)).
 
 ## Gameplay Assists
-
-> [!NOTE]
-> Coming in version 2.0, in progress and not released yet. The latest release, v1.5.0, does not have this page.
 
 Options on their own page: Settings > Controller > **Gameplay Assists** (**Y** on the Controller page). They are
 all **off by default**: without them, the game plays as before (only the HumanRev style's radar is replaced in any case).

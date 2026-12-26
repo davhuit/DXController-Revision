@@ -2,7 +2,7 @@
 
 *[English version](AIM-ASSIST.md)*
 
-> Nouveau dans la version 2.0 (en cours, pas encore sortie).
+> Nouveau dans la version 2.0.
 
 L'aim assist est **désactivé par défaut** : Settings > Controller > Gameplay Assists > Aim assist. Il ne marche qu'à la manette, tant que **LT** est tenu.
 

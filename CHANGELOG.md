@@ -675,11 +675,9 @@ skills, All augmentations, Credits, Spawn an enemy.
 
 The page stays in the mod; which lines are kept will be decided for the final version.
 
-## v2.0 (in progress, not released yet): third-person cover, radar, and everything since v1.5 finished
+## v2.0: third-person cover, radar, and everything since v1.5 finished
 
-> [!NOTE]
-> **Not released yet.** The final tests are still to be done: the training, a whole level, and the
-> other gameplay styles. Details may still change. The latest release is v1.5.0.
+Third public release, [revision-v2.0.0](https://github.com/davhuit/DXController-Revision/releases/tag/revision-v2.0.0).
 
 Everything from v1.6 to v1.9 is finished here, along with a few new things. The `gameplay-assists` branch
 has been merged into the main one. The options of the Gameplay Assists page are still all **off by

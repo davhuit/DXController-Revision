@@ -2,7 +2,7 @@
 
 *[Version française](AIM-ASSIST-FRENCH.md)*
 
-> New in version 2.0 (in progress, not released yet).
+> New in version 2.0.
 
 The aim assist is **off by default**: Settings > Controller > Gameplay Assists > Aim assist. It only works with a gamepad, while **LT** is held.
 

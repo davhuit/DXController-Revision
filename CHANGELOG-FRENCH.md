@@ -744,11 +744,9 @@ recharge, All skills, All augmentations, Credits, Spawn an enemy.
 
 La page reste dans le mod ; le choix des lignes gardées se fera pour la version finale.
 
-## v2.0 (en cours, pas encore sortie) : la vue à couvert, le radar, et tout ce qui a commencé depuis la v1.5
+## v2.0 : la vue à couvert, le radar, et tout ce qui a commencé depuis la v1.5
 
-> [!NOTE]
-> **Pas encore sortie.** Les derniers tests restent à faire : l'entraînement, un niveau entier et
-> les autres styles de jeu. Des détails peuvent changer. La dernière release est la v1.5.0.
+Troisième version publique, [revision-v2.0.0](https://github.com/davhuit/DXController-Revision/releases/tag/revision-v2.0.0).
 
 Tout ce qui va de la v1.6 à la v1.9 est terminé ici, avec quelques nouveautés. La branche `gameplay-assists` a
 été fusionnée dans la branche principale. Les options de la page Gameplay Assists sont toujours toutes
