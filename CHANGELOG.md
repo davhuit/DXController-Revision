@@ -1096,6 +1096,13 @@ Eleven rows of other screens had the same kind of problem, and are fixed too: Al
 Handedness, Inverted Spydrone View, Keypad Layout, the date format, UI Scaling, New Vision, the field of view and
 Soundtrack.
 
+### HDTP: None means off
+
+To play with the original graphics, Hiei- set Global to None in HDTP Options, and every line below still said True. HDTP was
+really off: with None or All, the game ignores the other lines, and only reads them with Custom. But nothing on the screen said so.
+On the six pages, they now show what applies, False with None and True with All, greyed out. The choices made line
+by line are kept, and come back with Custom.
+
 ### Item Refusal, and a crash
 
 Hiei- had no room left for an augmentation canister, went to Item Refusal to leave the sodas on the floor, and the game

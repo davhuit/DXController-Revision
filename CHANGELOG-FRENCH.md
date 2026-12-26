@@ -1181,6 +1181,13 @@ Onze lignes d'autres écrans avaient le même genre de problème, corrigé aussi
 Handedness, Inverted Spydrone View, Keypad Layout, le format de la date, UI Scaling, New Vision, le champ de vision et
 Soundtrack.
 
+### HDTP : None veut dire éteint
+
+Pour jouer avec les graphismes d'origine, Hiei- a mis Global sur None dans HDTP Options, et toutes les lignes en dessous
+affichaient encore True. HDTP était bien coupé : avec None ou All, le jeu ignore les autres lignes, et ne les lit qu'avec
+Custom. Mais rien à l'écran ne le disait. Sur les six pages, elles montrent maintenant ce qui s'applique, False avec None et
+True avec All, en gris. Les choix faits ligne par ligne sont gardés, et reviennent avec Custom.
+
 ### Item Refusal, et un plantage
 
 Hiei- n'avait plus de place pour une augmentation, est allé dans Item Refusal pour laisser les sodas par terre, et le jeu a

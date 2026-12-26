@@ -230,6 +230,7 @@ La liste complète, même les plus petits, en plus de ce que fait déjà DXContr
 - LB / RB changent de page dans les options, même en arrière dans Custom Difficulty
 - Longues listes : le stick droit fait défiler, LT / RT avancent par page, Y va aux boutons du bas (All True, All False...), X trie, clic du stick droit inverse l'ordre
 - Load Game et Save Game : le stick droit passe d'une sauvegarde à l'autre, plus vite quand on le pousse plus loin, et LT / RT avancent par page **(2.0)**
+- HDTP Options : avec Global sur None ou All, les autres lignes montrent ce qui s'applique vraiment, en gris **(2.0)**
 - Reset to Defaults sur les pages Controller, Autosave, Gameplay Modifiers et Lay-D Denton
 - Difficulté Unrealistic accessible avec X, sur Realistic (Biomod et Shifter)
 - Luminosité : réglage plus fluide, avec un message quand il faut attendre **(2.0)**

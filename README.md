@@ -221,6 +221,7 @@ The whole list, even the smallest things, on top of what DXController already do
 - LB / RB change pages in the options, even backwards in Custom Difficulty
 - Long lists: the right stick scrolls, LT / RT move by page, Y goes to the buttons at the bottom (All True, All False...), X sorts, R-stick click reverses the order
 - Load Game and Save Game: the right stick moves from save to save, faster when pushed further, and LT / RT move by page **(2.0)**
+- HDTP Options: with Global on None or All, the other lines show what really applies, greyed out **(2.0)**
 - Reset to Defaults on the Controller, Autosave, Gameplay Modifiers and Lay-D Denton pages
 - Unrealistic difficulty reached with X, on Realistic (Biomod and Shifter)
 - Brightness: smoother setting, with a message when to wait **(2.0)**

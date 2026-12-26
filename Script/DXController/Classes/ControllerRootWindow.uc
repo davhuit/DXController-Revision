@@ -737,6 +737,7 @@ function Tick(float deltaSeconds)
 
     SwitchActiveNav(topNav, topScreen);
     SyncScopeZoom();
+    SyncHDTPRows(topScreen);
 
     // D-pad held to look round a corner and let go in a menu: the menu gets the release,
     // not the console, and the third-person view stayed on while walking.
@@ -1224,6 +1225,45 @@ function bool IsAnyUIForeground()
         c = c.GetLowerSibling();
     }
     return false;
+}
+
+// Revision: on the HDTP pages, with Global on None or All, the game ignores all the other
+// rows, but they still showed their own values: True everywhere with Global on None. Show what
+// applies and grey them out. Their own values are kept, and come back with Custom.
+function SyncHDTPRows(Window topScreen)
+{
+    local Human p;
+    local Window c;
+    local MenuChoiceHDTP row;
+    local string shown;
+    local bool bOwn;
+
+    p = Human(parentPawn);
+    if ((p == None) || (topScreen == None))
+        return;
+    // Pages 3 to 5 are subclasses of the first one.
+    if (!topScreen.IsA('MenuScreenHDTP') && !topScreen.IsA('MenuScreenHDTPPage2') && !topScreen.IsA('MenuScreenHDTPPage6'))
+        return;
+    if (MenuUIScreenWindow(topScreen).winClient == None)
+        return;
+
+    bOwn = (p.bHDTP_ALL == 0);
+    shown = string(p.bHDTP_ALL > 0);
+    for (c = MenuUIScreenWindow(topScreen).winClient.GetBottomChild(); c != None; c = c.GetHigherSibling())
+    {
+        row = MenuChoiceHDTP(c);
+        if ((row == None) || (row.btnInfo == None) || (row.btnAction == None) || (row.actionText == "Global"))
+            continue;
+        if (row.bIsSensitive != bOwn)
+        {
+            row.SetSensitivity(bOwn);
+            row.btnAction.SetSensitivity(bOwn);
+            if (bOwn)
+                row.UpdateInfoButton();
+        }
+        if (!bOwn && (row.btnInfo.buttonText != shown))
+            row.btnInfo.SetButtonText(shown);
+    }
 }
 
 // --- Sniper zoom levels (Revision port, GameplaySettings, off by default) ----
