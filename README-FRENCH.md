@@ -235,6 +235,13 @@ La liste complète, même les plus petits, en plus de ce que fait déjà DXContr
 
 - DXController-On.bat installe les réglages tout seul, DXController-Off.bat les enlève **(2.0)**
 
+## À venir ?
+
+Des idées pour après la 2.0, rien n'est promis :
+
+- The Nameless Mod 2.0 ?
+- Des repères d'objectifs, comme dans Human Revolution ?
+
 ## Rapports de bugs
 
 Signalez les bugs dans les [issues GitHub](https://github.com/davhuit/DXController-Revision/issues)

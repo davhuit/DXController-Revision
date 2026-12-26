@@ -226,6 +226,13 @@ The whole list, even the smallest things, on top of what DXController already do
 
 - DXController-On.bat changes the settings by itself, DXController-Off.bat puts them back **(2.0)**
 
+## Coming next?
+
+Ideas for after the 2.0, nothing promised:
+
+- The Nameless Mod 2.0?
+- Objective markers, like in Human Revolution?
+
 ## Bug reports
 
 Please report bugs in the [GitHub issues](https://github.com/davhuit/DXController-Revision/issues)
