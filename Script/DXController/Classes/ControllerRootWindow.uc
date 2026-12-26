@@ -740,8 +740,12 @@ function Tick(float deltaSeconds)
 
     // D-pad held to look round a corner and let go in a menu: the menu gets the release,
     // not the console, and the third-person view stayed on while walking.
+    // Same for Alt (Alt+Tab): its release could be missed.
     if (IsAnyUIForeground() && (GetControllerConsole() != None))
+    {
         GetControllerConsole().LeanSide = 0;
+        GetControllerConsole().bAltHeld = false;
+    }
 
     // 2. Mouse-grab detection while cursor is hidden.
     if (cursorMode == CM_Gamepad && activeNav != None)

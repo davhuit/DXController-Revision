@@ -143,6 +143,8 @@ Revision, et même un qui était déjà dans le Deus Ex d'origine, en 2000. Ils 
   installation neuve.
 - (Prévu pour la 2.0) Ouvrir Item Refusal en pleine partie pouvait planter le jeu. Lay-D Denton Settings avait la
   même erreur. Avec le mod, les deux s'ouvrent normalement.
+- (Prévu pour la 2.0) Alt+Tab lâchait l'objet en main, parce que Revision met cette action sur Tab. Avec le mod, il reste
+  en main ; Tab tout seul le lâche toujours.
 
 ## Tous les ajouts
 

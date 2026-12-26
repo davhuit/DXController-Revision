@@ -1065,6 +1065,12 @@ crashed. Every time. The button closes its own page to open the next one, but do
 handled: the game goes on looking for a window to handle it, from one that no longer exists. Lay-D Denton Settings has the
 same mistake; they are the only two in all of Revision's menus. Both are fixed.
 
+### The baton that vanished in the sea
+
+Hiei- came out of the water around Liberty Island without his baton. Nothing in the code could break it or take it away, and
+the mystery lasted two hours, until he saw it fall on a desk as he left the game with Alt+Tab. Revision binds Tab to "drop the
+item in hand", so Alt+Tab drops it, and in the sea, it sinks. Tab is now ignored while Alt is held. Tab alone still works.
+
 ### Left and right in the Yes / No messages
 
 In every message with two buttons, the D-pad was the wrong way round: right to go to the button on the left, and left

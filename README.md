@@ -134,6 +134,8 @@ even one that was already in the original Deus Ex, back in 2000. They are fixed 
   Options screen and eleven of other screens. With the mod, they get the values of a new installation.
 - (Coming in 2.0) Opening Item Refusal in the middle of a game could crash it. Lay-D Denton Settings had the same
   mistake. With the mod, both open normally.
+- (Coming in 2.0) Alt+Tab dropped the item in hand, since Revision binds Tab to that. With the mod, it stays in your
+  hand; Tab alone still drops it.
 
 ## Everything the mod adds
 

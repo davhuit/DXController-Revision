@@ -26,6 +26,7 @@ var bool bGamepadLBHeld, bGamepadRBHeld;
 var int   LeanSide;             // D-pad left (-1) / right (+1) held, standing still
 var float LeanPressTime;
 var int   WheelItemKey;         // X / Y pressed on the open weapon wheel, until released
+var bool  bAltHeld;             // keyboard, see IsAltTab
 const LeanHoldTime = 0.2;       // held longer leans, shorter is the belt slot
 var float LeftTriggerTime;      // when LT was pressed (snap to target)
 const LaserTapTime = 0.25;      // with the snap on, a shorter press toggles the laser
@@ -255,10 +256,30 @@ function int GetLean(DeusExPlayer p)
     return LeanSide;
 }
 
+// Revision binds Tab to DropItem: leaving the game with Alt+Tab dropped the item in hand.
+// True if this key must not reach the game. By number, see ScopeZoomStep.
+function bool IsAltTab(EInputKey Key, EInputAction Action)
+{
+    local int k;
+
+    k = Key;
+    if (k == 0x12)          // IK_Alt
+    {
+        if (Action == IST_Press)
+            bAltHeld = true;
+        else if (Action == IST_Release)
+            bAltHeld = false;
+    }
+    return (k == 0x09) && bAltHeld && (Action != IST_Release);      // IK_Tab
+}
+
 event bool KeyEvent(EInputKey Key, EInputAction Action, FLOAT Delta)
 {
     local DeusExPlayer p;
     local ControllerRootWindow root;
+
+    if (IsAltTab(Key, Action))
+        return true;
 
     if (Viewport != None)
         p = DeusExPlayer(Viewport.Actor);
@@ -775,6 +796,7 @@ event PrePaintProgress(string URL, out Vector FlashFog, out Vector FlashScale)
 
     bGamepadLBHeld = false;
     bGamepadRBHeld = false;
+    bAltHeld = false;
     LeanSide = 0;
     if (Viewport != None)
         pp = Viewport.Actor;

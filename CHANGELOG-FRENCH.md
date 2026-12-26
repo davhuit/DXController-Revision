@@ -1148,6 +1148,13 @@ planté. À chaque fois. Le bouton ferme sa propre page pour ouvrir la suivante,
 traité : le jeu continue à chercher une fenêtre pour s'en occuper, à partir d'une qui n'existe plus. Lay-D Denton Settings
 a la même erreur ; ce sont les deux seuls dans tous les menus de Revision. Les deux sont corrigés.
 
+### La matraque disparue dans la mer
+
+Hiei- est ressorti de l'eau autour de Liberty Island sans sa matraque. Rien dans le code ne pouvait la casser ni l'enlever,
+et le mystère a duré deux heures, jusqu'à ce qu'il la voie tomber sur un bureau en quittant le jeu avec Alt+Tab. Revision met
+« lâcher l'objet en main » sur Tab : Alt+Tab le lâche donc, et dans la mer, il coule. Tab est maintenant ignoré tant qu'Alt
+est tenu. Tab tout seul marche toujours.
+
 ### Gauche et droite dans les messages Oui / Non
 
 Dans tous les messages à deux boutons, la croix était à l'envers : droite pour aller sur le bouton de gauche, et gauche
