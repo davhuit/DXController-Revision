@@ -1022,6 +1022,13 @@ dès le début, et les réglages abîmés de cette façon se réparent tout seul
 L'installation est aussi plus simple (son idée) : `DXController-On.bat` modifie les fichiers ini à la place du joueur, et
 `DXController-Off.bat` les remet comme avant. La méthode à la main marche toujours.
 
+### La version du mod dans le menu principal
+
+Une idée de Hiei- : `DXController-Revision v2.00`, en bas du menu principal, sous la version de Revision. On voit tout de suite
+que le mod est installé, et dans quelle version, par exemple pour un rapport de bug.
+
+![La version du mod en bas du menu principal](docs/screenshots/v2.0/menu-version.jpg)
+
 ### Start dans les menus
 
 Dans tous les écrans qui ont un bouton OK (options, manette, Biomod et Shifter, HDTP, Revision, clavier...), **Start**

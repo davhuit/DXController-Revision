@@ -81,6 +81,11 @@ gestionnaire d'entrées de Revision (`Extension.InputExt`), choisie par une lign
 3. Dans Steam, désactivez Steam Input pour Deus Ex (Propriétés → Manette), sinon Steam
    traduit la manette en clavier/souris en plus du mod.
 
+**Pour vérifier que ça marche :** le menu principal affiche `DXController-Revision v2.00` en bas, sous la version de Revision
+(prévu pour la 2.0).
+
+![La version du mod en bas du menu principal](docs/screenshots/v2.0/menu-version.jpg)
+
 Pour désinstaller, remettez les lignes d'origine (ou utilisez `DXController-Off.bat`).
 
 **Mettre à jour depuis une version précédente :** jeu fermé, remplacez les trois fichiers de l'étape 1 ;
@@ -210,6 +215,7 @@ La liste complète, même les plus petits, en plus de ce que fait déjà DXContr
 - Luminosité : réglage plus fluide, avec un message quand il faut attendre **(2.0)**
 - Y passe de la page Controller à Gameplay Assists, puis à Cheats **(2.0)**
 - Légende des boutons sur tous ces écrans
+- Version du mod en bas du menu principal **(2.0)**
 
 **Cheats, sans la console**
 
@@ -228,6 +234,7 @@ Signalez les bugs dans les [issues GitHub](https://github.com/davhuit/DXControll
 de ce dépôt (pas sur le projet DXController d'origine), avec :
 
 - ce que vous avez fait, ce qui s'est passé, et une capture d'écran si utile ;
+- la **version du mod**, en bas du menu principal (à partir de la 2.0) ;
 - le **style de jeu** (Normal, HumanRev, BioMod, Shifter ou Vanilla) et le **type de cartes** (Map Type :
   Vanilla, Revision ou Revision 2) ;
 - le fichier `Revision\System\Revision.log`.

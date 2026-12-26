@@ -943,6 +943,13 @@ settings damaged that way are repaired by themselves.
 The installation is also easier (his idea): `DXController-On.bat` changes the ini files for the player, and
 `DXController-Off.bat` puts them back. The manual way still works.
 
+### The mod's version in the main menu
+
+An idea of Hiei-'s: `DXController-Revision v2.00`, at the bottom of the main menu, below the version of Revision. It shows at
+once that the mod is installed, and which version, for a bug report for example.
+
+![The mod's version at the bottom of the main menu](docs/screenshots/v2.0/menu-version.jpg)
+
 ### Start in the menus
 
 In every screen with an OK button (options, controller, Biomod and Shifter, HDTP, Revision, keyboard...), **Start** now

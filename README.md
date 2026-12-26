@@ -75,6 +75,11 @@ handler (`Extension.InputExt`), selected with one ini line.
 3. In Steam, disable Steam Input for Deus Ex (Properties → Controller), otherwise Steam
    translates the pad to keyboard/mouse on top of the mod.
 
+**To check that it works:** the main menu shows `DXController-Revision v2.00` at the bottom, below the version of Revision
+(coming in 2.0).
+
+![The mod's version at the bottom of the main menu](docs/screenshots/v2.0/menu-version.jpg)
+
 To uninstall, put the original lines back (or use `DXController-Off.bat`).
 
 **Updating from an earlier version:** with the game closed, replace the three files of step 1; the
@@ -201,6 +206,7 @@ The whole list, even the smallest things, on top of what DXController already do
 - Brightness: smoother setting, with a message when to wait **(2.0)**
 - Y goes from the Controller page to Gameplay Assists, then to Cheats **(2.0)**
 - Legend of the buttons on all these screens
+- The mod's version at the bottom of the main menu **(2.0)**
 
 **Cheats, without the console**
 
@@ -219,6 +225,7 @@ Please report bugs in the [GitHub issues](https://github.com/davhuit/DXControlle
 of this repository (not on the original DXController project), with:
 
 - what you did, what happened, and a screenshot if useful;
+- the **version of the mod**, at the bottom of the main menu (from 2.0);
 - the **gameplay style** (Normal, HumanRev, BioMod, Shifter or Vanilla) and the **map type** (Vanilla,
   Revision or Revision 2);
 - the file `Revision\System\Revision.log`.

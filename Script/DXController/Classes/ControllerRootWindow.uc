@@ -1341,6 +1341,10 @@ event MutateNewChild(Window NewParent, out Class<Window> DesignatedClass)
     else if (DesignatedClass == Class'Revision.RevMenuChoice_Maps')
         DesignatedClass = Class'DXCMenuChoice_Maps';
 
+    // The mod's version, below Revision's.
+    if (DesignatedClass == Class'Revision.RevMenuMain')
+        DesignatedClass = Class'DXCMenuMain';
+
     // Revision bug fix: these two buttons could crash the game.
     if (DesignatedClass == Class'Revision.RevMenuChoice_ItemRefusal')
         DesignatedClass = Class'DXCMenuChoice_ItemRefusal';
