@@ -154,8 +154,6 @@ even one that was already in the original Deus Ex, back in 2000. They are fixed 
   leave the computer and use it again. With the mod, it comes back.
 - (Coming in 2.0) After a change of gameplay style or maps, the game restarted without writing any log. With the mod, that
   session has its own, `Revision-restart1.log`, `2` or `3`.
-- (Coming in 2.0) In BioMod, Shifter and Vanilla, gas, poison and alcohol cancelled the zoom of the scopes (the original Deus
-  Ex did it too; Revision only fixed it in Normal and HumanRev). With the mod, the zoom stays, if Sniper zoom levels is on.
 
 ## Everything the mod adds
 
@@ -180,6 +178,7 @@ The whole list, even the smallest things, on top of what DXController already do
 - More reliable melee hits in the back **(2.0)**
 - A baton from the start of the game **(2.0)**
 - Three zoom levels for the sniper rifle, the LAW and the binoculars **(2.0)**
+- With these zoom levels on, the zoom stays while gas, poison or alcohol makes the view sway, in BioMod, Shifter and Vanilla too **(2.0)**
 - Aim assist with LT, set weapon by weapon; a flick of the right stick goes to the next target **(2.0)**
 - The aim assist also works on the targets of the shooting ranges and on the mines on the walls **(2.0)**
 - Third-person cover, with blind fire **(2.0)**

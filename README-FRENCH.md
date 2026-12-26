@@ -163,9 +163,6 @@ Revision, et même un qui était déjà dans le Deus Ex d'origine, en 2000. Ils 
   fallait quitter l'ordinateur et le rouvrir. Avec le mod, elle revient.
 - (Prévu pour la 2.0) Après un changement de style ou de cartes, le jeu redémarrait sans écrire de log. Avec le mod, cette
   session a le sien, `Revision-restart1.log`, `2` ou `3`.
-- (Prévu pour la 2.0) En BioMod, Shifter et Vanilla, le gaz, le poison et l'alcool annulaient le zoom des lunettes (le Deus Ex
-  d'origine aussi ; Revision ne l'a corrigé qu'en Normal et en HumanRev). Avec le mod, le zoom reste, si Sniper zoom
-  levels est sur On.
 
 ## Tous les ajouts
 
@@ -190,6 +187,7 @@ La liste complète, même les plus petits, en plus de ce que fait déjà DXContr
 - Coups de mêlée dans le dos plus fiables **(2.0)**
 - Matraque dès le début de la partie **(2.0)**
 - Trois niveaux de zoom pour le fusil de précision, le LAW et les jumelles **(2.0)**
+- Avec ces niveaux de zoom, le zoom reste quand le gaz, le poison ou l'alcool fait trembler la vue, en BioMod, Shifter et Vanilla aussi **(2.0)**
 - Aim assist avec LT, réglé arme par arme ; un coup de stick droit passe à la cible suivante **(2.0)**
 - L'aim assist vise aussi les cibles des stands de tir et les mines posées aux murs **(2.0)**
 - Couvert à la troisième personne, avec tir à l'aveugle **(2.0)**
