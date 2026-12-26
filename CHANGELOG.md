@@ -956,6 +956,10 @@ Gas, poison and alcohol narrow the field of view, and there the game writes it a
 scope. Revision fixed that in Normal and HumanRev, but not in BioMod, Shifter and Vanilla. With Sniper zoom levels on, the
 mod now keeps the zoom in every style; off, those three behave as before. Tested by Hiei- in BioMod and Vanilla.
 
+Found on the way: in Shifter, and in BioMod with its Tracking augmentation turned off in the options, the Targeting augmentation
+has a zoom of its own, and the scope opened with that one: straight to the strongest at the last level, sometimes without
+its black frame. The three levels now come first there too. Tested in Shifter.
+
 ### The wheel also puts away, and turns off
 
 In Biomod, the Tech Goggles, the Thermoptic Camo and the armours leave the hand as soon as they are on, and the game does

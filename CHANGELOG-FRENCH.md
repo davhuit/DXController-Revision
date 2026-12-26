@@ -1036,6 +1036,10 @@ zoom de la lunette. Revision l'a corrigé en Normal et en HumanRev, mais pas en 
 levels sur On, le mod garde maintenant le zoom dans tous les styles ; sur Off, ces trois-là restent comme avant. Testé par
 Hiei- en BioMod et en Vanilla.
 
+Trouvé au passage : en Shifter, et en BioMod si on coupe son augmentation Tracking dans les options, l'augmentation Targeting a
+son propre zoom, et la lunette s'ouvrait avec celui-là : directement au plus fort au dernier niveau, parfois sans son
+cadre noir. Les trois niveaux passent maintenant en premier là aussi. Testé en Shifter.
+
 ### La roue range aussi, et éteint
 
 En Biomod, les Tech Goggles, le Thermoptic Camo et les armures quittent la main dès qu'on les allume, et le jeu refuse de

@@ -1333,6 +1333,18 @@ function SyncBinocularZoom()
         scopeView.ActivateView(newFOV, True, False);
 }
 
+// The zoom BioMod and Shifter give to the Targeting augmentation (same formula as
+// DeusExWeapon.RefreshScopeDisplay there), 0 or less when it is off.
+function int GetTargetingAugFOV()
+{
+    local DeusExPlayer p;
+
+    p = DeusExPlayer(parentPawn);
+    if ((p == None) || (p.AugmentationSystem == None))
+        return 0;
+    return Int(30.0 + (100.0 * p.AugmentationSystem.GetAugLevelValue(Class'AugTarget')));
+}
+
 function SyncScopeZoom()
 {
     local DeusExWeapon w;
@@ -1355,9 +1367,18 @@ function SyncScopeZoom()
         // Level 3 is the game's own zoom, 2 and 1 show twice / three times more.
         newFOV = w.Default.ScopeFOV;
         if (Class'GameplaySettings'.Default.ScopeZoomLevels)
+        {
             newFOV = newFOV * (4 - Clamp(scopeZoomLevel, 1, 3));
+            // BioMod and Shifter: with this exact value the scope is taken for the
+            // Targeting augmentation's zoom, and its lens is not drawn.
+            if (newFOV == GetTargetingAugFOV())
+                newFOV++;
+        }
 
-        if (w.ScopeFOV != newFOV)
+        // BioMod and Shifter: with the Targeting augmentation on, the scope opens with the
+        // augmentation's zoom when it is the stronger one, not with ScopeFOV.
+        if ((w.ScopeFOV != newFOV) || (Class'GameplaySettings'.Default.ScopeZoomLevels && w.bZoomed
+            && (scopeView != None) && scopeView.bViewVisible && !scopeView.bBinocs && (scopeView.desiredFOV != newFOV)))
         {
             w.ScopeFOV = newFOV;
             if (w.bZoomed && (scopeView != None) && scopeView.bViewVisible && !scopeView.bBinocs)
