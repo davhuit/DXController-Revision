@@ -148,7 +148,7 @@ The whole list, even the smallest things, on top of what DXController already do
 **In game**
 
 - Leaning round corners: D-pad left / right held while standing still, crouched or not **(2.0)**
-- More forgiving frame on small items (keys, multitools, lockpicks...): aiming a little to the side is enough **(2.0)**
+- More forgiving frame on small items (keys, multitools, lockpicks...): aiming up to about 13 cm to the side is enough, and the frame shows what X will take **(2.0)**
 - RT held: the weapon goes on shooting after a reload **(2.0)**
 - RT held with grenades: only one is thrown for each press **(2.0)**
 - A weapon with a scope and a laser: tap LT for the laser, hold it for the scope **(2.0)**

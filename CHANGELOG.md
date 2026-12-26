@@ -922,9 +922,16 @@ scrolls the list, and **A** hides or shows the descriptions of the ammo.
 
 At the very start of the training, a tiny key lies on a table next to a lamp, and Hiei- asked for a slightly larger area
 around things that small, as long as it breaks nothing. With the gamepad, keys, multitools, lockpicks, ammo and the like
-are now selected when aiming up to about 6 cm beside them. The frame keeps the size of the item, and still shows what X
+are now selected when aiming up to about 13 cm beside them. The frame keeps the size of the item, and still shows what X
 will take. The game chooses first: a person, a door, a button, a computer or an item right under the crosshair keeps the
 priority. Of several items side by side, the nearest to the crosshair wins. Nothing changes with the mouse.
+
+It was 6 cm at first. At the UNATCO HQ, the key on the desk of Manderley's secretary was still missed by a hair, so
+Hiei- had it widened.
+
+| 6 cm | 13 cm |
+|---|---|
+| ![The crosshair beside the key: nothing is selected](docs/screenshots/v2.0/small-items-before.jpg) | ![The crosshair just as far from the key: it is selected](docs/screenshots/v2.0/small-items-after.jpg) |
 
 ### The wheel also puts away, and turns off
 

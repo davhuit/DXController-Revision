@@ -999,10 +999,17 @@ droit fait défiler la liste, et **A** cache ou affiche les descriptions des mun
 
 Au tout début de l'entraînement, une clé minuscule est posée sur une table à côté d'une lampe, et Hiei- a demandé une zone
 un poil plus grande autour des objets aussi petits, à condition de ne rien casser. À la manette, les clés, multitools,
-crochets, munitions et autres sont maintenant sélectionnés en visant jusqu'à environ 6 cm à côté. Le cadre garde la taille
+crochets, munitions et autres sont maintenant sélectionnés en visant jusqu'à environ 13 cm à côté. Le cadre garde la taille
 de l'objet, et montre toujours ce que X va prendre. Le jeu choisit d'abord : un personnage, une porte, un bouton, un
 ordinateur ou un objet pile sous le viseur garde la priorité. S'il y en a plusieurs côte à côte, c'est le plus proche du
 viseur. Rien ne change à la souris.
+
+C'était 6 cm au départ. Au QG de l'UNATCO, la clé posée sur le bureau de la secrétaire de Manderley était encore ratée
+de peu : Hiei- a fait élargir la zone.
+
+| 6 cm | 13 cm |
+|---|---|
+| ![Le viseur à côté de la clé : rien n'est sélectionné](docs/screenshots/v2.0/small-items-before.jpg) | ![Le viseur aussi loin de la clé : elle est sélectionnée](docs/screenshots/v2.0/small-items-after.jpg) |
 
 ### La roue range aussi, et éteint
 

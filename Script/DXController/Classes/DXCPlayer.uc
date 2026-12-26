@@ -150,7 +150,7 @@ var transient Inventory NearItem;
 var transient float NearItemTime;
 
 const SmallItemRadius = 12.0;   // lockpicks and smaller
-const SmallItemMargin = 3.0;    // about 6 cm more on every side
+const SmallItemMargin = 7.0;    // about 13 cm more on every side
 
 // Crate within reach, aimed at or hit: see NoteCrate and LootBrokenCrate.
 var transient Containers LootCrate;
