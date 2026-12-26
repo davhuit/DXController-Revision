@@ -1071,6 +1071,15 @@ Hiei- came out of the water around Liberty Island without his baton. Nothing in 
 the mystery lasted two hours, until he saw it fall on a desk as he left the game with Alt+Tab. Revision binds Tab to "drop the
 item in hand", so Alt+Tab drops it, and in the sea, it sinks. Tab is now ignored while Alt is held. Tab alone still works.
 
+### The same bulletin, several times in the notes
+
+At the UNATCO HQ, Hiei- noticed that the same text could be added to the datavault several times. Revision greys the button
+out after a click, but selecting another line and coming back turns it on again. For the emails, the game checks that the note
+does not exist yet; for the bulletins, it does not, and adds one more. The mod now looks in the notes: if the text is already
+there, the button stays grey and "Datavault" leaves the legend, for the emails too, and with the mouse as well.
+
+![A bulletin already in the notes: the button is grey, and the legend no longer offers it](docs/screenshots/v2.0/bulletin-already-added.jpg)
+
 ### Left and right in the Yes / No messages
 
 In every message with two buttons, the D-pad was the wrong way round: right to go to the button on the left, and left

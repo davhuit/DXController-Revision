@@ -1155,6 +1155,16 @@ et le mystère a duré deux heures, jusqu'à ce qu'il la voie tomber sur un bure
 « lâcher l'objet en main » sur Tab : Alt+Tab le lâche donc, et dans la mer, il coule. Tab est maintenant ignoré tant qu'Alt
 est tenu. Tab tout seul marche toujours.
 
+### Le même bulletin, plusieurs fois dans les notes
+
+Au QG de l'UNATCO, Hiei- a remarqué que le même texte pouvait être ajouté plusieurs fois au datavault. Revision grise le
+bouton après un appui, mais il suffit de passer sur une autre ligne et de revenir pour le rallumer. Pour les e-mails, le jeu
+vérifie que la note n'existe pas encore ; pour les bulletins, non, et il en ajoute une de plus. Le mod regarde maintenant
+dans les notes : si le texte y est déjà, le bouton reste gris et « Datavault » disparaît de la légende, pour les e-mails
+aussi, et à la souris également.
+
+![Un bulletin déjà dans les notes : le bouton est gris, et la légende ne le propose plus](docs/screenshots/v2.0/bulletin-already-added.jpg)
+
 ### Gauche et droite dans les messages Oui / Non
 
 Dans tous les messages à deux boutons, la croix était à l'envers : droite pour aller sur le bouton de gauche, et gauche

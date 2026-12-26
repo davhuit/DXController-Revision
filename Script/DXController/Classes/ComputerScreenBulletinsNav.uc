@@ -79,6 +79,19 @@ function MenuUIActionButtonWindow DatavaultButton()
     return OtherBarButton(bScr.winButtonBar, bScr.btnLogout, bScr.btnSpecial);
 }
 
+function OnTick(float deltaSeconds)
+{
+    local ComputerScreenBulletins bScr;
+    local int rowId;
+
+    bScr = ComputerScreenBulletins(screen);
+    if ((bScr == None) || (bScr.lstBulletins == None) || (bScr.winBulletin == None))
+        return;
+    rowId = bScr.lstBulletins.GetFocusRow();
+    if (rowId != checkedRow)
+        SyncDatavault(DatavaultButton(), rowId, bScr.winBulletin.GetText());
+}
+
 function MoveToActionBar()
 {
     local ComputerScreenBulletins bScr;

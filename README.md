@@ -136,6 +136,8 @@ even one that was already in the original Deus Ex, back in 2000. They are fixed 
   mistake. With the mod, both open normally.
 - (Coming in 2.0) Alt+Tab dropped the item in hand, since Revision binds Tab to that. With the mod, it stays in your
   hand; Tab alone still drops it.
+- (Coming in 2.0) A bulletin could be added to the datavault again and again, one more note each time. With the mod, "Add to
+  datavault" is greyed out when the text is already in your notes.
 
 ## Everything the mod adds
 

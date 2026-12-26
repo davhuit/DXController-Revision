@@ -19,11 +19,14 @@ var ComputerUIWindow screen;
 var Window focused;
 var int    focusIndex;
 
+var int    checkedRow;      // row last looked up in the notes, see SyncDatavault
+
 function OnEnter(ComputerUIWindow s)
 {
     screen = s;
     focused = None;
     focusIndex = -1;
+    checkedRow = -1;
 }
 
 function OnLeave()
@@ -125,6 +128,30 @@ function bool BuildHints(MenuNavController nav)
 function bool CanAddToDatavault(MenuUIActionButtonWindow btn)
 {
     return btn != None && btn.bIsSensitive;
+}
+
+// Revision lets the same bulletin be added again each time it is selected. Greys the button
+// out if the text on display is already in the notes. Every frame, looked up once per row.
+function SyncDatavault(MenuUIActionButtonWindow btn, int rowId, string shown)
+{
+    local DeusExRootWindow root;
+    local DeusExPlayer p;
+    local DeusExNote note;
+
+    if (!CanAddToDatavault(btn) || (rowId == checkedRow) || (shown == ""))
+        return;
+    checkedRow = rowId;
+    root = DeusExRootWindow(screen.GetRootWindow());
+    if (root != None)
+        p = DeusExPlayer(root.parentPawn);
+    if (p == None)
+        return;
+    for (note = p.FirstNote; note != None; note = note.next)
+        if (note.text == shown)
+        {
+            btn.SetSensitivity(False);
+            return;
+        }
 }
 
 // The button of the bar that is neither a nor b: "Add to datavault" on the

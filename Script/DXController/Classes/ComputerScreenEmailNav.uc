@@ -114,6 +114,19 @@ function MoveToList()
     }
 }
 
+function OnTick(float deltaSeconds)
+{
+    local ComputerScreenEmail eScr;
+    local int rowId;
+
+    eScr = ComputerScreenEmail(screen);
+    if ((eScr == None) || (eScr.lstEmail == None) || (eScr.winEmail == None))
+        return;
+    rowId = eScr.lstEmail.GetFocusRow();
+    if (rowId != checkedRow)
+        SyncDatavault(DatavaultButton(), rowId, eScr.winEmail.GetText());
+}
+
 function MoveToActionBar()
 {
     local ComputerScreenEmail eScr;
