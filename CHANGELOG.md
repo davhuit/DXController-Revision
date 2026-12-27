@@ -30,6 +30,8 @@ where they are. In *Human Revolution*, a marker does. *Objective markers*, on th
 - **Gold** for the primary goals (M1, M2...), **blue** for the secondary ones (S1, S2...), with the distance in
   metres. The numbers follow the list of the Goals screen, the newest goal first, so they **can change** along the way:
   Manderley goes from M1 to M3 when two new goals arrive, and back up when they are done.
+- Two goals about the same person **become one marker**, with the number of the newest: Manderley again, to report to
+  him and for the briefing. A primary and a secondary goal stay apart, as their colours differ.
 - A **cross** on the same floor, a **triangle** when it is above or below.
 - Out of sight, the marker slides along an oval around the crosshair, with a small arrow telling where to turn. The
   oval was measured on screenshots of Human Revolution.
