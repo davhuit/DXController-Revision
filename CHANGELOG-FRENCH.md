@@ -69,6 +69,10 @@ Un deuxième passage, sur toute la mission, en a trouvé d'autres. Corrigé dans
 - **Par-dessus la roue des armes.** Les marqueurs sont maintenant cachés tant qu'une roue est ouverte.
 - Le menu principal affiche le numéro du build de test, pour être sûr de celui qui est installé.
 
+**Avec les cartes d'origine aussi.** Hiei- a ensuite joué la mission sur les cartes de 2000 : tous les marqueurs et les
+étages sont justes, avec la même liste. La salle de pause d'Anna y est un étage plus bas, à côté de la salle de réunion, et
+son marqueur suit tout seul.
+
 ### Mission 2 : Battery Park
 
 Prête, pas encore jouée : le tonneau d'ambroisie, Anna, les otages du métro, puis la sortie vers Hell's Kitchen.
