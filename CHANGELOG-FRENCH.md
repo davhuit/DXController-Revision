@@ -30,6 +30,8 @@ Gameplay Assists, est **désactivé par défaut**, et marche aussi au clavier et
 - **Doré** pour les objectifs principaux (M1, M2...), **bleu** pour les secondaires (S1, S2...), avec la distance en
   mètres. Les numéros suivent la liste de l'écran Goals, l'objectif le plus récent en premier : ils **peuvent donc
   changer** en cours de route. Manderley passe de M1 à M3 quand deux nouveaux objectifs arrivent, puis remonte quand ils sont faits.
+- Deux objectifs sur la même personne **ne font qu'un marqueur**, avec le numéro du plus récent : encore Manderley, pour
+  lui faire le rapport et pour le briefing. Un principal et un secondaire restent séparés, puisque leur couleur diffère.
 - Une **croix** au même étage, un **triangle** quand c'est au-dessus ou en dessous.
 - Hors de vue, le marqueur glisse sur un ovale autour du réticule, avec une petite flèche qui dit où tourner. L'ovale
   a été mesuré sur des captures de Human Revolution.
