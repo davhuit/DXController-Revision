@@ -71,7 +71,7 @@ function Refresh()
     local DeusExGoal goal;
     local DeusExGoal goals[12];
     local vector spot, playerSpot;
-    local int i, n, mode, primaries, secondaries;
+    local int i, j, n, mode, primaries, secondaries;
 
     if ((Player != None) && (refreshTime == Player.Level.TimeSeconds))
         return;
@@ -98,6 +98,12 @@ function Refresh()
         else
             secondaries++;
         if (!FindSpot(goals[i].goalName, spot))
+            continue;
+        // Two goals about the same one: the first is enough.
+        for (j = 0; j < markCount; j++)
+            if ((spots[j] == spot) && ((bPrimary[j] != 0) == goals[i].bPrimaryGoal))
+                break;
+        if (j < markCount)
             continue;
         spots[markCount] = spot;
         if (spot.Z > playerSpot.Z + FLOOR_HEIGHT)
@@ -230,8 +236,12 @@ event DrawWindow(GC gc)
         }
         else
         {
-            dx = offset.Y / (width * OVAL_X);
-            dy = -offset.Z / (height * OVAL_Y);
+            // How much to turn and to look up. Not the view's axes: for what is behind, they
+            // swap up and down with the slightest look at the floor.
+            turn = rotator(spots[i] - eye);
+            dx = SignedAngle(turn.Yaw - Player.ViewRotation.Yaw) * Cos(SignedAngle(turn.Pitch) * Pi / 32768.0)
+                / (width * OVAL_X);
+            dy = -SignedAngle(turn.Pitch - Player.ViewRotation.Pitch) / (height * OVAL_Y);
         }
         dist = Sqrt(dx * dx + dy * dy);
         if (!bSeen || (dist > 1.0))
@@ -273,7 +283,13 @@ event DrawWindow(GC gc)
         usedX[i] = labelX;
         usedY[i] = labelY;
         if (!bSeen)
+        {
             y = int(labelY + labelH * 0.5);
+            // Moved under the radar by the others.
+            AvoidRadar(s, labelW, labelH, x, y);
+            if (x <= width * 0.7)
+                labelX = int(x + LABEL_GAP * s);
+        }
 
         gc.SetStyle(DSTY_Translucent);
         SetMarkColor(gc, i, 1.0);
@@ -297,6 +313,15 @@ event DrawWindow(GC gc)
     }
 }
 
+// -32768 to 32767.
+function float SignedAngle(int angle)
+{
+    angle = angle & 65535;
+    if (angle > 32767)
+        angle -= 65536;
+    return angle;
+}
+
 // Not under the messages, the radar nor the belt: the closest place next to them.
 function AvoidDisplays(float s, float labelW, float labelH, out float x, out float y)
 {
@@ -316,8 +341,22 @@ function AvoidDisplays(float s, float labelW, float labelH, out float x, out flo
         y = hud.belt.y - up;
     if (IsUnder(hud.barkDisplay, x, y, side, labelW, labelH))
         y = hud.barkDisplay.y - up;
-    if (IsUnder(hud.radarDisplay, x, y, side, labelW, labelH))
-        x = hud.radarDisplay.x + hud.radarDisplay.width + side;
+    if (IsUnder(hud.ConWindow, x, y, side, labelW, labelH))
+        y = hud.ConWindow.y - up;
+    AvoidRadar(s, labelW, labelH, x, y);
+}
+
+function AvoidRadar(float s, float labelW, float labelH, out float x, out float y)
+{
+    local Window radar;
+    local float side;
+
+    if (DXCHUD(GetParent()) == None)
+        return;
+    radar = DXCHUD(GetParent()).radarDisplay;
+    side = (ARROW_GAP + SMALL_ICON * 0.5) * s;
+    if (IsUnder(radar, x, y, side, labelW, labelH))
+        x = radar.x + radar.width + side;
 }
 
 function bool IsUnder(Window display, float x, float y, float side, float labelW, float labelH)
