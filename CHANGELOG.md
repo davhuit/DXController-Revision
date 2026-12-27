@@ -28,7 +28,8 @@ where they are. In *Human Revolution*, a marker does. *Objective markers*, on th
 **off by default**, and works with the keyboard and mouse too.
 
 - **Gold** for the primary goals (M1, M2...), **blue** for the secondary ones (S1, S2...), with the distance in
-  metres. The numbers are those of the Goals screen: the newest goal first.
+  metres. The numbers follow the list of the Goals screen, the newest goal first, so they **can change** along the way:
+  Manderley goes from M1 to M3 when two new goals arrive, and back up when they are done.
 - A **cross** on the same floor, a **triangle** when it is above or below.
 - Out of sight, the marker slides along an oval around the crosshair, with a small arrow telling where to turn. The
   oval was measured on screenshots of Human Revolution.
