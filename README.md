@@ -155,6 +155,12 @@ even one that was already in the original Deus Ex, back in 2000. They are fixed 
 - (Coming in 2.0) After a change of gameplay style or maps, the game restarted without writing any log. With the mod, that
   session has its own, `Revision-restart1.log`, `2` or `3`.
 
+**Not fixed: the mouse with several monitors.** With a mouse, a click can send the game to the background, as Alt+Tab
+would, mostly after a real Alt+Tab. It is a bug of Revision, not of the mod, and
+[players have reported it for years](https://steamcommunity.com/app/397550/discussions/0/135512291865052996/): the
+Windows pointer slips onto the other monitor, and the click lands there. The mod leaves it alone, since it never happens
+with the gamepad. If it bothers you, turn the other monitor off while playing (Windows+P, *PC screen only*).
+
 ## Everything the mod adds
 
 The whole list, even the smallest things, on top of what DXController already does. The bug fixes are [above](#revision-bugs-fixed-by-the-mod), and the details in the [changelog](CHANGELOG.md).

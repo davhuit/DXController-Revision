@@ -164,6 +164,12 @@ Revision, et même un qui était déjà dans le Deus Ex d'origine, en 2000. Ils 
 - (Prévu pour la 2.0) Après un changement de style ou de cartes, le jeu redémarrait sans écrire de log. Avec le mod, cette
   session a le sien, `Revision-restart1.log`, `2` ou `3`.
 
+**Pas corrigé : la souris avec plusieurs écrans.** À la souris, un clic peut faire passer le jeu en arrière-plan, comme un
+Alt+Tab, surtout après un vrai Alt+Tab. C'est un bug de Revision, pas du mod, et
+[des joueurs le signalent depuis des années](https://steamcommunity.com/app/397550/discussions/0/135512291865052996/) (en
+anglais) : le pointeur de Windows glisse sur l'autre écran, et le clic y tombe. Le mod n'y touche pas, puisque ça n'arrive
+jamais à la manette. Si ça vous gêne, coupez l'autre écran pendant que vous jouez (Windows+P, « Écran du PC uniquement »).
+
 ## Tous les ajouts
 
 La liste complète, même les plus petits, en plus de ce que fait déjà DXController. Les corrections de bugs sont [plus haut](#bugs-de-revision-corrigés-par-le-mod), et les détails dans l'[historique](CHANGELOG-FRENCH.md).
