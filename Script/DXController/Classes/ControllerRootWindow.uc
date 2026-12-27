@@ -1109,6 +1109,51 @@ event bool VirtualKeyPressed(EInputKey key, bool bRepeat)
     return superResult;
 }
 
+// Next / Back Page of Revision's HDTP and Revision Settings pages. Their own code closes the page
+// and only then asks for the next one, through a variable of the closed page, already freed: the
+// game could crash (General protection fault), with the mouse or the gamepad. Same steps, but run
+// from this window, which stays. Called by the gamepad (OptionsNavController) and by the pages
+// themselves (DXCMenuScreenHDTP...). False if the screen is not one of them.
+function bool TurnRevisionPage(Window w, bool bNext)
+{
+    local MenuUIScreenWindow s;
+    local Class<DeusExBaseWindow> page;
+
+    s = MenuUIScreenWindow(w);
+    if ((s == None) || (s != GetTopWindow()))
+        return false;
+
+    // Pages 3 to 5 are subclasses of the first one, Revision's page 2 too: they come first.
+    if (s.IsA('MenuScreenHDTPPage2'))
+        page = PickPage(bNext, Class'DeusEx.MenuScreenHDTPPage3', Class'DeusEx.MenuScreenHDTP');
+    else if (s.IsA('MenuScreenHDTPPage3'))
+        page = PickPage(bNext, Class'DeusEx.MenuScreenHDTPPage4', Class'DeusEx.MenuScreenHDTPPage2');
+    else if (s.IsA('MenuScreenHDTPPage4'))
+        page = PickPage(bNext, Class'DeusEx.MenuScreenHDTPPage5', Class'DeusEx.MenuScreenHDTPPage3');
+    else if (s.IsA('MenuScreenHDTPPage5'))
+        page = PickPage(bNext, Class'DeusEx.MenuScreenHDTPPage6', Class'DeusEx.MenuScreenHDTPPage4');
+    else if (s.IsA('MenuScreenHDTPPage6'))
+        page = PickPage(bNext, Class'DeusEx.MenuScreenHDTP', Class'DeusEx.MenuScreenHDTPPage5');
+    else if (s.IsA('MenuScreenHDTP'))
+        page = PickPage(bNext, Class'DeusEx.MenuScreenHDTPPage2', Class'DeusEx.MenuScreenHDTPPage6');
+    else if (s.IsA('RevMenuScreenRevision'))
+        page = PickPage(bNext, Class'Revision.RevMenuScreenRevisionPage2', Class'Revision.RevMenuScreenRevision');
+    else
+        return false;
+
+    s.SaveSettings();
+    PopWindow();        // s is gone from here on
+    InvokeMenuScreen(page);
+    return true;
+}
+
+function Class<DeusExBaseWindow> PickPage(bool bNext, Class<DeusExBaseWindow> nextPage, Class<DeusExBaseWindow> backPage)
+{
+    if (bNext)
+        return nextPage;
+    return backPage;
+}
+
 // Presses the OK button of the screen on top. False if it has none.
 function bool PressOKButton()
 {
@@ -1474,6 +1519,24 @@ event MutateNewChild(Window NewParent, out Class<Window> DesignatedClass)
         DesignatedClass = Class'DXCMenuChoice_ItemRefusal';
     else if (DesignatedClass == Class'Revision.RevMenuChoice_LayD')
         DesignatedClass = Class'DXCMenuChoice_LayD';
+
+    // Revision bug fix: changing page could crash the game.
+    if (DesignatedClass == Class'DeusEx.MenuScreenHDTP')
+        DesignatedClass = Class'DXCMenuScreenHDTP';
+    else if (DesignatedClass == Class'DeusEx.MenuScreenHDTPPage2')
+        DesignatedClass = Class'DXCMenuScreenHDTPPage2';
+    else if (DesignatedClass == Class'DeusEx.MenuScreenHDTPPage3')
+        DesignatedClass = Class'DXCMenuScreenHDTPPage3';
+    else if (DesignatedClass == Class'DeusEx.MenuScreenHDTPPage4')
+        DesignatedClass = Class'DXCMenuScreenHDTPPage4';
+    else if (DesignatedClass == Class'DeusEx.MenuScreenHDTPPage5')
+        DesignatedClass = Class'DXCMenuScreenHDTPPage5';
+    else if (DesignatedClass == Class'DeusEx.MenuScreenHDTPPage6')
+        DesignatedClass = Class'DXCMenuScreenHDTPPage6';
+    else if (DesignatedClass == Class'Revision.RevMenuScreenRevision')
+        DesignatedClass = Class'DXCMenuScreenRevision';
+    else if (DesignatedClass == Class'Revision.RevMenuScreenRevisionPage2')
+        DesignatedClass = Class'DXCMenuScreenRevisionPage2';
 
     // Restore Defaults did nothing on these rows, or not the right thing.
     if (DesignatedClass == Class'DeusEx.MenuChoice_AlwaysRun')

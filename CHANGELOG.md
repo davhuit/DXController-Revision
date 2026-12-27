@@ -1203,3 +1203,30 @@ work, and the others go through the same code.
 The script that compares the mod with the five styles found a function missing in Vanilla, in the crosshair of
 the third-person cover. The mod would not have loaded there. Rewritten without it before anyone ran into it. Hiei- then
 tried the wheels, the third-person cover and saving in each of the five styles.
+
+### One last crash, and the legend
+
+Before the release, Hiei- installed the mod again from the zip, on a Revision with its original settings, like a new player.
+Two things came out of it.
+
+**A crash in HDTP Options.** RB on the first page, and a "General protection fault". Never seen before, and now almost every
+time. The first suspect was the legend, changed a few minutes earlier: he went back to the version before, and it crashed too.
+Then with the mouse, without the gamepad at all.
+
+- Cause: on Next Page, the page closes itself, *then* asks for the next one through one of its own variables. The engine frees
+  a window as soon as it closes, so the page was reading memory that was no longer its own. Most of the time the old value was
+  still there, and nothing showed. It is a bug of Revision, on the six HDTP pages and the two Revision Settings pages.
+- With the mod, the main window, which never closes, now turns these pages. Hiei- went round the HDTP pages with the
+  mouse, the keyboard and the gamepad: no more crash.
+
+**The legend over the buttons.** Hiei- plays with small menus. With the original settings of Revision, they are twice as large in
+1920x1080, and the legend covered the buttons of the longest pages. It now goes to the first free place: under the menu,
+between its buttons, to its right, or at the top, next to the title.
+
+| Before | After |
+|---|---|
+| ![The legend covers the Gameplay Assists button](docs/screenshots/v2.0/legend-before.jpg) | ![The legend between the buttons](docs/screenshots/v2.0/legend-after.jpg) |
+
+On the HDTP pages, there is no room at the bottom: it is at the top.
+
+![The legend at the top, next to the title](docs/screenshots/v2.0/legend-top.jpg)

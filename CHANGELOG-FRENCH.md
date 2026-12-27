@@ -1293,3 +1293,31 @@ a essayées marchent, et les autres passent par le même code.
 Le script qui compare le mod aux cinq styles a trouvé une fonction absente de Vanilla, dans le viseur de la vue à
 couvert. Le mod ne s'y serait pas chargé. Réécrit sans elle avant que quelqu'un ne tombe dessus. Hiei-
 a ensuite essayé les roues, la vue à couvert et la sauvegarde dans chacun des cinq styles.
+
+### Un dernier plantage, et la légende
+
+Avant la sortie, Hiei- a réinstallé le mod depuis le zip, sur un Revision avec ses réglages d'origine, comme un nouveau
+joueur. Deux choses en sont sorties.
+
+**Un plantage dans HDTP Options.** RB sur la première page, et un « General protection fault ». Jamais vu avant, et maintenant
+presque à chaque fois. Premier suspect : la légende, modifiée quelques minutes plus tôt. Il est revenu à la version d'avant, et
+ça plantait aussi. Puis à la souris, sans toucher à la manette.
+
+- Cause : sur Next Page, la page se ferme, *puis* demande la suivante avec une de ses propres variables. Le moteur libère une
+  fenêtre dès qu'elle se ferme : la page lisait donc une mémoire qui n'était plus à elle. La plupart du temps, l'ancienne
+  valeur y était encore, et rien ne se voyait. C'est un bug de Revision, sur les six pages HDTP et les deux pages de Revision
+  Settings.
+- Avec le mod, c'est la fenêtre principale, qui ne se ferme jamais, qui tourne ces pages. Hiei- a fait le tour des pages HDTP
+  à la souris, au clavier et à la manette : plus de plantage.
+
+**La légende sur les boutons.** Hiei- joue avec de petits menus. Avec les réglages d'origine de Revision, ils sont deux fois
+plus grands en 1920x1080, et la légende cachait les boutons des pages les plus longues. Elle va maintenant à la première place
+libre : sous le menu, entre ses boutons, à sa droite, ou en haut, à côté du titre.
+
+| Avant | Après |
+|---|---|
+| ![La légende cache le bouton Gameplay Assists](docs/screenshots/v2.0/legend-before.jpg) | ![La légende entre les boutons](docs/screenshots/v2.0/legend-after.jpg) |
+
+Sur les pages HDTP, il n'y a pas de place en bas : elle est en haut.
+
+![La légende en haut, à côté du titre](docs/screenshots/v2.0/legend-top.jpg)

@@ -146,6 +146,8 @@ even one that was already in the original Deus Ex, back in 2000. They are fixed 
   Options screen and eleven of other screens. With the mod, they get the values of a new installation.
 - (Coming in 2.0) Opening Item Refusal in the middle of a game could crash it. Lay-D Denton Settings had the same
   mistake. With the mod, both open normally.
+- (Coming in 2.0) Next Page and Back Page could crash the game on the HDTP and Revision Settings pages, with the mouse
+  too. With the mod, the pages turn normally.
 - (Coming in 2.0) Alt+Tab dropped the item in hand, since Revision binds Tab to that. With the mod, it stays in your
   hand; Tab alone still drops it.
 - (Coming in 2.0) A bulletin could be added to the datavault again and again, one more note each time. With the mod, "Add to
@@ -232,6 +234,7 @@ The whole list, even the smallest things, on top of what DXController already do
 - Long lists: the right stick scrolls, LT / RT move by page, Y goes to the buttons at the bottom (All True, All False...), X sorts, R-stick click reverses the order
 - Load Game and Save Game: the right stick moves from save to save, faster when pushed further, and LT / RT move by page **(2.0)**
 - HDTP Options: with Global on None or All, the other lines show what really applies, greyed out **(2.0)**
+- The legend moves to a free place when the menu takes the whole height of the screen **(2.0)**
 - Reset to Defaults on the Controller, Autosave, Gameplay Modifiers and Lay-D Denton pages
 - Unrealistic difficulty reached with X, on Realistic (Biomod and Shifter)
 - Brightness: smoother setting, with a message when to wait **(2.0)**
@@ -322,8 +325,8 @@ was used: turn it back Off when you are done.
 ## Playing from a couch
 
 Is the text too small from where you sit? Set **Settings > Display > UI Scaling** to **Dynamic**. This option of Revision
-enlarges the menus, the HUD and the dialogues, twice as large in 1920x1080 (the legend at the bottom then covers a part of
-the buttons of the longest pages).
+enlarges the menus, the HUD and the dialogues, twice as large in 1920x1080. On the
+longest pages, the legend then moves next to the menu, so as not to cover its buttons.
 
 ![The inventory with UI Scaling on Dynamic, in 1920x1080](docs/screenshots/v2.0/ui-scaling-inventory.jpg)
 

@@ -107,6 +107,7 @@ event DrawWindow(GC gc)
         startX = (width - totalW) * 0.5;
         if (startX < STRIP_PADX)
             startX = STRIP_PADX;
+        AvoidScreen(nav, totalW, startX, y);
     }
 
     // Two-pass dark veil so the legend stays readable over any
@@ -149,6 +150,93 @@ function DrawScopeHints(GC gc)
 
     x = class'ControllerButtonHint'.static.DrawHint(gc, x, y, "dpad_up", "Zoom in");
     class'ControllerButtonHint'.static.DrawHint(gc, x + HINT_GAP, y, "dpad_down", "Zoom out");
+}
+
+// Revision port: a screen as tall as the viewport (UI scaling on Dynamic or HiDPI in 1920x1080)
+// leaves no room under it, and the strip lands on its buttons. It then goes to the first free
+// place: between the buttons of the left and those of the right, to the right of the screen, or
+// at the top, next to the title. If it fits nowhere, it stays centred.
+function AvoidScreen(MenuNavController nav, float totalW, out float startX, out float y)
+{
+    local MenuUIWindow scr;
+    local MenuUIActionButtonBarWindow bar;
+    local MenuUIActionButtonWindow btn;
+    local Window rootWin, content;
+    local float ox, oy, leftEnd, rightStart, stripW, stripH, screenRight;
+    local int i;
+    local bool bTop;
+
+    scr = MenuUIWindow(nav.screen);
+    if (scr == None)
+        return;
+    rootWin = scr.GetRootWindow();
+    if (rootWin == None)
+        return;
+
+    stripW = totalW + 2.0 * STRIP_PADX;
+    stripH = STRIP_H + 2.0 * STRIP_PADY;
+    bar = scr.winButtonBar;
+    content = bar;
+    if (content == None)
+        content = scr.winClient;
+    if (content == None)
+        return;
+
+    // The HDTP pages do not all have the same height: same place for all six, at the top, or the
+    // strip would jump from one page to the next.
+    bTop = (height < 560.0) && (scr.IsA('MenuScreenHDTP') || scr.IsA('MenuScreenHDTPPage2')
+        || scr.IsA('MenuScreenHDTPPage6'));
+
+    // Room under the screen: nothing to do.
+    content.ConvertCoordinates(content, 0.0, 0.0, rootWin, ox, oy);
+    if (!bTop && (y - STRIP_PADY >= oy + content.height - 2.0))
+        return;
+
+    // Between the buttons.
+    if ((bar != None) && !bTop)
+    {
+        leftEnd = ox;
+        rightStart = ox + bar.width;
+        for (i = 0; i < bar.buttonCount; i++)
+        {
+            btn = bar.actionButtons[i].btn;
+            if (btn == None)
+                continue;
+            if (bar.actionButtons[i].Align == HALIGN_Right)
+                rightStart = FMin(rightStart, ox + btn.x);
+            else
+                leftEnd = FMax(leftEnd, ox + btn.x + btn.width);
+        }
+        if ((startX - STRIP_PADX >= leftEnd) && (startX - STRIP_PADX + stripW <= rightStart))
+            return;
+        if (rightStart - leftEnd >= stripW)
+        {
+            startX = (leftEnd + rightStart - totalW) * 0.5;
+            return;
+        }
+    }
+
+    // To the right of the screen, at the bottom.
+    scr.ConvertCoordinates(scr, 0.0, 0.0, rootWin, ox, oy);
+    screenRight = ox + scr.width;
+    if (!bTop && (width - screenRight >= stripW))
+    {
+        startX = (screenRight + width - totalW) * 0.5;
+        return;
+    }
+
+    // At the top, next to the title.
+    if (scr.winTitle == None)
+        return;
+    scr.winTitle.ConvertCoordinates(scr.winTitle, 0.0, 0.0, rootWin, ox, oy);
+    leftEnd = ox + scr.winTitle.width;
+    if (width - leftEnd < stripW)
+        return;
+    startX = FMax(leftEnd, screenRight - stripW) + STRIP_PADX;
+    if (bTop)
+        y = 3.0 + STRIP_PADY;
+    else
+        y = FMax(0.0, oy + scr.winTitle.titleHeight - stripH) + STRIP_PADY;
 }
 
 // Top y of the hint row: just below the active screen's bottom edge,

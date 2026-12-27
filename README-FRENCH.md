@@ -155,6 +155,8 @@ Revision, et même un qui était déjà dans le Deus Ex d'origine, en 2000. Ils 
   installation neuve.
 - (Prévu pour la 2.0) Ouvrir Item Refusal en pleine partie pouvait planter le jeu. Lay-D Denton Settings avait la
   même erreur. Avec le mod, les deux s'ouvrent normalement.
+- (Prévu pour la 2.0) Next Page et Back Page pouvaient faire planter le jeu sur les pages HDTP et Revision Settings, à la
+  souris aussi. Avec le mod, les pages tournent normalement.
 - (Prévu pour la 2.0) Alt+Tab lâchait l'objet en main, parce que Revision met cette action sur Tab. Avec le mod, il reste
   en main ; Tab tout seul le lâche toujours.
 - (Prévu pour la 2.0) Un bulletin pouvait être ajouté au datavault encore et encore, avec une note de plus à chaque
@@ -241,6 +243,7 @@ La liste complète, même les plus petits, en plus de ce que fait déjà DXContr
 - Longues listes : le stick droit fait défiler, LT / RT avancent par page, Y va aux boutons du bas (All True, All False...), X trie, clic du stick droit inverse l'ordre
 - Load Game et Save Game : le stick droit passe d'une sauvegarde à l'autre, plus vite quand on le pousse plus loin, et LT / RT avancent par page **(2.0)**
 - HDTP Options : avec Global sur None ou All, les autres lignes montrent ce qui s'applique vraiment, en gris **(2.0)**
+- La légende va à une place libre quand le menu prend toute la hauteur de l'écran **(2.0)**
 - Reset to Defaults sur les pages Controller, Autosave, Gameplay Modifiers et Lay-D Denton
 - Difficulté Unrealistic accessible avec X, sur Realistic (Biomod et Shifter)
 - Luminosité : réglage plus fluide, avec un message quand il faut attendre **(2.0)**
@@ -334,8 +337,8 @@ augmentations une par une, niveaux... En utiliser un bloque les succès pour la 
 ## Jouer depuis un canapé
 
 Le texte est trop petit de là où vous êtes ? Mettez **Settings > Display > UI Scaling** sur **Dynamic**. Cette option de
-Revision agrandit les menus, le HUD et les dialogues, le double en 1920x1080 (la légende du bas cache alors une partie des
-boutons des pages les plus longues).
+Revision agrandit les menus, le HUD et les dialogues, le double en 1920x1080. Sur les
+pages les plus longues, la légende se place alors à côté du menu, pour ne pas cacher ses boutons.
 
 ![L'inventaire avec UI Scaling sur Dynamic, en 1920x1080](docs/screenshots/v2.0/ui-scaling-inventory.jpg)
 

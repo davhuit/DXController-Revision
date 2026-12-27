@@ -346,6 +346,23 @@ function MenuUIActionButtonWindow PageButton(bool bNext)
     return class'ActionBarNav'.static.FindByKey(MenuUIWindow(screen), "BACKPAGE");
 }
 
+// Revision port: a button of the screen, except the page buttons that the root has to run
+// itself (see ControllerRootWindow.TurnRevisionPage).
+function PressScreenButton(MenuUIActionButtonWindow b)
+{
+    local ControllerRootWindow r;
+
+    r = ControllerRootWindow(b.GetRootWindow());
+    if (r != None)
+    {
+        if ((b == PageButton(true)) && r.TurnRevisionPage(screen, true))
+            return;
+        if ((b == PageButton(false)) && r.TurnRevisionPage(screen, false))
+            return;
+    }
+    b.PressButton();
+}
+
 function PressPageButton(bool bNext)
 {
     local MenuUIActionButtonWindow b;
@@ -357,7 +374,7 @@ function PressPageButton(bool bNext)
     }
     b = PageButton(bNext);
     if (b != None && b.bIsSensitive)
-        b.PressButton();
+        PressScreenButton(b);
 }
 
 // Revision port: the button that opens the next page down: Gameplay Assists on
@@ -431,7 +448,7 @@ function bool HandleActivate(byte button)
         if (focused != None && MenuUIActionButtonWindow(focused) != None
             && MenuUIActionButtonWindow(focused).bIsSensitive)
         {
-            MenuUIActionButtonWindow(focused).PressButton();
+            PressScreenButton(MenuUIActionButtonWindow(focused));
             class'DXControllerDebug'.static.NavLog(
                 "DXC-NAV ACTIVATE options-ab idx=" $ string(actionBtnIdx));
         }
