@@ -69,6 +69,9 @@ A second run, on the whole mission, found more. Fixed in the build 2.0.1:
 - **Over the weapon wheel.** The markers are now hidden while a wheel is open.
 - The main menu shows the number of the test build, to be sure of which one is installed.
 
+**With the original maps too.** Hiei- then played the mission on the maps of 2000: every marker and floor right, with the
+same list. Anna's break room is one floor lower there, next to the meeting room, and her marker follows by itself.
+
 ### Mission 2: Battery Park
 
 Ready, not played yet: the barrel of ambrosia, Anna, the hostages in the subway, then the exit to Hell's Kitchen.
