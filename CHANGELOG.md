@@ -1,7 +1,5 @@
 # Changelog
 
-![Adam Jensen in Human Revolution and JC Denton in Revision with the mod, both in cover](docs/screenshots/v2.0/adam-and-jc.jpg)
-
 [Version française](CHANGELOG-FRENCH.md) · [README](README.md)
 
 History of the DXController port to Deus Ex: Revision, including the dead ends.
@@ -13,6 +11,8 @@ and did all the in-game testing (Xbox One pad, French AZERTY keyboard); "crash",
 etc. below are his reports.
 
 ## v2.0: third-person cover, radar, and everything since v1.5 finished
+
+![Adam Jensen in Human Revolution and JC Denton in Revision with the mod, both in cover](docs/screenshots/v2.0/adam-and-jc.jpg)
 
 Third public release, [revision-v2.0.0](https://github.com/davhuit/DXController-Revision/releases/tag/revision-v2.0.0).
 
