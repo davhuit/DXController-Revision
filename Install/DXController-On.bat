@@ -20,24 +20,32 @@ echo The first time, a copy of each ini file was kept (.before-DXController).
 echo.
 echo In Steam, also turn off Steam Input for Deus Ex: Properties, Controller.
 echo Start a NEW GAME: saves made without the mod are not supported.
+echo.
+powershell -NoProfile -Command "Write-Host ([regex]::Unescape('TERMIN\u00C9 : le mod est activ\u00E9.\nLa premi\u00E8re fois, une copie de chaque fichier ini a \u00E9t\u00E9 gard\u00E9e (.before-DXController).\n\nDans Steam, d\u00E9sactivez aussi Steam Input pour Deus Ex : Propri\u00E9t\u00E9s, Manette.\nCommencez une NOUVELLE PARTIE : les sauvegardes faites sans le mod ne sont pas prises en charge.'))"
 goto end
 :notfound
 echo ERROR: Revision not found. Put this file in Deus Ex\Revision\System.
+powershell -NoProfile -Command "Write-Host ([regex]::Unescape('ERREUR : Revision introuvable. Mettez ce fichier dans Deus Ex\\Revision\\System.'))"
 goto end
 :noini
 echo ERROR: start Revision once, up to the main menu, close it, and try again.
+powershell -NoProfile -Command "Write-Host ([regex]::Unescape('ERREUR : lancez Revision une fois, jusqu\u0027au menu principal, fermez-le et r\u00E9essayez.'))"
 goto end
 :nofiles
 echo ERROR: DXController.u, DXCRev.dll or SDL3.dll is missing in Revision\System.
+powershell -NoProfile -Command "Write-Host ([regex]::Unescape('ERREUR : il manque DXController.u, DXCRev.dll ou SDL3.dll dans Revision\\System.'))"
 goto end
 :running
 echo ERROR: the game is still open. Close it and try again.
+powershell -NoProfile -Command "Write-Host ([regex]::Unescape('ERREUR : le jeu est encore ouvert. Fermez-le et r\u00E9essayez.'))"
 goto end
 :partly
 echo WARNING: some lines were not found, see above. Change them by hand (README).
+powershell -NoProfile -Command "Write-Host ([regex]::Unescape('ATTENTION : certaines lignes n\u0027ont pas \u00E9t\u00E9 trouv\u00E9es, voir plus haut. Changez-les \u00E0 la main (README).'))"
 goto end
 :failed
 echo ERROR: the ini files could not be changed. Change them by hand (README).
+powershell -NoProfile -Command "Write-Host ([regex]::Unescape('ERREUR : les fichiers ini n\u0027ont pas pu \u00EAtre modifi\u00E9s. Changez-les \u00E0 la main (README).'))"
 :end
 echo.
 pause
