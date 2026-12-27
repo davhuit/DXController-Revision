@@ -37,7 +37,7 @@ const LEVEL_SAME   = 0;
 const LEVEL_ABOVE  = 1;
 const LEVEL_BELOW  = 2;
 
-// The markers, the oldest goal first.
+// The markers, in the order of the Goals screen: the newest goal first.
 var int markCount;
 var vector spots[12];
 var byte levels[12];
@@ -82,7 +82,6 @@ function Refresh()
         return;
     refreshTime = Player.Level.TimeSeconds;
 
-    // The game puts the new ones first.
     for (goal = Player.FirstGoal; (goal != None) && (n < MAX_MARKS); goal = goal.Next)
         if (!goal.bCompleted && ((mode == MODE_ALL) || (goal.bPrimaryGoal == (mode == MODE_PRIMARY))))
         {
@@ -91,8 +90,13 @@ function Refresh()
         }
 
     playerSpot = Player.Location;
-    for (i = n - 1; i >= 0; i--)
+    for (i = 0; i < n; i++)
     {
+        // Numbered as in the Goals screen, with those that have no marker.
+        if (goals[i].bPrimaryGoal)
+            primaries++;
+        else
+            secondaries++;
         if (!FindSpot(goals[i].goalName, spot))
             continue;
         spots[markCount] = spot;
@@ -104,13 +108,11 @@ function Refresh()
             levels[markCount] = LEVEL_SAME;
         if (goals[i].bPrimaryGoal)
         {
-            primaries++;
             bPrimary[markCount] = 1;
             numbers[markCount] = primaries;
         }
         else
         {
-            secondaries++;
             bPrimary[markCount] = 0;
             numbers[markCount] = secondaries;
         }
