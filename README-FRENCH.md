@@ -338,7 +338,7 @@ augmentations une par une, niveaux... En utiliser un bloque les succès pour la 
 
 Le texte est trop petit de là où vous êtes ? Mettez **Settings > Display > UI Scaling** sur **Dynamic**. Cette option de
 Revision agrandit les menus, le HUD et les dialogues, le double en 1920x1080. Sur les
-pages les plus longues, la légende se place alors à côté du menu, pour ne pas cacher ses boutons.
+pages les plus longues, la légende se déplace alors, pour ne pas cacher les boutons.
 
 ![L'inventaire avec UI Scaling sur Dynamic, en 1920x1080](docs/screenshots/v2.0/ui-scaling-inventory.jpg)
 

@@ -20,6 +20,7 @@ const HINT_GAP     = 20.0;   // gap between adjacent hints
 const STRIP_PADX   = 12.0;   // horizontal padding inside the veil
 const STRIP_PADY   = 6.0;    // vertical padding inside the veil
 const STRIP_H      = 16.0;   // hint row height (== ControllerButtonHint.ICON_SIZE)
+const STRIP_THIN   = 3.0;    // same as STRIP_PADY, inside a screen (AvoidScreen)
 const STRIP_MARGIN = 8.0;    // gap below the active screen's bottom edge
 
 event DrawWindow(GC gc)
@@ -30,6 +31,7 @@ event DrawWindow(GC gc)
     local float totalW, startX, y;
     local float sx, sy, sw, sh;
     local float fx;
+    local float padY;
     local float gx, gy;
     local string gid;
     local Texture gtex;
@@ -84,6 +86,8 @@ event DrawWindow(GC gc)
             totalW += HINT_GAP;
     }
 
+    padY = STRIP_PADY;
+
     // Placement: BottomCenter (default) centres the strip at the active
     // screen's bottom edge; ScreenTopRight pins it to the viewport's
     // top-right corner, independent of the active screen's bounds.
@@ -107,7 +111,7 @@ event DrawWindow(GC gc)
         startX = (width - totalW) * 0.5;
         if (startX < STRIP_PADX)
             startX = STRIP_PADX;
-        AvoidScreen(nav, totalW, startX, y);
+        AvoidScreen(nav, totalW, startX, y, padY);
     }
 
     // Two-pass dark veil so the legend stays readable over any
@@ -115,9 +119,9 @@ event DrawWindow(GC gc)
     // "no GC blend style gives a uniform translucent fill" quirk.
     // Modulate the scene toward black, then add a flat dark floor.
     sx = startX - STRIP_PADX;
-    sy = y - STRIP_PADY;
+    sy = y - padY;
     sw = totalW + 2.0 * STRIP_PADX;
-    sh = STRIP_H + 2.0 * STRIP_PADY;
+    sh = STRIP_H + 2.0 * padY;
     // (Modulated draws ignore the GC tile colour — the texel value of
     // the Veil texture, flat 32 = x0.25, carries the strength.)
     gc.SetStyle(DSTY_Modulated);
@@ -154,17 +158,18 @@ function DrawScopeHints(GC gc)
 
 // Revision port: a screen as tall as the viewport (UI scaling on Dynamic or HiDPI in 1920x1080)
 // leaves no room under it, and the strip lands on its buttons. It then goes to the first free
-// place: between the buttons of the left and those of the right, to the right of the screen, or
-// at the top, next to the title. If it fits nowhere, it stays centred.
-function AvoidScreen(MenuNavController nav, float totalW, out float startX, out float y)
+// place: just above the buttons, under the help text, between the buttons of the left and those of
+// the right, to the right of the screen, or at the top, next to the title. If it fits nowhere, it
+// stays centred.
+function AvoidScreen(MenuNavController nav, float totalW, out float startX, out float y, out float padY)
 {
     local MenuUIWindow scr;
     local MenuUIActionButtonBarWindow bar;
     local MenuUIActionButtonWindow btn;
     local Window rootWin, content;
-    local float ox, oy, leftEnd, rightStart, stripW, stripH, screenRight;
+    local float ox, oy, leftEnd, rightStart, stripW, stripH, screenRight, barY, thinH;
     local int i;
-    local bool bTop;
+    local bool bInside;
 
     scr = MenuUIWindow(nav.screen);
     if (scr == None)
@@ -182,18 +187,33 @@ function AvoidScreen(MenuNavController nav, float totalW, out float startX, out 
     if (content == None)
         return;
 
-    // The HDTP pages do not all have the same height: same place for all six, at the top, or the
-    // strip would jump from one page to the next.
-    bTop = (height < 560.0) && (scr.IsA('MenuScreenHDTP') || scr.IsA('MenuScreenHDTPPage2')
-        || scr.IsA('MenuScreenHDTPPage6'));
-
-    // Room under the screen: nothing to do.
+    // Is there room just above the buttons?
     content.ConvertCoordinates(content, 0.0, 0.0, rootWin, ox, oy);
-    if (!bTop && (y - STRIP_PADY >= oy + content.height - 2.0))
+    barY = oy;
+    thinH = STRIP_H + 2.0 * STRIP_THIN;
+    if ((bar != None) && (scr.winHelp != None) && (bar.width >= stripW))
+    {
+        scr.winHelp.ConvertCoordinates(scr.winHelp, 0.0, 0.0, rootWin, leftEnd, rightStart);
+        bInside = (barY - (rightStart + scr.winHelp.height) >= thinH + 1.0);
+    }
+
+    // Room under the screen: nothing to do. Except on the HDTP and Revision Settings pages: they
+    // do not all have the same height, and the strip would jump from one page to the next.
+    if ((y - STRIP_PADY >= oy + content.height - 2.0)
+        && !(bInside && (height < 560.0) && (scr.IsA('MenuScreenHDTP') || scr.IsA('MenuScreenHDTPPage2')
+            || scr.IsA('MenuScreenHDTPPage6') || scr.IsA('RevMenuScreenRevision'))))
         return;
 
+    if (bInside)
+    {
+        padY = STRIP_THIN;
+        startX = ox + (bar.width - totalW) * 0.5;
+        y = barY - 1.0 - STRIP_THIN - STRIP_H;
+        return;
+    }
+
     // Between the buttons.
-    if ((bar != None) && !bTop)
+    if (bar != None)
     {
         leftEnd = ox;
         rightStart = ox + bar.width;
@@ -219,7 +239,7 @@ function AvoidScreen(MenuNavController nav, float totalW, out float startX, out 
     // To the right of the screen, at the bottom.
     scr.ConvertCoordinates(scr, 0.0, 0.0, rootWin, ox, oy);
     screenRight = ox + scr.width;
-    if (!bTop && (width - screenRight >= stripW))
+    if (width - screenRight >= stripW)
     {
         startX = (screenRight + width - totalW) * 0.5;
         return;
@@ -233,10 +253,7 @@ function AvoidScreen(MenuNavController nav, float totalW, out float startX, out 
     if (width - leftEnd < stripW)
         return;
     startX = FMax(leftEnd, screenRight - stripW) + STRIP_PADX;
-    if (bTop)
-        y = 3.0 + STRIP_PADY;
-    else
-        y = FMax(0.0, oy + scr.winTitle.titleHeight - stripH) + STRIP_PADY;
+    y = FMax(0.0, oy + scr.winTitle.titleHeight - stripH) + STRIP_PADY;
 }
 
 // Top y of the hint row: just below the active screen's bottom edge,

@@ -326,7 +326,7 @@ was used: turn it back Off when you are done.
 
 Is the text too small from where you sit? Set **Settings > Display > UI Scaling** to **Dynamic**. This option of Revision
 enlarges the menus, the HUD and the dialogues, twice as large in 1920x1080. On the
-longest pages, the legend then moves next to the menu, so as not to cover its buttons.
+longest pages, the legend then moves, so as not to cover the buttons.
 
 ![The inventory with UI Scaling on Dynamic, in 1920x1080](docs/screenshots/v2.0/ui-scaling-inventory.jpg)
 

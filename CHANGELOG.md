@@ -1221,12 +1221,10 @@ Then with the mouse, without the gamepad at all.
 
 **The legend over the buttons.** Hiei- plays with small menus. With the original settings of Revision, they are twice as large in
 1920x1080, and the legend covered the buttons of the longest pages. It now goes to the first free place: under the menu,
-between its buttons, to its right, or at the top, next to the title.
+just above its buttons, between them, to its right, or at the top, next to the title.
 
 | Before | After |
 |---|---|
-| ![The legend covers the Gameplay Assists button](docs/screenshots/v2.0/legend-before.jpg) | ![The legend between the buttons](docs/screenshots/v2.0/legend-after.jpg) |
+| ![The legend covers Restore Defaults, Next Page and OK](docs/screenshots/v2.0/legend-before.jpg) | ![The legend above the buttons](docs/screenshots/v2.0/legend-after.jpg) |
 
-On the HDTP pages, there is no room at the bottom: it is at the top.
-
-![The legend at the top, next to the title](docs/screenshots/v2.0/legend-top.jpg)
+Hiei- then went through the menus again, with the mouse and the gamepad in turn, Survival included: about 200 screens, no crash.

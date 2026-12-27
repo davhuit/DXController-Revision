@@ -1312,12 +1312,11 @@ presque à chaque fois. Premier suspect : la légende, modifiée quelques minute
 
 **La légende sur les boutons.** Hiei- joue avec de petits menus. Avec les réglages d'origine de Revision, ils sont deux fois
 plus grands en 1920x1080, et la légende cachait les boutons des pages les plus longues. Elle va maintenant à la première place
-libre : sous le menu, entre ses boutons, à sa droite, ou en haut, à côté du titre.
+libre : sous le menu, juste au-dessus de ses boutons, entre eux, à sa droite, ou en haut, à côté du titre.
 
 | Avant | Après |
 |---|---|
-| ![La légende cache le bouton Gameplay Assists](docs/screenshots/v2.0/legend-before.jpg) | ![La légende entre les boutons](docs/screenshots/v2.0/legend-after.jpg) |
+| ![La légende cache Restore Defaults, Next Page et OK](docs/screenshots/v2.0/legend-before.jpg) | ![La légende au-dessus des boutons](docs/screenshots/v2.0/legend-after.jpg) |
 
-Sur les pages HDTP, il n'y a pas de place en bas : elle est en haut.
-
-![La légende en haut, à côté du titre](docs/screenshots/v2.0/legend-top.jpg)
+Hiei- a ensuite refait le tour des menus, à la souris et à la manette tour à tour, Survival compris : environ 200 écrans, aucun
+plantage.
