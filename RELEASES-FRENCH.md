@@ -8,6 +8,8 @@
 
 [![Voir le trailer de la 2.0 sur YouTube](docs/screenshots/v2.0/trailer.jpg)](https://www.youtube.com/watch?v=H4j5eQ3DKWU)
 
+▶ **[Voir le trailer de la 2.0 sur YouTube](https://www.youtube.com/watch?v=H4j5eQ3DKWU)**
+
 Troisième version publique de **DXController-Revision**, le support des manettes pour *Deus Ex: Revision* 1.7.5 (Steam). Elle regroupe tout ce qui a été fait depuis la v1.5.0 (versions 1.6 à 2.0 de l'[historique](CHANGELOG-FRENCH.md)), dans les cinq styles de jeu.
 
 ### Gameplay Assists : 13 options, toutes désactivées par défaut

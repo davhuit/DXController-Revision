@@ -5,6 +5,8 @@ Support manette pour Deus Ex: Revision. Portage de [DXController](https://github
 
 [![Voir le trailer de la 2.0 sur YouTube](docs/screenshots/v2.0/trailer.jpg)](https://www.youtube.com/watch?v=H4j5eQ3DKWU)
 
+▶ **[Voir le trailer de la 2.0 sur YouTube](https://www.youtube.com/watch?v=H4j5eQ3DKWU)**
+
 **Téléchargement :** [dernière version](https://github.com/davhuit/DXController-Revision/releases/latest)
 (`DXCRev.dll`, `SDL3.dll`, `DXController.u`), puis suivez l'[installation](#installation)
 ou le [guide Steam en français](https://steamcommunity.com/sharedfiles/filedetails/?id=3855717726).

@@ -5,6 +5,8 @@ Gamepad support for Deus Ex: Revision. Port of [DXController](https://github.com
 
 [![Watch the 2.0 trailer on YouTube](docs/screenshots/v2.0/trailer.jpg)](https://www.youtube.com/watch?v=H4j5eQ3DKWU)
 
+▶ **[Watch the 2.0 trailer on YouTube](https://www.youtube.com/watch?v=H4j5eQ3DKWU)**
+
 **Download:** [latest release](https://github.com/davhuit/DXController-Revision/releases/latest)
 (`DXCRev.dll`, `SDL3.dll`, `DXController.u`), then follow [Installation](#installation)
 or the [Steam guide](https://steamcommunity.com/sharedfiles/filedetails/?id=3855382507).
