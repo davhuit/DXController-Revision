@@ -1,7 +1,7 @@
 # DXController-Revision
 Gamepad support for Deus Ex: Revision. Port of [DXController](https://github.com/dsgls/DXController)
 
-[Version française](README-FRENCH.md) · [Changelog](CHANGELOG.md)
+[Version française](README-FRENCH.md) · [Changelog](CHANGELOG.md) · [All 255 achievements](ACHIEVEMENTS.md)
 
 [![Watch the 2.0 trailer on YouTube](docs/screenshots/v2.0/trailer.jpg)](https://www.youtube.com/watch?v=H4j5eQ3DKWU)
 
@@ -253,6 +253,11 @@ The whole list, even the smallest things, on top of what DXController already do
 **Installation**
 
 - DXController-On.bat changes the settings by itself, DXController-Off.bat puts them back
+
+## Achievements
+
+Revision has 255 Steam achievements, and they still work with the mod. Many are hidden or described by a joke:
+**[the full list, and how to unlock each one](ACHIEVEMENTS.md)** (spoilers).
 
 ## Coming next?
 

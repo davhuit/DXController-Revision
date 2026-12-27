@@ -1,7 +1,7 @@
 # DXController-Revision
 Support manette pour Deus Ex: Revision. Portage de [DXController](https://github.com/dsgls/DXController)
 
-[English version](README.md) · [Notes de version](RELEASES-FRENCH.md) · [Historique (CHANGELOG en français)](CHANGELOG-FRENCH.md)
+[English version](README.md) · [Notes de version](RELEASES-FRENCH.md) · [Historique (CHANGELOG en français)](CHANGELOG-FRENCH.md) · [Les 255 succès](ACHIEVEMENTS-FRENCH.md)
 
 [![Voir le trailer de la 2.0 sur YouTube](docs/screenshots/v2.0/trailer.jpg)](https://www.youtube.com/watch?v=H4j5eQ3DKWU)
 
@@ -262,6 +262,11 @@ La liste complète, même les plus petits, en plus de ce que fait déjà DXContr
 **Installation**
 
 - DXController-On.bat installe les réglages tout seul, DXController-Off.bat les enlève
+
+## Succès
+
+Revision a 255 succès Steam, et ils marchent toujours avec le mod. Beaucoup sont cachés, ou décrits par une blague :
+**[la liste complète, et comment débloquer chacun](ACHIEVEMENTS-FRENCH.md)** (spoilers).
 
 ## À venir ?
 
