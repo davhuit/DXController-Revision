@@ -248,10 +248,11 @@ event DrawWindow(GC gc)
             x = width * (0.5 + dx * OVAL_X);
             y = height * (0.5 + dy * OVAL_Y);
         }
+        AvoidDisplays(s, labelW, labelH, x, y);
         x = int(x);
         y = int(y);
 
-        // The label goes where there is room, under those already there. Out of sight, the
+        // The label goes where there is room, next to those already there. Out of sight, the
         // icon goes with it.
         if (x > width * 0.7)
             labelX = int(x - LABEL_GAP * s - labelW);
@@ -261,7 +262,10 @@ event DrawWindow(GC gc)
         for (j = 0; j < i; j++)
             if ((Abs(labelX - usedX[j]) < labelW + ICON * s) && (Abs(labelY - usedY[j]) < labelH + 2.0))
             {
-                labelY = usedY[j] + labelH + 2.0;
+                if (y > height * 0.6)
+                    labelY = usedY[j] - labelH - 2.0;       // the belt is below
+                else
+                    labelY = usedY[j] + labelH + 2.0;
                 j = -1;         // again from the first one
             }
         usedX[i] = labelX;
@@ -289,6 +293,49 @@ event DrawWindow(GC gc)
         }
         DrawLabel(gc, i, labelX, labelY, labelW, labelH);
     }
+}
+
+// Not under the messages, the radar nor the belt: the closest place next to them.
+function AvoidDisplays(float s, float labelW, float labelH, out float x, out float y)
+{
+    local DXCHUD hud;
+    local float up, side;
+
+    hud = DXCHUD(GetParent());
+    if (hud == None)
+        return;
+    up = labelH * 0.5 + ARROW_GAP * s;
+    side = (ARROW_GAP + SMALL_ICON * 0.5) * s;
+    if (IsUnder(hud.msgLog, x, y, side, labelW, labelH))
+        y = hud.msgLog.y + hud.msgLog.height + up;
+    if (IsUnder(hud.infolink, x, y, side, labelW, labelH))
+        y = hud.infolink.y + hud.infolink.height + up;
+    if (IsUnder(hud.belt, x, y, side, labelW, labelH))
+        y = hud.belt.y - up;
+    if (IsUnder(hud.barkDisplay, x, y, side, labelW, labelH))
+        y = hud.barkDisplay.y - up;
+    if (IsUnder(hud.radarDisplay, x, y, side, labelW, labelH))
+        x = hud.radarDisplay.x + hud.radarDisplay.width + side;
+}
+
+function bool IsUnder(Window display, float x, float y, float side, float labelW, float labelH)
+{
+    local float left, right;
+
+    if ((display == None) || !display.IsVisible() || (display.width < 2.0))
+        return False;
+    if (x > width * 0.7)
+    {
+        left = x - side - labelW;
+        right = x + side;
+    }
+    else
+    {
+        left = x - side;
+        right = x + side + labelW;
+    }
+    return (right > display.x) && (left < display.x + display.width)
+        && (y + labelH * 0.5 > display.y) && (y - labelH * 0.5 < display.y + display.height);
 }
 
 function DrawLabel(GC gc, int i, float x, float y, float w, float h)
