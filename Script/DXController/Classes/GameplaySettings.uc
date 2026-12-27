@@ -60,11 +60,15 @@ var config bool StrictRefusal;
 // comes from the augmentations. 1 and 2: on and off, from the first versions.
 var config int RadarMode;
 
+// Where the current goals are, on the screen and on the radar, see DXCHUDObjectives. Keyboard and
+// mouse too.
+var config bool ObjectiveMarkers;
+
 // Cheats page, first row. The game turns cheats off when a save is loaded:
 // DXCPlayer.UpdateRotation turns them on again.
 var config bool CheatsEnabled;
 
-// Restore Defaults, from either page: the thirteen options. Not the cheats, which are not on
+// Restore Defaults, from either page: the fourteen options. Not the cheats, which are not on
 // these pages.
 static function ResetAll()
 {
@@ -81,6 +85,7 @@ static function ResetAll()
     Default.WalkPickUp = False;
     Default.LootCrates = False;
     Default.StrictRefusal = False;
+    Default.ObjectiveMarkers = False;
     StaticSaveConfig();
 }
 
@@ -98,6 +103,7 @@ defaultproperties
     LootCrates=False
     AutoKeys=False
     StrictRefusal=False
+    ObjectiveMarkers=False
     RadarMode=0
     CheatsEnabled=False
 }

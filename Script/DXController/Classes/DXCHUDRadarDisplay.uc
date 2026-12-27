@@ -184,6 +184,7 @@ function DrawRadar(GC gc)
         }
     }
     highest = Max(highest, DrawDevices(gc, view));
+    DrawObjectives(gc, view);
     gc.SetTileColor(colPlayer);
     gc.DrawTexture(int(BOX_W * 0.5) - PLAYER_CELL / 2, int(LABEL_H + BOX_H * 0.5) - PLAYER_CELL / 2,
         PLAYER_CELL, PLAYER_CELL, 0, 4 * CELL, Texture'DXController.RadarArrows');
@@ -206,10 +207,15 @@ function DrawRadar(GC gc)
 // Where it goes in the box. False if it is outside; bEdge: kept on the edge instead.
 function bool Place(Actor A, rotator view, bool bEdge, out float x, out float y)
 {
+    return PlaceSpot(A.Location, view, bEdge, x, y);
+}
+
+function bool PlaceSpot(vector spot, rotator view, bool bEdge, out float x, out float y)
+{
     local vector offset;
     local float dots;
 
-    offset = (A.Location - Player.Location) << view;    // X ahead, Y to the right
+    offset = (spot - Player.Location) << view;    // X ahead, Y to the right
     offset.Z = 0;
     dots = VSize(offset) / unitsPerDot;
     if ((dots > 0.0) && (dots < NEAR_DOTS))
@@ -222,6 +228,25 @@ function bool Place(Actor A, rotator view, bool bEdge, out float x, out float y)
         y = FClamp(y, LABEL_H + EDGE + 1.0, LABEL_H + BOX_H - EDGE - 1.0);
     }
     return (x > EDGE) && (x < BOX_W - EDGE) && (y > LABEL_H + EDGE) && (y < LABEL_H + BOX_H - EDGE);
+}
+
+// The objective markers, on the edge when they are too far.
+function DrawObjectives(GC gc, rotator view)
+{
+    local DXCHUDObjectives obj;
+    local float x, y;
+    local int i;
+
+    if (DXCHUD(GetParent()) != None)
+        obj = DXCHUD(GetParent()).objectives;
+    if (obj == None)
+        return;
+    obj.Refresh();
+    for (i = 0; i < obj.markCount; i++)
+    {
+        PlaceSpot(obj.spots[i], view, True, x, y);
+        obj.DrawRadarIcon(gc, i, x, y);
+    }
 }
 
 // Cameras and turrets. Returns the highest alert. Those that are off are not shown.
