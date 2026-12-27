@@ -56,13 +56,14 @@ par cœur : tout ce qui servira aux autres niveaux se règle donc là.
 | Quelqu'un derrière, en regardant le sol : la flèche indiquait le mauvais côté | calculée avec les angles, comparée au radar |
 | Deux objectifs chez Manderley : deux fois le même marqueur | un seul |
 
-Un deuxième passage, sur toute la mission, en a trouvé d'autres. C'est écrit, mais **pas encore testé** (build 2.0.1) :
+Un deuxième passage, sur toute la mission, en a trouvé d'autres. Corrigé dans le build 2.0.1 :
 
 - **Le mauvais étage.** Au QG de l'UNATCO, Anna Navarre avait une croix depuis le Level 2, alors qu'elle est au Level 1,
   et Manderley aussi depuis l'étage au-dessus de lui. On le voit sur l'image tout en haut de cette page : S1, c'est Anna, et sa
   croix devrait être un triangle. Les étages du QG sont proches, environ 2 mètres entre Manderley et la salle de pause,
   et le mod en voulait 3. Il comparait aussi le milieu des corps, et Manderley est assis, sur une estrade.
-  Il compare maintenant le sol sous chacun, avec des hauteurs lues dans les sauvegardes de Hiei-.
+  Il compare maintenant le sol sous chacun, avec des hauteurs lues dans les sauvegardes de Hiei-. **Vérifié**
+  en retournant au QG : plus d'erreur d'étage.
 - **Une étiquette loin de son icône.** Près du bord droit, ou à côté d'un marqueur hors de vue, une étiquette pouvait se
   retrouver sous une autre. Ceux qui sont visibles sont maintenant placés en premier.
 - **Par-dessus la roue des armes.** Les marqueurs sont maintenant cachés tant qu'une roue est ouverte.

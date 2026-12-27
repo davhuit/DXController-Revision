@@ -56,13 +56,14 @@ now, so everything that will serve for the other levels is settled there.
 | Someone behind, while looking at the floor: the arrow pointed the wrong way | computed from the angles, checked against the radar |
 | Two goals about Manderley: twice the same marker | only one |
 
-A second run, on the whole mission, found more. They are written, **not tested yet** (build 2.0.1):
+A second run, on the whole mission, found more. Fixed in the build 2.0.1:
 
 - **The wrong floor.** In the UNATCO HQ, Anna Navarre had a cross from Level 2, though she is on Level 1, and so did
   Manderley from the floor above him. It can be seen in the picture at the top of this page: S1 is Anna, and her cross should
   be a triangle. The floors of the HQ are close together, about 2 metres between Manderley and the break room, and the mod
   wanted 3. It also compared the middle of the bodies, and Manderley is sitting, on a platform. Now it compares
-  the floor under each one, with heights read in Hiei-'s saves.
+  the floor under each one, with heights read in Hiei-'s saves. **Checked** on a new visit of the HQ: no more
+  wrong floor.
 - **A label away from its icon.** Near the right edge, or next to a marker out of sight, a label could end up under
   another one. Those in sight are now placed first.
 - **Over the weapon wheel.** The markers are now hidden while a wheel is open.
