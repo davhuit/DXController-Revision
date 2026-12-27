@@ -5,675 +5,12 @@
 [Version française](CHANGELOG-FRENCH.md) · [README](README.md)
 
 History of the DXController port to Deus Ex: Revision, including the dead ends.
-Newest last.
+Newest version first; inside a version, in the order things were done.
 
 All code, analysis and fixes in this port were done by Claude (Anthropic's AI assistant).
 Hiei- had the original idea, made suggestions, compiled the script part (UCC on Windows)
 and did all the in-game testing (Xbox One pad, French AZERTY keyboard); "crash", "works"
 etc. below are his reports.
-
-## 0. Starting point
-
-- [DXController](https://github.com/dsgls/DXController) adds Xbox gamepad support to the
-  original Deus Ex. Its gamepad backend (SDL3) lives in a custom `DeusEx.exe` launcher, and
-  it modifies `DeusEx.u` (about 550 lines, mostly in `DeusExPlayer`).
-- [DXController-French](https://github.com/davhuit/DXController-French) is the French adaptation.
-- Question: can it run on Deus Ex: Revision?
-
-## 1. Feasibility study
-
-- Revision runs on its own closed `Revision.exe`, which also hosts a native class
-  (`RevisionInternal.LaunchSystem`). DXController's launcher cannot replace it.
-- Revision's `DeusEx.dll` and `WinDrv.dll` are byte-identical to the stock ones; its input
-  chain is the stock one (`Input=Extension.InputExt`, `UseJoystick=False`).
-- Idea: Unreal Engine 1 loads `<Package>.dll` by itself as soon as an ini line names a
-  class of that package (Revision already does this for `WinDrvLite`, `D3D9Drv`,
-  `SteamDrv`). So the gamepad code can live in a native package DLL, without any launcher.
-
-## 2. Prototype `DXCRev.dll` (XInput)
-
-Built from Linux with clang + lld-link against the UE1 headers/import libs shipped in the
-DXController repo (no Visual Studio available). Required small fixes so clang accepts the
-1999-era headers (missing `&` on a member-function pointer, `for` scope, friend default
-arguments, a case mismatch in an include) and a hand-written DLL entry point that runs the
-static constructors (class registration).
-
-`DXCRev.PadInput` subclasses `Extension.InputExt`; activated with
-`Input=DXCRev.PadInput` in `RevisionDefault.ini`. It reads the pad with XInput and sends
-keyboard/mouse events (WASD-like movement keys looked up in the player's bindings, so AZERTY
-works; right stick as mouse movement).
-
-- **v1**: pad worked in the main menu, then **crash** on entering the game:
-  `Assertion failed: initCount == 0` in `XRootWindow::InitializeWindows`
-  (`XRFRootWindowNatives::PostRender`). Unplugging the pad avoided it.
-  Cause: events were injected from `ReadInput`, i.e. in the middle of the level tick, while
-  Revision's UI was creating its windows.
-- **v2**: events moved to a Windows timer on the game window (message pump, between
-  frames, like real keyboard/mouse). No more crash. Right stick (camera) worked; left stick
-  did not move the player; A (jump) worked.
-- **v3** (wrong guess): assumed WinDrv's `GetKeyState` reconciliation released the fake
-  keys, and moved held actions to free `Joy*` slots. Movement still broken, and the D-pad
-  stopped working in menus. Reverted.
-- **v4**: the real cause was the missing `IST_Hold` event. The engine needs one every
-  frame for held keys (this is what moves the player); WinDrv generates it for real keys
-  only. The DLL now sends it. Player moves (slowly, since movement was digital) and
-  automatic fire works when the trigger is held.
-
-**Feasibility confirmed**: gamepad control of Revision with the stock `Revision.exe`, no
-change to `DeusEx.u`, one DLL plus one ini line.
-
-## 3. Step 1: DXController's real backend in the DLL
-
-- Repository `DXController-Revision` created (GPLv3, like DXController).
-- DXController's `CGamepad` (SDL3: analog sticks, radial deadzone, response curves,
-  button/axis remapping through `[DXController.GamepadButtonMap]` /
-  `[DXController.GamepadAxisMap]`) compiled unchanged into `DXCRev.dll`.
-- The cross build has no C++ standard library for this target, so `Native/compat/` provides
-  minimal `vector`/`wstring`/`function` and C runtime declarations (functions imported from
-  `msvcr120.dll`, which ships with Revision). `check-imports.py` verifies every imported
-  function exists in Revision's DLLs.
-- Polling: once per frame, outside the level tick (`ReadInput` posts a message to the game
-  window, the subclassed window procedure polls when the pump dispatches it).
-- First test: sticks fine, but **A fired, the camera was 6x too fast, Back/Start/menus did
-  nothing**. These were Revision's own old pad bindings (`Joy1=Fire`,
-  `JoyU=Axis aturn speed=5.9`...): DXController's bindings were not applied.
-- Fixes:
-  - bindings applied by key number and **re-applied every frame**; the log then showed that
-    Revision reloads its own pad bindings on every level change;
-  - temporary menu navigation: D-pad/A/B/Start offered to the UI as arrows/Space/Escape;
-  - **memory bug in the cross build**: the log showed a date, then a Windows path, instead
-    of the pad name. With `wchar_t` = `TCHAR` (`/Zc:wchar_t-`), placement `new` on a
-    `wchar_t` buffer picked Unreal's `operator new(size_t, const TCHAR*)`, which allocates
-    instead of constructing, so every string of the gamepad code was garbage. Fixed with
-    `static_cast<void*>`.
-  - Back temporarily bound to the inventory (`TogglePlayerMenuWindow` is a DXController
-    addition to `DeusExPlayer`).
-- Tested: all buttons, button remapping (A and Y swapped through the ini), Start skips the
-  intro, menu navigation, Back opens the inventory and B closes it.
-
-## 4. Revision's script packages have no source
-
-- `ucc batchexport` (UCC and `Editor.dll` from the Deus Ex SDK, now in `Script/UCC/`)
-  exports 0 classes for `Revision.u`, `RF.u`, `RevisionUI.u` and only 9 for Revision's
-  `DeusEx.u`: Revision strips the source text.
-- Consequence: Revision's `DeusEx.u` cannot be rebuilt, so DXController's edits to it must
-  move into our own classes.
-- The project owner decompiled the packages with UE Explorer, as a private reference for
-  interoperability only (never committed). It showed the class chain
-  (`RevConsole` -> `RFConsole` -> `Console`, `RevRootWindow` -> `RFRootWindow` ->
-  `DeusExRootWindow`, `RevJCDentonMale` -> `RFPlayer` -> `Human`) and the
-  `MutateNewChild` hook Revision uses to swap stock windows for its own.
-
-## 5. Step 2: the script part (`DXController.u`)
-
-Compiled with UCC on Windows by the project owner (`DXCRev-make.bat` in `Revision\System`);
-Claude reads `UCC.log`.
-
-- First brick: `ControllerConsole` on top of `RevConsole` (RT fire, LT scope/laser,
-  L-stick click crouch, `TogglePlayerMenuWindow`). The gamepad state DXController kept on
-  `DeusExPlayer` is kept on the console instead. Compiled first try; RB no longer fires.
-- Then the **whole script part** (75 classes): `ControllerRootWindow` on `RevRootWindow`
-  (`Root=` in the ini), wheels, on-screen keyboard, settings screen, menu navigation. Ported
-  edits: DeusExPlayer state/handlers moved to the console; security-camera pan/zoom moved
-  into its nav controller; travel cleanup through the console's `PrePaintProgress` (no
-  `PreTravel` hook without a player subclass); textures regenerated with the mod's asset
-  scripts. Compile errors fixed: a function placed before `var` declarations, unnecessary
-  casts (UnrealScript rejects them).
-- First test: player, buttons and triggers fine, but **A and the D-pad did nothing in menus**
-  (B did), and Start no longer skipped the intro.
-  - Cause: Revision replaces most stock screens with subclasses (`MenuMain` ->
-    `RevMenuMain`, `PersonaScreenInventory` -> `RevPersonaScreenInventory`...), and
-    DXController looks up nav controllers by exact class. Now the most-derived registered
-    ancestor matches. Persona-tab lookup does the same (excluding medbot screens).
-  - Start: with no menu on screen (intro), it now reaches its binding (`ShowMainMenu`).
-  - The DLL's temporary menu navigation is disabled when the script part is installed.
-- Revision's own "Story" campaign screen (`RevMenuNewGame2`, not derived from a stock
-  screen): generic `MenuUIMenuWindow` navigation fallback added.
-- **A did not advance conversations**: Revision's `RFConWindowActive.VirtualKeyPressed`
-  returns true for every key it does not handle, so pad buttons never bubble up to the root
-  window. `DXCConWindowActive` lets them through and is swapped in through
-  `MutateNewChild`. Works.
-- Settings and debug flags were read from `DeusEx.ini` (`config(DeusEx)`); under Revision
-  the system ini is `Revision.ini`. Fixed (this also makes the settings screen and the DLL
-  share `[DXController.ControllerSettings]`).
-- Tested: persona menu navigation, LB/RB tab switching, reopening on the last tab.
-- **Wheels did not appear**: the travel cleanup called `Hide()` on the wheel, and
-  `PrePaintProgress` also fires on the first map load, so the wheel stayed hidden. Fixed;
-  weapon (LB) and augmentation (RB) wheels confirmed working.
-
-  ![Augmentation wheel in Revision](docs/screenshots/aug-wheel.jpg)
-
-## 6. Crash after the mission-start autosave
-
-- Two reports of `General protection fault` in `TickAllActors <- ULevelPatch::Tick`, right
-  after Revision's automatic save on entering a map (the save reloads the level), when
-  jumping repeatedly with the pad. Not reproduced with the keyboard (Space). The log has no
-  native detail beyond the call chain.
-- First change: `IST_Hold` events moved from inside the level tick to the message pump.
-  Crash reproduced again by spamming jump during the save.
-- Current fix: no pad events during a save/load and for 0.5 s after it (game reports
-  `LevelAction != None`, or a frame longer than 0.15 s). Spamming A during the save no
-  longer crashes, and the pad does not feel disabled.
-
-## 7. Settings menu
-
-- `DXCMenuSettings` (subclass of Revision's `RevMenuSettings`, swapped in through
-  `MutateNewChild`) inserts DXController's "Controller" and "Autosave" buttons before
-  "Previous Menu". First version: wrong spacing (took the double gap before "Previous
-  Menu" as the step) and a ghost "Previous Menu" at the top: Revision's
-  `CreateMenuButtons` loops over 12 slots while `NewButtonNames` has 11, so a full list
-  reads past the end. Fixed with a fixed 36 px step and a bounded `CreateMenuButtons`.
-
-  | Before | After |
-  |---|---|
-  | ![Settings menu, first version](docs/screenshots/settings-menu-before-fix.jpg) | ![Settings menu, fixed](docs/screenshots/settings-menu.jpg) |
-
-- The Controller and Autosave screens work (values changed with the D-pad).
-
-  ![Controller settings](docs/screenshots/controller-settings.jpg)
-  ![Autosave settings](docs/screenshots/autosave-settings.jpg)
-
-- **Runaway loop when quitting** (main menu -> Quit -> Yes):
-  `DeusExRootWindow.ClearWindowStack` only decrements `winCount` when the top entry is not
-  None, so a None left on the window stack loops forever. Origin of the None not found
-  yet; `ControllerRootWindow` now overrides `ClearWindowStack` to skip (and log) None
-  entries. The same sequence no longer crashes.
-
-## 8. Conversations and terminals
-
-- Mouse cursor in conversations: DXController gates the conversation window's
-  `ShowCursor(True)` calls in gamepad mode. `DXCConWindowActive` hides the cursor again
-  right after them instead (`AddButton`, `DestroyWindow`).
-- Terminals: with the on-screen keyboard open, B closes the keyboard instead of the
-  terminal screen (DXController's `ComputerUIWindow` gate, moved to the root window's B
-  handler).
-
-## 9. Player subclass
-
-- `DXCPlayer` (subclass of `RevJCDentonMale`, selected in `RevisionUser.ini`
-  `[DefaultPlayer]`; Revision's `ApproveClass` accepts subclasses) brings back
-  DXController's `DeusExPlayer` edits without copying any of Revision's code: every hook
-  runs Revision's function first and adjusts afterwards.
-  - walk/run threshold from L-stick deflection (end of `HandleWalking`);
-  - speed scaled by deflection: `GroundSpeed` right after `ProcessMove` computes it (physics
-    uses it later in the tick), `WaterSpeed` every swim tick;
-  - DXController's `UpdateRotation` (fractional carry, small scoped moves no longer lost);
-  - `PreTravel` -> root window `PreTravelNotify`. Tested on a real level change (end of
-    level by boat -> next level): no crash; with the wheel held through the transition it
-    stays on screen during the end-of-level sequence and is still usable once control is
-    back; releasing the stick closes it as usual.
-- Trade-off: saves record the player class, so saves made with `DXCPlayer` need the mod.
-  The original mod avoids this by editing `DeusEx.u` itself, which Revision does not
-  allow. Two release packages (with / without the player subclass) were planned; in the
-  end a single one, with `DXCPlayer` required: only saves from a new game started with the
-  mod are supported (README, Saves).
-- Tested: analog walk/run and speed, keyboard unchanged, scoped aiming, level change.
-
-## 10. Audit against DXController
-
-Every DXController edit to `DeusEx.u` and every launcher feature was compared with the port.
-Already covered or not applicable: the save-list sort fix (Revision's own load screen sorts
-by an integer key), the launcher-only fixes (GUI scaling, frame pacing, launcher dialogs...),
-which Revision's launcher replaces. Missing pieces added:
-
-- **Saves past the 1000th** (launcher `BytePatch`): `DeusEx.dll`'s save-index scan reads
-  only the last three digits of `SaveNNNN`, so after `Save1000` every new save overwrites
-  it. Revision ships the same `DeusEx.dll` (bytes checked), so `DXCRev.dll` applies the same
-  9-byte patch at startup, only on an exact fingerprint match (logged either way).
-- **Stuck Alt/Shift/Ctrl after Alt-Tab** (launcher): on focus regain, `DXCRev.dll` sends a
-  release for each modifier Windows reports as up. Tested (log line present, Escape works
-  in menus after Alt-Tab); the save-index patch is confirmed applied in the log.
-- **Leg animation rate follows stick speed** (`Human.uc` edit): `DXCPlayer.PlayWalking` /
-  `PlayRunning`; default rate when the stick is centered. Checked in-game on the reflective floor
-  of Paul's office, about the only place the first-person player's legs show:
-
-  ![Player legs reflected in the floor of Paul's office](docs/screenshots/leg-animation-reflection.jpg)
-
-  First version was backwards: small steps animated very fast, big strides slower.
-  DXController derives the rate from `GroundSpeed / default`, but here `GroundSpeed` is
-  only scaled after Revision's `ProcessMove`, so when the animation restarts it reads full
-  speed and the walk formula (fraction / 0.5) gave double rate. The rate now comes from the
-  stick deflection itself (walk = 2 x deflection, run = deflection, same curve as
-  DXController intends). Tested: the legs speed up with the stick; at the very smallest
-  deflection the slowed walk cycle looks like a side-to-side shuffle, accepted (first-person
-  game, legs almost never visible).
-- **`AddSkillPoints <n>` cheat** (`DeusExPlayer` edit): exec function in `ControllerConsole` (e.g. `AddSkillPoints 5000`). Tested.
-- **Physical Escape with the on-screen keyboard open** (`ComputerUIWindow` edit): closes
-  the keyboard only (caught in `ControllerConsole.KeyEvent`). Tested.
-
-- Skills screen: DXController had to fix B there in the original game (`PersonaScreenSkills`
-  dropped Escape); Revision's screen does not have the bug. Tested: B closes it.
-- **B did not close the credits** (found while testing): the credits window does not
-  handle Escape itself, a real Escape bubbles up to the root window, which pops it. B sent
-  Escape to the top window only; when that window does not handle it, B now falls back to
-  the root window's own Escape handler, like a real key press. Tested; B still goes back one screen at a time elsewhere.
-
-## 11. Additions beyond DXController
-
-- R-stick click in game drops the item in hand (`DropItem`, like the Tab key). In
-  DXController it does nothing outside menus; in the inventory it still drops the selected
-  item. Tested.
-- Y starts the hack directly on a hackable terminal (from any pane), like the dedicated
-  hack button of later Deus Ex games. DXController's LB/RB (switch to the Hack pane) + A
-  still works (tested). The terminal's button legend shows "Y Hack" while the hack is
-  available (tested), and a Y glyph is also drawn just right of the terminal's own Hack
-  button (new generic `MenuNavController.GetInlineGlyph` hook, drawn by
-  `ControllerHintOverlay`). First placed on the left of the button, where it overlapped
-  the panel frame, so it was moved to the right (tested OK):
-
-  ![Y glyph first drawn left of the Hack button, over the frame](docs/screenshots/terminal-hack-glyph-left.jpg)
-
-- **"Add to datavault" on terminal Emails / Bulletins** (a Revision-only button, not in
-  the original game): the pad could not reach it (focus stays on the list, LB/RB switch
-  terminal panes), mouse only. First mapped to Y; changed at Hiei-'s suggestion: **A on
-  the list** now adds the message on display (legend "A Datavault" while the button is
-  available), and D-pad down past the last row reaches the button bar on both screens. RB
-  also goes from the list to the buttons and LB back (when the focus is not on the list /
-  buttons, LB/RB still switch terminal panes, e.g. to the hacked accounts). Tested on a
-  bulletin terminal (UNATCO HQ, near JC's office).
-  Coming back up from the button bar keeps the selected email (it used to jump back to the
-  first one, so only the last email could be added by D-pad).
-
-  ![Revision's "Add to datavault" button on a bulletin screen](docs/screenshots/bulletins-add-to-datavault.jpg)
-
-- **Note filters on the Goals screen** (Revision-only): Revision adds Other / Emails /
-  Literature / Datacubes buttons under the notes (that is where "Add to datavault" lands:
-  Emails). The pad could not reach them. They are now a 4th D-pad stop on the Goals screen:
-  left/right picks a filter, A shows it.
-- **Notes with the on-screen keyboard** (Hiei-'s idea; the original mod skips note
-  editing): in the Goals notes area, D-pad up/down selects a note, A edits it with the
-  mod's on-screen keyboard, X adds a note (keyboard opens on it, placeholder cleared),
-  Y deletes the selected note (Revision's confirmation box if enabled). At Hiei-'s request
-  the Add Note / Delete Note buttons are also on the D-pad button row (Delete Note acts on
-  the last selected note), so both ways work. The note is saved when the keyboard closes.
-  For notes only, the keyboard has a lower-case mode (Y toggles); terminal fields keep the
-  upper-case-only keyboard (their codes ignore case). Game notes (emails, datacubes...) are
-  read-only: the "A Edit note" legend only shows on the player's own notes.
-  - First version gave the selected note engine focus: the note's edit field then
-    swallowed every pad key and the screen locked up (Escape only). Notes are now selected
-    without engine focus; the keyboard writes into the note directly.
-  - The frame of a note below the visible part of the list was drawn off the panel; the
-    list now scrolls to the selected note and the frame is cut to the visible part:
-
-    ![Note frame drawn below the notes panel](docs/screenshots/notes-frame-offscreen.jpg)
-
-    Fixed (tested: the list scrolls note by note, the frame stays inside):
-
-    ![Selected note framed inside the list](docs/screenshots/notes-selection.jpg)
-
-  - The keyboard opened by X got no input at all (could not even be closed): Revision's
-    Add Note gives the new note field engine focus. Engine focus is now kept away from the
-    note fields (re-checked every frame while the pad drives the notes). First parked on
-    the Add Note button, which then showed its white "focused" text while browsing the
-    notes, so reaching it later looked like no change. The screen itself refuses focus, so
-    leaving the button row also left its last button white. Focus is now parked on an
-    invisible 1-pixel selectable child window (a 0-size one was refused), Add Note only as
-    a logged last resort. A second fallback (the goals text list) was tried, then removed
-    once the log showed the sink window is always the one used. Tested: buttons only light
-    up when the D-pad is on the row.
-
-    ![Add Note already white while a note is selected](docs/screenshots/notes-addnote-white.jpg)
-
-  - Tested: notes created and typed with the pad, deleted with Y, Add Note / Delete Note
-    reached with the D-pad; the note survives closing the screen and a save / reload.
-- **Start closes the on-screen keyboard** (Hiei-'s suggestion), like B: finishing a login
-  field with B felt unintuitive. Keyboard legend: on login / ATM fields, where Start moves
-  on to the next field, "Start Confirm" and "B Close" separately; elsewhere (notes...)
-  "[B] [Start] Close". Tested on a computer and an ATM.
-- **Login fields chain on Start** (Hiei-'s suggestion): on a computer login, Start in the
-  keyboard after the user name closes it and moves to the password; Start after the
-  password lands on the Login button. Same on ATMs (account -> PIN -> Login). B still just
-  closes the keyboard. (First version reopened the keyboard on the password at once; it
-  looked as if Start did nothing, so the keyboard now closes and A reopens it.) Tested on
-  a computer and an ATM.
-
-## 12. Repository
-
-- DXController's git history imported (merge with strategy `ours`, no file change), so
-  its authors are credited in the repository's history and contributors list.
-
-## 13. Missed menus (after v1.0.0)
-
-Hiei- found that several of Revision's own menus did nothing with the pad (A to enter and B
-to leave only), in the English and French versions alike: they are Revision classes that do
-not derive from the stock screens DXController knows.
-
-- Option screens with the usual choices list, now on DXController's options navigation:
-  Settings → Game Options (`RevMenuScreenOptions`), HDTP Options (`MenuScreenHDTP`, all
-  pages), Revision (`RevMenuScreenRevision`, both pages), plus the Biomod/Shifter, custom
-  difficulty and game mode screens of the same shape. Pages are changed with the action bar
-  buttons.
-- Stats (main menu → Stats, its Achievements / Global pages, and the challenge list):
-  new `StatsNavController`. D-pad up/down walks the list (down past the end reaches the
-  action bar), D-pad left/right or LB/RB switch the category (the screen's arrows), right
-  stick scrolls.
-- Tested: Game Options, HDTP Options, Revision settings (both pages) and the Stats screens.
-- LB / RB turn the page on the multi-page option screens (Hiei-'s suggestion), through the
-  screen's own Back Page / Next Page buttons; legend "LB Prev page / RB Next page". Tested.
-- "Reset to Defaults" added to the Controller and Autosave screens (Hiei-'s suggestion; the
-  original mod has none there). Controller: new `GamepadResetDefaults` command in
-  `DXCRev.dll` (the defaults are those of the gamepad code: section emptied, defaults
-  written back, script-side config re-read). Autosave: back to off / 300 s / 40 saves.
-  Tested.
-- **Revision bug fixed by the mod** (not a gamepad issue): Revision's "Reset to Defaults"
-  set the mouse sensitivity to 8. Its sensitivity row resets to 1, then moves the slider with
-  a value where a slider position is expected, and the slider lands on 8. Hiei- noticed it
-  after a reset on an options screen. New `DXCMenuChoice_MouseSensitivity`, swapped in by
-  `ControllerRootWindow.MutateNewChild`: the reset now gives 3, the value of a fresh Revision
-  install (and of the original Deus Ex), with the slider on the right position. Revision's
-  own files are not touched; without the mod, Revision's behaviour comes back. Tested.
-- Stats screens, shortcuts: Hiei- found that the buttons at the bottom (Global, Achievements,
-  Cancel) were practically out of reach, since the "All" list is very long and had to be
-  walked row by row down to its end. Y now jumps straight to the bottom buttons, and back to
-  the list on the row it was left on; LT / RT move one page up / down, and repeat while held.
-  LB / RB still switch the category. The legend shows the new buttons; "RS Scroll" was taken
-  out of it to keep it short (the right stick still scrolls). Same on Stats, Global,
-  Achievements and the challenge list. Tested.
-- Revision's On/Off lists: Gameplay Modifiers (New Game → Modifiers), Item Refusal
-  (Settings → Revision, page 1, also in Controls) and Lay-D Denton Settings (Revision,
-  page 2). New `ToggleListNavController`, built on the Stats one: D-pad walks the list, A
-  switches the row (the screen's own Switch button), LT / RT move by page, Y goes to the
-  bottom buttons and back. X sorts by value and back to names: modifiers that are ON, or
-  entries set to False, come first. Tested.
-- **Revision bug fixed by the mod**: Gameplay Modifiers opened with the description of
-  "Trenchcoat", the first entry before the list is sorted, and not the one of the
-  highlighted row, so Switch seemed to do nothing. Description and highlighted row now match
-  (`DXCMenuModifiers`). Tested.
-- "Reset to Defaults" on two of these lists (Hiei-'s suggestion; Revision has none there):
-  - Gameplay Modifiers: everything back to OFF (`DXCMenuModifiers`).
-  - Lay-D Denton Settings: Revision's defaults, everything True except Morpheus ("Everett's
-    AI"), which Revision ships disabled; "All True" is therefore not a reset
-    (`DXCMenuScreenLayD`).
-  - Not on Item Refusal, on purpose: everything is True by default there, so Revision's own
-    "All True" button already does exactly that.
-  Tested.
-- Custom Difficulty (New Game → Custom): LB / RB turn its four pages too (Hiei-'s
-  suggestion). Revision only has a button for the next page, so LB opens the previous one
-  directly; the pages go round in a loop and the values are saved on the way. Tested.
-- Settings → Keyboard/Mouse is left out on purpose: rebinding keys from the pad could break
-  the pad's own bindings; it stays usable with keyboard and mouse.
-- Still missing: the multiplayer screens (a navigation for them was proposed upstream in
-  DXController PR #9). Dropped since: see the last section.
-
-## Known gaps
-
-- None known; longer playthrough testing pending.
-
-## Release v1.0.0
-
-First release, [revision-v1.0.0](https://github.com/davhuit/DXController-Revision/releases/tag/revision-v1.0.0):
-one package with `DXCRev.dll`, `SDL3.dll` and `DXController.u` (the player subclass is
-required), for Revision 1.7.5 (October 13, 2026, the latest version), checked with a clean Steam reinstall
-of Deus Ex and Revision following
-`README.txt` as a new player would.
-
-Quickly tested with the French translation patch for Revision: everything seems to work
-without change (the patch only adds localization files). The mod's screens stay in
-English, and bug reports are only accepted for the English version of the game.
-
-## v1.1 (no release)
-
-Everything in section 13, for Revision 1.7.5. Released as part of
-v1.5.0, without the multiplayer screens (see the last section).
-
-## v1.2 (no release): BioMod, medical bot tabs
-
-Revision's gameplay styles (Settings → Game Options → Gameplay Style) each load their own
-`DeusEx.u`, while the mod is compiled against the one of the Normal style. Hiei- went through
-**BioMod** with the pad:
-
-- Movement, shooting, reload (B). B seemed not to reload at first: there were simply no spare
-  bullets at the start of the game.
-- Terminals, with hacking on Y (the Hack window needs the Computer skill at Trained, as in the
-  Normal style), and keypads.
-- Augmentations screen: A toggles, X upgrades with a canister, Y uses a bioelectric cell.
-- Medkits (one body part or everything), medical bot and installing an augmentation.
-- The Biomod/Shifter settings screen (Game Options, bottom buttons), which can only be opened
-  in these styles.
-
-Everything works, apart from the medical bot's tabs (below). BioMod's own code was also
-compared with the Normal style's. One thing is not covered: its separate challenge list,
-which seems to open only with the console command `challenges`, has no pad navigation
-beyond B.
-
-**Medical bot: from one tab to the other** (found by Hiei-, same in every gameplay style). The
-medical bot opens on Health, or on Augmentations when the player carries an augmentation
-cannister. The mouse could then switch between the two, the pad could not.
-
-- LB / RB open the other tab, through the window's own tab buttons. Added to the legend.
-- D-pad left / right follows the bar at the top, Health - Augmentations - Exit (Hiei-'s
-  suggestion). With a cannister, it first picks one of its two augmentations, then goes on. On
-  Exit, A closes the window; B still closes it from anywhere.
-- First try: Exit seemed out of reach. It was selected, but Revision draws the buttons of this
-  bar the same way with or without the focus. They now get the mod's selection frame.
-- Tested in the Normal style and in BioMod.
-
-## v1.3 (no release): Shifter, replacing an augmentation
-
-**Shifter** tested with the pad by Hiei-: weapons (railgun, precision rifle, boomstick) with the
-wheel, inventory, scope, ammo change and reload, and the Biomod/Shifter settings screen, where
-the greyed No-Scope option is skipped by the D-pad. The rest is shared with the Normal and BioMod
-styles and was not gone through again.
-
-**Medical bot: replacing an installed augmentation.** In Shifter and BioMod (and in the Normal
-style with the matching modifier), installing an augmentation whose slot is taken makes the game
-wait for a click on the one to give up, on the body picture. The pad could not go there.
-
-- After Install, the D-pad now picks one of the augmentations in that slot, A replaces it and B
-  cancels. The legend follows.
-- The "waiting for a choice" flag (`bInstallPending`) is read by name: HumanRev's `DeusEx.u` does
-  not have it, and a direct reference would keep the mod from loading there.
-- Testing depended on luck at first, as cannisters hold random augmentations. The console can
-  set the first one: `set AugmentationCannister AddAugs AugRadarTrans`.
-- Tested in Shifter, with two augmentations to choose from.
-
-**Back sometimes failed to open the player menu** (found by Hiei-): a sound, a flicker of the HUD,
-and no inventory, while the I key worked.
-
-- Most likely cause, from the code (not reproduced on purpose): Back and Start close any menu, and
-  that also stored the screen being closed as the last tab, even a medical bot screen. The next
-  Back reopened it without a bot, and the game closed it at once. Opening a tab any other way
-  cleared the problem. The code had been there since the start of the port.
-- Only the real tabs are remembered now.
-- Back and Start no longer do anything on the medical bot's screens: B and Exit close them, as the
-  legend says (Hiei-'s request).
-- Back tested in Shifter, BioMod and the Normal style.
-
-**"Critical Error" when the game closes** (found by Hiei-): after choosing Restart to change the
-gameplay style, or when quitting, a "General protection fault" window could show up. Nothing was
-wrong in the game itself: the instance being closed crashed while the new one was starting.
-
-![The error window](docs/screenshots/critical-error-on-exit.jpg)
-
-- Cause, read from the window's call history: the choice is confirmed with A, and the game closes
-  while the button is still down. On its way out, `DXCRev.dll` released the held buttons, which
-  sent a key event to a console that was already destroyed.
-- The DLL no longer sends anything while closing. Same code in v1.0.0, so it has the bug too.
-- Tested by keeping A held down on purpose while quitting, and by changing style as
-  before: no more error. This one is in
-  `DXCRev.dll`, not in the script part.
-
-## v1.4 (no release): HumanRev
-
-**HumanRev** replaces the skills with augmentations bought with upgrade cannisters, so it changes
-more than the other styles. Made on a separate branch first (Hiei-'s suggestion), then merged.
-
-- **Augmentation wheel**: it could have crashed the game. HumanRev has its own augmentation
-  manager, laid out differently in memory, and the mod would have read its list at the wrong
-  place. Found by comparing the two versions of the code, before it was opened in game. The wheel
-  now looks for the player's augmentations directly in this style.
-- **Augmentations screen**: it shows eight categories around the body (Arms, Cranial, Eyes,
-  Torso, Subdermal, Legs, Hacking, Radar), each with a page of up to 20 augmentations. The D-pad
-  moves between the categories, A opens one. On a page: A toggles, X upgrades, Y uses a cell, and B
-  goes back to the categories, on the one that was open.
-- These pages are grids with gaps. Simulated with the real button positions, the usual "closest
-  button" rule left the last button of the Legs page (bottom right) out of reach. Buttons in line
-  with the D-pad are now preferred there.
-- **LB / RB** skip the Skills tab, which this style does not have.
-- **New Game**: there is no skills list; name, portrait and buttons work without it.
-- Hacking a terminal (Y) needs the Computer Hacking augmentation instead of the Computer skill.
-  That is the style's own rule: without it there is no Hack window.
-- Tested in HumanRev, with hacking and the medical bot (Health only, no Augmentations tab), then
-  the augmentations screen, wheel, tabs and New Game again in the Normal style.
-
-## v1.5: Vanilla, Survival and Challenges
-
-**Vanilla** is the closest to the original Deus Ex, and its interface lacks a few things Revision
-added to the other styles. The mod would probably not have loaded there at all: it named six buttons
-that do not exist in Vanilla's `DeusEx.u`. Spotted before anyone switched to it. Made on a separate
-branch, merged once tested.
-
-- **Terminals**: the "Add to datavault" button of the Emails and Bulletins screens is now found in
-  the button bar instead of by name. Vanilla has no such button: A does nothing on the list there,
-  and the legend does not offer it.
-- **Goals**: the note filters (Datacubes, Literature, Emails, Other) are found the same way. Vanilla
-  only has Delete Note and Add Note, so the D-pad only goes through these two.
-
-  ![The Goals screen in Vanilla: no filters under the notes](docs/screenshots/vanilla-goals.jpg)
-
-- A small script now reads everything `DXController.u` refers to and looks it up in the five
-  styles' packages. Before the fix it listed exactly these six buttons, all in Vanilla; after it,
-  nothing is missing in any style.
-- Not a bug: in Vanilla, an augmentation cannister made with `summon` is empty. The other styles
-  pick random augmentations for it; Vanilla does not. The ones placed in the levels are not affected.
-- Tested in Vanilla by Hiei-, then the note filters and "Add to datavault" again in the Normal style.
-
-**Survival and Challenges** only open once the game has been finished, so they had not been tried
-yet. Revision just checks a setting, which the console can turn on:
-`set Human bGameCompleted true` (`false` locks them again).
-
-- Survival: **Wave Select** had no pad navigation at all. It has now.
-- **Revision bugs fixed by the mod** on that screen: Restore Defaults did nothing, with the mouse
-  either (found by Hiei-); the slider always showed 0 when the screen was opened again, whatever the
-  wave chosen; and Cancel kept the new wave. The slider also raises the combat difficulty from wave
-  150 up and never lowered it: Restore Defaults and Cancel now put it back.
-- **Sorting with the pad** (Hiei-'s request) on the challenge list and the three stats screens
-  (Stats, Global, Achievements), where it took a click on a column header: X sorts by the next
-  column, a click of the right stick reverses the order.
-
-  ![The challenge list, sorted by score](docs/screenshots/challenges-sort.jpg)
-
-- Found while adding it: in a sorted challenge list, changing the difficulty highlighted another
-  challenge than the one Start would launch. With the pad, the two match.
-- In game, these modes use the same screens as the story. Tested.
-- The **Nightmare** modifier only shows up after finishing the game five times. Unlocked the same way
-  (`set Human LifeTimeWins 5`, then back to 0 after the test) and tested.
-
-**Unrealistic difficulty**: in BioMod and Shifter, it is hidden behind a right click on Realistic. X
-does the same with the pad, and the legend shows it. Tested in all five styles; the other three do
-not have this difficulty.
-
-**Not tested:** the multiplayer screens, which have no pad navigation yet.
-
-## Release v1.5.0
-
-Second public release, [revision-v1.5.0](https://github.com/davhuit/DXController-Revision/releases/tag/revision-v1.5.0): everything from v1.1 to
-v1.5, in one package with the same three files as v1.0.0. The ini lines do not change.
-
-## Multiplayer: tried, then dropped
-
-Tested after v1.5.0 on two PCs over a local network (LAN Game, Deathmatch), to see what supporting
-multiplayer would take. The two games find each other and the map loads, but:
-
-- **Player with the mod, server without it**: disconnected on arrival, back to the main menu. The log
-  says "Invalid RootWindow class, forcing disconnect". The server compares the player's interface
-  (root window) and console classes with its own, and the mod replaces both. This is Revision's
-  protection against modified clients, so the mod will not try to get around it.
-- **The mod on both sides**: that check passes, then the host crashes with "Failed to load player
-  class". The joining player asks for the mod's own player class, which a network game does not
-  accept. Switching to Revision's class in multiplayer might solve this one; not tried.
-- Unrelated to the mod: New Vision must be off on both PCs, otherwise joining fails with a "version
-  mismatch" on a texture package.
-
-At best, only players who all have the mod could have played together, for a lot of work. Hiei- decided
-to keep the mod single player only: gamepad navigation will not be added to the multiplayer menus
-either. To play online, put the original ini lines back.
-
-## After v1.5.0: gameplay assists
-
-The next versions are built on the `gameplay-assists` branch, without a release until the final one.
-Everything below is **off by default**. The guideline: what a console port of the PC game could have had.
-
-## v1.6 (no release): stealth melee, a baton from the start, sniper zoom levels
-
-**Melee back assist** (Hiei-'s idea, inspired by the takedowns of Deus Ex: Human Revolution). In the
-base game, a melee hit from behind only counts as a torso hit in a narrow area of the back (the middle
-third, above the waist), so sneaking up on someone often ends with a hit on an arm and an alarm. Now,
-with a small melee weapon (baton, knife, crowbar, riot prod; not the swords), from behind, on someone
-who has not noticed the player:
-
-- arms, legs and torso count as the torso, +5 %; the head stays the head, +5 %;
-- not on bosses (Anna, Gunther, Simons), robots, animals or invulnerable characters;
-- it also works with keyboard and mouse.
-
-With the baton in Normal, that makes 98 on the torso and 147 on the head. A `BackHitDebug` console
-command shows each hit.
-
-**Start with a baton**: a new game starts with the baton in the inventory. First try: it never reached
-the belt, because the item was flagged as already being in the belt (`bInObjectBelt`); removing that
-line fixed it.
-
-**Sniper zoom levels**: the sniper rifle only had one zoom, at the maximum. It now has three, about x3,
-x4.5 and x9, on the D-pad up/down or the mouse wheel. Each new aim starts at the weakest level, and
-reloading while still aiming keeps the level.
-
-## v1.7 (no release): aim assist
-
-With the pad, holding **LT** moves the crosshair to the torso of the target closest to it (enemies
-first, then allies and civilians) in 0.12 s, then follows it. The right stick stays free, to aim at the
-head for example. A short press on LT still turns the laser sight on, as before. The weapons themselves
-are not changed: spread, damage and recoil are the game's. The settings of each weapon are on the
-[aim assist page](AIM-ASSIST.md).
-
-How it got there:
-
-- **Following**: at first a single jump onto the target; a running target left the crosshair at once.
-  The crosshair now follows it fully while LT is held.
-- **Lock angle**: 30° to the side locked targets that were too far off. Now 12° for enemies (20° when
-  they are closer than 5 m) and 8° for allies and civilians (first 14°).
-- **The lock dropped after two or three shots**: each shot raises the view, and the game never brings it
-  down. The aim assist took that for the player looking elsewhere. The crosshair now comes back after
-  each shot, in 0.15 s, and only walls and doors hide a target.
-- **Assault rifle**: in a burst, the crosshair stayed above the enemy, and stayed up when the target
-  died. Fixed. Coming back in 0.05 s left about 1° of climb, too easy; 0.08 s leaves about 1.5°.
-- **Sawed-off shotgun**: when a shot killed the target, the crosshair stayed up. After the target dies,
-  while LT is held, it now comes back down.
-- **Assault shotgun**: it was left with almost no recoil. Now the kick is free for 0.20 s after each
-  shell, then the crosshair comes back in 0.07 s. Tried before: 0.15 s (too soft), 0.25 s and 0.04 s
-  (coming back too abruptly).
-- **Next target**: a click of the right stick was ruled out (it drops the weapon). A flick of the right
-  stick to the left or right now picks the closest target on that side, up to 60°. At first it never
-  went from an enemy to an ally; Hiei- found that realistic, so it is allowed.
-- **Sniper rifle**: no aim assist, on purpose: aiming through the scope is easy enough.
-
-During the tests, temporary messages show each hit or miss with its distance, and the recoil is
-measured in the log. They will be removed before the release.
-
-**Revision bug fixed**: the weapon in hand could become invisible, while still firing. Gas, poison and
-alcohol narrow the field of view; if the game saved its settings during the effect (some option pages,
-a quick load, a level change), it saved that narrower view, and the engine stopped drawing the weapon,
-even after a restart. The mod now repairs the saved value, and the weapon also stays visible during
-the gas.
-
-## v1.8 (no release): the Gameplay Assists page
-
-All these changes are now options, on a new page: Settings > Controller > **Gameplay Assists**. They are
-all off by default. The melee back assist and the baton also work with keyboard and mouse.
-
-## v1.9 (no release): the Cheats page
-
-To test without typing in the console (Hiei-'s request), a **Cheats** button at the bottom of the
-Gameplay Assists page opens a page of 12 lines: Enable cheats (the other lines are greyed out while it
-is off), Ghost, Invisible, God mode, Unlimited ammo, Full ammo, All items, Heal and recharge, All
-skills, All augmentations, Credits, Spawn an enemy.
-
-- **Weapons** sub-page: the 24 weapons, on two pages (LB/RB), each one straight into the inventory, or
-  on the floor if the inventory is full.
-- **Y** goes from the Controller page to Gameplay Assists, then to Cheats; the legend shows it.
-- The game turned Enable cheats back off when a save was loaded. It now stays on.
-- As with the console, using a cheat blocks the achievements for the current game (Revision's own rule).
-
-The page stays in the mod; which lines are kept will be decided for the final version.
 
 ## v2.0: third-person cover, radar, and everything since v1.5 finished
 
@@ -1228,3 +565,666 @@ just above its buttons, between them, to its right, or at the top, next to the t
 Hiei- then went through the menus again, with the mouse and the gamepad in turn, Survival included: about 200 screens, no crash.
 On the Cheats pages, the rows are now a little closer, to make room for it there too. Last run on the final version, with the
 large menus: the statue, the HQ and Battery Park, clean log.
+
+## v1.9 (no release): the Cheats page
+
+To test without typing in the console (Hiei-'s request), a **Cheats** button at the bottom of the
+Gameplay Assists page opens a page of 12 lines: Enable cheats (the other lines are greyed out while it
+is off), Ghost, Invisible, God mode, Unlimited ammo, Full ammo, All items, Heal and recharge, All
+skills, All augmentations, Credits, Spawn an enemy.
+
+- **Weapons** sub-page: the 24 weapons, on two pages (LB/RB), each one straight into the inventory, or
+  on the floor if the inventory is full.
+- **Y** goes from the Controller page to Gameplay Assists, then to Cheats; the legend shows it.
+- The game turned Enable cheats back off when a save was loaded. It now stays on.
+- As with the console, using a cheat blocks the achievements for the current game (Revision's own rule).
+
+The page stays in the mod; which lines are kept will be decided for the final version.
+
+## v1.8 (no release): the Gameplay Assists page
+
+All these changes are now options, on a new page: Settings > Controller > **Gameplay Assists**. They are
+all off by default. The melee back assist and the baton also work with keyboard and mouse.
+
+## v1.7 (no release): aim assist
+
+With the pad, holding **LT** moves the crosshair to the torso of the target closest to it (enemies
+first, then allies and civilians) in 0.12 s, then follows it. The right stick stays free, to aim at the
+head for example. A short press on LT still turns the laser sight on, as before. The weapons themselves
+are not changed: spread, damage and recoil are the game's. The settings of each weapon are on the
+[aim assist page](AIM-ASSIST.md).
+
+How it got there:
+
+- **Following**: at first a single jump onto the target; a running target left the crosshair at once.
+  The crosshair now follows it fully while LT is held.
+- **Lock angle**: 30° to the side locked targets that were too far off. Now 12° for enemies (20° when
+  they are closer than 5 m) and 8° for allies and civilians (first 14°).
+- **The lock dropped after two or three shots**: each shot raises the view, and the game never brings it
+  down. The aim assist took that for the player looking elsewhere. The crosshair now comes back after
+  each shot, in 0.15 s, and only walls and doors hide a target.
+- **Assault rifle**: in a burst, the crosshair stayed above the enemy, and stayed up when the target
+  died. Fixed. Coming back in 0.05 s left about 1° of climb, too easy; 0.08 s leaves about 1.5°.
+- **Sawed-off shotgun**: when a shot killed the target, the crosshair stayed up. After the target dies,
+  while LT is held, it now comes back down.
+- **Assault shotgun**: it was left with almost no recoil. Now the kick is free for 0.20 s after each
+  shell, then the crosshair comes back in 0.07 s. Tried before: 0.15 s (too soft), 0.25 s and 0.04 s
+  (coming back too abruptly).
+- **Next target**: a click of the right stick was ruled out (it drops the weapon). A flick of the right
+  stick to the left or right now picks the closest target on that side, up to 60°. At first it never
+  went from an enemy to an ally; Hiei- found that realistic, so it is allowed.
+- **Sniper rifle**: no aim assist, on purpose: aiming through the scope is easy enough.
+
+During the tests, temporary messages show each hit or miss with its distance, and the recoil is
+measured in the log. They will be removed before the release.
+
+**Revision bug fixed**: the weapon in hand could become invisible, while still firing. Gas, poison and
+alcohol narrow the field of view; if the game saved its settings during the effect (some option pages,
+a quick load, a level change), it saved that narrower view, and the engine stopped drawing the weapon,
+even after a restart. The mod now repairs the saved value, and the weapon also stays visible during
+the gas.
+
+## v1.6 (no release): stealth melee, a baton from the start, sniper zoom levels
+
+**Melee back assist** (Hiei-'s idea, inspired by the takedowns of Deus Ex: Human Revolution). In the
+base game, a melee hit from behind only counts as a torso hit in a narrow area of the back (the middle
+third, above the waist), so sneaking up on someone often ends with a hit on an arm and an alarm. Now,
+with a small melee weapon (baton, knife, crowbar, riot prod; not the swords), from behind, on someone
+who has not noticed the player:
+
+- arms, legs and torso count as the torso, +5 %; the head stays the head, +5 %;
+- not on bosses (Anna, Gunther, Simons), robots, animals or invulnerable characters;
+- it also works with keyboard and mouse.
+
+With the baton in Normal, that makes 98 on the torso and 147 on the head. A `BackHitDebug` console
+command shows each hit.
+
+**Start with a baton**: a new game starts with the baton in the inventory. First try: it never reached
+the belt, because the item was flagged as already being in the belt (`bInObjectBelt`); removing that
+line fixed it.
+
+**Sniper zoom levels**: the sniper rifle only had one zoom, at the maximum. It now has three, about x3,
+x4.5 and x9, on the D-pad up/down or the mouse wheel. Each new aim starts at the weakest level, and
+reloading while still aiming keeps the level.
+
+## After v1.5.0: gameplay assists
+
+The next versions are built on the `gameplay-assists` branch, without a release until the final one.
+Everything in them is **off by default**. The guideline: what a console port of the PC game could have had.
+
+## Multiplayer: tried, then dropped
+
+Tested after v1.5.0 on two PCs over a local network (LAN Game, Deathmatch), to see what supporting
+multiplayer would take. The two games find each other and the map loads, but:
+
+- **Player with the mod, server without it**: disconnected on arrival, back to the main menu. The log
+  says "Invalid RootWindow class, forcing disconnect". The server compares the player's interface
+  (root window) and console classes with its own, and the mod replaces both. This is Revision's
+  protection against modified clients, so the mod will not try to get around it.
+- **The mod on both sides**: that check passes, then the host crashes with "Failed to load player
+  class". The joining player asks for the mod's own player class, which a network game does not
+  accept. Switching to Revision's class in multiplayer might solve this one; not tried.
+- Unrelated to the mod: New Vision must be off on both PCs, otherwise joining fails with a "version
+  mismatch" on a texture package.
+
+At best, only players who all have the mod could have played together, for a lot of work. Hiei- decided
+to keep the mod single player only: gamepad navigation will not be added to the multiplayer menus
+either. To play online, put the original ini lines back.
+
+## Release v1.5.0
+
+Second public release, [revision-v1.5.0](https://github.com/davhuit/DXController-Revision/releases/tag/revision-v1.5.0): everything from v1.1 to
+v1.5, in one package with the same three files as v1.0.0. The ini lines do not change.
+
+## v1.5: Vanilla, Survival and Challenges
+
+**Vanilla** is the closest to the original Deus Ex, and its interface lacks a few things Revision
+added to the other styles. The mod would probably not have loaded there at all: it named six buttons
+that do not exist in Vanilla's `DeusEx.u`. Spotted before anyone switched to it. Made on a separate
+branch, merged once tested.
+
+- **Terminals**: the "Add to datavault" button of the Emails and Bulletins screens is now found in
+  the button bar instead of by name. Vanilla has no such button: A does nothing on the list there,
+  and the legend does not offer it.
+- **Goals**: the note filters (Datacubes, Literature, Emails, Other) are found the same way. Vanilla
+  only has Delete Note and Add Note, so the D-pad only goes through these two.
+
+  ![The Goals screen in Vanilla: no filters under the notes](docs/screenshots/vanilla-goals.jpg)
+
+- A small script now reads everything `DXController.u` refers to and looks it up in the five
+  styles' packages. Before the fix it listed exactly these six buttons, all in Vanilla; after it,
+  nothing is missing in any style.
+- Not a bug: in Vanilla, an augmentation cannister made with `summon` is empty. The other styles
+  pick random augmentations for it; Vanilla does not. The ones placed in the levels are not affected.
+- Tested in Vanilla by Hiei-, then the note filters and "Add to datavault" again in the Normal style.
+
+**Survival and Challenges** only open once the game has been finished, so they had not been tried
+yet. Revision just checks a setting, which the console can turn on:
+`set Human bGameCompleted true` (`false` locks them again).
+
+- Survival: **Wave Select** had no pad navigation at all. It has now.
+- **Revision bugs fixed by the mod** on that screen: Restore Defaults did nothing, with the mouse
+  either (found by Hiei-); the slider always showed 0 when the screen was opened again, whatever the
+  wave chosen; and Cancel kept the new wave. The slider also raises the combat difficulty from wave
+  150 up and never lowered it: Restore Defaults and Cancel now put it back.
+- **Sorting with the pad** (Hiei-'s request) on the challenge list and the three stats screens
+  (Stats, Global, Achievements), where it took a click on a column header: X sorts by the next
+  column, a click of the right stick reverses the order.
+
+  ![The challenge list, sorted by score](docs/screenshots/challenges-sort.jpg)
+
+- Found while adding it: in a sorted challenge list, changing the difficulty highlighted another
+  challenge than the one Start would launch. With the pad, the two match.
+- In game, these modes use the same screens as the story. Tested.
+- The **Nightmare** modifier only shows up after finishing the game five times. Unlocked the same way
+  (`set Human LifeTimeWins 5`, then back to 0 after the test) and tested.
+
+**Unrealistic difficulty**: in BioMod and Shifter, it is hidden behind a right click on Realistic. X
+does the same with the pad, and the legend shows it. Tested in all five styles; the other three do
+not have this difficulty.
+
+**Not tested:** the multiplayer screens, which have no pad navigation yet.
+
+## v1.4 (no release): HumanRev
+
+**HumanRev** replaces the skills with augmentations bought with upgrade cannisters, so it changes
+more than the other styles. Made on a separate branch first (Hiei-'s suggestion), then merged.
+
+- **Augmentation wheel**: it could have crashed the game. HumanRev has its own augmentation
+  manager, laid out differently in memory, and the mod would have read its list at the wrong
+  place. Found by comparing the two versions of the code, before it was opened in game. The wheel
+  now looks for the player's augmentations directly in this style.
+- **Augmentations screen**: it shows eight categories around the body (Arms, Cranial, Eyes,
+  Torso, Subdermal, Legs, Hacking, Radar), each with a page of up to 20 augmentations. The D-pad
+  moves between the categories, A opens one. On a page: A toggles, X upgrades, Y uses a cell, and B
+  goes back to the categories, on the one that was open.
+- These pages are grids with gaps. Simulated with the real button positions, the usual "closest
+  button" rule left the last button of the Legs page (bottom right) out of reach. Buttons in line
+  with the D-pad are now preferred there.
+- **LB / RB** skip the Skills tab, which this style does not have.
+- **New Game**: there is no skills list; name, portrait and buttons work without it.
+- Hacking a terminal (Y) needs the Computer Hacking augmentation instead of the Computer skill.
+  That is the style's own rule: without it there is no Hack window.
+- Tested in HumanRev, with hacking and the medical bot (Health only, no Augmentations tab), then
+  the augmentations screen, wheel, tabs and New Game again in the Normal style.
+
+## v1.3 (no release): Shifter, replacing an augmentation
+
+**Shifter** tested with the pad by Hiei-: weapons (railgun, precision rifle, boomstick) with the
+wheel, inventory, scope, ammo change and reload, and the Biomod/Shifter settings screen, where
+the greyed No-Scope option is skipped by the D-pad. The rest is shared with the Normal and BioMod
+styles and was not gone through again.
+
+**Medical bot: replacing an installed augmentation.** In Shifter and BioMod (and in the Normal
+style with the matching modifier), installing an augmentation whose slot is taken makes the game
+wait for a click on the one to give up, on the body picture. The pad could not go there.
+
+- After Install, the D-pad now picks one of the augmentations in that slot, A replaces it and B
+  cancels. The legend follows.
+- The "waiting for a choice" flag (`bInstallPending`) is read by name: HumanRev's `DeusEx.u` does
+  not have it, and a direct reference would keep the mod from loading there.
+- Testing depended on luck at first, as cannisters hold random augmentations. The console can
+  set the first one: `set AugmentationCannister AddAugs AugRadarTrans`.
+- Tested in Shifter, with two augmentations to choose from.
+
+**Back sometimes failed to open the player menu** (found by Hiei-): a sound, a flicker of the HUD,
+and no inventory, while the I key worked.
+
+- Most likely cause, from the code (not reproduced on purpose): Back and Start close any menu, and
+  that also stored the screen being closed as the last tab, even a medical bot screen. The next
+  Back reopened it without a bot, and the game closed it at once. Opening a tab any other way
+  cleared the problem. The code had been there since the start of the port.
+- Only the real tabs are remembered now.
+- Back and Start no longer do anything on the medical bot's screens: B and Exit close them, as the
+  legend says (Hiei-'s request).
+- Back tested in Shifter, BioMod and the Normal style.
+
+**"Critical Error" when the game closes** (found by Hiei-): after choosing Restart to change the
+gameplay style, or when quitting, a "General protection fault" window could show up. Nothing was
+wrong in the game itself: the instance being closed crashed while the new one was starting.
+
+![The error window](docs/screenshots/critical-error-on-exit.jpg)
+
+- Cause, read from the window's call history: the choice is confirmed with A, and the game closes
+  while the button is still down. On its way out, `DXCRev.dll` released the held buttons, which
+  sent a key event to a console that was already destroyed.
+- The DLL no longer sends anything while closing. Same code in v1.0.0, so it has the bug too.
+- Tested by keeping A held down on purpose while quitting, and by changing style as
+  before: no more error. This one is in
+  `DXCRev.dll`, not in the script part.
+
+## v1.2 (no release): BioMod, medical bot tabs
+
+Revision's gameplay styles (Settings → Game Options → Gameplay Style) each load their own
+`DeusEx.u`, while the mod is compiled against the one of the Normal style. Hiei- went through
+**BioMod** with the pad:
+
+- Movement, shooting, reload (B). B seemed not to reload at first: there were simply no spare
+  bullets at the start of the game.
+- Terminals, with hacking on Y (the Hack window needs the Computer skill at Trained, as in the
+  Normal style), and keypads.
+- Augmentations screen: A toggles, X upgrades with a canister, Y uses a bioelectric cell.
+- Medkits (one body part or everything), medical bot and installing an augmentation.
+- The Biomod/Shifter settings screen (Game Options, bottom buttons), which can only be opened
+  in these styles.
+
+Everything works, apart from the medical bot's tabs (below). BioMod's own code was also
+compared with the Normal style's. One thing is not covered: its separate challenge list,
+which seems to open only with the console command `challenges`, has no pad navigation
+beyond B.
+
+**Medical bot: from one tab to the other** (found by Hiei-, same in every gameplay style). The
+medical bot opens on Health, or on Augmentations when the player carries an augmentation
+cannister. The mouse could then switch between the two, the pad could not.
+
+- LB / RB open the other tab, through the window's own tab buttons. Added to the legend.
+- D-pad left / right follows the bar at the top, Health - Augmentations - Exit (Hiei-'s
+  suggestion). With a cannister, it first picks one of its two augmentations, then goes on. On
+  Exit, A closes the window; B still closes it from anywhere.
+- First try: Exit seemed out of reach. It was selected, but Revision draws the buttons of this
+  bar the same way with or without the focus. They now get the mod's selection frame.
+- Tested in the Normal style and in BioMod.
+
+## v1.1 (no release)
+
+Everything in section 13, for Revision 1.7.5. Released as part of
+v1.5.0, without the multiplayer screens (see [Multiplayer](#multiplayer-tried-then-dropped)).
+
+## Release v1.0.0
+
+First release, [revision-v1.0.0](https://github.com/davhuit/DXController-Revision/releases/tag/revision-v1.0.0):
+one package with `DXCRev.dll`, `SDL3.dll` and `DXController.u` (the player subclass is
+required), for Revision 1.7.5 (October 13, 2026, the latest version), checked with a clean Steam reinstall
+of Deus Ex and Revision following
+`README.txt` as a new player would.
+
+Quickly tested with the French translation patch for Revision: everything seems to work
+without change (the patch only adds localization files). The mod's screens stay in
+English, and bug reports are only accepted for the English version of the game.
+
+## Known gaps
+
+- None known; longer playthrough testing pending.
+
+## 13. Missed menus (after v1.0.0)
+
+Hiei- found that several of Revision's own menus did nothing with the pad (A to enter and B
+to leave only), in the English and French versions alike: they are Revision classes that do
+not derive from the stock screens DXController knows.
+
+- Option screens with the usual choices list, now on DXController's options navigation:
+  Settings → Game Options (`RevMenuScreenOptions`), HDTP Options (`MenuScreenHDTP`, all
+  pages), Revision (`RevMenuScreenRevision`, both pages), plus the Biomod/Shifter, custom
+  difficulty and game mode screens of the same shape. Pages are changed with the action bar
+  buttons.
+- Stats (main menu → Stats, its Achievements / Global pages, and the challenge list):
+  new `StatsNavController`. D-pad up/down walks the list (down past the end reaches the
+  action bar), D-pad left/right or LB/RB switch the category (the screen's arrows), right
+  stick scrolls.
+- Tested: Game Options, HDTP Options, Revision settings (both pages) and the Stats screens.
+- LB / RB turn the page on the multi-page option screens (Hiei-'s suggestion), through the
+  screen's own Back Page / Next Page buttons; legend "LB Prev page / RB Next page". Tested.
+- "Reset to Defaults" added to the Controller and Autosave screens (Hiei-'s suggestion; the
+  original mod has none there). Controller: new `GamepadResetDefaults` command in
+  `DXCRev.dll` (the defaults are those of the gamepad code: section emptied, defaults
+  written back, script-side config re-read). Autosave: back to off / 300 s / 40 saves.
+  Tested.
+- **Revision bug fixed by the mod** (not a gamepad issue): Revision's "Reset to Defaults"
+  set the mouse sensitivity to 8. Its sensitivity row resets to 1, then moves the slider with
+  a value where a slider position is expected, and the slider lands on 8. Hiei- noticed it
+  after a reset on an options screen. New `DXCMenuChoice_MouseSensitivity`, swapped in by
+  `ControllerRootWindow.MutateNewChild`: the reset now gives 3, the value of a fresh Revision
+  install (and of the original Deus Ex), with the slider on the right position. Revision's
+  own files are not touched; without the mod, Revision's behaviour comes back. Tested.
+- Stats screens, shortcuts: Hiei- found that the buttons at the bottom (Global, Achievements,
+  Cancel) were practically out of reach, since the "All" list is very long and had to be
+  walked row by row down to its end. Y now jumps straight to the bottom buttons, and back to
+  the list on the row it was left on; LT / RT move one page up / down, and repeat while held.
+  LB / RB still switch the category. The legend shows the new buttons; "RS Scroll" was taken
+  out of it to keep it short (the right stick still scrolls). Same on Stats, Global,
+  Achievements and the challenge list. Tested.
+- Revision's On/Off lists: Gameplay Modifiers (New Game → Modifiers), Item Refusal
+  (Settings → Revision, page 1, also in Controls) and Lay-D Denton Settings (Revision,
+  page 2). New `ToggleListNavController`, built on the Stats one: D-pad walks the list, A
+  switches the row (the screen's own Switch button), LT / RT move by page, Y goes to the
+  bottom buttons and back. X sorts by value and back to names: modifiers that are ON, or
+  entries set to False, come first. Tested.
+- **Revision bug fixed by the mod**: Gameplay Modifiers opened with the description of
+  "Trenchcoat", the first entry before the list is sorted, and not the one of the
+  highlighted row, so Switch seemed to do nothing. Description and highlighted row now match
+  (`DXCMenuModifiers`). Tested.
+- "Reset to Defaults" on two of these lists (Hiei-'s suggestion; Revision has none there):
+  - Gameplay Modifiers: everything back to OFF (`DXCMenuModifiers`).
+  - Lay-D Denton Settings: Revision's defaults, everything True except Morpheus ("Everett's
+    AI"), which Revision ships disabled; "All True" is therefore not a reset
+    (`DXCMenuScreenLayD`).
+  - Not on Item Refusal, on purpose: everything is True by default there, so Revision's own
+    "All True" button already does exactly that.
+  Tested.
+- Custom Difficulty (New Game → Custom): LB / RB turn its four pages too (Hiei-'s
+  suggestion). Revision only has a button for the next page, so LB opens the previous one
+  directly; the pages go round in a loop and the values are saved on the way. Tested.
+- Settings → Keyboard/Mouse is left out on purpose: rebinding keys from the pad could break
+  the pad's own bindings; it stays usable with keyboard and mouse.
+- Still missing: the multiplayer screens (a navigation for them was proposed upstream in
+  DXController PR #9). Dropped since: see [Multiplayer](#multiplayer-tried-then-dropped).
+
+## 12. Repository
+
+- DXController's git history imported (merge with strategy `ours`, no file change), so
+  its authors are credited in the repository's history and contributors list.
+
+## 11. Additions beyond DXController
+
+- R-stick click in game drops the item in hand (`DropItem`, like the Tab key). In
+  DXController it does nothing outside menus; in the inventory it still drops the selected
+  item. Tested.
+- Y starts the hack directly on a hackable terminal (from any pane), like the dedicated
+  hack button of later Deus Ex games. DXController's LB/RB (switch to the Hack pane) + A
+  still works (tested). The terminal's button legend shows "Y Hack" while the hack is
+  available (tested), and a Y glyph is also drawn just right of the terminal's own Hack
+  button (new generic `MenuNavController.GetInlineGlyph` hook, drawn by
+  `ControllerHintOverlay`). First placed on the left of the button, where it overlapped
+  the panel frame, so it was moved to the right (tested OK):
+
+  ![Y glyph first drawn left of the Hack button, over the frame](docs/screenshots/terminal-hack-glyph-left.jpg)
+
+- **"Add to datavault" on terminal Emails / Bulletins** (a Revision-only button, not in
+  the original game): the pad could not reach it (focus stays on the list, LB/RB switch
+  terminal panes), mouse only. First mapped to Y; changed at Hiei-'s suggestion: **A on
+  the list** now adds the message on display (legend "A Datavault" while the button is
+  available), and D-pad down past the last row reaches the button bar on both screens. RB
+  also goes from the list to the buttons and LB back (when the focus is not on the list /
+  buttons, LB/RB still switch terminal panes, e.g. to the hacked accounts). Tested on a
+  bulletin terminal (UNATCO HQ, near JC's office).
+  Coming back up from the button bar keeps the selected email (it used to jump back to the
+  first one, so only the last email could be added by D-pad).
+
+  ![Revision's "Add to datavault" button on a bulletin screen](docs/screenshots/bulletins-add-to-datavault.jpg)
+
+- **Note filters on the Goals screen** (Revision-only): Revision adds Other / Emails /
+  Literature / Datacubes buttons under the notes (that is where "Add to datavault" lands:
+  Emails). The pad could not reach them. They are now a 4th D-pad stop on the Goals screen:
+  left/right picks a filter, A shows it.
+- **Notes with the on-screen keyboard** (Hiei-'s idea; the original mod skips note
+  editing): in the Goals notes area, D-pad up/down selects a note, A edits it with the
+  mod's on-screen keyboard, X adds a note (keyboard opens on it, placeholder cleared),
+  Y deletes the selected note (Revision's confirmation box if enabled). At Hiei-'s request
+  the Add Note / Delete Note buttons are also on the D-pad button row (Delete Note acts on
+  the last selected note), so both ways work. The note is saved when the keyboard closes.
+  For notes only, the keyboard has a lower-case mode (Y toggles); terminal fields keep the
+  upper-case-only keyboard (their codes ignore case). Game notes (emails, datacubes...) are
+  read-only: the "A Edit note" legend only shows on the player's own notes.
+  - First version gave the selected note engine focus: the note's edit field then
+    swallowed every pad key and the screen locked up (Escape only). Notes are now selected
+    without engine focus; the keyboard writes into the note directly.
+  - The frame of a note below the visible part of the list was drawn off the panel; the
+    list now scrolls to the selected note and the frame is cut to the visible part:
+
+    ![Note frame drawn below the notes panel](docs/screenshots/notes-frame-offscreen.jpg)
+
+    Fixed (tested: the list scrolls note by note, the frame stays inside):
+
+    ![Selected note framed inside the list](docs/screenshots/notes-selection.jpg)
+
+  - The keyboard opened by X got no input at all (could not even be closed): Revision's
+    Add Note gives the new note field engine focus. Engine focus is now kept away from the
+    note fields (re-checked every frame while the pad drives the notes). First parked on
+    the Add Note button, which then showed its white "focused" text while browsing the
+    notes, so reaching it later looked like no change. The screen itself refuses focus, so
+    leaving the button row also left its last button white. Focus is now parked on an
+    invisible 1-pixel selectable child window (a 0-size one was refused), Add Note only as
+    a logged last resort. A second fallback (the goals text list) was tried, then removed
+    once the log showed the sink window is always the one used. Tested: buttons only light
+    up when the D-pad is on the row.
+
+    ![Add Note already white while a note is selected](docs/screenshots/notes-addnote-white.jpg)
+
+  - Tested: notes created and typed with the pad, deleted with Y, Add Note / Delete Note
+    reached with the D-pad; the note survives closing the screen and a save / reload.
+- **Start closes the on-screen keyboard** (Hiei-'s suggestion), like B: finishing a login
+  field with B felt unintuitive. Keyboard legend: on login / ATM fields, where Start moves
+  on to the next field, "Start Confirm" and "B Close" separately; elsewhere (notes...)
+  "[B] [Start] Close". Tested on a computer and an ATM.
+- **Login fields chain on Start** (Hiei-'s suggestion): on a computer login, Start in the
+  keyboard after the user name closes it and moves to the password; Start after the
+  password lands on the Login button. Same on ATMs (account -> PIN -> Login). B still just
+  closes the keyboard. (First version reopened the keyboard on the password at once; it
+  looked as if Start did nothing, so the keyboard now closes and A reopens it.) Tested on
+  a computer and an ATM.
+
+## 10. Audit against DXController
+
+Every DXController edit to `DeusEx.u` and every launcher feature was compared with the port.
+Already covered or not applicable: the save-list sort fix (Revision's own load screen sorts
+by an integer key), the launcher-only fixes (GUI scaling, frame pacing, launcher dialogs...),
+which Revision's launcher replaces. Missing pieces added:
+
+- **Saves past the 1000th** (launcher `BytePatch`): `DeusEx.dll`'s save-index scan reads
+  only the last three digits of `SaveNNNN`, so after `Save1000` every new save overwrites
+  it. Revision ships the same `DeusEx.dll` (bytes checked), so `DXCRev.dll` applies the same
+  9-byte patch at startup, only on an exact fingerprint match (logged either way).
+- **Stuck Alt/Shift/Ctrl after Alt-Tab** (launcher): on focus regain, `DXCRev.dll` sends a
+  release for each modifier Windows reports as up. Tested (log line present, Escape works
+  in menus after Alt-Tab); the save-index patch is confirmed applied in the log.
+- **Leg animation rate follows stick speed** (`Human.uc` edit): `DXCPlayer.PlayWalking` /
+  `PlayRunning`; default rate when the stick is centered. Checked in-game on the reflective floor
+  of Paul's office, about the only place the first-person player's legs show:
+
+  ![Player legs reflected in the floor of Paul's office](docs/screenshots/leg-animation-reflection.jpg)
+
+  First version was backwards: small steps animated very fast, big strides slower.
+  DXController derives the rate from `GroundSpeed / default`, but here `GroundSpeed` is
+  only scaled after Revision's `ProcessMove`, so when the animation restarts it reads full
+  speed and the walk formula (fraction / 0.5) gave double rate. The rate now comes from the
+  stick deflection itself (walk = 2 x deflection, run = deflection, same curve as
+  DXController intends). Tested: the legs speed up with the stick; at the very smallest
+  deflection the slowed walk cycle looks like a side-to-side shuffle, accepted (first-person
+  game, legs almost never visible).
+- **`AddSkillPoints <n>` cheat** (`DeusExPlayer` edit): exec function in `ControllerConsole` (e.g. `AddSkillPoints 5000`). Tested.
+- **Physical Escape with the on-screen keyboard open** (`ComputerUIWindow` edit): closes
+  the keyboard only (caught in `ControllerConsole.KeyEvent`). Tested.
+
+- Skills screen: DXController had to fix B there in the original game (`PersonaScreenSkills`
+  dropped Escape); Revision's screen does not have the bug. Tested: B closes it.
+- **B did not close the credits** (found while testing): the credits window does not
+  handle Escape itself, a real Escape bubbles up to the root window, which pops it. B sent
+  Escape to the top window only; when that window does not handle it, B now falls back to
+  the root window's own Escape handler, like a real key press. Tested; B still goes back one screen at a time elsewhere.
+
+## 9. Player subclass
+
+- `DXCPlayer` (subclass of `RevJCDentonMale`, selected in `RevisionUser.ini`
+  `[DefaultPlayer]`; Revision's `ApproveClass` accepts subclasses) brings back
+  DXController's `DeusExPlayer` edits without copying any of Revision's code: every hook
+  runs Revision's function first and adjusts afterwards.
+  - walk/run threshold from L-stick deflection (end of `HandleWalking`);
+  - speed scaled by deflection: `GroundSpeed` right after `ProcessMove` computes it (physics
+    uses it later in the tick), `WaterSpeed` every swim tick;
+  - DXController's `UpdateRotation` (fractional carry, small scoped moves no longer lost);
+  - `PreTravel` -> root window `PreTravelNotify`. Tested on a real level change (end of
+    level by boat -> next level): no crash; with the wheel held through the transition it
+    stays on screen during the end-of-level sequence and is still usable once control is
+    back; releasing the stick closes it as usual.
+- Trade-off: saves record the player class, so saves made with `DXCPlayer` need the mod.
+  The original mod avoids this by editing `DeusEx.u` itself, which Revision does not
+  allow. Two release packages (with / without the player subclass) were planned; in the
+  end a single one, with `DXCPlayer` required: only saves from a new game started with the
+  mod are supported (README, Saves).
+- Tested: analog walk/run and speed, keyboard unchanged, scoped aiming, level change.
+
+## 8. Conversations and terminals
+
+- Mouse cursor in conversations: DXController gates the conversation window's
+  `ShowCursor(True)` calls in gamepad mode. `DXCConWindowActive` hides the cursor again
+  right after them instead (`AddButton`, `DestroyWindow`).
+- Terminals: with the on-screen keyboard open, B closes the keyboard instead of the
+  terminal screen (DXController's `ComputerUIWindow` gate, moved to the root window's B
+  handler).
+
+## 7. Settings menu
+
+- `DXCMenuSettings` (subclass of Revision's `RevMenuSettings`, swapped in through
+  `MutateNewChild`) inserts DXController's "Controller" and "Autosave" buttons before
+  "Previous Menu". First version: wrong spacing (took the double gap before "Previous
+  Menu" as the step) and a ghost "Previous Menu" at the top: Revision's
+  `CreateMenuButtons` loops over 12 slots while `NewButtonNames` has 11, so a full list
+  reads past the end. Fixed with a fixed 36 px step and a bounded `CreateMenuButtons`.
+
+  | Before | After |
+  |---|---|
+  | ![Settings menu, first version](docs/screenshots/settings-menu-before-fix.jpg) | ![Settings menu, fixed](docs/screenshots/settings-menu.jpg) |
+
+- The Controller and Autosave screens work (values changed with the D-pad).
+
+  ![Controller settings](docs/screenshots/controller-settings.jpg)
+  ![Autosave settings](docs/screenshots/autosave-settings.jpg)
+
+- **Runaway loop when quitting** (main menu -> Quit -> Yes):
+  `DeusExRootWindow.ClearWindowStack` only decrements `winCount` when the top entry is not
+  None, so a None left on the window stack loops forever. Origin of the None not found
+  yet; `ControllerRootWindow` now overrides `ClearWindowStack` to skip (and log) None
+  entries. The same sequence no longer crashes.
+
+## 6. Crash after the mission-start autosave
+
+- Two reports of `General protection fault` in `TickAllActors <- ULevelPatch::Tick`, right
+  after Revision's automatic save on entering a map (the save reloads the level), when
+  jumping repeatedly with the pad. Not reproduced with the keyboard (Space). The log has no
+  native detail beyond the call chain.
+- First change: `IST_Hold` events moved from inside the level tick to the message pump.
+  Crash reproduced again by spamming jump during the save.
+- Current fix: no pad events during a save/load and for 0.5 s after it (game reports
+  `LevelAction != None`, or a frame longer than 0.15 s). Spamming A during the save no
+  longer crashes, and the pad does not feel disabled.
+
+## 5. Step 2: the script part (`DXController.u`)
+
+Compiled with UCC on Windows by the project owner (`DXCRev-make.bat` in `Revision\System`);
+Claude reads `UCC.log`.
+
+- First brick: `ControllerConsole` on top of `RevConsole` (RT fire, LT scope/laser,
+  L-stick click crouch, `TogglePlayerMenuWindow`). The gamepad state DXController kept on
+  `DeusExPlayer` is kept on the console instead. Compiled first try; RB no longer fires.
+- Then the **whole script part** (75 classes): `ControllerRootWindow` on `RevRootWindow`
+  (`Root=` in the ini), wheels, on-screen keyboard, settings screen, menu navigation. Ported
+  edits: DeusExPlayer state/handlers moved to the console; security-camera pan/zoom moved
+  into its nav controller; travel cleanup through the console's `PrePaintProgress` (no
+  `PreTravel` hook without a player subclass); textures regenerated with the mod's asset
+  scripts. Compile errors fixed: a function placed before `var` declarations, unnecessary
+  casts (UnrealScript rejects them).
+- First test: player, buttons and triggers fine, but **A and the D-pad did nothing in menus**
+  (B did), and Start no longer skipped the intro.
+  - Cause: Revision replaces most stock screens with subclasses (`MenuMain` ->
+    `RevMenuMain`, `PersonaScreenInventory` -> `RevPersonaScreenInventory`...), and
+    DXController looks up nav controllers by exact class. Now the most-derived registered
+    ancestor matches. Persona-tab lookup does the same (excluding medbot screens).
+  - Start: with no menu on screen (intro), it now reaches its binding (`ShowMainMenu`).
+  - The DLL's temporary menu navigation is disabled when the script part is installed.
+- Revision's own "Story" campaign screen (`RevMenuNewGame2`, not derived from a stock
+  screen): generic `MenuUIMenuWindow` navigation fallback added.
+- **A did not advance conversations**: Revision's `RFConWindowActive.VirtualKeyPressed`
+  returns true for every key it does not handle, so pad buttons never bubble up to the root
+  window. `DXCConWindowActive` lets them through and is swapped in through
+  `MutateNewChild`. Works.
+- Settings and debug flags were read from `DeusEx.ini` (`config(DeusEx)`); under Revision
+  the system ini is `Revision.ini`. Fixed (this also makes the settings screen and the DLL
+  share `[DXController.ControllerSettings]`).
+- Tested: persona menu navigation, LB/RB tab switching, reopening on the last tab.
+- **Wheels did not appear**: the travel cleanup called `Hide()` on the wheel, and
+  `PrePaintProgress` also fires on the first map load, so the wheel stayed hidden. Fixed;
+  weapon (LB) and augmentation (RB) wheels confirmed working.
+
+  ![Augmentation wheel in Revision](docs/screenshots/aug-wheel.jpg)
+
+## 4. Revision's script packages have no source
+
+- `ucc batchexport` (UCC and `Editor.dll` from the Deus Ex SDK, now in `Script/UCC/`)
+  exports 0 classes for `Revision.u`, `RF.u`, `RevisionUI.u` and only 9 for Revision's
+  `DeusEx.u`: Revision strips the source text.
+- Consequence: Revision's `DeusEx.u` cannot be rebuilt, so DXController's edits to it must
+  move into our own classes.
+- The project owner decompiled the packages with UE Explorer, as a private reference for
+  interoperability only (never committed). It showed the class chain
+  (`RevConsole` -> `RFConsole` -> `Console`, `RevRootWindow` -> `RFRootWindow` ->
+  `DeusExRootWindow`, `RevJCDentonMale` -> `RFPlayer` -> `Human`) and the
+  `MutateNewChild` hook Revision uses to swap stock windows for its own.
+
+## 3. Step 1: DXController's real backend in the DLL
+
+- Repository `DXController-Revision` created (GPLv3, like DXController).
+- DXController's `CGamepad` (SDL3: analog sticks, radial deadzone, response curves,
+  button/axis remapping through `[DXController.GamepadButtonMap]` /
+  `[DXController.GamepadAxisMap]`) compiled unchanged into `DXCRev.dll`.
+- The cross build has no C++ standard library for this target, so `Native/compat/` provides
+  minimal `vector`/`wstring`/`function` and C runtime declarations (functions imported from
+  `msvcr120.dll`, which ships with Revision). `check-imports.py` verifies every imported
+  function exists in Revision's DLLs.
+- Polling: once per frame, outside the level tick (`ReadInput` posts a message to the game
+  window, the subclassed window procedure polls when the pump dispatches it).
+- First test: sticks fine, but **A fired, the camera was 6x too fast, Back/Start/menus did
+  nothing**. These were Revision's own old pad bindings (`Joy1=Fire`,
+  `JoyU=Axis aturn speed=5.9`...): DXController's bindings were not applied.
+- Fixes:
+  - bindings applied by key number and **re-applied every frame**; the log then showed that
+    Revision reloads its own pad bindings on every level change;
+  - temporary menu navigation: D-pad/A/B/Start offered to the UI as arrows/Space/Escape;
+  - **memory bug in the cross build**: the log showed a date, then a Windows path, instead
+    of the pad name. With `wchar_t` = `TCHAR` (`/Zc:wchar_t-`), placement `new` on a
+    `wchar_t` buffer picked Unreal's `operator new(size_t, const TCHAR*)`, which allocates
+    instead of constructing, so every string of the gamepad code was garbage. Fixed with
+    `static_cast<void*>`.
+  - Back temporarily bound to the inventory (`TogglePlayerMenuWindow` is a DXController
+    addition to `DeusExPlayer`).
+- Tested: all buttons, button remapping (A and Y swapped through the ini), Start skips the
+  intro, menu navigation, Back opens the inventory and B closes it.
+
+## 2. Prototype `DXCRev.dll` (XInput)
+
+Built from Linux with clang + lld-link against the UE1 headers/import libs shipped in the
+DXController repo (no Visual Studio available). Required small fixes so clang accepts the
+1999-era headers (missing `&` on a member-function pointer, `for` scope, friend default
+arguments, a case mismatch in an include) and a hand-written DLL entry point that runs the
+static constructors (class registration).
+
+`DXCRev.PadInput` subclasses `Extension.InputExt`; activated with
+`Input=DXCRev.PadInput` in `RevisionDefault.ini`. It reads the pad with XInput and sends
+keyboard/mouse events (WASD-like movement keys looked up in the player's bindings, so AZERTY
+works; right stick as mouse movement).
+
+- **v1**: pad worked in the main menu, then **crash** on entering the game:
+  `Assertion failed: initCount == 0` in `XRootWindow::InitializeWindows`
+  (`XRFRootWindowNatives::PostRender`). Unplugging the pad avoided it.
+  Cause: events were injected from `ReadInput`, i.e. in the middle of the level tick, while
+  Revision's UI was creating its windows.
+- **v2**: events moved to a Windows timer on the game window (message pump, between
+  frames, like real keyboard/mouse). No more crash. Right stick (camera) worked; left stick
+  did not move the player; A (jump) worked.
+- **v3** (wrong guess): assumed WinDrv's `GetKeyState` reconciliation released the fake
+  keys, and moved held actions to free `Joy*` slots. Movement still broken, and the D-pad
+  stopped working in menus. Reverted.
+- **v4**: the real cause was the missing `IST_Hold` event. The engine needs one every
+  frame for held keys (this is what moves the player); WinDrv generates it for real keys
+  only. The DLL now sends it. Player moves (slowly, since movement was digital) and
+  automatic fire works when the trigger is held.
+
+**Feasibility confirmed**: gamepad control of Revision with the stock `Revision.exe`, no
+change to `DeusEx.u`, one DLL plus one ini line.
+
+## 1. Feasibility study
+
+- Revision runs on its own closed `Revision.exe`, which also hosts a native class
+  (`RevisionInternal.LaunchSystem`). DXController's launcher cannot replace it.
+- Revision's `DeusEx.dll` and `WinDrv.dll` are byte-identical to the stock ones; its input
+  chain is the stock one (`Input=Extension.InputExt`, `UseJoystick=False`).
+- Idea: Unreal Engine 1 loads `<Package>.dll` by itself as soon as an ini line names a
+  class of that package (Revision already does this for `WinDrvLite`, `D3D9Drv`,
+  `SteamDrv`). So the gamepad code can live in a native package DLL, without any launcher.
+
+## 0. Starting point
+
+- [DXController](https://github.com/dsgls/DXController) adds Xbox gamepad support to the
+  original Deus Ex. Its gamepad backend (SDL3) lives in a custom `DeusEx.exe` launcher, and
+  it modifies `DeusEx.u` (about 550 lines, mostly in `DeusExPlayer`).
+- [DXController-French](https://github.com/davhuit/DXController-French) is the French adaptation.
+- Question: can it run on Deus Ex: Revision?

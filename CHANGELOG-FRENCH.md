@@ -4,745 +4,13 @@
 
 [English version](CHANGELOG.md) · [README en français](README-FRENCH.md)
 
-Historique du portage de DXController vers Deus Ex: Revision, impasses comprises. Les
-entrées les plus récentes sont à la fin.
+Historique du portage de DXController vers Deus Ex: Revision, impasses comprises. La
+version la plus récente est en premier ; à l'intérieur d'une version, c'est l'ordre dans lequel les choses ont été faites.
 
 Tout le code, les analyses et les corrections de ce portage ont été faits par Claude
 (l'assistant IA d'Anthropic). Hiei- a eu l'idée de départ, a fait des suggestions, a compilé
 la partie script (UCC sous Windows) et s'est chargé de tous les tests en jeu (manette Xbox One,
 clavier AZERTY français) ; les « plante », « ça marche », etc. ci-dessous sont ses retours.
-
-## 0. Point de départ
-
-- [DXController](https://github.com/dsgls/DXController) ajoute le support des manettes Xbox
-  au Deus Ex d'origine. Sa gestion de la manette (SDL3) se trouve dans un lanceur
-  `DeusEx.exe` modifié, et il modifie `DeusEx.u` (environ 550 lignes, surtout dans
-  `DeusExPlayer`).
-- [DXController-French](https://github.com/davhuit/DXController-French) en est l'adaptation
-  française.
-- Question : peut-il fonctionner sur Deus Ex: Revision ?
-
-## 1. Étude de faisabilité
-
-- Revision utilise son propre `Revision.exe`, fermé, qui contient aussi une classe native
-  (`RevisionInternal.LaunchSystem`). Le lanceur de DXController ne peut pas le remplacer.
-- Les `DeusEx.dll` et `WinDrv.dll` de Revision sont identiques octet pour octet à ceux
-  d'origine ; sa chaîne d'entrées est celle d'origine (`Input=Extension.InputExt`,
-  `UseJoystick=False`).
-- Idée : l'Unreal Engine 1 charge tout seul `<Paquet>.dll` dès qu'une ligne d'ini nomme une
-  classe de ce paquet (Revision le fait déjà pour `WinDrvLite`, `D3D9Drv`, `SteamDrv`). Le
-  code de la manette peut donc vivre dans une DLL de paquet native, sans aucun lanceur.
-
-## 2. Prototype `DXCRev.dll` (XInput)
-
-Compilé depuis Linux avec clang + lld-link, avec les en-têtes et bibliothèques d'import UE1
-fournis dans le dépôt DXController (pas de Visual Studio disponible). Il a fallu de petites
-corrections pour que clang accepte ces en-têtes de 1999 (`&` manquant sur un pointeur de
-fonction membre, portée des `for`, arguments par défaut sur des `friend`, casse différente
-dans un include) et un point d'entrée de DLL écrit à la main qui lance les constructeurs
-statiques (enregistrement des classes).
-
-`DXCRev.PadInput` hérite de `Extension.InputExt` ; il s'active avec `Input=DXCRev.PadInput`
-dans `RevisionDefault.ini`. Il lit la manette avec XInput et envoie des événements clavier et
-souris (touches de déplacement façon WASD cherchées dans les liaisons du joueur, donc l'AZERTY
-fonctionne ; stick droit comme mouvement de souris).
-
-- **v1** : la manette marchait dans le menu principal, puis **plantage** en entrant en jeu :
-  `Assertion failed: initCount == 0` dans `XRootWindow::InitializeWindows`
-  (`XRFRootWindowNatives::PostRender`). Débrancher la manette l'évitait.
-  Cause : les événements étaient injectés depuis `ReadInput`, c'est-à-dire en plein milieu de
-  la mise à jour du niveau, pendant que l'interface de Revision créait ses fenêtres.
-- **v2** : événements déplacés vers un minuteur Windows sur la fenêtre du jeu (boucle de
-  messages, entre deux images, comme un vrai clavier et une vraie souris). Plus de plantage.
-  Le stick droit (caméra) marchait ; le stick gauche ne faisait pas bouger le joueur ; A
-  (saut) marchait.
-- **v3** (mauvaise piste) : supposé que la vérification `GetKeyState` de WinDrv relâchait les
-  fausses touches, et actions maintenues déplacées vers des emplacements `Joy*` libres. Le
-  déplacement restait cassé, et la croix ne marchait plus dans les menus. Annulé.
-- **v4** : la vraie cause était l'événement `IST_Hold` manquant. Le moteur en a besoin à
-  chaque image pour les touches maintenues (c'est ce qui fait avancer le joueur) ; WinDrv ne
-  le génère que pour les vraies touches. La DLL l'envoie maintenant. Le joueur avance
-  (lentement, le déplacement étant encore tout ou rien) et le tir automatique marche quand
-  la gâchette est maintenue.
-
-**Faisabilité confirmée** : contrôle de Revision à la manette avec le `Revision.exe`
-d'origine, sans modifier `DeusEx.u`, avec une DLL et une ligne d'ini.
-
-## 3. Étape 1 : la vraie gestion de manette de DXController dans la DLL
-
-- Dépôt `DXController-Revision` créé (GPLv3, comme DXController).
-- Le `CGamepad` de DXController (SDL3 : sticks analogiques, zone morte radiale, courbes de
-  réponse, réaffectation des boutons et des axes via `[DXController.GamepadButtonMap]` /
-  `[DXController.GamepadAxisMap]`) est compilé sans modification dans `DXCRev.dll`.
-- La compilation croisée n'a pas de bibliothèque standard C++ pour cette cible, donc
-  `Native/compat/` fournit des `vector` / `wstring` / `function` minimaux et les déclarations
-  du runtime C (fonctions importées de `msvcr120.dll`, fournie avec Revision).
-  `check-imports.py` vérifie que chaque fonction importée existe dans les DLL de Revision.
-- Lecture de la manette : une fois par image, en dehors de la mise à jour du niveau
-  (`ReadInput` poste un message à la fenêtre du jeu, et la procédure de fenêtre détournée lit
-  la manette quand la boucle de messages le traite).
-- Premier test : sticks corrects, mais **A tirait, la caméra était 6 fois trop rapide,
-  Back / Start / les menus ne faisaient rien**. C'étaient les anciennes liaisons manette de
-  Revision (`Joy1=Fire`, `JoyU=Axis aturn speed=5.9`…) : celles de DXController n'étaient pas
-  appliquées.
-- Corrections :
-  - liaisons appliquées par numéro de touche et **réappliquées à chaque image** ; le log a
-    ensuite montré que Revision recharge ses propres liaisons manette à chaque changement de
-    niveau ;
-  - navigation provisoire dans les menus : croix / A / B / Start transmis à l'interface comme
-    flèches / Espace / Échap ;
-  - **bug mémoire de la compilation croisée** : le log affichait une date, puis un chemin
-    Windows, à la place du nom de la manette. Avec `wchar_t` = `TCHAR` (`/Zc:wchar_t-`), le
-    `new` de placement sur un tampon `wchar_t` choisissait l'`operator new(size_t, const
-    TCHAR*)` d'Unreal, qui alloue au lieu de construire : toutes les chaînes du code manette
-    étaient donc corrompues. Corrigé avec `static_cast<void*>`.
-  - Back lié provisoirement à l'inventaire (`TogglePlayerMenuWindow` est un ajout de
-    DXController à `DeusExPlayer`).
-- Testé : tous les boutons, la réaffectation des boutons (A et Y échangés via l'ini), Start
-  qui passe l'intro, la navigation dans les menus, Back qui ouvre l'inventaire et B qui le
-  ferme.
-
-## 4. Les paquets script de Revision n'ont pas de code source
-
-- `ucc batchexport` (UCC et `Editor.dll` du SDK de Deus Ex, maintenant dans `Script/UCC/`)
-  exporte 0 classe pour `Revision.u`, `RF.u`, `RevisionUI.u` et seulement 9 pour le
-  `DeusEx.u` de Revision : Revision retire le texte source.
-- Conséquence : le `DeusEx.u` de Revision ne peut pas être recompilé, donc les modifications
-  que DXController y fait doivent passer dans nos propres classes.
-- Le propriétaire du projet a décompilé les paquets avec UE Explorer, comme référence privée
-  pour l'interopérabilité uniquement (jamais publiée). Cela a montré la chaîne des classes
-  (`RevConsole` -> `RFConsole` -> `Console`, `RevRootWindow` -> `RFRootWindow` ->
-  `DeusExRootWindow`, `RevJCDentonMale` -> `RFPlayer` -> `Human`) et le point d'accroche
-  `MutateNewChild` que Revision utilise pour remplacer les fenêtres d'origine par les
-  siennes.
-
-## 5. Étape 2 : la partie script (`DXController.u`)
-
-Compilée avec UCC sous Windows par le propriétaire du projet (`DXCRev-make.bat` dans
-`Revision\System`) ; Claude lit `UCC.log`.
-
-- Première brique : `ControllerConsole` par-dessus `RevConsole` (RT tir, LT lunette/laser,
-  clic du stick gauche pour s'accroupir, `TogglePlayerMenuWindow`). L'état de la manette que
-  DXController gardait dans `DeusExPlayer` est gardé dans la console. Compilé du premier coup ;
-  RB ne tire plus.
-- Puis **toute la partie script** (75 classes) : `ControllerRootWindow` sur `RevRootWindow`
-  (`Root=` dans l'ini), roues, clavier virtuel, écran des réglages, navigation dans les
-  menus. Modifications reprises : état et gestionnaires de `DeusExPlayer` déplacés dans la
-  console ; panoramique et zoom des caméras de sécurité déplacés dans leur contrôleur de
-  navigation ; nettoyage au changement de niveau via `PrePaintProgress` de la console (pas
-  d'accroche `PreTravel` sans sous-classe du joueur) ; textures régénérées avec les scripts
-  du mod. Erreurs de compilation corrigées : une fonction placée avant les déclarations
-  `var`, des conversions de type inutiles (UnrealScript les refuse).
-- Premier test : joueur, boutons et gâchettes corrects, mais **A et la croix ne faisaient
-  rien dans les menus** (B marchait), et Start ne passait plus l'intro.
-  - Cause : Revision remplace la plupart des écrans d'origine par des sous-classes
-    (`MenuMain` -> `RevMenuMain`, `PersonaScreenInventory` -> `RevPersonaScreenInventory`…),
-    et DXController cherche les contrôleurs de navigation par classe exacte. C'est maintenant
-    l'ancêtre enregistré le plus proche qui est retenu. Même chose pour les onglets du menu
-    du personnage (hors écrans du medbot).
-  - Start : sans menu à l'écran (intro), il atteint maintenant sa liaison (`ShowMainMenu`).
-  - La navigation provisoire de la DLL est désactivée quand la partie script est installée.
-- Écran de campagne « Story » propre à Revision (`RevMenuNewGame2`, qui ne dérive pas d'un
-  écran d'origine) : ajout d'une navigation générique de secours `MenuUIMenuWindow`.
-- **A ne faisait pas avancer les dialogues** : le `RFConWindowActive.VirtualKeyPressed` de
-  Revision renvoie vrai pour toute touche qu'il ne gère pas, donc les boutons de la manette
-  ne remontent jamais jusqu'à la fenêtre racine. `DXCConWindowActive` les laisse passer et
-  est mis en place via `MutateNewChild`. Ça marche.
-- Les réglages et les options de débogage étaient lus dans `DeusEx.ini`
-  (`config(DeusEx)`) ; sous Revision, l'ini système est `Revision.ini`. Corrigé (l'écran des
-  réglages et la DLL partagent ainsi `[DXController.ControllerSettings]`).
-- Testé : navigation dans le menu du personnage, changement d'onglet avec LB/RB, réouverture
-  sur le dernier onglet.
-- **Les roues n'apparaissaient pas** : le nettoyage au changement de niveau appelait
-  `Hide()` sur la roue, et `PrePaintProgress` se déclenche aussi au premier chargement de
-  carte, donc la roue restait cachée. Corrigé ; roues des armes (LB) et des augmentations
-  (RB) confirmées.
-
-  ![Roue des augmentations dans Revision](docs/screenshots/aug-wheel.jpg)
-
-## 6. Plantage après la sauvegarde automatique de début de mission
-
-- Deux signalements de `General protection fault` dans `TickAllActors <- ULevelPatch::Tick`,
-  juste après la sauvegarde automatique de Revision à l'entrée d'une carte (la sauvegarde
-  recharge le niveau), en sautant plusieurs fois avec la manette. Pas reproduit au clavier
-  (Espace). Le log ne donne rien de plus que la chaîne d'appels.
-- Premier changement : événements `IST_Hold` déplacés de la mise à jour du niveau vers la
-  boucle de messages. Plantage reproduit à nouveau en enchaînant les sauts pendant la
-  sauvegarde.
-- Correction actuelle : aucun événement manette pendant une sauvegarde ou un chargement, ni
-  pendant 0,5 s après (le jeu signale `LevelAction != None`, ou une image de plus de
-  0,15 s). Enchaîner A pendant la sauvegarde ne plante plus, et la manette ne paraît pas
-  désactivée.
-
-## 7. Menu des réglages
-
-- `DXCMenuSettings` (sous-classe du `RevMenuSettings` de Revision, mise en place via
-  `MutateNewChild`) ajoute les boutons « Controller » et « Autosave » de DXController avant
-  « Previous Menu ». Première version : espacement faux (le double espace avant « Previous
-  Menu » était pris comme pas) et un « Previous Menu » fantôme en haut : le
-  `CreateMenuButtons` de Revision parcourt 12 emplacements alors que `NewButtonNames` en a
-  11, donc une liste pleine lit au-delà de la fin. Corrigé avec un pas fixe de 36 px et un
-  `CreateMenuButtons` borné.
-
-  | Avant | Après |
-  |---|---|
-  | ![Menu des réglages, première version](docs/screenshots/settings-menu-before-fix.jpg) | ![Menu des réglages, corrigé](docs/screenshots/settings-menu.jpg) |
-
-- Les écrans Controller et Autosave fonctionnent (valeurs modifiées à la croix).
-
-  ![Réglages de la manette](docs/screenshots/controller-settings.jpg)
-  ![Réglages de la sauvegarde automatique](docs/screenshots/autosave-settings.jpg)
-
-- **Boucle infinie en quittant** (menu principal -> Quit -> Yes) :
-  `DeusExRootWindow.ClearWindowStack` ne décrémente `winCount` que si l'entrée du haut n'est
-  pas None, donc un None resté dans la pile de fenêtres boucle à l'infini. L'origine de ce
-  None n'est pas encore trouvée ; `ControllerRootWindow` remplace maintenant
-  `ClearWindowStack` pour ignorer (et noter dans le log) les entrées None. La même séquence
-  ne plante plus.
-
-## 8. Dialogues et terminaux
-
-- Curseur de souris dans les dialogues : DXController bloque les appels
-  `ShowCursor(True)` de la fenêtre de dialogue en mode manette. `DXCConWindowActive` recache
-  le curseur juste après ces appels (`AddButton`, `DestroyWindow`).
-- Terminaux : avec le clavier virtuel ouvert, B ferme le clavier au lieu de l'écran du
-  terminal (le filtre `ComputerUIWindow` de DXController, déplacé dans la gestion de B de la
-  fenêtre racine).
-
-## 9. Sous-classe du joueur
-
-- `DXCPlayer` (sous-classe de `RevJCDentonMale`, choisie dans `[DefaultPlayer]` de
-  `RevisionUser.ini` ; le `ApproveClass` de Revision accepte les sous-classes) rétablit les
-  modifications de `DeusExPlayer` faites par DXController sans copier de code de Revision :
-  chaque accroche lance d'abord la fonction de Revision, puis ajuste.
-  - seuil marche/course selon l'inclinaison du stick gauche (fin de `HandleWalking`) ;
-  - vitesse ajustée selon l'inclinaison : `GroundSpeed` juste après son calcul par
-    `ProcessMove` (la physique l'utilise plus tard dans la même image), `WaterSpeed` à chaque
-    image de nage ;
-  - le `UpdateRotation` de DXController (report des fractions : les petits mouvements à la
-    lunette ne sont plus perdus) ;
-  - `PreTravel` -> `PreTravelNotify` de la fenêtre racine. Testé sur un vrai changement de
-    niveau (fin de niveau en bateau -> niveau suivant) : pas de plantage ; avec la roue
-    maintenue pendant la transition, elle reste à l'écran pendant la séquence de fin de
-    niveau et reste utilisable une fois la main rendue ; relâcher le stick la ferme
-    normalement.
-- Contrepartie : les sauvegardes enregistrent la classe du joueur, donc les sauvegardes
-  faites avec `DXCPlayer` ont besoin du mod. Le mod d'origine l'évite en modifiant
-  `DeusEx.u` lui-même, ce que Revision ne permet pas. Deux paquets (avec / sans la
-  sous-classe du joueur) étaient prévus ; finalement un seul, avec `DXCPlayer` obligatoire :
-  seules les sauvegardes d'une nouvelle partie lancée avec le mod sont prises en charge
-  (README, Sauvegardes).
-- Testé : marche/course analogiques et vitesse, clavier inchangé, visée à la lunette,
-  changement de niveau.
-
-## 10. Comparaison avec DXController
-
-Chaque modification de `DeusEx.u` par DXController et chaque fonction de son lanceur ont été
-comparées avec le portage. Déjà couverts ou sans objet : la correction du tri de la liste
-des sauvegardes (l'écran de chargement de Revision trie avec une clé entière), les
-corrections propres au lanceur (mise à l'échelle de l'interface, cadence d'images, fenêtres
-du lanceur…), que le lanceur de Revision remplace. Éléments manquants ajoutés :
-
-- **Sauvegardes au-delà de la 1000e** (`BytePatch` du lanceur) : la recherche du numéro de
-  sauvegarde de `DeusEx.dll` ne lit que les trois derniers chiffres de `SaveNNNN`, donc après
-  `Save1000` chaque nouvelle sauvegarde l'écrase. Revision fournit le même `DeusEx.dll`
-  (octets vérifiés), donc `DXCRev.dll` applique le même correctif de 9 octets au démarrage,
-  seulement si les octets correspondent exactement (noté dans le log dans les deux cas).
-- **Alt/Shift/Ctrl bloqués après un Alt-Tab** (lanceur) : au retour du focus, `DXCRev.dll`
-  envoie un relâchement pour chaque touche que Windows signale comme relâchée. Testé (ligne
-  présente dans le log, Échap marche dans les menus après un Alt-Tab) ; le correctif des
-  sauvegardes est confirmé appliqué dans le log.
-- **Vitesse d'animation des jambes selon le stick** (modification de `Human.uc`) :
-  `DXCPlayer.PlayWalking` / `PlayRunning` ; vitesse par défaut quand le stick est au centre.
-  Vérifié en jeu sur le sol réfléchissant du bureau de Paul, à peu près le seul endroit où
-  l'on voit les jambes du joueur en vue subjective :
-
-  ![Jambes du joueur reflétées dans le sol du bureau de Paul](docs/screenshots/leg-animation-reflection.jpg)
-
-  La première version était à l'envers : les petits pas étaient animés très vite, les
-  grandes foulées plus lentement. DXController calcule la vitesse à partir de
-  `GroundSpeed / valeur par défaut`, mais ici `GroundSpeed` n'est ajusté qu'après le
-  `ProcessMove` de Revision : quand l'animation redémarre, elle lit la pleine vitesse, et la
-  formule de marche (fraction / 0,5) donnait le double. La vitesse vient maintenant
-  directement de l'inclinaison du stick (marche = 2 x inclinaison, course = inclinaison, la
-  courbe voulue par DXController). Testé : les jambes accélèrent avec le stick ; à la plus
-  petite inclinaison, le cycle de marche ralenti ressemble à un dandinement, accepté (jeu en
-  vue subjective, jambes presque jamais visibles).
-- **Cheat `AddSkillPoints <n>`** (modification de `DeusExPlayer`) : fonction console dans
-  `ControllerConsole` (par exemple `AddSkillPoints 5000`). Testé.
-- **Échap au clavier physique avec le clavier virtuel ouvert** (modification de
-  `ComputerUIWindow`) : ferme seulement le clavier virtuel (intercepté dans
-  `ControllerConsole.KeyEvent`). Testé.
-- Écran des compétences : DXController avait dû corriger B dans le jeu d'origine
-  (`PersonaScreenSkills` ignorait Échap) ; l'écran de Revision n'a pas ce bug. Testé : B le
-  ferme.
-- **B ne fermait pas les crédits** (trouvé pendant les tests) : la fenêtre des crédits ne
-  gère pas Échap elle-même, une vraie touche Échap remonte jusqu'à la fenêtre racine, qui la
-  ferme. B n'envoyait Échap qu'à la fenêtre du dessus ; quand celle-ci ne le gère pas, B
-  passe maintenant par la gestion d'Échap de la fenêtre racine, comme une vraie touche.
-  Testé ; ailleurs, B recule toujours d'un seul écran à la fois.
-
-## 11. Ajouts par rapport à DXController
-
-- En jeu, le clic du stick droit lâche l'objet en main (`DropItem`, comme la touche Tab).
-  Dans DXController, il ne fait rien hors des menus ; dans l'inventaire, il lâche toujours
-  l'objet sélectionné. Testé.
-- Y lance directement le piratage sur un terminal piratable (depuis n'importe quel panneau),
-  comme le bouton dédié des Deus Ex suivants. LB/RB (vers le panneau Hack) + A de DXController
-  marche toujours (testé). L'aide en bas du terminal affiche « Y Hack » tant que le
-  piratage est possible (testé), et une icône Y est aussi dessinée juste à droite du bouton
-  Hack du terminal (nouvelle accroche générique `MenuNavController.GetInlineGlyph`, dessinée
-  par `ControllerHintOverlay`). D'abord placée à gauche du bouton, où elle chevauchait le
-  cadre du panneau, elle a été déplacée à droite (testé) :
-
-  ![Icône Y d'abord dessinée à gauche du bouton Hack, sur le cadre](docs/screenshots/terminal-hack-glyph-left.jpg)
-
-- **« Add to datavault » dans les Emails / Bulletins des terminaux** (bouton propre à
-  Revision, absent du jeu d'origine) : la manette ne pouvait pas l'atteindre (la sélection
-  reste dans la liste, LB/RB changent de panneau du terminal), seulement la souris. D'abord
-  attribué à Y, puis changé à la suggestion de Hiei- : **A sur la liste** ajoute maintenant
-  le message affiché (aide « A Datavault » tant que le bouton est disponible), et la croix
-  vers le bas après la dernière ligne mène à la rangée de boutons sur les deux écrans. RB va
-  aussi de la liste aux boutons et LB revient (quand la sélection n'est ni sur la liste ni
-  sur les boutons, LB/RB changent toujours de panneau, par exemple vers les comptes piratés).
-  En remontant de la rangée de boutons, l'email sélectionné est conservé (avant, la
-  sélection revenait au premier email, si bien que seul le dernier pouvait être ajouté à la
-  croix). Testé sur un terminal de bulletins (QG de l'UNATCO, près du bureau de JC).
-
-  ![Le bouton « Add to datavault » de Revision sur un écran de bulletins](docs/screenshots/bulletins-add-to-datavault.jpg)
-
-- **Filtres de notes de l'écran Goals** (propres à Revision) : Revision ajoute les boutons
-  Other / Emails / Literature / Datacubes sous les notes (c'est là qu'arrivent les éléments
-  « Add to datavault » : Emails). La manette ne pouvait pas les atteindre. Ils forment
-  maintenant une 4e zone de l'écran Goals à la croix : gauche/droite choisit un filtre, A
-  l'affiche.
-- **Notes au clavier virtuel** (idée de Hiei- ; le mod d'origine ne permet pas de modifier
-  les notes) : dans la zone des notes de l'écran Goals, la croix haut/bas sélectionne une
-  note, A la modifie avec le clavier virtuel du mod, X ajoute une note (le clavier s'ouvre
-  dessus, sans le texte par défaut), Y efface la note sélectionnée (avec la confirmation de
-  Revision si elle est activée). À la demande de Hiei-, les boutons Add Note / Delete Note
-  sont aussi dans la rangée de boutons à la croix (Delete Note agit sur la dernière note
-  sélectionnée) : les deux façons marchent. La note est enregistrée à la fermeture du
-  clavier. Pour les notes seulement, le clavier a un mode minuscules (Y bascule) ; les champs
-  des terminaux gardent le clavier en majuscules (leurs codes ignorent la casse). Les notes
-  du jeu (emails, datacubes…) sont en lecture seule : l'aide « A Edit note » n'apparaît que
-  sur les notes du joueur.
-  - Première version : la note sélectionnée recevait le focus du moteur ; son champ de
-    texte avalait alors toutes les touches de la manette et l'écran se bloquait (Échap
-    seulement). Les notes sont maintenant sélectionnées sans focus ; le clavier écrit
-    directement dans la note.
-  - Le cadre d'une note située sous la partie visible de la liste était dessiné hors du
-    panneau ; la liste défile maintenant jusqu'à la note sélectionnée et le cadre est coupé
-    à la partie visible :
-
-    ![Cadre de note dessiné sous le panneau des notes](docs/screenshots/notes-frame-offscreen.jpg)
-
-    Corrigé (testé : la liste défile note par note, le cadre reste à l'intérieur) :
-
-    ![Note sélectionnée encadrée dans la liste](docs/screenshots/notes-selection.jpg)
-
-  - Le clavier ouvert par X ne recevait aucune touche (impossible même de le fermer) :
-    l'« Add Note » de Revision donne le focus du moteur au champ de la nouvelle note.
-    Le focus est maintenant gardé loin des champs de notes (vérifié à chaque image pendant
-    que la manette pilote les notes). D'abord placé sur le bouton Add Note, qui affichait
-    alors son texte blanc « sélectionné » pendant qu'on parcourait les notes, si bien que
-    l'atteindre ensuite ne changeait rien à l'œil. L'écran lui-même refuse le focus, donc en
-    quittant la rangée de boutons, le dernier bouton restait blanc. Le focus est maintenant
-    placé sur une fenêtre enfant invisible et sélectionnable de 1 pixel (une fenêtre de
-    taille 0 était refusée), avec Add Note seulement en dernier recours noté dans le log. Une
-    deuxième solution de secours (la liste des objectifs) a été essayée, puis retirée une
-    fois le log montrant que la fenêtre invisible est toujours celle utilisée. Testé : les
-    boutons ne s'allument que quand la croix est sur la rangée.
-
-    ![Add Note déjà blanc alors qu'une note est sélectionnée](docs/screenshots/notes-addnote-white.jpg)
-
-  - Testé : notes créées et tapées à la manette, effacées avec Y, Add Note / Delete Note
-    atteints à la croix ; la note reste après fermeture de l'écran et après une
-    sauvegarde / un chargement.
-- **Start ferme le clavier virtuel** (suggestion de Hiei-), comme B : terminer un champ de
-  connexion avec B n'était pas intuitif. Aide du clavier : sur les champs de connexion et des
-  ATM, où Start passe au champ suivant, « Start Confirm » et « B Close » séparément ;
-  ailleurs (notes…) « [B] [Start] Close ». Testé sur un ordinateur et un ATM.
-- **Les champs de connexion s'enchaînent avec Start** (suggestion de Hiei-) : sur la
-  connexion d'un ordinateur, Start dans le clavier après le nom d'utilisateur le ferme et
-  passe au mot de passe ; Start après le mot de passe amène sur le bouton Login. Même chose
-  sur les ATM (compte -> code PIN -> Login). B ferme simplement le clavier. (La première
-  version rouvrait aussitôt le clavier sur le mot de passe ; on avait l'impression que Start
-  ne faisait rien, donc le clavier se ferme maintenant et A le rouvre.) Testé sur un
-  ordinateur et un ATM.
-
-## 12. Dépôt
-
-- L'historique git de DXController est importé (fusion avec la stratégie `ours`, sans
-  changement de fichier), pour que ses auteurs soient crédités dans l'historique et la liste
-  des contributeurs du dépôt.
-
-## 13. Menus oubliés (après la v1.0.0)
-
-Hiei- a trouvé que plusieurs menus propres à Revision ne réagissaient pas à la manette (on
-pouvait seulement y entrer avec A et en sortir avec B), en version anglaise comme française :
-ce sont des classes de Revision qui ne dérivent pas des écrans d'origine que DXController
-connaît.
-
-- Écrans d'options avec la liste de réglages habituelle, maintenant sur la navigation des
-  options de DXController : Settings → Game Options (`RevMenuScreenOptions`), HDTP Options
-  (`MenuScreenHDTP`, toutes les pages), Revision (`RevMenuScreenRevision`, les deux pages),
-  plus les écrans Biomod/Shifter, difficulté personnalisée et modes de jeu de même forme. On
-  change de page avec les boutons de la barre d'action.
-- Statistiques (menu principal → Stats, ses pages Achievements / Global, et la liste des
-  défis) : nouveau `StatsNavController`. Croix haut/bas pour parcourir la liste (vers le bas
-  après la fin, on arrive à la barre d'action), croix gauche/droite ou LB/RB pour changer de
-  catégorie (les flèches de l'écran), stick droit pour faire défiler.
-- Testé : Game Options, HDTP Options, réglages Revision (les deux pages) et les écrans Stats.
-- LB / RB changent de page sur les écrans d'options à plusieurs pages (suggestion de Hiei-),
-  via les boutons Back Page / Next Page de l'écran ; aide « LB Prev page / RB Next page ». Testé.
-- Bouton « Reset to Defaults » ajouté aux écrans Controller et Autosave (suggestion de
-  Hiei- ; le mod d'origine n'en a pas). Controller : nouvelle commande
-  `GamepadResetDefaults` dans `DXCRev.dll` (les valeurs par défaut sont celles du code de la
-  manette : section vidée, valeurs réécrites, configuration côté script relue). Autosave :
-  retour à désactivé / 300 s / 40 sauvegardes. Testé.
-- **Bug de Revision corrigé par le mod** (rien à voir avec la manette) : le « Reset to
-  Defaults » de Revision mettait la sensibilité de la souris à 8. Son réglage de sensibilité
-  revient à 1, puis déplace le curseur avec une valeur là où il attend une position, et le
-  curseur tombe sur 8. Hiei- l'a remarqué après un Reset sur un écran d'options. Nouveau
-  `DXCMenuChoice_MouseSensitivity`, mis à la place par `ControllerRootWindow.MutateNewChild` :
-  le Reset donne maintenant 3, la valeur d'une installation neuve de Revision (et du Deus Ex
-  d'origine), avec le curseur à la bonne position. Les fichiers de Revision ne sont pas
-  touchés ; sans le mod, le comportement de Revision revient. Testé.
-- Écrans Stats, raccourcis : Hiei- a remarqué que les boutons du bas (Global, Achievements,
-  Cancel) étaient pratiquement hors d'atteinte, car la liste « All » est très longue et il
-  fallait la descendre ligne par ligne jusqu'au bout. Y va maintenant directement aux boutons
-  du bas, puis revient à la liste sur la ligne où on l'avait laissée ; LT / RT avancent d'une
-  page vers le haut / le bas, en continu si on reste appuyé. LB / RB changent toujours de
-  catégorie. La légende affiche les nouveaux boutons ; « RS Scroll » en a été retiré pour
-  qu'elle reste courte (le stick droit fait toujours défiler). Pareil sur Stats, Global,
-  Achievements et la liste des défis. Testé.
-- Listes On/Off de Revision : Gameplay Modifiers (New Game → Modifiers), Item Refusal
-  (Settings → Revision, page 1, aussi dans Controls) et Lay-D Denton Settings (Revision,
-  page 2). Nouveau `ToggleListNavController`, basé sur celui des Stats : la croix parcourt la
-  liste, A change la ligne (le bouton Switch de l'écran), LT / RT avancent par page, Y va aux
-  boutons du bas et en revient. X trie par valeur, puis de nouveau par nom : les modes sur
-  ON, ou les lignes sur False, passent en premier. Testé.
-- **Bug de Revision corrigé par le mod** : Gameplay Modifiers s'ouvrait avec la description
-  de « Trenchcoat », la première entrée avant le tri de la liste, et non celle de la ligne
-  surlignée ; Switch semblait donc ne rien faire. La description et la ligne surlignée
-  correspondent maintenant (`DXCMenuModifiers`). Testé.
-- « Reset to Defaults » sur deux de ces listes (suggestion de Hiei- ; Revision n'en a pas) :
-  - Gameplay Modifiers : tout revient sur OFF (`DXCMenuModifiers`).
-  - Lay-D Denton Settings : les réglages d'origine de Revision, tout sur True sauf Morpheus
-    (« Everett's AI »), désactivé d'origine ; « All True » n'est donc pas une remise à zéro
-    (`DXCMenuScreenLayD`).
-  - Pas sur Item Refusal, volontairement : tout y est sur True d'origine, donc le bouton
-    « All True » de Revision fait déjà exactement ça.
-  Testé.
-- Custom Difficulty (New Game → Custom) : LB / RB changent aussi ses quatre pages
-  (suggestion de Hiei-). Revision n'a qu'un bouton pour la page suivante, donc LB ouvre
-  directement la précédente ; les pages tournent en boucle et les valeurs sont enregistrées
-  au passage. Testé.
-- Settings → Keyboard/Mouse est laissé de côté volontairement : réaffecter les touches depuis
-  la manette pourrait casser les liaisons de la manette elle-même ; il reste utilisable au
-  clavier et à la souris.
-- Encore manquants : les écrans multijoueur (une navigation a été proposée dans la PR #9 de
-  DXController). Abandonné depuis : voir la dernière section.
-
-## Limites connues
-
-- Aucune connue ; des tests sur une partie plus longue restent à faire.
-
-## Version v1.0.0
-
-Première version, [revision-v1.0.0](https://github.com/davhuit/DXController-Revision/releases/tag/revision-v1.0.0) :
-un seul paquet avec `DXCRev.dll`, `SDL3.dll` et `DXController.u` (la sous-classe du joueur
-est obligatoire), pour Revision 1.7.5 (13 octobre 2026, la dernière version), vérifié avec
-une réinstallation propre de Deus Ex et Revision sur Steam en suivant `README.txt` comme un
-nouveau joueur.
-
-Rapidement testé avec le patch de traduction française de Revision : tout semble
-fonctionner sans modification (le patch n'ajoute que des fichiers de traduction). Les écrans
-du mod restent en anglais, et les rapports de bugs ne sont acceptés que pour la version
-anglaise du jeu.
-
-## v1.1 (sans release)
-
-Tout ce qui est dans la section 13, pour Revision 1.7.5. Publié avec la
-v1.5.0, sans les écrans multijoueur (voir la dernière section).
-
-## v1.2 (sans release) : BioMod, onglets du robot médical
-
-Les styles de jeu de Revision (Settings → Game Options → Gameplay Style) chargent chacun leur
-propre `DeusEx.u`, alors que le mod est compilé avec celui du style Normal. Hiei- a parcouru
-**BioMod** à la manette :
-
-- Déplacement, tir, rechargement (B). B semblait d'abord ne pas recharger : il n'y avait
-  simplement pas de balles en réserve en début de partie.
-- Terminaux, avec le piratage sur Y (la fenêtre Hack demande la compétence Computer au niveau
-  Trained, comme dans le style Normal), et digicodes.
-- Écran Augmentations : A active, X améliore avec une cartouche, Y utilise une cellule
-  bioélectrique.
-- Medkits (une partie du corps ou tout), robot médical et installation d'une augmentation.
-- L'écran de réglages Biomod/Shifter (Game Options, boutons du bas), qui ne s'ouvre que dans ces
-  styles.
-
-Tout fonctionne, sauf les onglets du robot médical (ci-dessous). Le code propre à BioMod a
-aussi été comparé à celui du style Normal. Une seule chose n'est pas couverte : sa liste de
-défis séparée, qui semble ne s'ouvrir qu'avec la commande console `challenges`, n'a pas de
-navigation à la manette en dehors de B.
-
-**Robot médical : passer d'un onglet à l'autre** (trouvé par Hiei-, pareil dans tous les styles
-de jeu). Le robot médical s'ouvre sur Health, ou sur Augmentations si le joueur a une cartouche
-d'augmentation. On pouvait ensuite passer de l'un à l'autre à la souris, mais pas à la manette.
-
-- LB / RB ouvrent l'autre onglet, via les boutons de la fenêtre. Ajouté à la légende.
-- Croix gauche / droite : suit la barre du haut, Health - Augmentations - Exit (suggestion de
-  Hiei-). Avec une cartouche, elle choisit d'abord l'une de ses deux augmentations, puis
-  continue. Sur Exit, A ferme la fenêtre ; B la ferme toujours depuis n'importe où.
-- Premier essai : Exit semblait hors d'atteinte. Il était bien sélectionné, mais Revision
-  dessine les boutons de cette barre de la même façon avec ou sans le focus. Ils ont maintenant
-  le cadre de sélection du mod.
-- Testé dans le style Normal et en BioMod.
-
-## v1.3 (sans release) : Shifter, remplacer une augmentation
-
-**Shifter** testé à la manette par Hiei- : armes (railgun, fusil de précision, boomstick) avec la
-roue, l'inventaire, la lunette, le changement de munitions et le rechargement, et l'écran de
-réglages Biomod/Shifter, où l'option No-Scope grisée est sautée par la croix. Le reste est commun
-aux styles Normal et BioMod et n'a pas été reparcouru.
-
-**Robot médical : remplacer une augmentation installée.** En Shifter et en BioMod (et dans le style
-Normal avec le modificateur correspondant), installer une augmentation dont l'emplacement est pris
-fait attendre au jeu un clic sur celle à abandonner, sur le dessin du corps. La manette ne pouvait
-pas y aller.
-
-- Après Install, la croix choisit maintenant l'une des augmentations de cet emplacement, A la
-  remplace et B annule. La légende suit.
-- L'indicateur « en attente d'un choix » (`bInstallPending`) est lu par son nom : le `DeusEx.u` de
-  HumanRev ne l'a pas, et une référence directe empêcherait le mod de s'y charger.
-- Les essais dépendaient d'abord de la chance, car les cartouches contiennent des augmentations au
-  hasard. La console permet de fixer la première :
-  `set AugmentationCannister AddAugs AugRadarTrans`.
-- Testé en Shifter, avec deux augmentations au choix.
-
-**Back n'ouvrait parfois plus le menu du personnage** (trouvé par Hiei-) : un bruit, un clignotement
-de l'affichage, et pas d'inventaire, alors que la touche I marchait.
-
-- Cause la plus probable, d'après le code (pas reproduite volontairement) : Back et Start ferment
-  n'importe quel menu, et l'écran fermé était alors retenu comme dernier onglet, même un écran du
-  robot médical. Le Back suivant le rouvrait sans robot, et le jeu le refermait aussitôt. Ouvrir un
-  onglet autrement faisait disparaître le problème. Ce code était là depuis le début du portage.
-- Seuls les vrais onglets sont retenus maintenant.
-- Back et Start ne font plus rien sur les écrans du robot médical : B et Exit les ferment, comme
-  l'indique la légende (demande de Hiei-).
-- Back testé en Shifter, en BioMod et dans le style Normal.
-
-**« Critical Error » à la fermeture du jeu** (trouvé par Hiei-) : après avoir choisi Restart pour
-changer de style de jeu, ou en quittant, une fenêtre « General protection fault » pouvait
-apparaître. Rien d'anormal dans le jeu lui-même : c'est l'instance en train de se fermer qui
-plantait, pendant que la nouvelle démarrait.
-
-![La fenêtre d'erreur](docs/screenshots/critical-error-on-exit.jpg)
-
-- Cause, lue dans l'historique affiché par la fenêtre : on valide avec A, et le jeu se ferme alors
-  que le bouton est encore enfoncé. En partant, `DXCRev.dll` relâchait les boutons tenus, ce qui
-  envoyait une touche à une console déjà détruite.
-- La DLL n'envoie plus rien pendant la fermeture. Le code est le même dans la v1.0.0, qui a donc
-  aussi ce bug.
-- Testé en gardant volontairement A enfoncé en quittant, et en changeant de style
-  comme avant : plus d'erreur. Ce correctif est dans
-  `DXCRev.dll`, pas dans la partie script.
-
-## v1.4 (sans release) : HumanRev
-
-**HumanRev** remplace les compétences par des augmentations achetées avec des cartouches
-d'amélioration : il change donc plus de choses que les autres styles. Fait d'abord sur une branche à
-part (suggestion de Hiei-), puis fusionné.
-
-- **Roue des augmentations** : elle aurait pu faire planter le jeu. HumanRev a son propre
-  gestionnaire d'augmentations, organisé autrement en mémoire, et le mod aurait lu sa liste au
-  mauvais endroit. Trouvé en comparant les deux versions du code, avant de l'ouvrir en jeu. Dans ce
-  style, la roue cherche maintenant directement les augmentations du joueur.
-- **Écran Augmentations** : il montre huit catégories autour du corps (Arms, Cranial, Eyes, Torso,
-  Subdermal, Legs, Hacking, Radar), chacune avec une page allant jusqu'à 20 augmentations. La croix
-  passe d'une catégorie à l'autre, A en ouvre une. Sur une page : A active, X améliore, Y utilise une
-  cellule, et B revient aux catégories, sur celle qui était ouverte.
-- Ces pages sont des grilles avec des trous. Simulée avec la position réelle des boutons, la règle
-  habituelle du « bouton le plus proche » laissait le dernier bouton de la page Legs (en bas à
-  droite) hors d'atteinte. Les boutons alignés avec la croix y sont maintenant préférés.
-- **LB / RB** sautent l'onglet Skills, qui n'existe pas dans ce style.
-- **Nouvelle partie** : il n'y a pas de liste de compétences ; le nom, le portrait et les boutons
-  marchent sans elle.
-- Pirater un terminal (Y) demande l'augmentation Computer Hacking au lieu de la compétence Computer.
-  C'est la règle de ce style : sans elle, il n'y a pas de fenêtre Hack.
-- Testé en HumanRev, avec le piratage et le robot médical (Health seulement, pas d'onglet
-  Augmentations), puis l'écran Augmentations, la roue, les onglets et la nouvelle partie à nouveau
-  dans le style Normal.
-
-## v1.5 : Vanilla, Survival et Challenges
-
-**Vanilla** est le style le plus proche du Deus Ex d'origine, et il manque à son interface quelques
-éléments que Revision a ajoutés aux autres styles. Le mod ne s'y serait sans doute pas chargé du tout :
-il citait six boutons qui n'existent pas dans le `DeusEx.u` de Vanilla. Repéré avant que quelqu'un
-n'active ce style. Fait sur une branche à part, fusionnée une fois testée.
-
-- **Terminaux** : le bouton « Add to datavault » des écrans Emails et Bulletins est maintenant
-  cherché dans la barre de boutons au lieu d'être cité par son nom. Vanilla n'a pas ce bouton : A n'y
-  fait rien sur la liste, et la légende ne le propose pas.
-- **Goals** : les filtres de notes (Datacubes, Literature, Emails, Other) sont trouvés de la même
-  façon. Vanilla n'a que Delete Note et Add Note : la croix ne passe donc que par ces deux-là.
-
-  ![L'écran Goals en Vanilla : pas de filtres sous les notes](docs/screenshots/vanilla-goals.jpg)
-
-- Un petit script lit maintenant tout ce que `DXController.u` utilise et le cherche dans les paquets
-  des cinq styles. Avant la correction, il listait exactement ces six boutons, tous en Vanilla ;
-  après, il ne manque rien dans aucun style.
-- Pas un bug : en Vanilla, une capsule d'augmentation créée avec `summon` est vide. Les autres styles
-  y tirent des augmentations au sort, pas Vanilla. Celles placées dans les niveaux ne sont pas
-  concernées.
-- Testé en Vanilla par Hiei-, puis les filtres de notes et « Add to datavault » à nouveau dans le
-  style Normal.
-
-**Survival et Challenges** ne s'ouvrent qu'une fois le jeu terminé : ils n'avaient donc pas encore été
-essayés. Revision vérifie seulement un réglage, que la console peut activer :
-`set Human bGameCompleted true` (`false` les reverrouille).
-
-- Survival : **Wave Select** n'avait aucune navigation à la manette. C'est fait.
-- **Bugs de Revision corrigés par le mod** sur cet écran : Restore Defaults ne faisait rien, même à la
-  souris (trouvé par Hiei-) ; le curseur affichait toujours 0 à la réouverture, quelle que soit la
-  vague choisie ; et Cancel gardait la nouvelle vague. Ce curseur augmente aussi la difficulté des
-  combats à partir de la vague 150 et ne la rebaissait jamais : Restore Defaults et Cancel la
-  remettent maintenant comme avant.
-- **Tri à la manette** (demande de Hiei-) dans la liste des défis et les trois écrans de statistiques
-  (Stats, Global, Achievements), où il fallait cliquer sur un titre de colonne : X trie par la colonne
-  suivante, un clic du stick droit inverse l'ordre.
-
-  ![La liste des défis, triée par score](docs/screenshots/challenges-sort.jpg)
-
-- Trouvé en l'ajoutant : dans une liste de défis triée, changer de difficulté surlignait un autre défi
-  que celui que Start allait lancer. À la manette, les deux correspondent.
-- En jeu, ces modes utilisent les mêmes écrans que l'histoire. Testé.
-- Le modificateur **Nightmare** n'apparaît qu'après avoir fini le jeu cinq fois. Débloqué de la même
-  façon (`set Human LifeTimeWins 5`, puis retour à 0 après le test) et testé.
-
-**Difficulté Unrealistic** : en BioMod et Shifter, elle est cachée derrière un clic droit sur
-Realistic. X fait pareil à la manette, et la légende l'indique. Testé dans les cinq styles ; les trois
-autres n'ont pas cette difficulté.
-
-**Non testé :** les écrans multijoueur, qui n'ont pas encore de navigation à la manette.
-
-## Version v1.5.0
-
-Deuxième version publique, [revision-v1.5.0](https://github.com/davhuit/DXController-Revision/releases/tag/revision-v1.5.0) :
-tout ce qui va de la v1.1 à la v1.5, dans un seul paquet avec les trois mêmes fichiers que la v1.0.0.
-Les lignes des fichiers ini ne changent pas.
-
-## Multijoueur : essayé, puis abandonné
-
-Testé après la v1.5.0 sur deux PC en réseau local (LAN Game, Deathmatch), pour voir ce que demanderait
-la prise en charge du multijoueur. Les deux jeux se trouvent et la carte se charge, mais :
-
-- **Joueur avec le mod, serveur sans** : déconnecté dès l'arrivée, retour au menu principal. Le journal
-  indique « Invalid RootWindow class, forcing disconnect ». Le serveur compare les classes de
-  l'interface (root window) et de la console du joueur avec les siennes, et le mod remplace les deux.
-  C'est la protection de Revision contre les clients modifiés : le mod n'essaiera donc pas de la
-  contourner.
-- **Le mod des deux côtés** : cette vérification passe, puis l'hôte plante avec « Failed to load player
-  class ». Le joueur qui arrive demande la classe de joueur du mod, qu'une partie en réseau n'accepte
-  pas. Revenir à la classe de Revision en multijoueur réglerait peut-être ce point ; pas essayé.
-- Sans rapport avec le mod : New Vision doit être désactivé sur les deux PC, sinon la connexion échoue
-  avec un « version mismatch » sur un paquet de textures.
-
-Au mieux, seuls des joueurs ayant tous le mod auraient pu jouer ensemble, pour beaucoup de travail.
-Hiei- a décidé de garder le mod en solo uniquement : la navigation à la manette ne sera donc pas
-ajoutée non plus aux menus multijoueur. Pour jouer en ligne, remettez les lignes ini
-d'origine.
-
-## Après la v1.5.0 : les aides de jeu
-
-Les versions suivantes sont faites sur la branche `gameplay-assists`, sans release jusqu'à la version
-finale. Tout ce qui suit est **désactivé par défaut**. Ligne directrice : ce qu'aurait pu avoir un
-portage console du jeu PC.
-
-## v1.6 (sans release) : mêlée furtive, matraque dès le départ, zoom du fusil de précision
-
-**Coups de mêlée dans le dos** (idée de Hiei-, inspirée des éliminations de Deus Ex: Human Revolution).
-Dans le jeu de base, un coup de mêlée dans le dos ne compte comme un coup au torse que dans une petite
-zone du dos (le tiers central, au-dessus de la taille) : s'approcher en douce finit souvent par un coup
-au bras et une alerte. Maintenant, avec une petite arme de mêlée (matraque, couteau, pied-de-biche,
-matraque électrique ; pas les épées), dans le dos de quelqu'un qui n'a pas repéré le joueur :
-
-- bras, jambes et torse comptent comme le torse, +5 % ; la tête reste la tête, +5 % ;
-- pas sur les boss (Anna, Gunther, Simons), les robots, les animaux ni les personnages invincibles ;
-- ça marche aussi au clavier et à la souris.
-
-À la matraque, en Normal, ça fait 98 au torse et 147 à la tête. La commande console `BackHitDebug`
-affiche chaque coup.
-
-**Matraque dès le départ** : une nouvelle partie commence avec la matraque dans l'inventaire. Premier
-essai : elle n'arrivait jamais dans la ceinture, parce que l'objet était marqué comme déjà dedans
-(`bInObjectBelt`) ; retirer cette ligne a suffi.
-
-**Niveaux de zoom du fusil de précision** : il n'avait qu'un zoom, au maximum. Il en a maintenant trois,
-environ x3, x4,5 et x9, à la croix haut/bas ou à la molette. Chaque visée repart du plus faible, et
-recharger en gardant la visée garde le niveau.
-
-## v1.7 (sans release) : l'aim assist
-
-À la manette, maintenir **LT** amène le viseur en 0,12 s sur le torse de la cible la plus proche de
-lui (les ennemis d'abord, puis les alliés et les civils), puis le fait suivre. Le stick droit reste
-libre, par exemple pour viser la tête. Un appui bref sur LT allume toujours le laser, comme avant. Les
-armes elles-mêmes ne changent pas : dispersion, dégâts et recul sont ceux du jeu. Les réglages de
-chaque arme sont sur la [page de l'aim assist](AIM-ASSIST-FRENCH.md).
-
-Comment on en est arrivé là :
-
-- **Suivi** : au début, un seul saut vers la cible ; une cible qui courait sortait aussitôt du viseur.
-  Le viseur la suit maintenant entièrement tant que LT est tenu.
-- **Angle d'accroche** : à 30° sur le côté, il accrochait des cibles trop éloignées du viseur.
-  Maintenant 12° pour les ennemis (20° à moins de 5 m) et 8° pour les alliés et les civils (d'abord 14°).
-- **Il décrochait après deux ou trois tirs** : chaque tir relève la vue, et le jeu ne la redescend
-  jamais. L'aim assist croyait que le joueur regardait ailleurs. Le viseur revient maintenant après
-  chaque tir, en 0,15 s, et seuls les murs et les portes cachent une cible.
-- **Fusil d'assaut** : en rafale, le viseur restait au-dessus de l'ennemi, et restait en l'air quand la
-  cible mourait. Corrigé. Revenir en 0,05 s ne laissait qu'environ 1° de montée, trop facile ; 0,08 s
-  en laisse environ 1,5°.
-- **Fusil à canon scié** : quand un tir tuait la cible, le viseur restait en haut. Après la mort de la
-  cible, tant que LT est tenu, il redescend maintenant.
-- **Fusil à pompe d'assaut** : il ne lui restait presque plus de recul. Maintenant la secousse est libre
-  pendant 0,20 s après chaque cartouche, puis le viseur revient en 0,07 s. Essayés avant : 0,15 s (trop
-  mou), 0,25 s et 0,04 s (retour trop brusque).
-- **Cible suivante** : le clic du stick droit a été écarté (il jette l'arme). Un coup franc du stick
-  droit à gauche ou à droite prend la cible la plus proche de ce côté, jusqu'à 60°. Au début, il ne
-  passait jamais d'un ennemi à un allié ; Hiei- trouvait ça réaliste, c'est donc permis.
-- **Fusil de précision** : pas d'aim assist, exprès : viser à la lunette est assez facile.
-
-Pendant les tests, des messages temporaires affichent chaque tir touché ou raté avec sa distance, et le
-recul est mesuré dans le journal. Ils seront retirés avant la release.
-
-**Bug de Revision corrigé** : l'arme en main pouvait devenir invisible, tout en tirant encore. Le gaz,
-le poison et l'alcool réduisent le champ de vision ; si le jeu enregistrait ses réglages pendant
-l'effet (certaines pages d'options, un chargement rapide, un changement de niveau), il enregistrait ce
-champ réduit, et le moteur ne dessinait plus l'arme, même après un redémarrage. Le mod répare
-maintenant la valeur enregistrée, et l'arme reste aussi visible pendant le gaz.
-
-## v1.8 (sans release) : la page Gameplay Assists
-
-Tous ces changements sont maintenant des options, sur une nouvelle page : Settings > Controller >
-**Gameplay Assists**. Elles sont toutes désactivées par défaut. Les coups dans le dos et la matraque
-marchent aussi au clavier et à la souris.
-
-## v1.9 (sans release) : la page Cheats
-
-Pour tester sans taper dans la console (demande de Hiei-), un bouton **Cheats** en bas de la page
-Gameplay Assists ouvre une page de 12 lignes : Enable cheats (les autres lignes sont grisées tant
-qu'il est sur Off), Ghost, Invisible, God mode, Unlimited ammo, Full ammo, All items, Heal and
-recharge, All skills, All augmentations, Credits, Spawn an enemy.
-
-- Sous-page **Weapons** : les 24 armes, sur deux pages (LB/RB), chacune directement dans l'inventaire,
-  ou au sol si l'inventaire est plein.
-- **Y** passe de la page Controller à Gameplay Assists, puis à Cheats ; la légende l'indique.
-- Le jeu remettait Enable cheats sur Off au chargement d'une sauvegarde. Il reste maintenant activé.
-- Comme avec la console, un cheat bloque les succès pour la partie en cours (règle de Revision).
-
-La page reste dans le mod ; le choix des lignes gardées se fera pour la version finale.
 
 ## v2.0 : la vue à couvert, le radar, et tout ce qui a commencé depuis la v1.5
 
@@ -1319,3 +587,735 @@ libre : sous le menu, juste au-dessus de ses boutons, entre eux, à sa droite, o
 Hiei- a ensuite refait le tour des menus, à la souris et à la manette tour à tour, Survival compris : environ 200 écrans, aucun
 plantage. Sur les pages Cheats, les lignes sont un peu plus serrées, pour lui faire de la place là aussi. Dernière partie sur la
 version finale, avec les grands menus : la statue, le QG et Battery Park, log propre.
+
+## v1.9 (sans release) : la page Cheats
+
+Pour tester sans taper dans la console (demande de Hiei-), un bouton **Cheats** en bas de la page
+Gameplay Assists ouvre une page de 12 lignes : Enable cheats (les autres lignes sont grisées tant
+qu'il est sur Off), Ghost, Invisible, God mode, Unlimited ammo, Full ammo, All items, Heal and
+recharge, All skills, All augmentations, Credits, Spawn an enemy.
+
+- Sous-page **Weapons** : les 24 armes, sur deux pages (LB/RB), chacune directement dans l'inventaire,
+  ou au sol si l'inventaire est plein.
+- **Y** passe de la page Controller à Gameplay Assists, puis à Cheats ; la légende l'indique.
+- Le jeu remettait Enable cheats sur Off au chargement d'une sauvegarde. Il reste maintenant activé.
+- Comme avec la console, un cheat bloque les succès pour la partie en cours (règle de Revision).
+
+La page reste dans le mod ; le choix des lignes gardées se fera pour la version finale.
+
+## v1.8 (sans release) : la page Gameplay Assists
+
+Tous ces changements sont maintenant des options, sur une nouvelle page : Settings > Controller >
+**Gameplay Assists**. Elles sont toutes désactivées par défaut. Les coups dans le dos et la matraque
+marchent aussi au clavier et à la souris.
+
+## v1.7 (sans release) : l'aim assist
+
+À la manette, maintenir **LT** amène le viseur en 0,12 s sur le torse de la cible la plus proche de
+lui (les ennemis d'abord, puis les alliés et les civils), puis le fait suivre. Le stick droit reste
+libre, par exemple pour viser la tête. Un appui bref sur LT allume toujours le laser, comme avant. Les
+armes elles-mêmes ne changent pas : dispersion, dégâts et recul sont ceux du jeu. Les réglages de
+chaque arme sont sur la [page de l'aim assist](AIM-ASSIST-FRENCH.md).
+
+Comment on en est arrivé là :
+
+- **Suivi** : au début, un seul saut vers la cible ; une cible qui courait sortait aussitôt du viseur.
+  Le viseur la suit maintenant entièrement tant que LT est tenu.
+- **Angle d'accroche** : à 30° sur le côté, il accrochait des cibles trop éloignées du viseur.
+  Maintenant 12° pour les ennemis (20° à moins de 5 m) et 8° pour les alliés et les civils (d'abord 14°).
+- **Il décrochait après deux ou trois tirs** : chaque tir relève la vue, et le jeu ne la redescend
+  jamais. L'aim assist croyait que le joueur regardait ailleurs. Le viseur revient maintenant après
+  chaque tir, en 0,15 s, et seuls les murs et les portes cachent une cible.
+- **Fusil d'assaut** : en rafale, le viseur restait au-dessus de l'ennemi, et restait en l'air quand la
+  cible mourait. Corrigé. Revenir en 0,05 s ne laissait qu'environ 1° de montée, trop facile ; 0,08 s
+  en laisse environ 1,5°.
+- **Fusil à canon scié** : quand un tir tuait la cible, le viseur restait en haut. Après la mort de la
+  cible, tant que LT est tenu, il redescend maintenant.
+- **Fusil à pompe d'assaut** : il ne lui restait presque plus de recul. Maintenant la secousse est libre
+  pendant 0,20 s après chaque cartouche, puis le viseur revient en 0,07 s. Essayés avant : 0,15 s (trop
+  mou), 0,25 s et 0,04 s (retour trop brusque).
+- **Cible suivante** : le clic du stick droit a été écarté (il jette l'arme). Un coup franc du stick
+  droit à gauche ou à droite prend la cible la plus proche de ce côté, jusqu'à 60°. Au début, il ne
+  passait jamais d'un ennemi à un allié ; Hiei- trouvait ça réaliste, c'est donc permis.
+- **Fusil de précision** : pas d'aim assist, exprès : viser à la lunette est assez facile.
+
+Pendant les tests, des messages temporaires affichent chaque tir touché ou raté avec sa distance, et le
+recul est mesuré dans le journal. Ils seront retirés avant la release.
+
+**Bug de Revision corrigé** : l'arme en main pouvait devenir invisible, tout en tirant encore. Le gaz,
+le poison et l'alcool réduisent le champ de vision ; si le jeu enregistrait ses réglages pendant
+l'effet (certaines pages d'options, un chargement rapide, un changement de niveau), il enregistrait ce
+champ réduit, et le moteur ne dessinait plus l'arme, même après un redémarrage. Le mod répare
+maintenant la valeur enregistrée, et l'arme reste aussi visible pendant le gaz.
+
+## v1.6 (sans release) : mêlée furtive, matraque dès le départ, zoom du fusil de précision
+
+**Coups de mêlée dans le dos** (idée de Hiei-, inspirée des éliminations de Deus Ex: Human Revolution).
+Dans le jeu de base, un coup de mêlée dans le dos ne compte comme un coup au torse que dans une petite
+zone du dos (le tiers central, au-dessus de la taille) : s'approcher en douce finit souvent par un coup
+au bras et une alerte. Maintenant, avec une petite arme de mêlée (matraque, couteau, pied-de-biche,
+matraque électrique ; pas les épées), dans le dos de quelqu'un qui n'a pas repéré le joueur :
+
+- bras, jambes et torse comptent comme le torse, +5 % ; la tête reste la tête, +5 % ;
+- pas sur les boss (Anna, Gunther, Simons), les robots, les animaux ni les personnages invincibles ;
+- ça marche aussi au clavier et à la souris.
+
+À la matraque, en Normal, ça fait 98 au torse et 147 à la tête. La commande console `BackHitDebug`
+affiche chaque coup.
+
+**Matraque dès le départ** : une nouvelle partie commence avec la matraque dans l'inventaire. Premier
+essai : elle n'arrivait jamais dans la ceinture, parce que l'objet était marqué comme déjà dedans
+(`bInObjectBelt`) ; retirer cette ligne a suffi.
+
+**Niveaux de zoom du fusil de précision** : il n'avait qu'un zoom, au maximum. Il en a maintenant trois,
+environ x3, x4,5 et x9, à la croix haut/bas ou à la molette. Chaque visée repart du plus faible, et
+recharger en gardant la visée garde le niveau.
+
+## Après la v1.5.0 : les aides de jeu
+
+Les versions suivantes sont faites sur la branche `gameplay-assists`, sans release jusqu'à la version
+finale. Tout ce qu'elles ajoutent est **désactivé par défaut**. Ligne directrice : ce qu'aurait pu avoir un
+portage console du jeu PC.
+
+## Multijoueur : essayé, puis abandonné
+
+Testé après la v1.5.0 sur deux PC en réseau local (LAN Game, Deathmatch), pour voir ce que demanderait
+la prise en charge du multijoueur. Les deux jeux se trouvent et la carte se charge, mais :
+
+- **Joueur avec le mod, serveur sans** : déconnecté dès l'arrivée, retour au menu principal. Le journal
+  indique « Invalid RootWindow class, forcing disconnect ». Le serveur compare les classes de
+  l'interface (root window) et de la console du joueur avec les siennes, et le mod remplace les deux.
+  C'est la protection de Revision contre les clients modifiés : le mod n'essaiera donc pas de la
+  contourner.
+- **Le mod des deux côtés** : cette vérification passe, puis l'hôte plante avec « Failed to load player
+  class ». Le joueur qui arrive demande la classe de joueur du mod, qu'une partie en réseau n'accepte
+  pas. Revenir à la classe de Revision en multijoueur réglerait peut-être ce point ; pas essayé.
+- Sans rapport avec le mod : New Vision doit être désactivé sur les deux PC, sinon la connexion échoue
+  avec un « version mismatch » sur un paquet de textures.
+
+Au mieux, seuls des joueurs ayant tous le mod auraient pu jouer ensemble, pour beaucoup de travail.
+Hiei- a décidé de garder le mod en solo uniquement : la navigation à la manette ne sera donc pas
+ajoutée non plus aux menus multijoueur. Pour jouer en ligne, remettez les lignes ini
+d'origine.
+
+## Version v1.5.0
+
+Deuxième version publique, [revision-v1.5.0](https://github.com/davhuit/DXController-Revision/releases/tag/revision-v1.5.0) :
+tout ce qui va de la v1.1 à la v1.5, dans un seul paquet avec les trois mêmes fichiers que la v1.0.0.
+Les lignes des fichiers ini ne changent pas.
+
+## v1.5 : Vanilla, Survival et Challenges
+
+**Vanilla** est le style le plus proche du Deus Ex d'origine, et il manque à son interface quelques
+éléments que Revision a ajoutés aux autres styles. Le mod ne s'y serait sans doute pas chargé du tout :
+il citait six boutons qui n'existent pas dans le `DeusEx.u` de Vanilla. Repéré avant que quelqu'un
+n'active ce style. Fait sur une branche à part, fusionnée une fois testée.
+
+- **Terminaux** : le bouton « Add to datavault » des écrans Emails et Bulletins est maintenant
+  cherché dans la barre de boutons au lieu d'être cité par son nom. Vanilla n'a pas ce bouton : A n'y
+  fait rien sur la liste, et la légende ne le propose pas.
+- **Goals** : les filtres de notes (Datacubes, Literature, Emails, Other) sont trouvés de la même
+  façon. Vanilla n'a que Delete Note et Add Note : la croix ne passe donc que par ces deux-là.
+
+  ![L'écran Goals en Vanilla : pas de filtres sous les notes](docs/screenshots/vanilla-goals.jpg)
+
+- Un petit script lit maintenant tout ce que `DXController.u` utilise et le cherche dans les paquets
+  des cinq styles. Avant la correction, il listait exactement ces six boutons, tous en Vanilla ;
+  après, il ne manque rien dans aucun style.
+- Pas un bug : en Vanilla, une capsule d'augmentation créée avec `summon` est vide. Les autres styles
+  y tirent des augmentations au sort, pas Vanilla. Celles placées dans les niveaux ne sont pas
+  concernées.
+- Testé en Vanilla par Hiei-, puis les filtres de notes et « Add to datavault » à nouveau dans le
+  style Normal.
+
+**Survival et Challenges** ne s'ouvrent qu'une fois le jeu terminé : ils n'avaient donc pas encore été
+essayés. Revision vérifie seulement un réglage, que la console peut activer :
+`set Human bGameCompleted true` (`false` les reverrouille).
+
+- Survival : **Wave Select** n'avait aucune navigation à la manette. C'est fait.
+- **Bugs de Revision corrigés par le mod** sur cet écran : Restore Defaults ne faisait rien, même à la
+  souris (trouvé par Hiei-) ; le curseur affichait toujours 0 à la réouverture, quelle que soit la
+  vague choisie ; et Cancel gardait la nouvelle vague. Ce curseur augmente aussi la difficulté des
+  combats à partir de la vague 150 et ne la rebaissait jamais : Restore Defaults et Cancel la
+  remettent maintenant comme avant.
+- **Tri à la manette** (demande de Hiei-) dans la liste des défis et les trois écrans de statistiques
+  (Stats, Global, Achievements), où il fallait cliquer sur un titre de colonne : X trie par la colonne
+  suivante, un clic du stick droit inverse l'ordre.
+
+  ![La liste des défis, triée par score](docs/screenshots/challenges-sort.jpg)
+
+- Trouvé en l'ajoutant : dans une liste de défis triée, changer de difficulté surlignait un autre défi
+  que celui que Start allait lancer. À la manette, les deux correspondent.
+- En jeu, ces modes utilisent les mêmes écrans que l'histoire. Testé.
+- Le modificateur **Nightmare** n'apparaît qu'après avoir fini le jeu cinq fois. Débloqué de la même
+  façon (`set Human LifeTimeWins 5`, puis retour à 0 après le test) et testé.
+
+**Difficulté Unrealistic** : en BioMod et Shifter, elle est cachée derrière un clic droit sur
+Realistic. X fait pareil à la manette, et la légende l'indique. Testé dans les cinq styles ; les trois
+autres n'ont pas cette difficulté.
+
+**Non testé :** les écrans multijoueur, qui n'ont pas encore de navigation à la manette.
+
+## v1.4 (sans release) : HumanRev
+
+**HumanRev** remplace les compétences par des augmentations achetées avec des cartouches
+d'amélioration : il change donc plus de choses que les autres styles. Fait d'abord sur une branche à
+part (suggestion de Hiei-), puis fusionné.
+
+- **Roue des augmentations** : elle aurait pu faire planter le jeu. HumanRev a son propre
+  gestionnaire d'augmentations, organisé autrement en mémoire, et le mod aurait lu sa liste au
+  mauvais endroit. Trouvé en comparant les deux versions du code, avant de l'ouvrir en jeu. Dans ce
+  style, la roue cherche maintenant directement les augmentations du joueur.
+- **Écran Augmentations** : il montre huit catégories autour du corps (Arms, Cranial, Eyes, Torso,
+  Subdermal, Legs, Hacking, Radar), chacune avec une page allant jusqu'à 20 augmentations. La croix
+  passe d'une catégorie à l'autre, A en ouvre une. Sur une page : A active, X améliore, Y utilise une
+  cellule, et B revient aux catégories, sur celle qui était ouverte.
+- Ces pages sont des grilles avec des trous. Simulée avec la position réelle des boutons, la règle
+  habituelle du « bouton le plus proche » laissait le dernier bouton de la page Legs (en bas à
+  droite) hors d'atteinte. Les boutons alignés avec la croix y sont maintenant préférés.
+- **LB / RB** sautent l'onglet Skills, qui n'existe pas dans ce style.
+- **Nouvelle partie** : il n'y a pas de liste de compétences ; le nom, le portrait et les boutons
+  marchent sans elle.
+- Pirater un terminal (Y) demande l'augmentation Computer Hacking au lieu de la compétence Computer.
+  C'est la règle de ce style : sans elle, il n'y a pas de fenêtre Hack.
+- Testé en HumanRev, avec le piratage et le robot médical (Health seulement, pas d'onglet
+  Augmentations), puis l'écran Augmentations, la roue, les onglets et la nouvelle partie à nouveau
+  dans le style Normal.
+
+## v1.3 (sans release) : Shifter, remplacer une augmentation
+
+**Shifter** testé à la manette par Hiei- : armes (railgun, fusil de précision, boomstick) avec la
+roue, l'inventaire, la lunette, le changement de munitions et le rechargement, et l'écran de
+réglages Biomod/Shifter, où l'option No-Scope grisée est sautée par la croix. Le reste est commun
+aux styles Normal et BioMod et n'a pas été reparcouru.
+
+**Robot médical : remplacer une augmentation installée.** En Shifter et en BioMod (et dans le style
+Normal avec le modificateur correspondant), installer une augmentation dont l'emplacement est pris
+fait attendre au jeu un clic sur celle à abandonner, sur le dessin du corps. La manette ne pouvait
+pas y aller.
+
+- Après Install, la croix choisit maintenant l'une des augmentations de cet emplacement, A la
+  remplace et B annule. La légende suit.
+- L'indicateur « en attente d'un choix » (`bInstallPending`) est lu par son nom : le `DeusEx.u` de
+  HumanRev ne l'a pas, et une référence directe empêcherait le mod de s'y charger.
+- Les essais dépendaient d'abord de la chance, car les cartouches contiennent des augmentations au
+  hasard. La console permet de fixer la première :
+  `set AugmentationCannister AddAugs AugRadarTrans`.
+- Testé en Shifter, avec deux augmentations au choix.
+
+**Back n'ouvrait parfois plus le menu du personnage** (trouvé par Hiei-) : un bruit, un clignotement
+de l'affichage, et pas d'inventaire, alors que la touche I marchait.
+
+- Cause la plus probable, d'après le code (pas reproduite volontairement) : Back et Start ferment
+  n'importe quel menu, et l'écran fermé était alors retenu comme dernier onglet, même un écran du
+  robot médical. Le Back suivant le rouvrait sans robot, et le jeu le refermait aussitôt. Ouvrir un
+  onglet autrement faisait disparaître le problème. Ce code était là depuis le début du portage.
+- Seuls les vrais onglets sont retenus maintenant.
+- Back et Start ne font plus rien sur les écrans du robot médical : B et Exit les ferment, comme
+  l'indique la légende (demande de Hiei-).
+- Back testé en Shifter, en BioMod et dans le style Normal.
+
+**« Critical Error » à la fermeture du jeu** (trouvé par Hiei-) : après avoir choisi Restart pour
+changer de style de jeu, ou en quittant, une fenêtre « General protection fault » pouvait
+apparaître. Rien d'anormal dans le jeu lui-même : c'est l'instance en train de se fermer qui
+plantait, pendant que la nouvelle démarrait.
+
+![La fenêtre d'erreur](docs/screenshots/critical-error-on-exit.jpg)
+
+- Cause, lue dans l'historique affiché par la fenêtre : on valide avec A, et le jeu se ferme alors
+  que le bouton est encore enfoncé. En partant, `DXCRev.dll` relâchait les boutons tenus, ce qui
+  envoyait une touche à une console déjà détruite.
+- La DLL n'envoie plus rien pendant la fermeture. Le code est le même dans la v1.0.0, qui a donc
+  aussi ce bug.
+- Testé en gardant volontairement A enfoncé en quittant, et en changeant de style
+  comme avant : plus d'erreur. Ce correctif est dans
+  `DXCRev.dll`, pas dans la partie script.
+
+## v1.2 (sans release) : BioMod, onglets du robot médical
+
+Les styles de jeu de Revision (Settings → Game Options → Gameplay Style) chargent chacun leur
+propre `DeusEx.u`, alors que le mod est compilé avec celui du style Normal. Hiei- a parcouru
+**BioMod** à la manette :
+
+- Déplacement, tir, rechargement (B). B semblait d'abord ne pas recharger : il n'y avait
+  simplement pas de balles en réserve en début de partie.
+- Terminaux, avec le piratage sur Y (la fenêtre Hack demande la compétence Computer au niveau
+  Trained, comme dans le style Normal), et digicodes.
+- Écran Augmentations : A active, X améliore avec une cartouche, Y utilise une cellule
+  bioélectrique.
+- Medkits (une partie du corps ou tout), robot médical et installation d'une augmentation.
+- L'écran de réglages Biomod/Shifter (Game Options, boutons du bas), qui ne s'ouvre que dans ces
+  styles.
+
+Tout fonctionne, sauf les onglets du robot médical (ci-dessous). Le code propre à BioMod a
+aussi été comparé à celui du style Normal. Une seule chose n'est pas couverte : sa liste de
+défis séparée, qui semble ne s'ouvrir qu'avec la commande console `challenges`, n'a pas de
+navigation à la manette en dehors de B.
+
+**Robot médical : passer d'un onglet à l'autre** (trouvé par Hiei-, pareil dans tous les styles
+de jeu). Le robot médical s'ouvre sur Health, ou sur Augmentations si le joueur a une cartouche
+d'augmentation. On pouvait ensuite passer de l'un à l'autre à la souris, mais pas à la manette.
+
+- LB / RB ouvrent l'autre onglet, via les boutons de la fenêtre. Ajouté à la légende.
+- Croix gauche / droite : suit la barre du haut, Health - Augmentations - Exit (suggestion de
+  Hiei-). Avec une cartouche, elle choisit d'abord l'une de ses deux augmentations, puis
+  continue. Sur Exit, A ferme la fenêtre ; B la ferme toujours depuis n'importe où.
+- Premier essai : Exit semblait hors d'atteinte. Il était bien sélectionné, mais Revision
+  dessine les boutons de cette barre de la même façon avec ou sans le focus. Ils ont maintenant
+  le cadre de sélection du mod.
+- Testé dans le style Normal et en BioMod.
+
+## v1.1 (sans release)
+
+Tout ce qui est dans la section 13, pour Revision 1.7.5. Publié avec la
+v1.5.0, sans les écrans multijoueur (voir [Multijoueur](#multijoueur--essayé-puis-abandonné)).
+
+## Version v1.0.0
+
+Première version, [revision-v1.0.0](https://github.com/davhuit/DXController-Revision/releases/tag/revision-v1.0.0) :
+un seul paquet avec `DXCRev.dll`, `SDL3.dll` et `DXController.u` (la sous-classe du joueur
+est obligatoire), pour Revision 1.7.5 (13 octobre 2026, la dernière version), vérifié avec
+une réinstallation propre de Deus Ex et Revision sur Steam en suivant `README.txt` comme un
+nouveau joueur.
+
+Rapidement testé avec le patch de traduction française de Revision : tout semble
+fonctionner sans modification (le patch n'ajoute que des fichiers de traduction). Les écrans
+du mod restent en anglais, et les rapports de bugs ne sont acceptés que pour la version
+anglaise du jeu.
+
+## Limites connues
+
+- Aucune connue ; des tests sur une partie plus longue restent à faire.
+
+## 13. Menus oubliés (après la v1.0.0)
+
+Hiei- a trouvé que plusieurs menus propres à Revision ne réagissaient pas à la manette (on
+pouvait seulement y entrer avec A et en sortir avec B), en version anglaise comme française :
+ce sont des classes de Revision qui ne dérivent pas des écrans d'origine que DXController
+connaît.
+
+- Écrans d'options avec la liste de réglages habituelle, maintenant sur la navigation des
+  options de DXController : Settings → Game Options (`RevMenuScreenOptions`), HDTP Options
+  (`MenuScreenHDTP`, toutes les pages), Revision (`RevMenuScreenRevision`, les deux pages),
+  plus les écrans Biomod/Shifter, difficulté personnalisée et modes de jeu de même forme. On
+  change de page avec les boutons de la barre d'action.
+- Statistiques (menu principal → Stats, ses pages Achievements / Global, et la liste des
+  défis) : nouveau `StatsNavController`. Croix haut/bas pour parcourir la liste (vers le bas
+  après la fin, on arrive à la barre d'action), croix gauche/droite ou LB/RB pour changer de
+  catégorie (les flèches de l'écran), stick droit pour faire défiler.
+- Testé : Game Options, HDTP Options, réglages Revision (les deux pages) et les écrans Stats.
+- LB / RB changent de page sur les écrans d'options à plusieurs pages (suggestion de Hiei-),
+  via les boutons Back Page / Next Page de l'écran ; aide « LB Prev page / RB Next page ». Testé.
+- Bouton « Reset to Defaults » ajouté aux écrans Controller et Autosave (suggestion de
+  Hiei- ; le mod d'origine n'en a pas). Controller : nouvelle commande
+  `GamepadResetDefaults` dans `DXCRev.dll` (les valeurs par défaut sont celles du code de la
+  manette : section vidée, valeurs réécrites, configuration côté script relue). Autosave :
+  retour à désactivé / 300 s / 40 sauvegardes. Testé.
+- **Bug de Revision corrigé par le mod** (rien à voir avec la manette) : le « Reset to
+  Defaults » de Revision mettait la sensibilité de la souris à 8. Son réglage de sensibilité
+  revient à 1, puis déplace le curseur avec une valeur là où il attend une position, et le
+  curseur tombe sur 8. Hiei- l'a remarqué après un Reset sur un écran d'options. Nouveau
+  `DXCMenuChoice_MouseSensitivity`, mis à la place par `ControllerRootWindow.MutateNewChild` :
+  le Reset donne maintenant 3, la valeur d'une installation neuve de Revision (et du Deus Ex
+  d'origine), avec le curseur à la bonne position. Les fichiers de Revision ne sont pas
+  touchés ; sans le mod, le comportement de Revision revient. Testé.
+- Écrans Stats, raccourcis : Hiei- a remarqué que les boutons du bas (Global, Achievements,
+  Cancel) étaient pratiquement hors d'atteinte, car la liste « All » est très longue et il
+  fallait la descendre ligne par ligne jusqu'au bout. Y va maintenant directement aux boutons
+  du bas, puis revient à la liste sur la ligne où on l'avait laissée ; LT / RT avancent d'une
+  page vers le haut / le bas, en continu si on reste appuyé. LB / RB changent toujours de
+  catégorie. La légende affiche les nouveaux boutons ; « RS Scroll » en a été retiré pour
+  qu'elle reste courte (le stick droit fait toujours défiler). Pareil sur Stats, Global,
+  Achievements et la liste des défis. Testé.
+- Listes On/Off de Revision : Gameplay Modifiers (New Game → Modifiers), Item Refusal
+  (Settings → Revision, page 1, aussi dans Controls) et Lay-D Denton Settings (Revision,
+  page 2). Nouveau `ToggleListNavController`, basé sur celui des Stats : la croix parcourt la
+  liste, A change la ligne (le bouton Switch de l'écran), LT / RT avancent par page, Y va aux
+  boutons du bas et en revient. X trie par valeur, puis de nouveau par nom : les modes sur
+  ON, ou les lignes sur False, passent en premier. Testé.
+- **Bug de Revision corrigé par le mod** : Gameplay Modifiers s'ouvrait avec la description
+  de « Trenchcoat », la première entrée avant le tri de la liste, et non celle de la ligne
+  surlignée ; Switch semblait donc ne rien faire. La description et la ligne surlignée
+  correspondent maintenant (`DXCMenuModifiers`). Testé.
+- « Reset to Defaults » sur deux de ces listes (suggestion de Hiei- ; Revision n'en a pas) :
+  - Gameplay Modifiers : tout revient sur OFF (`DXCMenuModifiers`).
+  - Lay-D Denton Settings : les réglages d'origine de Revision, tout sur True sauf Morpheus
+    (« Everett's AI »), désactivé d'origine ; « All True » n'est donc pas une remise à zéro
+    (`DXCMenuScreenLayD`).
+  - Pas sur Item Refusal, volontairement : tout y est sur True d'origine, donc le bouton
+    « All True » de Revision fait déjà exactement ça.
+  Testé.
+- Custom Difficulty (New Game → Custom) : LB / RB changent aussi ses quatre pages
+  (suggestion de Hiei-). Revision n'a qu'un bouton pour la page suivante, donc LB ouvre
+  directement la précédente ; les pages tournent en boucle et les valeurs sont enregistrées
+  au passage. Testé.
+- Settings → Keyboard/Mouse est laissé de côté volontairement : réaffecter les touches depuis
+  la manette pourrait casser les liaisons de la manette elle-même ; il reste utilisable au
+  clavier et à la souris.
+- Encore manquants : les écrans multijoueur (une navigation a été proposée dans la PR #9 de
+  DXController). Abandonné depuis : voir [Multijoueur](#multijoueur--essayé-puis-abandonné).
+
+## 12. Dépôt
+
+- L'historique git de DXController est importé (fusion avec la stratégie `ours`, sans
+  changement de fichier), pour que ses auteurs soient crédités dans l'historique et la liste
+  des contributeurs du dépôt.
+
+## 11. Ajouts par rapport à DXController
+
+- En jeu, le clic du stick droit lâche l'objet en main (`DropItem`, comme la touche Tab).
+  Dans DXController, il ne fait rien hors des menus ; dans l'inventaire, il lâche toujours
+  l'objet sélectionné. Testé.
+- Y lance directement le piratage sur un terminal piratable (depuis n'importe quel panneau),
+  comme le bouton dédié des Deus Ex suivants. LB/RB (vers le panneau Hack) + A de DXController
+  marche toujours (testé). L'aide en bas du terminal affiche « Y Hack » tant que le
+  piratage est possible (testé), et une icône Y est aussi dessinée juste à droite du bouton
+  Hack du terminal (nouvelle accroche générique `MenuNavController.GetInlineGlyph`, dessinée
+  par `ControllerHintOverlay`). D'abord placée à gauche du bouton, où elle chevauchait le
+  cadre du panneau, elle a été déplacée à droite (testé) :
+
+  ![Icône Y d'abord dessinée à gauche du bouton Hack, sur le cadre](docs/screenshots/terminal-hack-glyph-left.jpg)
+
+- **« Add to datavault » dans les Emails / Bulletins des terminaux** (bouton propre à
+  Revision, absent du jeu d'origine) : la manette ne pouvait pas l'atteindre (la sélection
+  reste dans la liste, LB/RB changent de panneau du terminal), seulement la souris. D'abord
+  attribué à Y, puis changé à la suggestion de Hiei- : **A sur la liste** ajoute maintenant
+  le message affiché (aide « A Datavault » tant que le bouton est disponible), et la croix
+  vers le bas après la dernière ligne mène à la rangée de boutons sur les deux écrans. RB va
+  aussi de la liste aux boutons et LB revient (quand la sélection n'est ni sur la liste ni
+  sur les boutons, LB/RB changent toujours de panneau, par exemple vers les comptes piratés).
+  En remontant de la rangée de boutons, l'email sélectionné est conservé (avant, la
+  sélection revenait au premier email, si bien que seul le dernier pouvait être ajouté à la
+  croix). Testé sur un terminal de bulletins (QG de l'UNATCO, près du bureau de JC).
+
+  ![Le bouton « Add to datavault » de Revision sur un écran de bulletins](docs/screenshots/bulletins-add-to-datavault.jpg)
+
+- **Filtres de notes de l'écran Goals** (propres à Revision) : Revision ajoute les boutons
+  Other / Emails / Literature / Datacubes sous les notes (c'est là qu'arrivent les éléments
+  « Add to datavault » : Emails). La manette ne pouvait pas les atteindre. Ils forment
+  maintenant une 4e zone de l'écran Goals à la croix : gauche/droite choisit un filtre, A
+  l'affiche.
+- **Notes au clavier virtuel** (idée de Hiei- ; le mod d'origine ne permet pas de modifier
+  les notes) : dans la zone des notes de l'écran Goals, la croix haut/bas sélectionne une
+  note, A la modifie avec le clavier virtuel du mod, X ajoute une note (le clavier s'ouvre
+  dessus, sans le texte par défaut), Y efface la note sélectionnée (avec la confirmation de
+  Revision si elle est activée). À la demande de Hiei-, les boutons Add Note / Delete Note
+  sont aussi dans la rangée de boutons à la croix (Delete Note agit sur la dernière note
+  sélectionnée) : les deux façons marchent. La note est enregistrée à la fermeture du
+  clavier. Pour les notes seulement, le clavier a un mode minuscules (Y bascule) ; les champs
+  des terminaux gardent le clavier en majuscules (leurs codes ignorent la casse). Les notes
+  du jeu (emails, datacubes…) sont en lecture seule : l'aide « A Edit note » n'apparaît que
+  sur les notes du joueur.
+  - Première version : la note sélectionnée recevait le focus du moteur ; son champ de
+    texte avalait alors toutes les touches de la manette et l'écran se bloquait (Échap
+    seulement). Les notes sont maintenant sélectionnées sans focus ; le clavier écrit
+    directement dans la note.
+  - Le cadre d'une note située sous la partie visible de la liste était dessiné hors du
+    panneau ; la liste défile maintenant jusqu'à la note sélectionnée et le cadre est coupé
+    à la partie visible :
+
+    ![Cadre de note dessiné sous le panneau des notes](docs/screenshots/notes-frame-offscreen.jpg)
+
+    Corrigé (testé : la liste défile note par note, le cadre reste à l'intérieur) :
+
+    ![Note sélectionnée encadrée dans la liste](docs/screenshots/notes-selection.jpg)
+
+  - Le clavier ouvert par X ne recevait aucune touche (impossible même de le fermer) :
+    l'« Add Note » de Revision donne le focus du moteur au champ de la nouvelle note.
+    Le focus est maintenant gardé loin des champs de notes (vérifié à chaque image pendant
+    que la manette pilote les notes). D'abord placé sur le bouton Add Note, qui affichait
+    alors son texte blanc « sélectionné » pendant qu'on parcourait les notes, si bien que
+    l'atteindre ensuite ne changeait rien à l'œil. L'écran lui-même refuse le focus, donc en
+    quittant la rangée de boutons, le dernier bouton restait blanc. Le focus est maintenant
+    placé sur une fenêtre enfant invisible et sélectionnable de 1 pixel (une fenêtre de
+    taille 0 était refusée), avec Add Note seulement en dernier recours noté dans le log. Une
+    deuxième solution de secours (la liste des objectifs) a été essayée, puis retirée une
+    fois le log montrant que la fenêtre invisible est toujours celle utilisée. Testé : les
+    boutons ne s'allument que quand la croix est sur la rangée.
+
+    ![Add Note déjà blanc alors qu'une note est sélectionnée](docs/screenshots/notes-addnote-white.jpg)
+
+  - Testé : notes créées et tapées à la manette, effacées avec Y, Add Note / Delete Note
+    atteints à la croix ; la note reste après fermeture de l'écran et après une
+    sauvegarde / un chargement.
+- **Start ferme le clavier virtuel** (suggestion de Hiei-), comme B : terminer un champ de
+  connexion avec B n'était pas intuitif. Aide du clavier : sur les champs de connexion et des
+  ATM, où Start passe au champ suivant, « Start Confirm » et « B Close » séparément ;
+  ailleurs (notes…) « [B] [Start] Close ». Testé sur un ordinateur et un ATM.
+- **Les champs de connexion s'enchaînent avec Start** (suggestion de Hiei-) : sur la
+  connexion d'un ordinateur, Start dans le clavier après le nom d'utilisateur le ferme et
+  passe au mot de passe ; Start après le mot de passe amène sur le bouton Login. Même chose
+  sur les ATM (compte -> code PIN -> Login). B ferme simplement le clavier. (La première
+  version rouvrait aussitôt le clavier sur le mot de passe ; on avait l'impression que Start
+  ne faisait rien, donc le clavier se ferme maintenant et A le rouvre.) Testé sur un
+  ordinateur et un ATM.
+
+## 10. Comparaison avec DXController
+
+Chaque modification de `DeusEx.u` par DXController et chaque fonction de son lanceur ont été
+comparées avec le portage. Déjà couverts ou sans objet : la correction du tri de la liste
+des sauvegardes (l'écran de chargement de Revision trie avec une clé entière), les
+corrections propres au lanceur (mise à l'échelle de l'interface, cadence d'images, fenêtres
+du lanceur…), que le lanceur de Revision remplace. Éléments manquants ajoutés :
+
+- **Sauvegardes au-delà de la 1000e** (`BytePatch` du lanceur) : la recherche du numéro de
+  sauvegarde de `DeusEx.dll` ne lit que les trois derniers chiffres de `SaveNNNN`, donc après
+  `Save1000` chaque nouvelle sauvegarde l'écrase. Revision fournit le même `DeusEx.dll`
+  (octets vérifiés), donc `DXCRev.dll` applique le même correctif de 9 octets au démarrage,
+  seulement si les octets correspondent exactement (noté dans le log dans les deux cas).
+- **Alt/Shift/Ctrl bloqués après un Alt-Tab** (lanceur) : au retour du focus, `DXCRev.dll`
+  envoie un relâchement pour chaque touche que Windows signale comme relâchée. Testé (ligne
+  présente dans le log, Échap marche dans les menus après un Alt-Tab) ; le correctif des
+  sauvegardes est confirmé appliqué dans le log.
+- **Vitesse d'animation des jambes selon le stick** (modification de `Human.uc`) :
+  `DXCPlayer.PlayWalking` / `PlayRunning` ; vitesse par défaut quand le stick est au centre.
+  Vérifié en jeu sur le sol réfléchissant du bureau de Paul, à peu près le seul endroit où
+  l'on voit les jambes du joueur en vue subjective :
+
+  ![Jambes du joueur reflétées dans le sol du bureau de Paul](docs/screenshots/leg-animation-reflection.jpg)
+
+  La première version était à l'envers : les petits pas étaient animés très vite, les
+  grandes foulées plus lentement. DXController calcule la vitesse à partir de
+  `GroundSpeed / valeur par défaut`, mais ici `GroundSpeed` n'est ajusté qu'après le
+  `ProcessMove` de Revision : quand l'animation redémarre, elle lit la pleine vitesse, et la
+  formule de marche (fraction / 0,5) donnait le double. La vitesse vient maintenant
+  directement de l'inclinaison du stick (marche = 2 x inclinaison, course = inclinaison, la
+  courbe voulue par DXController). Testé : les jambes accélèrent avec le stick ; à la plus
+  petite inclinaison, le cycle de marche ralenti ressemble à un dandinement, accepté (jeu en
+  vue subjective, jambes presque jamais visibles).
+- **Cheat `AddSkillPoints <n>`** (modification de `DeusExPlayer`) : fonction console dans
+  `ControllerConsole` (par exemple `AddSkillPoints 5000`). Testé.
+- **Échap au clavier physique avec le clavier virtuel ouvert** (modification de
+  `ComputerUIWindow`) : ferme seulement le clavier virtuel (intercepté dans
+  `ControllerConsole.KeyEvent`). Testé.
+- Écran des compétences : DXController avait dû corriger B dans le jeu d'origine
+  (`PersonaScreenSkills` ignorait Échap) ; l'écran de Revision n'a pas ce bug. Testé : B le
+  ferme.
+- **B ne fermait pas les crédits** (trouvé pendant les tests) : la fenêtre des crédits ne
+  gère pas Échap elle-même, une vraie touche Échap remonte jusqu'à la fenêtre racine, qui la
+  ferme. B n'envoyait Échap qu'à la fenêtre du dessus ; quand celle-ci ne le gère pas, B
+  passe maintenant par la gestion d'Échap de la fenêtre racine, comme une vraie touche.
+  Testé ; ailleurs, B recule toujours d'un seul écran à la fois.
+
+## 9. Sous-classe du joueur
+
+- `DXCPlayer` (sous-classe de `RevJCDentonMale`, choisie dans `[DefaultPlayer]` de
+  `RevisionUser.ini` ; le `ApproveClass` de Revision accepte les sous-classes) rétablit les
+  modifications de `DeusExPlayer` faites par DXController sans copier de code de Revision :
+  chaque accroche lance d'abord la fonction de Revision, puis ajuste.
+  - seuil marche/course selon l'inclinaison du stick gauche (fin de `HandleWalking`) ;
+  - vitesse ajustée selon l'inclinaison : `GroundSpeed` juste après son calcul par
+    `ProcessMove` (la physique l'utilise plus tard dans la même image), `WaterSpeed` à chaque
+    image de nage ;
+  - le `UpdateRotation` de DXController (report des fractions : les petits mouvements à la
+    lunette ne sont plus perdus) ;
+  - `PreTravel` -> `PreTravelNotify` de la fenêtre racine. Testé sur un vrai changement de
+    niveau (fin de niveau en bateau -> niveau suivant) : pas de plantage ; avec la roue
+    maintenue pendant la transition, elle reste à l'écran pendant la séquence de fin de
+    niveau et reste utilisable une fois la main rendue ; relâcher le stick la ferme
+    normalement.
+- Contrepartie : les sauvegardes enregistrent la classe du joueur, donc les sauvegardes
+  faites avec `DXCPlayer` ont besoin du mod. Le mod d'origine l'évite en modifiant
+  `DeusEx.u` lui-même, ce que Revision ne permet pas. Deux paquets (avec / sans la
+  sous-classe du joueur) étaient prévus ; finalement un seul, avec `DXCPlayer` obligatoire :
+  seules les sauvegardes d'une nouvelle partie lancée avec le mod sont prises en charge
+  (README, Sauvegardes).
+- Testé : marche/course analogiques et vitesse, clavier inchangé, visée à la lunette,
+  changement de niveau.
+
+## 8. Dialogues et terminaux
+
+- Curseur de souris dans les dialogues : DXController bloque les appels
+  `ShowCursor(True)` de la fenêtre de dialogue en mode manette. `DXCConWindowActive` recache
+  le curseur juste après ces appels (`AddButton`, `DestroyWindow`).
+- Terminaux : avec le clavier virtuel ouvert, B ferme le clavier au lieu de l'écran du
+  terminal (le filtre `ComputerUIWindow` de DXController, déplacé dans la gestion de B de la
+  fenêtre racine).
+
+## 7. Menu des réglages
+
+- `DXCMenuSettings` (sous-classe du `RevMenuSettings` de Revision, mise en place via
+  `MutateNewChild`) ajoute les boutons « Controller » et « Autosave » de DXController avant
+  « Previous Menu ». Première version : espacement faux (le double espace avant « Previous
+  Menu » était pris comme pas) et un « Previous Menu » fantôme en haut : le
+  `CreateMenuButtons` de Revision parcourt 12 emplacements alors que `NewButtonNames` en a
+  11, donc une liste pleine lit au-delà de la fin. Corrigé avec un pas fixe de 36 px et un
+  `CreateMenuButtons` borné.
+
+  | Avant | Après |
+  |---|---|
+  | ![Menu des réglages, première version](docs/screenshots/settings-menu-before-fix.jpg) | ![Menu des réglages, corrigé](docs/screenshots/settings-menu.jpg) |
+
+- Les écrans Controller et Autosave fonctionnent (valeurs modifiées à la croix).
+
+  ![Réglages de la manette](docs/screenshots/controller-settings.jpg)
+  ![Réglages de la sauvegarde automatique](docs/screenshots/autosave-settings.jpg)
+
+- **Boucle infinie en quittant** (menu principal -> Quit -> Yes) :
+  `DeusExRootWindow.ClearWindowStack` ne décrémente `winCount` que si l'entrée du haut n'est
+  pas None, donc un None resté dans la pile de fenêtres boucle à l'infini. L'origine de ce
+  None n'est pas encore trouvée ; `ControllerRootWindow` remplace maintenant
+  `ClearWindowStack` pour ignorer (et noter dans le log) les entrées None. La même séquence
+  ne plante plus.
+
+## 6. Plantage après la sauvegarde automatique de début de mission
+
+- Deux signalements de `General protection fault` dans `TickAllActors <- ULevelPatch::Tick`,
+  juste après la sauvegarde automatique de Revision à l'entrée d'une carte (la sauvegarde
+  recharge le niveau), en sautant plusieurs fois avec la manette. Pas reproduit au clavier
+  (Espace). Le log ne donne rien de plus que la chaîne d'appels.
+- Premier changement : événements `IST_Hold` déplacés de la mise à jour du niveau vers la
+  boucle de messages. Plantage reproduit à nouveau en enchaînant les sauts pendant la
+  sauvegarde.
+- Correction actuelle : aucun événement manette pendant une sauvegarde ou un chargement, ni
+  pendant 0,5 s après (le jeu signale `LevelAction != None`, ou une image de plus de
+  0,15 s). Enchaîner A pendant la sauvegarde ne plante plus, et la manette ne paraît pas
+  désactivée.
+
+## 5. Étape 2 : la partie script (`DXController.u`)
+
+Compilée avec UCC sous Windows par le propriétaire du projet (`DXCRev-make.bat` dans
+`Revision\System`) ; Claude lit `UCC.log`.
+
+- Première brique : `ControllerConsole` par-dessus `RevConsole` (RT tir, LT lunette/laser,
+  clic du stick gauche pour s'accroupir, `TogglePlayerMenuWindow`). L'état de la manette que
+  DXController gardait dans `DeusExPlayer` est gardé dans la console. Compilé du premier coup ;
+  RB ne tire plus.
+- Puis **toute la partie script** (75 classes) : `ControllerRootWindow` sur `RevRootWindow`
+  (`Root=` dans l'ini), roues, clavier virtuel, écran des réglages, navigation dans les
+  menus. Modifications reprises : état et gestionnaires de `DeusExPlayer` déplacés dans la
+  console ; panoramique et zoom des caméras de sécurité déplacés dans leur contrôleur de
+  navigation ; nettoyage au changement de niveau via `PrePaintProgress` de la console (pas
+  d'accroche `PreTravel` sans sous-classe du joueur) ; textures régénérées avec les scripts
+  du mod. Erreurs de compilation corrigées : une fonction placée avant les déclarations
+  `var`, des conversions de type inutiles (UnrealScript les refuse).
+- Premier test : joueur, boutons et gâchettes corrects, mais **A et la croix ne faisaient
+  rien dans les menus** (B marchait), et Start ne passait plus l'intro.
+  - Cause : Revision remplace la plupart des écrans d'origine par des sous-classes
+    (`MenuMain` -> `RevMenuMain`, `PersonaScreenInventory` -> `RevPersonaScreenInventory`…),
+    et DXController cherche les contrôleurs de navigation par classe exacte. C'est maintenant
+    l'ancêtre enregistré le plus proche qui est retenu. Même chose pour les onglets du menu
+    du personnage (hors écrans du medbot).
+  - Start : sans menu à l'écran (intro), il atteint maintenant sa liaison (`ShowMainMenu`).
+  - La navigation provisoire de la DLL est désactivée quand la partie script est installée.
+- Écran de campagne « Story » propre à Revision (`RevMenuNewGame2`, qui ne dérive pas d'un
+  écran d'origine) : ajout d'une navigation générique de secours `MenuUIMenuWindow`.
+- **A ne faisait pas avancer les dialogues** : le `RFConWindowActive.VirtualKeyPressed` de
+  Revision renvoie vrai pour toute touche qu'il ne gère pas, donc les boutons de la manette
+  ne remontent jamais jusqu'à la fenêtre racine. `DXCConWindowActive` les laisse passer et
+  est mis en place via `MutateNewChild`. Ça marche.
+- Les réglages et les options de débogage étaient lus dans `DeusEx.ini`
+  (`config(DeusEx)`) ; sous Revision, l'ini système est `Revision.ini`. Corrigé (l'écran des
+  réglages et la DLL partagent ainsi `[DXController.ControllerSettings]`).
+- Testé : navigation dans le menu du personnage, changement d'onglet avec LB/RB, réouverture
+  sur le dernier onglet.
+- **Les roues n'apparaissaient pas** : le nettoyage au changement de niveau appelait
+  `Hide()` sur la roue, et `PrePaintProgress` se déclenche aussi au premier chargement de
+  carte, donc la roue restait cachée. Corrigé ; roues des armes (LB) et des augmentations
+  (RB) confirmées.
+
+  ![Roue des augmentations dans Revision](docs/screenshots/aug-wheel.jpg)
+
+## 4. Les paquets script de Revision n'ont pas de code source
+
+- `ucc batchexport` (UCC et `Editor.dll` du SDK de Deus Ex, maintenant dans `Script/UCC/`)
+  exporte 0 classe pour `Revision.u`, `RF.u`, `RevisionUI.u` et seulement 9 pour le
+  `DeusEx.u` de Revision : Revision retire le texte source.
+- Conséquence : le `DeusEx.u` de Revision ne peut pas être recompilé, donc les modifications
+  que DXController y fait doivent passer dans nos propres classes.
+- Le propriétaire du projet a décompilé les paquets avec UE Explorer, comme référence privée
+  pour l'interopérabilité uniquement (jamais publiée). Cela a montré la chaîne des classes
+  (`RevConsole` -> `RFConsole` -> `Console`, `RevRootWindow` -> `RFRootWindow` ->
+  `DeusExRootWindow`, `RevJCDentonMale` -> `RFPlayer` -> `Human`) et le point d'accroche
+  `MutateNewChild` que Revision utilise pour remplacer les fenêtres d'origine par les
+  siennes.
+
+## 3. Étape 1 : la vraie gestion de manette de DXController dans la DLL
+
+- Dépôt `DXController-Revision` créé (GPLv3, comme DXController).
+- Le `CGamepad` de DXController (SDL3 : sticks analogiques, zone morte radiale, courbes de
+  réponse, réaffectation des boutons et des axes via `[DXController.GamepadButtonMap]` /
+  `[DXController.GamepadAxisMap]`) est compilé sans modification dans `DXCRev.dll`.
+- La compilation croisée n'a pas de bibliothèque standard C++ pour cette cible, donc
+  `Native/compat/` fournit des `vector` / `wstring` / `function` minimaux et les déclarations
+  du runtime C (fonctions importées de `msvcr120.dll`, fournie avec Revision).
+  `check-imports.py` vérifie que chaque fonction importée existe dans les DLL de Revision.
+- Lecture de la manette : une fois par image, en dehors de la mise à jour du niveau
+  (`ReadInput` poste un message à la fenêtre du jeu, et la procédure de fenêtre détournée lit
+  la manette quand la boucle de messages le traite).
+- Premier test : sticks corrects, mais **A tirait, la caméra était 6 fois trop rapide,
+  Back / Start / les menus ne faisaient rien**. C'étaient les anciennes liaisons manette de
+  Revision (`Joy1=Fire`, `JoyU=Axis aturn speed=5.9`…) : celles de DXController n'étaient pas
+  appliquées.
+- Corrections :
+  - liaisons appliquées par numéro de touche et **réappliquées à chaque image** ; le log a
+    ensuite montré que Revision recharge ses propres liaisons manette à chaque changement de
+    niveau ;
+  - navigation provisoire dans les menus : croix / A / B / Start transmis à l'interface comme
+    flèches / Espace / Échap ;
+  - **bug mémoire de la compilation croisée** : le log affichait une date, puis un chemin
+    Windows, à la place du nom de la manette. Avec `wchar_t` = `TCHAR` (`/Zc:wchar_t-`), le
+    `new` de placement sur un tampon `wchar_t` choisissait l'`operator new(size_t, const
+    TCHAR*)` d'Unreal, qui alloue au lieu de construire : toutes les chaînes du code manette
+    étaient donc corrompues. Corrigé avec `static_cast<void*>`.
+  - Back lié provisoirement à l'inventaire (`TogglePlayerMenuWindow` est un ajout de
+    DXController à `DeusExPlayer`).
+- Testé : tous les boutons, la réaffectation des boutons (A et Y échangés via l'ini), Start
+  qui passe l'intro, la navigation dans les menus, Back qui ouvre l'inventaire et B qui le
+  ferme.
+
+## 2. Prototype `DXCRev.dll` (XInput)
+
+Compilé depuis Linux avec clang + lld-link, avec les en-têtes et bibliothèques d'import UE1
+fournis dans le dépôt DXController (pas de Visual Studio disponible). Il a fallu de petites
+corrections pour que clang accepte ces en-têtes de 1999 (`&` manquant sur un pointeur de
+fonction membre, portée des `for`, arguments par défaut sur des `friend`, casse différente
+dans un include) et un point d'entrée de DLL écrit à la main qui lance les constructeurs
+statiques (enregistrement des classes).
+
+`DXCRev.PadInput` hérite de `Extension.InputExt` ; il s'active avec `Input=DXCRev.PadInput`
+dans `RevisionDefault.ini`. Il lit la manette avec XInput et envoie des événements clavier et
+souris (touches de déplacement façon WASD cherchées dans les liaisons du joueur, donc l'AZERTY
+fonctionne ; stick droit comme mouvement de souris).
+
+- **v1** : la manette marchait dans le menu principal, puis **plantage** en entrant en jeu :
+  `Assertion failed: initCount == 0` dans `XRootWindow::InitializeWindows`
+  (`XRFRootWindowNatives::PostRender`). Débrancher la manette l'évitait.
+  Cause : les événements étaient injectés depuis `ReadInput`, c'est-à-dire en plein milieu de
+  la mise à jour du niveau, pendant que l'interface de Revision créait ses fenêtres.
+- **v2** : événements déplacés vers un minuteur Windows sur la fenêtre du jeu (boucle de
+  messages, entre deux images, comme un vrai clavier et une vraie souris). Plus de plantage.
+  Le stick droit (caméra) marchait ; le stick gauche ne faisait pas bouger le joueur ; A
+  (saut) marchait.
+- **v3** (mauvaise piste) : supposé que la vérification `GetKeyState` de WinDrv relâchait les
+  fausses touches, et actions maintenues déplacées vers des emplacements `Joy*` libres. Le
+  déplacement restait cassé, et la croix ne marchait plus dans les menus. Annulé.
+- **v4** : la vraie cause était l'événement `IST_Hold` manquant. Le moteur en a besoin à
+  chaque image pour les touches maintenues (c'est ce qui fait avancer le joueur) ; WinDrv ne
+  le génère que pour les vraies touches. La DLL l'envoie maintenant. Le joueur avance
+  (lentement, le déplacement étant encore tout ou rien) et le tir automatique marche quand
+  la gâchette est maintenue.
+
+**Faisabilité confirmée** : contrôle de Revision à la manette avec le `Revision.exe`
+d'origine, sans modifier `DeusEx.u`, avec une DLL et une ligne d'ini.
+
+## 1. Étude de faisabilité
+
+- Revision utilise son propre `Revision.exe`, fermé, qui contient aussi une classe native
+  (`RevisionInternal.LaunchSystem`). Le lanceur de DXController ne peut pas le remplacer.
+- Les `DeusEx.dll` et `WinDrv.dll` de Revision sont identiques octet pour octet à ceux
+  d'origine ; sa chaîne d'entrées est celle d'origine (`Input=Extension.InputExt`,
+  `UseJoystick=False`).
+- Idée : l'Unreal Engine 1 charge tout seul `<Paquet>.dll` dès qu'une ligne d'ini nomme une
+  classe de ce paquet (Revision le fait déjà pour `WinDrvLite`, `D3D9Drv`, `SteamDrv`). Le
+  code de la manette peut donc vivre dans une DLL de paquet native, sans aucun lanceur.
+
+## 0. Point de départ
+
+- [DXController](https://github.com/dsgls/DXController) ajoute le support des manettes Xbox
+  au Deus Ex d'origine. Sa gestion de la manette (SDL3) se trouve dans un lanceur
+  `DeusEx.exe` modifié, et il modifie `DeusEx.u` (environ 550 lignes, surtout dans
+  `DeusExPlayer`).
+- [DXController-French](https://github.com/davhuit/DXController-French) en est l'adaptation
+  française.
+- Question : peut-il fonctionner sur Deus Ex: Revision ?
