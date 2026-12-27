@@ -1,5 +1,11 @@
 # Changelog
 
+| Before | After |
+|---|---|
+| ![The UNATCO HQ, without markers](docs/screenshots/v2.1/markers-off.jpg) | ![The same place, with the goals on screen and on the radar](docs/screenshots/v2.1/markers-on.jpg) |
+
+*The latest: objective markers, in progress.*
+
 [Version française](CHANGELOG-FRENCH.md) · [README](README.md)
 
 History of the DXController port to Deus Ex: Revision, including the dead ends.
@@ -9,6 +15,69 @@ All code, analysis and fixes in this port were done by Claude (Anthropic's AI as
 Hiei- had the original idea, made suggestions, compiled the script part (UCC on Windows)
 and did all the in-game testing (Xbox One pad, French AZERTY keyboard); "crash", "works"
 etc. below are his reports.
+
+## v2.1 (in progress): objective markers
+
+Started on December 27, right after the release of v2.0, on the `objective-markers` branch. Nothing here is in a
+release yet. This part is written along the way, tests included, with what went wrong.
+
+### Where to go, as in Human Revolution
+
+An idea of Hiei-'s, who does not know the game by heart: the goals of *Deus Ex* are only texts, and nothing shows
+where they are. In *Human Revolution*, a marker does. *Objective markers*, on the second Gameplay Assists page, is
+**off by default**, and works with the keyboard and mouse too.
+
+- **Gold** for the primary goals (M1, M2...), **blue** for the secondary ones (S1, S2...), with the distance in
+  metres. The numbers are those of the Goals screen: the newest goal first.
+- A **cross** on the same floor, a **triangle** when it is above or below.
+- Out of sight, the marker slides along an oval around the crosshair, with a small arrow telling where to turn. The
+  oval was measured on screenshots of Human Revolution.
+- The radar shows the same icons.
+- *All*, *Primary* only or *Secondary* only.
+
+**How it finds the place.** The game's files say when each goal starts and ends, but not where it is. The mod
+points at a character, an object or a door to another map, not at a fixed spot. So a marker follows someone who
+walks away, and the same list works with the maps of Revision and with the original ones. The goals are added one level
+at a time: the mod does not know them all yet, and shows nothing for the others.
+
+### Mission 1, played again and again
+
+Hiei- plays the level and records it, then the video is checked picture by picture. He knows mission 1 by heart by
+now, so everything that will serve for the other levels is settled there.
+
+| What went wrong | Now |
+|---|---|
+| With *UI Scaling*, the markers were huge | drawn smaller |
+| Two markers close together covered each other | the labels are stacked |
+| Markers under the radar, the messages or the belt | they stop next to them |
+| Someone behind, while looking at the floor: the arrow pointed the wrong way | computed from the angles, checked against the radar |
+| Two goals about Manderley: twice the same marker | only one |
+
+A second run, on the whole mission, found more. They are written, **not tested yet** (build 2.0.1):
+
+- **The wrong floor.** In the UNATCO HQ, Anna Navarre had a cross from Level 2, though she is on Level 1, and so did
+  Manderley from the floor above him. It can be seen in the picture at the top of this page: S1 is Anna, and her cross should
+  be a triangle. The floors of the HQ are close together, about 2 metres between Manderley and the break room, and the mod
+  wanted 3. It also compared the middle of the bodies, and Manderley is sitting, on a platform. Now it compares
+  the floor under each one, with heights read in Hiei-'s saves.
+- **A label away from its icon.** Near the right edge, or next to a marker out of sight, a label could end up under
+  another one. Those in sight are now placed first.
+- **Over the weapon wheel.** The markers are now hidden while a wheel is open.
+- The main menu shows the number of the test build, to be sure of which one is installed.
+
+### Mission 2: Battery Park
+
+Ready, not played yet: the barrel of ambrosia, Anna, the hostages in the subway, then the exit to Hell's Kitchen.
+
+### The mouse with two monitors
+
+A bug of Revision, known for years, and left alone in v2.0: with two monitors, the Windows pointer slips onto the other
+one, and the next click sends the game to the background. Revision reads the mouse directly, without bringing the pointer
+back to the middle, and only locks it to the screen now and then. Windows removes that lock at each Alt+Tab. The mod now
+puts it back when it is missing, in full screen only, and frees the mouse as soon as the game is no longer in front.
+
+First test: half an hour with the gamepad and several Alt+Tab, no crash, and the log shows the lock put back eight
+times. **Still to be tested with a mouse.**
 
 ## v2.0: third-person cover, radar, and everything since v1.5 finished
 
