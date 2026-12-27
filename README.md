@@ -158,8 +158,9 @@ even one that was already in the original Deus Ex, back in 2000. They are fixed 
 **Not fixed: the mouse with several monitors.** With a mouse, a click can send the game to the background, as Alt+Tab
 would, mostly after a real Alt+Tab. It is a bug of Revision, not of the mod, and
 [players have reported it for years](https://steamcommunity.com/app/397550/discussions/0/135512291865052996/): the
-Windows pointer slips onto the other monitor, and the click lands there. The mod leaves it alone, since it never happens
-with the gamepad. If it bothers you, turn the other monitor off while playing (Windows+P, *PC screen only*).
+Windows pointer slips onto the other monitor, and the click lands there. It never happens
+with the gamepad. It may be fixed in the next version: everything in the 2.0 has been tested, and a change like this one
+means playing for a while again to be sure, so no risk of breaking something just before the release. Until then, turn the other monitor off while playing (Windows+P, *PC screen only*).
 
 ## Everything the mod adds
 
@@ -255,6 +256,7 @@ Ideas for after the 2.0, nothing promised:
 
 - The Nameless Mod 2.0?
 - Objective markers, like in Human Revolution?
+- The mouse kept on the screen of the game, with several monitors ([see above](#revision-bugs-fixed-by-the-mod))?
 
 ## Bug reports
 

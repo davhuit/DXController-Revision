@@ -167,8 +167,9 @@ Revision, et même un qui était déjà dans le Deus Ex d'origine, en 2000. Ils 
 **Pas corrigé : la souris avec plusieurs écrans.** À la souris, un clic peut faire passer le jeu en arrière-plan, comme un
 Alt+Tab, surtout après un vrai Alt+Tab. C'est un bug de Revision, pas du mod, et
 [des joueurs le signalent depuis des années](https://steamcommunity.com/app/397550/discussions/0/135512291865052996/) (en
-anglais) : le pointeur de Windows glisse sur l'autre écran, et le clic y tombe. Le mod n'y touche pas, puisque ça n'arrive
-jamais à la manette. Si ça vous gêne, coupez l'autre écran pendant que vous jouez (Windows+P, « Écran du PC uniquement »).
+anglais) : le pointeur de Windows glisse sur l'autre écran, et le clic y tombe. Ça n'arrive jamais à la manette. Ce sera
+peut-être corrigé dans la prochaine version : tout a été testé pour la 2.0, et un changement comme celui-là demande de
+rejouer un certain temps pour être sûr. Pas question de risquer de tout casser juste avant la sortie. En attendant, coupez l'autre écran pendant que vous jouez (Windows+P, « Écran du PC uniquement »).
 
 ## Tous les ajouts
 
@@ -264,6 +265,7 @@ Des idées pour après la 2.0, rien n'est promis :
 
 - The Nameless Mod 2.0 ?
 - Des repères d'objectifs, comme dans Human Revolution ?
+- La souris gardée sur l'écran du jeu, avec plusieurs écrans ([voir plus haut](#bugs-de-revision-corrigés-par-le-mod)) ?
 
 ## Rapports de bugs
 
