@@ -1,5 +1,11 @@
 # Historique des modifications
 
+| Avant | Après |
+|---|---|
+| ![Le QG de l'UNATCO, sans marqueurs](docs/screenshots/v2.1/markers-off.jpg) | ![Le même endroit, avec les objectifs à l'écran et sur le radar](docs/screenshots/v2.1/markers-on.jpg) |
+
+*La dernière nouveauté : les marqueurs d'objectifs, en cours.*
+
 [English version](CHANGELOG.md) · [README en français](README-FRENCH.md)
 
 Historique du portage de DXController vers Deus Ex: Revision, impasses comprises. La
@@ -9,6 +15,69 @@ Tout le code, les analyses et les corrections de ce portage ont été faits par 
 (l'assistant IA d'Anthropic). Hiei- a eu l'idée de départ, a fait des suggestions, a compilé
 la partie script (UCC sous Windows) et s'est chargé de tous les tests en jeu (manette Xbox One,
 clavier AZERTY français) ; les « plante », « ça marche », etc. ci-dessous sont ses retours.
+
+## v2.1 (en cours) : les marqueurs d'objectifs
+
+Commencée le 27 décembre, juste après la sortie de la v2.0, sur la branche `objective-markers`. Rien de tout cela
+n'est encore dans une release. Cette partie s'écrit au fur et à mesure, tests compris, avec ce qui n'a pas marché.
+
+### Savoir où aller, comme dans Human Revolution
+
+Une idée de Hiei-, qui ne connaît pas le jeu par cœur : les objectifs de *Deus Ex* ne sont que des textes, et rien ne
+montre où ils se trouvent. Dans *Human Revolution*, un marqueur le fait. *Objective markers*, sur la deuxième page de
+Gameplay Assists, est **désactivé par défaut**, et marche aussi au clavier et à la souris.
+
+- **Doré** pour les objectifs principaux (M1, M2...), **bleu** pour les secondaires (S1, S2...), avec la distance en
+  mètres. Les numéros sont ceux de l'écran Goals : l'objectif le plus récent en premier.
+- Une **croix** au même étage, un **triangle** quand c'est au-dessus ou en dessous.
+- Hors de vue, le marqueur glisse sur un ovale autour du réticule, avec une petite flèche qui dit où tourner. L'ovale
+  a été mesuré sur des captures de Human Revolution.
+- Le radar montre les mêmes icônes.
+- Au choix : tous (*All*), les principaux (*Primary*) ou les secondaires (*Secondary*).
+
+**Comment il trouve l'endroit.** Les fichiers du jeu disent quand chaque objectif commence et finit, mais pas où il se
+trouve. Le mod vise un personnage, un objet ou une porte vers une autre carte, pas un point fixe. Un marqueur suit donc
+quelqu'un qui s'en va, et la même liste marche avec les cartes de Revision et avec celles d'origine. Les objectifs sont
+ajoutés un niveau à la fois : le mod ne les connaît pas encore tous, et ne montre rien pour les autres.
+
+### La mission 1, jouée et rejouée
+
+Hiei- joue le niveau et l'enregistre, puis la vidéo est vérifiée image par image. Il connaît maintenant la mission 1
+par cœur : tout ce qui servira aux autres niveaux se règle donc là.
+
+| Ce qui n'allait pas | Maintenant |
+|---|---|
+| Avec *UI Scaling*, les marqueurs étaient énormes | dessinés plus petits |
+| Deux marqueurs proches se recouvraient | les étiquettes s'empilent |
+| Des marqueurs sous le radar, les messages ou la ceinture | ils s'arrêtent à côté |
+| Quelqu'un derrière, en regardant le sol : la flèche indiquait le mauvais côté | calculée avec les angles, comparée au radar |
+| Deux objectifs chez Manderley : deux fois le même marqueur | un seul |
+
+Un deuxième passage, sur toute la mission, en a trouvé d'autres. C'est écrit, mais **pas encore testé** (build 2.0.1) :
+
+- **Le mauvais étage.** Au QG de l'UNATCO, Anna Navarre avait une croix depuis le Level 2, alors qu'elle est au Level 1,
+  et Manderley aussi depuis l'étage au-dessus de lui. On le voit sur l'image tout en haut de cette page : S1, c'est Anna, et sa
+  croix devrait être un triangle. Les étages du QG sont proches, environ 2 mètres entre Manderley et la salle de pause,
+  et le mod en voulait 3. Il comparait aussi le milieu des corps, et Manderley est assis, sur une estrade.
+  Il compare maintenant le sol sous chacun, avec des hauteurs lues dans les sauvegardes de Hiei-.
+- **Une étiquette loin de son icône.** Près du bord droit, ou à côté d'un marqueur hors de vue, une étiquette pouvait se
+  retrouver sous une autre. Ceux qui sont visibles sont maintenant placés en premier.
+- **Par-dessus la roue des armes.** Les marqueurs sont maintenant cachés tant qu'une roue est ouverte.
+- Le menu principal affiche le numéro du build de test, pour être sûr de celui qui est installé.
+
+### Mission 2 : Battery Park
+
+Prête, pas encore jouée : le tonneau d'ambroisie, Anna, les otages du métro, puis la sortie vers Hell's Kitchen.
+
+### La souris avec deux écrans
+
+Un bug de Revision, connu depuis des années, et laissé de côté dans la v2.0 : avec deux écrans, le pointeur de Windows
+glisse sur l'autre, et le clic suivant envoie le jeu en arrière-plan. Revision lit la souris directement, sans ramener le
+pointeur au centre, et ne le bloque dans l'écran que de temps en temps. Windows enlève ce blocage à chaque Alt+Tab. Le
+mod le remet maintenant quand il manque, en plein écran seulement, et libère la souris dès que le jeu n'est plus devant.
+
+Premier test : une demi-heure à la manette avec plusieurs Alt+Tab, sans plantage, et le journal montre que le blocage a
+été remis huit fois. **Reste à le tester à la souris.**
 
 ## v2.0 : la vue à couvert, le radar, et tout ce qui a commencé depuis la v1.5
 
