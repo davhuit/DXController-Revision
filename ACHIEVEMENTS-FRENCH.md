@@ -88,9 +88,9 @@ Chaque appui joue au hasard l'un des deux airs, et un seul débloque le succès.
 | **Catch the Train** | Prenez le métro vers la rue sans rien faire à Battery Park (otages, terroristes du métro, ambroisie, Castle Clinton). |
 | **Sign Him Up** \* | Marquez un panier au basket (rue de New York, héliport de Hong Kong ou entrée de la Zone 51). |
 | **Jock** \* | Bar : payez à boire à Jock jusqu'à sa quatrième histoire, sur Paul et Hong Kong. |
-| **Deus Express Delivery** \* | Apportez la boîte à pizza à destination : le bar ou la planque de Smuggler. |
+| **Deus Express Delivery** \* | Apportez la boîte à pizza à destination : le bar ou la planque du Passeur. |
 | **Genetics Work** \* | Libérez Ford Schick du labo MJ12 des égouts et conduisez-le dehors. |
-| **What a Rotten Way to Die** | Apportez le corps de Ford Schick à Smuggler. |
+| **What a Rotten Way to Die** | Apportez le corps de Ford Schick au Passeur. |
 
 ## Mission 3 : Peuple des taupes, aérodrome, Lebedev
 
@@ -173,7 +173,7 @@ Chaque appui joue au hasard l'un des deux airs, et un seul débloque le succès.
 | **The Anonymous Gangbanger of the 21st Century** | Réaliste : éliminez tous les soldats de l'UNATCO et du MJ12 dans la rue après l'embuscade. |
 | **Where's Your Tux?** \* | Clinique : démasquez le journaliste Joe Greene dans la conversation. |
 | **Recent Memories** \* | Hôtel : retournez dans la pièce secrète de l'appartement de Paul. |
-| **Precaution** \* | Prévenez Smuggler du raid. |
+| **Precaution** \* | Prévenez le Passeur du raid. |
 
 ## Mission 9 : chantier naval, cargo, cimetière
 
