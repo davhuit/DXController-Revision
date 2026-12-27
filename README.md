@@ -332,6 +332,9 @@ longest pages, the legend then moves, so as not to cover the buttons.
 
 ## Default controls
 
+**Aiming too fast?** The right stick sensitivity is 0.40 by default (Settings > Controller > Right stick sensitivity).
+Hiei- plays at **0.25** with an Xbox One pad, and recommends it: small movements are more precise.
+
 DXController's controls, plus the additions of this port (marked *port*).
 
 **In game**

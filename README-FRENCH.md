@@ -344,6 +344,9 @@ pages les plus longues, la légende se déplace alors, pour ne pas cacher les bo
 
 ## Commandes par défaut
 
+**La visée va trop vite ?** La sensibilité du stick droit est de 0.40 par défaut (Settings > Controller > Right stick
+sensitivity). Hiei- joue à **0.25** avec une manette Xbox One, et le conseille : les petits gestes sont plus précis.
+
 Les commandes de DXController, plus les ajouts de ce portage (marqués *portage*).
 
 **En jeu**
