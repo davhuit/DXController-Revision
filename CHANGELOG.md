@@ -1228,3 +1228,5 @@ just above its buttons, between them, to its right, or at the top, next to the t
 | ![The legend covers Restore Defaults, Next Page and OK](docs/screenshots/v2.0/legend-before.jpg) | ![The legend above the buttons](docs/screenshots/v2.0/legend-after.jpg) |
 
 Hiei- then went through the menus again, with the mouse and the gamepad in turn, Survival included: about 200 screens, no crash.
+On the Cheats pages, the rows are now a little closer, to make room for it there too. Last run on the final version, with the
+large menus: the statue, the HQ and Battery Park, clean log.

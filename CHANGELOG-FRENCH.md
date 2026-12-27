@@ -1319,4 +1319,5 @@ libre : sous le menu, juste au-dessus de ses boutons, entre eux, à sa droite, o
 | ![La légende cache Restore Defaults, Next Page et OK](docs/screenshots/v2.0/legend-before.jpg) | ![La légende au-dessus des boutons](docs/screenshots/v2.0/legend-after.jpg) |
 
 Hiei- a ensuite refait le tour des menus, à la souris et à la manette tour à tour, Survival compris : environ 200 écrans, aucun
-plantage.
+plantage. Sur les pages Cheats, les lignes sont un peu plus serrées, pour lui faire de la place là aussi. Dernière partie sur la
+version finale, avec les grands menus : la statue, le QG et Battery Park, log propre.

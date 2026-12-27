@@ -65,8 +65,9 @@ defaultproperties
     Title="Cheats"
     ClientWidth=400
     ClientHeight=480
-    choiceStartY=14
-    helpPosY=440
+    choiceStartY=9
+    choiceVerticalGap=35
+    helpPosY=428
     actionButtons(0)=(Action=AB_Other,Text="|&Weapons",Key="WEAPONS")
     actionButtons(1)=(Align=HALIGN_Right,Action=AB_OK)
     actionButtons(2)=(Action=AB_Other,Text="|&Items",Key="ITEMS")

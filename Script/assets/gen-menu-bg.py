@@ -68,10 +68,11 @@ PAGES = [
         row_counts=[10],
         single_set=True,
     ),
-    # Revision port: MenuScreenCheats.uc.
+    # Revision port: MenuScreenCheats.uc and MenuScreenCheatList.uc. Rows a little closer, to leave
+    # room for the button legend between the help text and the buttons (ControllerHintOverlay).
     dict(
         prefix="MenuCheatsBackground",
-        client_w=400, client_h=480, help_y=440, row_y0=14,
+        client_w=400, client_h=480, help_y=428, row_y0=9, row_gap=35,
         row_counts=[12],
         single_set=True,
     ),
@@ -79,7 +80,7 @@ PAGES = [
 
 # Shared row layout — mirrors MenuUIScreenWindow + MenuUIChoice. Every visible
 # row is an [action-button | value-button] recess pair. ROW_Y0 is the default
-# first-row Y; a page spec may override it with row_y0.
+# first-row Y; a page spec may override it with row_y0 (and ROW_GAP with row_gap).
 ROW_X     = 7
 ROW_Y0    = 27
 ROW_GAP   = 36
@@ -232,6 +233,7 @@ def compose(page, num_rows):
     """Build the composite for a `num_rows`-row layout of `page`."""
     client_w, client_h, help_y = page["client_w"], page["client_h"], page["help_y"]
     row_y0 = page.get("row_y0", ROW_Y0)
+    row_gap = page.get("row_gap", ROW_GAP)
     W, H, _ = tile_grid(client_w, client_h)
 
     img = Image.new("RGB", (W, H), PANEL_HI)
@@ -247,7 +249,7 @@ def compose(page, num_rows):
     halo_seeds = set()
 
     for n in range(num_rows):
-        y = row_y0 + n * ROW_GAP
+        y = row_y0 + n * row_gap
         stamp_row_recess(img, ROW_X, y, BTN_W, BTN_H, all_interiors, halo_seeds, W, H)
         stamp_row_recess(img, VAL_X, y, VAL_W, VAL_H, all_interiors, halo_seeds, W, H)
 
