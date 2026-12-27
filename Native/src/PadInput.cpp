@@ -27,6 +27,7 @@ class UPadInput;
 static UPadInput* GPad     = NULL;
 static void*      GHookWnd = NULL;
 static long       GOldProc = 0;
+static unsigned long long GFocusTime = 0;    // derniere fois que la fenetre du jeu a repris le focus
 static long __stdcall PadWndProc(void* h, unsigned Msg, unsigned W, long L);
 
 // Correctif repris du lanceur de DXController (BytePatch.cpp) : dans DeusEx.dll,
@@ -216,8 +217,28 @@ class UPadInput : public XInputExt
 		XInputExt::ReadInput(DeltaSeconds, Ar);
 	}
 
+	// Tab d'un Alt+Tab ou d'un Windows+Tab (certaines souris l'envoient au clic molette) : Revision
+	// met "lacher l'objet en main" sur Tab. On demande a Windows, car le jeu peut avoir rate l'appui
+	// sur Alt : au retour dans le jeu, Alt a ete enfonce ailleurs. Le retour en plein ecran fige le
+	// jeu ~2 s : tant que PollNow n'a pas vu le focus revenu (bHadFocus), Tab vient d'avant.
+	UBOOL IsWindowSwitch()
+	{
+		if (((GetAsyncKeyState(VK_MENU) | GetAsyncKeyState(VK_LWIN) | GetAsyncKeyState(VK_RWIN)) & 0x8000) != 0)
+			return 1;
+		if (!bHadFocus || GetForegroundWindow() != GHookWnd)
+			return 1;
+		unsigned long long Now, Freq;
+		QueryPerformanceCounter(&Now); QueryPerformanceFrequency(&Freq);
+		return GFocusTime && Now - GFocusTime < Freq / 2;
+	}
+
 	UBOOL Process(FOutputDevice& Ar, EInputKey iKey, EInputAction State, FLOAT Delta)
 	{
+		if (iKey == IK_Tab && State == IST_Press && GHookWnd && IsWindowSwitch())
+		{
+			GLog->Logf(TEXT("DXCRev: Tab ignore (changement de fenetre)"));
+			return 1;
+		}
 		if (State == IST_Hold && !bSendingHold && !bEngineSendsHold && IsJoyKey(iKey))
 		{
 			bEngineSendsHold = 1;
@@ -279,6 +300,7 @@ class UPadInput : public XInputExt
 		// du focus, on relache chaque touche Alt/Shift/Ctrl que Windows dit relachee.
 		if (bFocus && !bHadFocus)
 		{
+			GFocusTime = Now;
 			static const struct { int Vk; EInputKey Key; } Mods[] =
 				{ { VK_MENU, IK_Alt }, { VK_SHIFT, IK_Shift }, { VK_CONTROL, IK_Ctrl } };
 			INT n = 0;
@@ -356,5 +378,9 @@ static long __stdcall PadWndProc(void* h, unsigned Msg, unsigned W, long L)
 		if (GPad) GPad->PollNow();
 		return 0;
 	}
+	if (Msg == WM_KILLFOCUS && GPad)
+		GPad->bHadFocus = 0;
+	if (Msg == WM_SETFOCUS)
+		QueryPerformanceCounter(&GFocusTime);
 	return CallWindowProcW(GOldProc, h, Msg, W, L);
 }

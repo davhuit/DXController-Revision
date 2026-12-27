@@ -41,6 +41,10 @@ WINIMP int __stdcall PathFileExistsW(const wchar_t*);
 #define VK_SHIFT 0x10
 #define VK_CONTROL 0x11
 #define VK_MENU 0x12
+#define VK_LWIN 0x5B
+#define VK_RWIN 0x5C
+#define WM_SETFOCUS 0x0007
+#define WM_KILLFOCUS 0x0008
 #define PAGE_EXECUTE_READWRITE 0x40
 typedef int BOOL;
 typedef void* HMODULE;

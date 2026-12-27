@@ -1233,6 +1233,12 @@ et le mystère a duré deux heures, jusqu'à ce qu'il la voie tomber sur un bure
 « lâcher l'objet en main » sur Tab : Alt+Tab le lâche donc, et dans la mer, il coule. Tab est maintenant ignoré tant qu'Alt
 est tenu. Tab tout seul marche toujours.
 
+**Pas tout à fait fini** : pendant les tests au clavier et à la souris, Alt+Tab jetait son fusil de sniper, à chaque fois. Le
+correctif comptait sur le fait que le jeu ait vu Alt s'enfoncer, et ce n'est pas toujours le cas. `DXCRev.dll` demande
+maintenant à Windows : Tab est ignoré tant qu'Alt ou la touche Windows est vraiment enfoncée, quand le jeu n'est pas au
+premier plan, et juste après y être revenu. Hiei- a réessayé plusieurs fois : le fusil reste en main, Tab tout seul le lâche
+toujours, et la manette répond encore après.
+
 ### Le même bulletin, plusieurs fois dans les notes
 
 Au QG de l'UNATCO, Hiei- a remarqué que le même texte pouvait être ajouté plusieurs fois au datavault. Revision grise le

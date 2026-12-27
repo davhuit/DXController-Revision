@@ -1146,6 +1146,11 @@ Hiei- came out of the water around Liberty Island without his baton. Nothing in 
 the mystery lasted two hours, until he saw it fall on a desk as he left the game with Alt+Tab. Revision binds Tab to "drop the
 item in hand", so Alt+Tab drops it, and in the sea, it sinks. Tab is now ignored while Alt is held. Tab alone still works.
 
+**Not quite over**: during the keyboard and mouse tests, Alt+Tab threw his sniper rifle, every time. The fix relied on the
+game having seen Alt go down, and it does not always. `DXCRev.dll` now asks Windows instead: Tab is ignored while Alt or
+the Windows key is really held, while the game is not in front, and just after coming back. Hiei- tried again several times:
+the rifle stays in hand, Tab alone still drops it, and the gamepad still answers afterwards.
+
 ### The same bulletin, several times in the notes
 
 At the UNATCO HQ, Hiei- noticed that the same text could be added to the datavault several times. Revision greys the button
