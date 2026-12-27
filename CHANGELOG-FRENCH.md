@@ -1,7 +1,5 @@
 # Historique des modifications
 
-![Adam Jensen dans Human Revolution et JC Denton dans Revision avec le mod, tous deux à couvert](docs/screenshots/v2.0/adam-and-jc.jpg)
-
 [English version](CHANGELOG.md) · [README en français](README-FRENCH.md)
 
 Historique du portage de DXController vers Deus Ex: Revision, impasses comprises. La
@@ -13,6 +11,8 @@ la partie script (UCC sous Windows) et s'est chargé de tous les tests en jeu (m
 clavier AZERTY français) ; les « plante », « ça marche », etc. ci-dessous sont ses retours.
 
 ## v2.0 : la vue à couvert, le radar, et tout ce qui a commencé depuis la v1.5
+
+![Adam Jensen dans Human Revolution et JC Denton dans Revision avec le mod, tous deux à couvert](docs/screenshots/v2.0/adam-and-jc.jpg)
 
 Troisième version publique, [revision-v2.0.0](https://github.com/davhuit/DXController-Revision/releases/tag/revision-v2.0.0).
 
