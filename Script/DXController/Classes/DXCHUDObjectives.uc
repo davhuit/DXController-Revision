@@ -28,7 +28,9 @@ const COMPACT      = 0.6;       // ...so that the markers are drawn smaller
 const OVAL_X       = 0.414;     // measured in Human Revolution, part of the screen's width...
 const OVAL_Y       = 0.380;     // ...and height
 const UNITS_PER_M  = 52.5;
-const FLOOR_HEIGHT = 160.0;     // farther up or down: another floor
+// The feet farther up or down: another floor. In the UNATCO HQ, 105 between Manderley and the
+// break room above, 39 between him, on his platform, and the rest of his own floor.
+const FLOOR_HEIGHT = 75.0;
 
 const MODE_ALL     = 1;         // see GameplaySettings
 const MODE_PRIMARY = 2;
@@ -45,6 +47,8 @@ var byte bPrimary[12];
 var byte numbers[12];
 
 var float refreshTime;
+var float spotFloor;        // height of the floor under what FindSpot found
+var bool bMarkSeen;          // the one being placed: see LabelOnLeft
 var color colPrimary, colSecondary;
 
 event InitWindow()
@@ -70,7 +74,8 @@ function Refresh()
 {
     local DeusExGoal goal;
     local DeusExGoal goals[12];
-    local vector spot, playerSpot;
+    local vector spot;
+    local float playerFloor;
     local int i, j, n, mode, primaries, secondaries;
 
     if ((Player != None) && (refreshTime == Player.Level.TimeSeconds))
@@ -89,7 +94,7 @@ function Refresh()
             n++;
         }
 
-    playerSpot = Player.Location;
+    playerFloor = Player.Location.Z - Player.CollisionHeight;
     for (i = 0; i < n; i++)
     {
         // Numbered as in the Goals screen, with those that have no marker.
@@ -106,9 +111,9 @@ function Refresh()
         if (j < markCount)
             continue;
         spots[markCount] = spot;
-        if (spot.Z > playerSpot.Z + FLOOR_HEIGHT)
+        if (spotFloor > playerFloor + FLOOR_HEIGHT)
             levels[markCount] = LEVEL_ABOVE;
-        else if (spot.Z < playerSpot.Z - FLOOR_HEIGHT)
+        else if (spotFloor < playerFloor - FLOOR_HEIGHT)
             levels[markCount] = LEVEL_BELOW;
         else
             levels[markCount] = LEVEL_SAME;
@@ -152,8 +157,28 @@ function bool FindSpot(name goalName, out vector spot)
             return AtExit("UNATCOHQ", spot) || AtPawn('AnnaNavarre', spot);
         case 'GetToDock':
             return AtExit("UNATCOIsland", spot) || AtVehicle('NYPoliceBoat', spot);
+        // Mission 2, Battery Park.
+        case 'FindAmbrosia':
+            return AtTag(Class'DeusExDecoration', 'Ambrosia', spot);
+        case 'ReportToAnna':
+            return AtPawn('AnnaNavarre', spot);
+        case 'LiberateBatteryParkSubway':
+            // The hostages; both dead, the goal goes on until the last terrorist.
+            return AtTag(Class'ScriptedPawn', 'hostageMan', spot)
+                || AtTag(Class'ScriptedPawn', 'hostageWoman', spot)
+                || AtTag(Class'ScriptedPawn', 'SubTerrorist', spot);
+        case 'ReportToPaul':
+            return AtExit("02_NYC_Street", spot) || AtPawn('PaulDenton', spot);
     }
     return False;
+}
+
+// The feet, not the middle: someone sitting or crouching is still on the same floor. A boat is
+// much taller than a person, hence the limit.
+function SetSpot(Actor A, out vector spot)
+{
+    spot = A.Location;
+    spotFloor = A.Location.Z - FMin(A.CollisionHeight, 50.0);
 }
 
 function bool AtPawn(name pawnClass, out vector spot)
@@ -164,7 +189,23 @@ function bool AtPawn(name pawnClass, out vector spot)
     foreach Player.AllActors(Class'ScriptedPawn', P)
         if (P.IsA(pawnClass) && !P.bHidden && !P.bDeleteMe && (P.Health > 0))
         {
-            spot = P.Location;
+            SetSpot(P, spot);
+            bFound = True;
+            break;
+        }
+    return bFound;
+}
+
+// For what shares its class with others: the tag it has in the map.
+function bool AtTag(class<Actor> kind, name tagName, out vector spot)
+{
+    local Actor A;
+    local bool bFound;
+
+    foreach Player.AllActors(kind, A, tagName)
+        if (!A.bHidden && !A.bDeleteMe && ((Pawn(A) == None) || (Pawn(A).Health > 0)))
+        {
+            SetSpot(A, spot);
             bFound = True;
             break;
         }
@@ -179,25 +220,30 @@ function bool AtVehicle(name vehicleClass, out vector spot)
     foreach Player.AllActors(Class'Vehicles', V)
         if (V.IsA(vehicleClass) && !V.bHidden && !V.bDeleteMe)
         {
-            spot = V.Location;
+            SetSpot(V, spot);
             bFound = True;
             break;
         }
     return bFound;
 }
 
-// The door to another map.
+// The door to another map: the closest one, the subway has three.
 function bool AtExit(string map, out vector spot)
 {
     local Teleporter T;
+    local float dist, best;
     local bool bFound;
 
     foreach Player.AllActors(Class'Teleporter', T)
         if (InStr(Caps(T.URL), Caps(map)) >= 0)
         {
-            spot = T.Location;
-            bFound = True;
-            break;
+            dist = VSize(T.Location - Player.Location);
+            if (!bFound || (dist < best))
+            {
+                SetSpot(T, spot);
+                best = dist;
+                bFound = True;
+            }
         }
     return bFound;
 }
@@ -210,10 +256,15 @@ event DrawWindow(GC gc)
     local float usedX[12], usedY[12];
     local float s, size, labelW, labelH;
     local bool bSeen;
-    local int i, j;
+    local int i, j, k, placed;
+    local ControllerRootWindow root;
 
     Refresh();
     if (markCount == 0)
+        return;
+    // Not over the wheels. The radar still shows them.
+    root = ControllerRootWindow(GetRootWindow());
+    if ((root != None) && (root.radial != None) && root.radial.bOpen)
         return;
 
     s = 1.0;
@@ -224,8 +275,11 @@ event DrawWindow(GC gc)
 
     eye = Player.Location;
     eye.Z += Player.BaseEyeHeight;
-    for (i = 0; i < markCount; i++)
+    // Those in sight first: they keep their place next to their icon, and the others, whose icon
+    // moves with the label, go around them.
+    for (k = 0; k < markCount * 2; k++)
     {
+        i = k % markCount;
         // Where it is, from the centre, as a part of the oval.
         offset = (spots[i] - eye) << Player.ViewRotation;       // X ahead, Y to the right, Z up
         bSeen = (offset.X > 0) && ConvertVectorToCoordinates(spots[i], x, y);
@@ -260,18 +314,21 @@ event DrawWindow(GC gc)
             x = width * (0.5 + dx * OVAL_X);
             y = height * (0.5 + dy * OVAL_Y);
         }
+        if (bSeen != (k < markCount))
+            continue;
+        bMarkSeen = bSeen;
         AvoidDisplays(s, labelW, labelH, x, y);
         x = int(x);
         y = int(y);
 
         // The label goes where there is room, next to those already there. Out of sight, the
         // icon goes with it.
-        if (x > width * 0.7)
+        if (LabelOnLeft(x, labelW))
             labelX = int(x - LABEL_GAP * s - labelW);
         else
             labelX = int(x + LABEL_GAP * s);
         labelY = int(y - labelH * 0.5);
-        for (j = 0; j < i; j++)
+        for (j = 0; j < placed; j++)
             if ((Abs(labelX - usedX[j]) < labelW + ICON * s) && (Abs(labelY - usedY[j]) < labelH + 2.0))
             {
                 if (y > height * 0.6)
@@ -280,14 +337,15 @@ event DrawWindow(GC gc)
                     labelY = usedY[j] + labelH + 2.0;
                 j = -1;         // again from the first one
             }
-        usedX[i] = labelX;
-        usedY[i] = labelY;
+        usedX[placed] = labelX;
+        usedY[placed] = labelY;
+        placed++;
         if (!bSeen)
         {
             y = int(labelY + labelH * 0.5);
             // Moved under the radar by the others.
             AvoidRadar(s, labelW, labelH, x, y);
-            if (x <= width * 0.7)
+            if (!LabelOnLeft(x, labelW))
                 labelX = int(x + LABEL_GAP * s);
         }
 
@@ -311,6 +369,16 @@ event DrawWindow(GC gc)
         }
         DrawLabel(gc, i, labelX, labelY, labelW, labelH);
     }
+}
+
+// In sight, only when there is no room on the right: next to another marker, a label on the
+// other side would have to move under that one, away from its icon. Out of sight, always on
+// the right part of the screen, for the arrow is on the other side.
+function bool LabelOnLeft(float x, float labelW)
+{
+    if (!bMarkSeen)
+        return x > width * 0.7;
+    return x + labelW * (1.0 + LABEL_GAP / LABEL_W) > width * 0.95;
 }
 
 // -32768 to 32767.
@@ -365,7 +433,7 @@ function bool IsUnder(Window display, float x, float y, float side, float labelW
 
     if ((display == None) || !display.IsVisible() || (display.width < 2.0))
         return False;
-    if (x > width * 0.7)
+    if (LabelOnLeft(x, labelW))
     {
         left = x - side - labelW;
         right = x + side;
