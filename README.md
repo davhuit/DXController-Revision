@@ -11,6 +11,10 @@ Gamepad support for Deus Ex: Revision. Port of [DXController](https://github.com
 (`DXCRev.dll`, `SDL3.dll`, `DXController.u`), then follow [Installation](#installation)
 or the [Steam guide](https://steamcommunity.com/sharedfiles/filedetails/?id=3855382507).
 
+> [!NOTE]
+> This page describes the **version in progress** (v2.1). Not in the 2.0 to download yet: the **objective markers**, the
+> **mod in French** (`DXController.frt`), and what the [changelog](CHANGELOG.md) lists under v2.1.
+
 **Supported version:** Deus Ex: Revision **1.7.5** (Steam, October 13, 2026), the latest version at the time
 of release. Other versions are not supported.
 
@@ -181,7 +185,7 @@ The whole list, even the smallest things, on top of what DXController already do
 - A weapon with a scope and a laser: tap LT for the laser, hold it for the scope
 - Scope added to a weapon, with the aim assist: R-stick click while holding LT opens or closes it
 - The R-stick click no longer drops the weapon in game
-- Training: the instructors' text names the buttons of the gamepad (in English)
+- Training: the instructors' text names the buttons of the gamepad (in English; in French, not tried in game yet)
 - Training, room of the mines: the text also says that LT can aim at them, if the aim assist is on
 
 **Gameplay Assists (optional, all off by default)**
@@ -196,6 +200,7 @@ The whole list, even the smallest things, on top of what DXController already do
 - Medkits and bioelectric cells used from the wheel, weapon still in hand
 - Weapon and augmentation wheels the other way round
 - X no longer puts the weapon away; the R-stick click does, and takes it back
+- Objective markers, on screen and on the radar, with the distance (*in progress: up to Battery Park*)
 - Items on the floor picked up by walking over them, except those set to False in Revision's Item Refusal menu
 - Contents of broken crates picked up at once, except the items refused in Item Refusal
 - Items refused in Revision's Item Refusal menu never taken, not even with a second press
@@ -268,7 +273,7 @@ Revision has 255 Steam achievements, and they still work with the mod. Many are 
 Ideas for after the 2.0, nothing promised:
 
 - The Nameless Mod 2.0?
-- Objective markers, like in Human Revolution?
+- Objective markers for the rest of the story: they are ready up to Battery Park
 - The mouse kept on the screen of the game, with several monitors ([see above](#revision-bugs-fixed-by-the-mod))?
 
 ## Bug reports
@@ -321,6 +326,7 @@ Two pages, LB / RB go from one to the other. Restore Defaults turns all the opti
 | Walk over to pick up | Walk over an item on the floor, or right up to it, to pick it up. Not what is on a table, what you have just dropped, what belongs to someone, nor what Revision's own Item Refusal settings exclude: X still takes those (see Strict Item Refusal). Bodies still have to be searched. Keyboard and mouse too |
 | Loot broken crates | Break a crate, a box or a trash can within reach, with any weapon, and what was inside goes straight to your inventory. It stays on the floor if there is no room, if you broke it from farther away, or if Revision's own Item Refusal settings exclude it. Keyboard and mouse too |
 | Strict Item Refusal | For Revision's own Item Refusal settings (Settings > Revision). The game still takes a refused item at the second press, or at once if you already have one. With this option, never: X leaves it there, and so does searching a body. A refused weapon you already have still gives its ammo. Keyboard and mouse too |
+| Objective markers | Shows where your goals are, and how far: gold for the primary ones, blue for the secondary ones, on screen and on the radar. All, Primary or Secondary. In progress: up to Battery Park. Keyboard and mouse too |
 
 ![Third-person cover and the radar: a guard, a camera and a turret](docs/screenshots/v2.0/cover-and-radar.jpg)
 
