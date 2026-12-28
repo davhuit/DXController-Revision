@@ -164,6 +164,8 @@ even one that was already in the original Deus Ex, back in 2000. They are fixed 
   leave the computer and use it again. With the mod, it comes back.
 - After a change of gameplay style or maps, the game restarted without writing any log. With the mod, that
   session has its own, `Revision-restart1.log`, `2` or `3`.
+- In a translated game, Weather Effects always showed Off, and leaving the page with OK turned the rain off. With the
+  mod, it shows and keeps the right setting.
 
 **Not fixed: the mouse with several monitors.** With a mouse, a click can send the game to the background, as Alt+Tab
 would, mostly after a real Alt+Tab. It is a bug of Revision, not of the mod, and
@@ -251,6 +253,7 @@ The whole list, even the smallest things, on top of what DXController already do
 - Help texts of more than two lines no longer cut: the frame grows with them
 - The keyboard letters in brackets after some buttons, as in "Equip (U)", are no longer shown
 - The mod's own screens in French, with the French translation patch
+- Some mistakes of the French dialogues corrected, in the intro for now
 
 **Cheats, without the console**
 

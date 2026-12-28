@@ -1631,6 +1631,10 @@ event MutateNewChild(Window NewParent, out Class<Window> DesignatedClass)
     else if (DesignatedClass == Class'Revision.RevMenuScreenRevisionPage2')
         DesignatedClass = Class'DXCMenuScreenRevisionPage2';
 
+    // Revision bug fix: Weather Effects always showed Off in a translated game.
+    if (DesignatedClass == Class'Revision.RevMenuChoice_Weather')
+        DesignatedClass = Class'DXCMenuChoice_Weather';
+
     // Restore Defaults did nothing on these rows, or not the right thing.
     if (DesignatedClass == Class'DeusEx.MenuChoice_AlwaysRun')
         DesignatedClass = Class'DXCMenuChoice_AlwaysRun';

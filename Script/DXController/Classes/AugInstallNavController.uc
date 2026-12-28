@@ -89,7 +89,7 @@ var int replaceIdx;     // index in the screen's augItems[]
 function bool InstallPending()
 {
     return screen != None
-        && screen.GetPropertyText("bInstallPending") ~= "True";
+        && bool(screen.GetPropertyText("bInstallPending"));
 }
 
 // augItems[i] if it can be given up for the selected augmentation.

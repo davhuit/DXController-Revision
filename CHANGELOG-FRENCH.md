@@ -131,6 +131,25 @@ de cette page). Ce n'était pas le cheat. Au menu principal et dans les cinémat
 tout le monde, et la ligne de la page Cheats montre le vrai état du joueur. Elle y est maintenant désactivée et grisée.
 Build 2.0.8, vérifié par Hiei- au menu principal, avec les cheats activés puis coupés.
 
+### Des fautes dans les dialogues français
+
+Hiei- commence sa partie, en français, et voit des fautes dans l'intro : « un nouvelle ère », « la ville mythique sur la
+Montage »... Il y en a sept, déjà présentes dans les fichiers français du jeu d'origine. « Primary unit » était aussi devenu
+« première équipe », alors que Page parle d'une seule personne. Le mod corrige ces phrases quand elles s'affichent, sans toucher
+aux fichiers de la traduction. Les fautes trouvées pendant la partie pourront s'ajouter à la liste. Pour l'instant, seules les
+conversations sont concernées, pas les messages radio. Build 2.0.9, *pas encore vu en jeu*.
+
+### Plus de pluie en français, un bug de Revision
+
+Avant de lancer l'enregistrement, Hiei- active *Effets météo*, revient sur la page : désactivé. En français, le jeu écrit
+« Vrai » et « Faux », et cette ligne cherche le mot « True ». Elle affichait donc toujours Désactivé, et sortir de la page avec
+OK coupait alors la pluie pour de bon.
+
+Toutes les autres options de Revision ont été vérifiées, jusque dans le moteur : elles comprennent les deux. Mais le mod
+faisait lui-même la même erreur à deux endroits : pour le choix de la modification à remplacer au robot médical, à la manette,
+et pour une option de BioMod qui cache le viseur des armes à lunette. Tout est corrigé dans le build 2.0.10. **Météo vérifiée par
+Hiei-**, pas encore les deux autres.
+
 ## v2.0 : la vue à couvert, le radar, et tout ce qui a commencé depuis la v1.5
 
 ![Adam Jensen dans Human Revolution et JC Denton dans Revision avec le mod, tous deux à couvert](docs/screenshots/v2.0/adam-and-jc.jpg)

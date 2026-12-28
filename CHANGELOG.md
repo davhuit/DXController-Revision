@@ -128,6 +128,24 @@ top of this page). It was not the cheat. On the title screen and in the cutscene
 everyone, and the row of the Cheats page shows the player's real state. It is now off and greyed out there. Build 2.0.8,
 checked by Hiei- on the title screen, with the cheats on and off.
 
+### Mistakes in the French dialogues
+
+Hiei- starts his run of the game, in French, and sees mistakes in the intro: "un nouvelle ère", "la ville mythique sur la
+Montage" (the City on the Hill had become an editing room)... Seven of them, already in the French files of the original
+game. "Primary unit" had also become "première équipe", a team, when Page means one person. The mod corrects these lines when
+they are shown, without touching the files of the translation. Mistakes found during the run can be added to the list. For now,
+only the conversations are covered, not the radio messages. Build 2.0.9, *not seen in game yet*.
+
+### No more rain in French, a bug of Revision
+
+Before pressing record, Hiei- turns *Weather Effects* on, comes back to the page: off. In French, the game writes "Vrai" and
+"Faux" for true and false, and this row looks for the word "True". It always showed Off, and leaving the page with OK then
+turned the rain off for real.
+
+All the other options of Revision were checked, down to the engine: they understand both words. But the mod itself made the
+same mistake twice: for the choice of the augmentation to replace at the medical bot, with the gamepad, and for a BioMod option
+which hides the crosshair of scoped weapons. All fixed in the build 2.0.10. **Weather checked by Hiei-**, the other two not yet.
+
 ## v2.0: third-person cover, radar, and everything since v1.5 finished
 
 ![Adam Jensen in Human Revolution and JC Denton in Revision with the mod, both in cover](docs/screenshots/v2.0/adam-and-jc.jpg)

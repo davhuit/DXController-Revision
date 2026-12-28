@@ -19,6 +19,8 @@ class DXCConWindowActive extends RFConWindowActive;
 const CINEMATIC_MARGIN = 0.15;      // of the width, on each side
 
 var string cutAfter[32];            // see CutLine
+var localized string fixFrom[64];   // see FixLine, filled by the translations only
+var localized string fixTo[64];
 
 // Scenes the player only watches (the intro): the subtitles went from one edge of the
 // screen to the other before going to the next line, with a word or two left there.
@@ -31,9 +33,30 @@ function CreateSpeechWindow()
 
 function DisplayText(string text, Actor speakingActor)
 {
+    text = FixLine(text);
     if (bForcePlay)
         text = CutLine(text);
     Super.DisplayText(text, speakingActor);
+}
+
+function AppendText(string text)
+{
+    Super.AppendText(FixLine(text));
+}
+
+// Mistakes in the translated dialogues of the game (in DXController.<lang>, this section):
+// corrected here when shown, the files of the translation are not modified.
+function string FixLine(string text)
+{
+    local int i, pos;
+
+    for (i = 0; (i < ArrayCount(fixFrom)) && (fixFrom[i] != ""); i++)
+    {
+        pos = InStr(text, fixFrom[i]);
+        if (pos >= 0)
+            text = Left(text, pos) $ fixTo[i] $ Mid(text, pos + Len(fixFrom[i]));
+    }
+    return text;
 }
 
 // Where to go to the next line in the long subtitles of the intro, chosen by hand. The

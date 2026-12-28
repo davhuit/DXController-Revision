@@ -177,6 +177,8 @@ Revision, et même un qui était déjà dans le Deus Ex d'origine, en 2000. Ils 
   fallait quitter l'ordinateur et le rouvrir. Avec le mod, elle revient.
 - Après un changement de style ou de cartes, le jeu redémarrait sans écrire de log. Avec le mod, cette
   session a le sien, `Revision-restart1.log`, `2` ou `3`.
+- En français, Effets météo s'affichait toujours sur Désactivé, et sortir de la page avec OK coupait la pluie. Avec
+  le mod, le bon réglage est affiché et gardé.
 
 **Pas corrigé : la souris avec plusieurs écrans.** À la souris, un clic peut faire passer le jeu en arrière-plan, comme un
 Alt+Tab, surtout après un vrai Alt+Tab. C'est un bug de Revision, pas du mod, et
@@ -265,6 +267,7 @@ La liste complète, même les plus petits, en plus de ce que fait déjà DXContr
 - Les lettres du clavier entre parenthèses après certains boutons, comme « Retour au jeu (B) », ne sont plus affichées
 - « Annuler changements » devient « Par défaut » dans tous les menus : c'est ce que fait vraiment ce bouton
 - Les écrans du mod en français, avec le patch de traduction française
+- Quelques fautes des dialogues français corrigées, dans l'intro pour l'instant
 
 **Cheats, sans la console**
 

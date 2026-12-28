@@ -97,7 +97,7 @@ function DrawCornerReticle(GC gc)
         return;
     // BioMod's own option. The other styles have no such variable.
     if (W.bHasScope && !W.bZoomed
-        && (Player.Level.Game.GetPropertyText("bBioModNoReticleForScopedWeapons") ~= "True"))
+        && bool(Player.Level.Game.GetPropertyText("bBioModNoReticleForScopedWeapons")))
         return;
 
     x = int(width * 0.5) - 1;
