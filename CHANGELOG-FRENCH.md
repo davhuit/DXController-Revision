@@ -18,8 +18,8 @@ clavier AZERTY français) ; les « plante », « ça marche », etc. ci-dessous 
 
 ## v2.1 (en cours) : les marqueurs d'objectifs, et le mod en français
 
-Commencée le 27 décembre, juste après la sortie de la v2.0, sur la branche `objective-markers`. Rien de tout cela
-n'est encore dans une release. Cette partie s'écrit au fur et à mesure, tests compris, avec ce qui n'a pas marché.
+Commencée le 27 décembre, juste après la sortie de la v2.0, sur la branche `objective-markers`, fusionnée dans la
+principale le 28 décembre. Rien de tout cela n'est encore dans une release. Cette partie s'écrit au fur et à mesure, tests compris, avec ce qui n'a pas marché.
 
 ### Savoir où aller, comme dans Human Revolution
 

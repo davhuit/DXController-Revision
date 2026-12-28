@@ -11,6 +11,11 @@ Support manette pour Deus Ex: Revision. Portage de [DXController](https://github
 (`DXCRev.dll`, `SDL3.dll`, `DXController.u`), puis suivez l'[installation](#installation)
 ou le [guide Steam en français](https://steamcommunity.com/sharedfiles/filedetails/?id=3855717726).
 
+> [!NOTE]
+> Cette page décrit la **version en cours** (v2.1). Pas encore dans la 2.0 à télécharger : les **marqueurs d'objectifs**, le
+> **mod en français** (`DXController.frt`), et ce que l'[historique](CHANGELOG-FRENCH.md) liste dans la v2.1. Dans la 2.0, les
+> menus du mod sont en anglais.
+
 **Version prise en charge :** Deus Ex: Revision **1.7.5** (Steam, 13 octobre 2026), la dernière
 version au moment de la sortie. Les autres versions ne sont pas prises en charge.
 
@@ -208,6 +213,7 @@ La liste complète, même les plus petits, en plus de ce que fait déjà DXContr
 - Medkit et biocell utilisés depuis la roue, sans lâcher l'arme
 - Roues des armes et des augmentations inversées
 - X ne range plus l'arme ; le clic du stick droit la range et la ressort
+- Marqueurs d'objectifs, à l'écran et sur le radar, avec la distance (*en cours : jusqu'à Battery Park*)
 - Objets au sol ramassés en marchant dessus, sauf ceux exclus dans le menu Refus d'objets (*Item Refusal*) de Revision
 - Contenu des caisses cassées ramassé directement, sauf ceux exclus dans Refus d'objets
 - Objets exclus dans le menu Refus d'objets de Revision jamais pris, même au deuxième appui
@@ -281,7 +287,7 @@ Revision a 255 succès Steam, et ils marchent toujours avec le mod. Beaucoup son
 Des idées pour après la 2.0, rien n'est promis :
 
 - The Nameless Mod 2.0 ?
-- Des repères d'objectifs, comme dans Human Revolution ?
+- Les marqueurs d'objectifs pour la suite de l'histoire : ils sont prêts jusqu'à Battery Park
 - La souris gardée sur l'écran du jeu, avec plusieurs écrans ([voir plus haut](#bugs-de-revision-corrigés-par-le-mod)) ?
 
 ## Rapports de bugs
@@ -339,6 +345,7 @@ ou l'autre :
 | **Ramasser en marchant** (*Walk over to pick up*) | Marcher sur un objet au sol, ou juste devant, le ramasse. Pas ce qui est sur une table, ce que vous venez de lâcher, ce qui appartient à quelqu'un, ni ce qui est exclu dans le menu Refus d'objets de Revision : X les prend toujours (voir Refus d'objets strict). Les corps sont toujours à fouiller. Aussi au clavier et à la souris |
 | **Butin des caisses** (*Loot broken crates*) | Le contenu d'une caisse, d'un carton ou d'une poubelle cassés à portée de main, avec n'importe quelle arme, va directement dans l'inventaire. Il reste par terre s'il n'y a pas la place, si vous l'avez cassée de plus loin, ou s'il est refusé dans le menu Refus d'objets de Revision. Aussi au clavier et à la souris |
 | **Refus d'objets strict** (*Strict Item Refusal*) | Pour les réglages Refus d'objets de Revision (Configuration > Revision). Le jeu prend quand même un objet refusé au deuxième appui, ou tout de suite si vous en avez déjà un. Avec cette option, jamais : X le laisse là, et la fouille d'un corps aussi. Une arme refusée que vous avez déjà donne quand même ses munitions. Aussi au clavier et à la souris |
+| **Marqueurs d'objectifs** (*Objective markers*) | Montre où sont vos objectifs, et à quelle distance : doré pour les principaux, bleu pour les secondaires, à l'écran et sur le radar. Tous, Principal ou Secondaire. En cours : jusqu'à Battery Park. Aussi au clavier et à la souris |
 
 ![Le couvert à la troisième personne et le radar : un garde, une caméra et une tourelle](docs/screenshots/v2.0/cover-and-radar.jpg)
 

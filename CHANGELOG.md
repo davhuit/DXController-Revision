@@ -18,8 +18,8 @@ etc. below are his reports.
 
 ## v2.1 (in progress): objective markers, and the mod in French
 
-Started on December 27, right after the release of v2.0, on the `objective-markers` branch. Nothing here is in a
-release yet. This part is written along the way, tests included, with what went wrong.
+Started on December 27, right after the release of v2.0, on the `objective-markers` branch, merged into the main one on December
+28. Nothing here is in a release yet. This part is written along the way, tests included, with what went wrong.
 
 ### Where to go, as in Human Revolution
 
