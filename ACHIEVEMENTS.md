@@ -70,7 +70,7 @@ Each press plays one of two tunes, at random, and only one of them unlocks the a
 | **As Ordered** | Top of the statue: give the NSF commander the second answer ("Tell me about the shipment..."). |
 | **Over the Line** | Kill the NSF commander. |
 | **Change of Heart** \* | Win peacefully with the commander, then kill him anyway. |
-| **All Bark, No Bite** | Give the commander the first answer ("Except send YOU back to the people..."), leave him alive and conscious, then talk to Paul outside, before entering the HQ. **Put your weapon away** before coming near him: with a weapon in hand, he only grumbles, and the conversation does not start. |
+| **All Bark, No Bite** | Give the commander the first answer ("Except send YOU back to the people..."), leave him alive and conscious, then talk to Paul outside, before entering the HQ. **Put your weapon away** before coming near him: with a weapon in hand, he only grumbles, and the conversation does not start. It is not needed to go on, so it is easy to miss. |
 | **AM I BEING DETAINED** | Knock out nearly every NSF on the island, without killing them: 42 on Easy and Medium, 45 on Hard and Realistic. |
 | **Orbital Bombardment** | From the top of the statue, kill one of the terrorists on the dock. |
 | **No Regard For Authority** | Have an assault rifle after injuring or killing the trooper guarding the prisoner. |

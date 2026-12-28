@@ -70,7 +70,7 @@ Chaque appui joue au hasard l'un des deux airs, et un seul débloque le succès.
 | **As Ordered** | En haut de la statue, choisissez la deuxième réponse face au commandant NSF (« Parlez-moi de la cargaison... »). |
 | **Over the Line** | Tuez le commandant NSF. |
 | **Change of Heart** \* | Réglez l'affaire en paix avec le commandant, puis tuez-le quand même. |
-| **All Bark, No Bite** | Choisissez la première réponse face au commandant (« Si ce n'est VOUS renvoyer au peuple... »), laissez-le vivant et conscient, puis parlez à Paul dehors, avant d'entrer au QG. **Rangez votre arme** avant de l'approcher : arme en main, il râle, et la discussion ne se lance pas. |
+| **All Bark, No Bite** | Choisissez la première réponse face au commandant (« Si ce n'est VOUS renvoyer au peuple... »), laissez-le vivant et conscient, puis parlez à Paul dehors, avant d'entrer au QG. **Rangez votre arme** avant de l'approcher : arme en main, il râle, et la discussion ne se lance pas. Elle n'est pas obligatoire pour la suite, donc facile à rater. |
 | **AM I BEING DETAINED** | Assommez presque tous les NSF de l'île, sans les tuer : 42 en Facile et Moyen, 45 en Difficile et Réaliste. |
 | **Orbital Bombardment** | Depuis le haut de la statue, tuez un des terroristes du quai. |
 | **No Regard For Authority** | Ayez un fusil d'assaut après avoir blessé ou tué le soldat qui garde le prisonnier. |
