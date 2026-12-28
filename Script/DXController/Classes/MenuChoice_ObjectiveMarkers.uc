@@ -42,5 +42,5 @@ defaultproperties
     enumText(2)="Primary"
     enumText(3)="Secondary"
     actionText="Objective markers"
-    helpText="Shows where your goals are, with the distance. Gold: primary, blue: secondary. Up to Battery Park for now. Keyboard and mouse too."
+    helpText="Shows where your goals are, with the distance. Gold: primary, blue: secondary. Keyboard and mouse too."
 }

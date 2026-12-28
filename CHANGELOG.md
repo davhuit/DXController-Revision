@@ -42,8 +42,8 @@ where they are. In *Human Revolution*, a marker does. *Objective markers*, on th
 
 **How it finds the place.** The game's files say when each goal starts and ends, but not where it is. The mod
 points at a character, an object or a door to another map, not at a fixed spot. So a marker follows someone who
-walks away, and the same list works with the maps of Revision and with the original ones. The goals are added one level
-at a time: the mod does not know them all yet, and shows nothing for the others.
+walks away, and the same list works with the maps of Revision and with the original ones. At first the
+goals were added one level at a time; since the build 2.0.16, the mod knows them all ([see below](#the-whole-story-at-once)).
 
 ### Mission 1, played again and again
 
@@ -74,9 +74,22 @@ A second run, on the whole mission, found more. Fixed in the build 2.0.1:
 **With the original maps too.** Hiei- then played the mission on the maps of 2000: every marker and floor right, with the
 same list. Anna's break room is one floor lower there, next to the meeting room, and her marker follows by itself.
 
-### Mission 2: Battery Park
+### The whole story at once
 
-Ready, not played yet: the barrel of ambrosia, Anna, the hostages in the subway, then the exit to Hell's Kitchen.
+Mission 2 was next, one level at a time as planned. Then Hiei- asked: why not all of them at once? Indeed: what draws and
+follows the markers is the same code everywhere, and each goal has its own line in a list. Waiting for a test between
+two levels only made him wait.
+
+- All **126 goals** of the game now have a target, with the maps of Revision and with the original ones.
+- When a goal is in another map, the marker shows the closest door on the way there, even with several maps to cross.
+  Lifts, boats and helicopters count as doors.
+- When a goal can be done at several places, the closest one is shown: the marker can move as you walk.
+- A script now reads all the maps of the game and says where each marker goes, and what changed since the last time: a
+  correction for one level cannot break another one unnoticed.
+
+No list here of what is marked, not to spoil the story: Hiei- is in the middle of his run. Builds 2.0.15 and 2.0.16. **Only
+mission 1 has been played with the markers.** The others come from the game's files: a marker may still point behind a wall
+or at a closed door. They will be corrected level by level, along his run.
 
 ### The mouse with two monitors
 
@@ -128,6 +141,14 @@ checked by Hiei- on the title screen, with the cheats on and off.
 | Before: *Invisible* already on, on the title screen | After |
 |---|---|
 | ![The Cheats page, Invisible on](docs/screenshots/v2.1/cheats-french.jpg) | ![The same page, Invisible off and greyed out](docs/screenshots/v2.1/cheats-french-2.0.8.jpg) |
+
+### Cheats, only once a game is started
+
+To check the markers quickly, Hiei- turns on *Enable cheats* and *God mode* from the title screen, starts a game: no God mode.
+Normal, but misleading: a cheat acts on the player of the current map, and the title screen has its own, replaced by a new
+one when a game starts. His idea: block them there. On the title screen, the whole page now stays *Off* and greyed out, Weapons,
+Items and Augs included. The first row can still be selected, only to read why. *Enable cheats* is remembered, and comes back in
+the game. Build 2.0.17, **checked by Hiei-**.
 
 ### Mistakes in the French dialogues
 

@@ -215,7 +215,7 @@ La liste complète, même les plus petits, en plus de ce que fait déjà DXContr
 - Medkit et biocell utilisés depuis la roue, sans lâcher l'arme
 - Roues des armes et des augmentations inversées
 - X ne range plus l'arme ; le clic du stick droit la range et la ressort
-- Marqueurs d'objectifs, à l'écran et sur le radar, avec la distance (*en cours : jusqu'à Battery Park*)
+- Marqueurs d'objectifs, à l'écran et sur le radar, avec la distance (*en cours : toute l'histoire est couverte, seule la mission 1 est testée*)
 - Objets au sol ramassés en marchant dessus, sauf ceux exclus dans le menu Refus d'objets (*Item Refusal*) de Revision
 - Contenu des caisses cassées ramassé directement, sauf ceux exclus dans Refus d'objets
 - Objets exclus dans le menu Refus d'objets de Revision jamais pris, même au deuxième appui
@@ -292,7 +292,6 @@ Revision a 255 succès Steam, et ils marchent toujours avec le mod. Beaucoup son
 Des idées pour après la 2.0, rien n'est promis :
 
 - The Nameless Mod 2.0 ?
-- Les marqueurs d'objectifs pour la suite de l'histoire : ils sont prêts jusqu'à Battery Park
 - La souris gardée sur l'écran du jeu, avec plusieurs écrans ([voir plus haut](#bugs-de-revision-corrigés-par-le-mod)) ?
 
 ## Rapports de bugs
@@ -350,7 +349,7 @@ ou l'autre :
 | **Ramasser en marchant** (*Walk over to pick up*) | Marcher sur un objet au sol, ou juste devant, le ramasse. Pas ce qui est sur une table, ce que vous venez de lâcher, ce qui appartient à quelqu'un, ni ce qui est exclu dans le menu Refus d'objets de Revision : X les prend toujours (voir Refus d'objets strict). Les corps sont toujours à fouiller. Aussi au clavier et à la souris |
 | **Butin des caisses** (*Loot broken crates*) | Le contenu d'une caisse, d'un carton ou d'une poubelle cassés à portée de main, avec n'importe quelle arme, va directement dans l'inventaire. Il reste par terre s'il n'y a pas la place, si vous l'avez cassée de plus loin, ou s'il est refusé dans le menu Refus d'objets de Revision. Aussi au clavier et à la souris |
 | **Refus d'objets strict** (*Strict Item Refusal*) | Pour les réglages Refus d'objets de Revision (Configuration > Revision). Le jeu prend quand même un objet refusé au deuxième appui, ou tout de suite si vous en avez déjà un. Avec cette option, jamais : X le laisse là, et la fouille d'un corps aussi. Une arme refusée que vous avez déjà donne quand même ses munitions. Aussi au clavier et à la souris |
-| **Marqueurs d'objectifs** (*Objective markers*) | Montre où sont vos objectifs, et à quelle distance : doré pour les principaux, bleu pour les secondaires, à l'écran et sur le radar. Tous, Principal ou Secondaire. En cours : jusqu'à Battery Park. Aussi au clavier et à la souris |
+| **Marqueurs d'objectifs** (*Objective markers*) | Montre où sont vos objectifs, et à quelle distance : doré pour les principaux, bleu pour les secondaires, à l'écran et sur le radar. Tous, Principal ou Secondaire. En cours : toute l'histoire est couverte, seule la mission 1 est testée. Aussi au clavier et à la souris |
 
 ![Le couvert à la troisième personne et le radar : un garde, une caméra et une tourelle](docs/screenshots/v2.0/cover-and-radar.jpg)
 
@@ -358,6 +357,11 @@ Le bouton **Cheats** de ces pages (Y) ouvre les cheats du jeu dans des menus : m
 augmentations une par une, niveaux... En utiliser un bloque les succès pour la partie en cours, comme avec la console.
 **Activer les cheats** tout seul ne bloque rien, mais tant qu'il est activé, les nouvelles sauvegardes portent la mention
 « CHEATS ACTIVES », même sans aucun cheat utilisé : pensez à le désactiver ensuite.
+
+Au menu principal, les cheats sont **bloqués sur Désactivé**, volontairement : ils agissent sur le personnage de la carte en
+cours, et un nouveau est créé au lancement d'une partie. Tout ce qui serait activé là serait donc perdu. Lancez ou chargez
+d'abord une partie, puis ouvrez la page. *Activer les cheats* est retenu d'une partie à l'autre ; les autres, comme le mode
+Dieu, sont à activer dans la partie.
 
 ## Jouer depuis un canapé
 

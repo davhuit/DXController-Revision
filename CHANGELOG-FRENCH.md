@@ -42,8 +42,8 @@ sur la deuxième page des Aides de jeu (*Gameplay Assists*), est **désactivé p
 
 **Comment il trouve l'endroit.** Les fichiers du jeu disent quand chaque objectif commence et finit, mais pas où il se
 trouve. Le mod vise un personnage, un objet ou une porte vers une autre carte, pas un point fixe. Un marqueur suit donc
-quelqu'un qui s'en va, et la même liste marche avec les cartes de Revision et avec celles d'origine. Les objectifs sont
-ajoutés un niveau à la fois : le mod ne les connaît pas encore tous, et ne montre rien pour les autres.
+quelqu'un qui s'en va, et la même liste marche avec les cartes de Revision et avec celles d'origine. Au début, les
+objectifs étaient ajoutés un niveau à la fois ; depuis le build 2.0.16, le mod les connaît tous ([voir plus bas](#toute-lhistoire-dun-coup)).
 
 ### La mission 1, jouée et rejouée
 
@@ -75,9 +75,23 @@ Un deuxième passage, sur toute la mission, en a trouvé d'autres. Corrigé dans
 étages sont justes, avec la même liste. La salle de pause d'Anna y est un étage plus bas, à côté de la salle de réunion, et
 son marqueur suit tout seul.
 
-### Mission 2 : Battery Park
+### Toute l'histoire d'un coup
 
-Prête, pas encore jouée : le tonneau d'ambroisie, Anna, les otages du métro, puis la sortie vers Hell's Kitchen.
+La mission 2 était la suivante, un niveau à la fois comme prévu. Puis Hiei- demande : pourquoi pas tous d'un coup ? En effet :
+ce qui dessine et suit les marqueurs est le même code partout, et chaque objectif a sa propre ligne dans une liste. Attendre
+un test entre deux niveaux ne servait qu'à le faire attendre.
+
+- Les **126 objectifs** du jeu ont maintenant une cible, avec les cartes de Revision et avec celles d'origine.
+- Quand un objectif est dans une autre carte, le marqueur montre la porte la plus proche qui y mène, même s'il faut en
+  traverser plusieurs. Les ascenseurs, les bateaux et les hélicoptères comptent comme des portes.
+- Quand un objectif peut se faire à plusieurs endroits, c'est le plus proche qui est montré : le marqueur peut changer
+  pendant qu'on marche.
+- Un script lit maintenant toutes les cartes du jeu et dit où va chaque marqueur, et ce qui a changé depuis la dernière
+  fois : corriger un niveau ne peut plus en casser un autre sans qu'on le voie.
+
+Pas de liste ici de ce qui est marqué, pour ne pas dévoiler l'histoire : Hiei- est en pleine partie. Builds 2.0.15 et 2.0.16.
+**Seule la mission 1 a été jouée avec les marqueurs.** Les autres viennent des fichiers du jeu : un marqueur peut encore viser
+derrière un mur ou une porte fermée. Ils seront corrigés niveau par niveau, au fil de sa partie.
 
 ### La souris avec deux écrans
 
@@ -131,6 +145,15 @@ Build 2.0.8, vérifié par Hiei- au menu principal, avec les cheats activés pui
 | Avant : *Invisible* déjà activé, au menu principal | Après |
 |---|---|
 | ![La page Cheats, Invisible activé](docs/screenshots/v2.1/cheats-french.jpg) | ![La même page, Invisible désactivé et grisé](docs/screenshots/v2.1/cheats-french-2.0.8.jpg) |
+
+### Les cheats, seulement une fois une partie lancée
+
+Pour vérifier les marqueurs rapidement, Hiei- active *Activer les cheats* et *Mode Dieu* depuis le menu principal, lance une
+partie : pas de mode Dieu. C'est normal, mais trompeur : un cheat agit sur le personnage de la carte en cours, et le menu
+principal a le sien, remplacé par un nouveau au lancement d'une partie. Son idée : les bloquer à cet endroit. Au menu
+principal, toute la page reste maintenant sur *Désactivé* et grisée, Armes, Objets et Modif. compris. La première ligne peut
+encore être sélectionnée, juste pour lire pourquoi. *Activer les cheats* est retenu, et revient dans la partie. Build 2.0.17,
+**vérifié par Hiei-**.
 
 ### Des fautes dans les dialogues français
 

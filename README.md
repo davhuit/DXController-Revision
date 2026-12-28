@@ -202,7 +202,7 @@ The whole list, even the smallest things, on top of what DXController already do
 - Medkits and bioelectric cells used from the wheel, weapon still in hand
 - Weapon and augmentation wheels the other way round
 - X no longer puts the weapon away; the R-stick click does, and takes it back
-- Objective markers, on screen and on the radar, with the distance (*in progress: up to Battery Park*)
+- Objective markers, on screen and on the radar, with the distance (*in progress: the whole story is covered, only mission 1 is tested*)
 - Items on the floor picked up by walking over them, except those set to False in Revision's Item Refusal menu
 - Contents of broken crates picked up at once, except the items refused in Item Refusal
 - Items refused in Revision's Item Refusal menu never taken, not even with a second press
@@ -277,7 +277,6 @@ Revision has 255 Steam achievements, and they still work with the mod. Many are 
 Ideas for after the 2.0, nothing promised:
 
 - The Nameless Mod 2.0?
-- Objective markers for the rest of the story: they are ready up to Battery Park
 - The mouse kept on the screen of the game, with several monitors ([see above](#revision-bugs-fixed-by-the-mod))?
 
 ## Bug reports
@@ -330,7 +329,7 @@ Two pages, LB / RB go from one to the other. Restore Defaults turns all the opti
 | Walk over to pick up | Walk over an item on the floor, or right up to it, to pick it up. Not what is on a table, what you have just dropped, what belongs to someone, nor what Revision's own Item Refusal settings exclude: X still takes those (see Strict Item Refusal). Bodies still have to be searched. Keyboard and mouse too |
 | Loot broken crates | Break a crate, a box or a trash can within reach, with any weapon, and what was inside goes straight to your inventory. It stays on the floor if there is no room, if you broke it from farther away, or if Revision's own Item Refusal settings exclude it. Keyboard and mouse too |
 | Strict Item Refusal | For Revision's own Item Refusal settings (Settings > Revision). The game still takes a refused item at the second press, or at once if you already have one. With this option, never: X leaves it there, and so does searching a body. A refused weapon you already have still gives its ammo. Keyboard and mouse too |
-| Objective markers | Shows where your goals are, and how far: gold for the primary ones, blue for the secondary ones, on screen and on the radar. All, Primary or Secondary. In progress: up to Battery Park. Keyboard and mouse too |
+| Objective markers | Shows where your goals are, and how far: gold for the primary ones, blue for the secondary ones, on screen and on the radar. All, Primary or Secondary. In progress: the whole story is covered, only mission 1 is tested. Keyboard and mouse too |
 
 ![Third-person cover and the radar: a guard, a camera and a turret](docs/screenshots/v2.0/cover-and-radar.jpg)
 
@@ -338,6 +337,10 @@ The **Cheats** button of these pages (Y) opens the game's cheats in menus: god m
 augmentations one by one, levels... Using one blocks the achievements for the current game, as with the console.
 **Enable cheats** alone blocks nothing, but while it is On your new saves are marked "CHEATS ENABLED", even if no cheat
 was used: turn it back Off when you are done.
+
+On the title screen, the cheats are **blocked on Off**, on purpose: they act on the player of the current map, and a new one is
+made when a game starts, so anything turned on there would be lost. Start or load a game first, then open the page. *Enable
+cheats* is remembered from one game to the next; the others, God mode for example, are to be turned on in the game.
 
 ## Playing from a couch
 

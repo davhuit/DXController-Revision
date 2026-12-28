@@ -10,6 +10,7 @@ class MenuScreenCheats extends MenuUIScreenWindow;
 
 var localized string cheatText[12];
 var localized string cheatHelp[12];
+var localized string titleHelp;     // of the first row, on the title screen
 
 // Runs before LoadSettings. The rows are created in order.
 function CreateChoices()
@@ -27,23 +28,43 @@ function CreateChoices()
     {
         if ((MenuChoice_Cheat(c) != None) && (i < ArrayCount(cheatText)))
         {
-            MenuChoice_Cheat(c).Setup(Self, i, cheatText[i], cheatHelp[i]);
+            if ((i == 0) && !IsInGame())
+                MenuChoice_Cheat(c).Setup(Self, i, cheatText[i], titleHelp);
+            else
+                MenuChoice_Cheat(c).Setup(Self, i, cheatText[i], cheatHelp[i]);
             i++;
         }
     }
 }
 
-// Also called when Enable cheats changes: no other page while cheats are off.
+// Not on the title screen.
+function bool IsInGame()
+{
+    local DeusExLevelInfo info;
+
+    info = player.GetLevelInfo();
+    return (info != None) && (info.MissionNumber >= 0);
+}
+
+// See MenuChoice_Cheat.CanUse.
+function bool CanOpenPages()
+{
+    return player.bCheatsEnabled && IsInGame();
+}
+
+// Also called when Enable cheats changes.
 function LoadSettings()
 {
     Super.LoadSettings();
-    EnableActionButton(AB_Other, player.bCheatsEnabled, "WEAPONS");
-    EnableActionButton(AB_Other, player.bCheatsEnabled, "ITEMS");
-    EnableActionButton(AB_Other, player.bCheatsEnabled, "AUGS");
+    EnableActionButton(AB_Other, CanOpenPages(), "WEAPONS");
+    EnableActionButton(AB_Other, CanOpenPages(), "ITEMS");
+    EnableActionButton(AB_Other, CanOpenPages(), "AUGS");
 }
 
 function ProcessAction(string actionKey)
 {
+    if (((actionKey == "WEAPONS") || (actionKey == "ITEMS") || (actionKey == "AUGS")) && !CanOpenPages())
+        return;
     if (actionKey == "WEAPONS")
         root.InvokeMenuScreen(Class'MenuScreenCheatWeapons');
     else if (actionKey == "ITEMS")
@@ -84,6 +105,7 @@ defaultproperties
     choices(9)=Class'DXController.MenuChoice_Cheat'
     choices(10)=Class'DXController.MenuChoice_Cheat'
     choices(11)=Class'DXController.MenuChoice_Cheat'
+    titleHelp="Cheats can only be turned on once a game is started. Your last choice comes back there."
     cheatText(0)="Enable cheats"
     cheatText(1)="God mode"
     cheatText(2)="Ghost"

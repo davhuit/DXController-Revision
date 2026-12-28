@@ -121,12 +121,13 @@ function bool IsInGame()
 
 function bool CanUse()
 {
+    // On the title screen they would only change its own player: the game makes a new one.
+    if (!IsInGame())
+        return False;
     if (cheat == CHEAT_MASTER)
         return True;
     if (!Player.bCheatsEnabled)
         return False;
-    if (cheat == CHEAT_LEVELS)
-        return IsInGame();
     if (cheat == CHEAT_INVISIBLE)
         return !IsHiddenByGame();
     if (cheat == CHEAT_WAVE)
@@ -163,11 +164,12 @@ function LoadSetting()
     }
     else if (cheat > CHEAT_UNLIMITED)
         SetValue(VALUE_USE);
-    else if (IsCheatOn(cheat))
+    else if (IsInGame() && IsCheatOn(cheat))
         SetValue(1);
     else
         SetValue(0);
-    // Greyed out and skipped by the D-pad until cheats are enabled.
+    // Greyed out and skipped by the D-pad until cheats are enabled. Never the first row: on the
+    // title screen it stays Off, and its help says why (MenuScreenCheats.titleHelp).
     if (cheat != CHEAT_MASTER)
     {
         btnAction.SetSensitivity(CanUse());

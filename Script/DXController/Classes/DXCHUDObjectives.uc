@@ -48,6 +48,15 @@ var byte numbers[12];
 
 var float refreshTime;
 var float spotFloor;        // height of the floor under what FindSpot found
+// See Way.
+var string wayRoutes[12];
+var string wayMaps[12];
+var float wayTimes[12];
+var byte wayFound[12];
+var vector waySpots[12];
+var float wayFloors[12];
+var int nextWay;
+
 var bool bMarkSeen;          // the one being placed: see LabelOnLeft
 var color colPrimary, colSecondary;
 
@@ -170,8 +179,608 @@ function bool FindSpot(name goalName, out vector spot)
                 || AtTag(Class'ScriptedPawn', 'SubTerrorist', spot);
         case 'ReportToPaul':
             return AtExit("02_NYC_Street", spot) || AtPawn('PaulDenton', spot);
+        // Mission 2, Hell's Kitchen. From the other maps, by the street.
+        case 'DestroyGenerator':
+            // The generator is made of movers, whose location is a pivot. These crates, hidden
+            // at its foot until it blows up, are at the same place in all the maps.
+            return AtTag(Class'CrateExplosiveSmall', 'BlowGenerator', spot, True)
+                || AtExit("02_NYC_Warehouse", spot) || AtStreet(spot);
+        case 'InterviewLocals':
+            return AtPawn('JordanShea', spot) || AtBindName("ClinicOlderBum", spot)
+                || AtExit("02_NYC_Bar", spot, "02_NYC_FreeClinic") || AtStreet(spot);
+        case 'RescueRenton':
+            // Not the window of the bedroom, the other way in.
+            return AtPawn('GilbertRenton', spot) || AtExit("02_NYC_Hotel#ToHotelFrontDoor", spot)
+                || AtStreet(spot);
+        case 'HelpJaneysFriend':
+            return AtPawn('SandraRenton', spot) || AtStreet(spot);
+        case 'RescueFordSchick':
+            return AtPawn('FordSchick', spot) || AtExit("02_NYC_Underground", spot) || AtStreet(spot);
+    }
+    return FindLaterSpot(goalName, spot);
+}
+
+// From mission 3 on. Way first: the maps are listed from the one of the goal, and it says False
+// once there. A few characters wait out of reach in other maps, hence this order.
+function bool FindLaterSpot(name goalName, out vector spot)
+{
+    switch (goalName)
+    {
+        // Mission 3.
+        case 'SeeCarter':
+            return AtExit("UNATCOHQ", spot) || AtPawn('SamCarter', spot);
+        case 'LocateAirfield':
+            return Way("03_NYC_Airfield<03_NYC_AirfieldHeliBase<03_NYC_MolePeople<03_NYC_BrooklynBridgeStation<03_NYC_BatteryPark<03_NYC_UNATCOIsland", spot);
+        case 'TalkToCharlie':
+            return Way("03_NYC_BrooklynBridgeStation<03_NYC_BatteryPark<03_NYC_MolePeople", spot)
+                || AtBindName("CharlieFann", spot);
+        case 'OpenFreshWater':
+            if (Way("03_NYC_BrooklynBridgeStation<03_NYC_BatteryPark<03_NYC_MolePeople", spot))
+                return True;
+            if (!HasFlag('FreshWaterOpened') && InMap("03_NYC_BrooklynBridgeStation"))
+                return AtNearest(Class'Valve', 'Valve', '', spot);
+            return AtBindName("CharlieFann", spot);
+        case 'KillDealer':
+            return AtBindName("DrugDealer", spot) || AtBindName("jughead", spot);
+        case 'FindAmbrosiaBarrels':
+            return AtBarrel(spot);
+        case 'LastBarrel747':
+            return Way("03_NYC_747<03_NYC_Hangar<03_NYC_Airfield<03_NYC_AirfieldHeliBase<03_NYC_MolePeople", spot)
+                || AtNearest(Class'BarrelAmbrosia', '', '', spot);
+        case 'AssassinateLebedev':
+            return Way("03_NYC_747<03_NYC_Hangar<03_NYC_Airfield<03_NYC_AirfieldHeliBase<03_NYC_MolePeople", spot)
+                || AtPawn('JuanLebedev', spot);
+        case 'GoToHelicopter':
+            return Way("03_NYC_Airfield<03_NYC_Hangar<03_NYC_AirfieldHeliBase<03_NYC_747<03_NYC_MolePeople", spot)
+                || AtNearest(Class'GoalCompleteTrigger', 'HelicopterPickUp', '', spot);
+
+        // Mission 4.
+        case 'TellJaime':
+            return AtExit("UNATCOHQ", spot) || AtPawn('JaimeReyes', spot);
+        case 'CheckOnPaul':
+        case 'ReturnToPaul':
+            return Way("04_NYC_Hotel<04_NYC_Street<04_NYC_BatteryPark", spot) || AtPawn('PaulDenton', spot);
+        case 'InvestigateNSF':
+            return Way("04_NYC_NSFHQ<04_NYC_Street<04_NYC_BatteryPark", spot)
+                || AtNearest(Class'ComputerPersonal', 'Computer3', '', spot);
+        case 'SendSignal':
+            return Way("04_NYC_NSFHQ<04_NYC_Street<04_NYC_BatteryPark", spot)
+                || AtNearest(Class'ComputerPersonal', 'Computer4', '', spot);
+        case 'EscapeToBatteryPark':
+            return Way("04_NYC_BatteryPark<04_NYC_Street", spot) || AtJock(spot);
+
+        // Mission 5. Escape is also a goal of mission 9.
+        case 'FindEquipment':
+            return AtDataLink('DL_equipment', spot);
+        case 'FindPaul':
+            return AtPawn('PaulDenton', spot) || AtNearest(Class'PaulDentonCarcass', '', '', spot);
+        case 'Escape':
+            // On the ship, by the air conditioning, as Jock says.
+            if (InMap("09_NYC_Ship"))
+                return AtDoor("09_NYC_ShipFan", spot);
+            return Way("05_NYC_UNATCOHQ<05_NYC_UNATCOMJ12lab", spot)
+                || Way("09_NYC_Dockyard<09_NYC_ShipFan<09_NYC_Ship<09_NYC_ShipBelow", spot)
+                || AtNearest(Class'GoalCompleteTrigger', 'ToGraveyard', '', spot);
+        case 'EliminateAnna':
+            return Way("05_NYC_UNATCOHQ<05_NYC_UNATCOMJ12lab", spot) || AtPawn('AnnaNavarre', spot);
+        case 'GetKeyFromAlex':
+            return Way("05_NYC_UNATCOHQ<05_NYC_UNATCOMJ12lab", spot) || AtPawn('AlexJacobson', spot);
+        case 'FindAnnasKillprhase':     // written this way in the game
+            return Way("05_NYC_UNATCOHQ<05_NYC_UNATCOMJ12lab", spot) || AtKillphrase(spot);
+        case 'GoToHelipad':
+            return Way("05_NYC_UNATCOIsland<05_NYC_UNATCOHQ<05_NYC_UNATCOMJ12lab", spot) || AtJock(spot);
+    }
+    return FindHongKongSpot(goalName, spot) || FindLastSpot(goalName, spot);
+}
+
+// Missions 6 and 7. The compound is a map of its own only in Revision.
+function bool FindHongKongSpot(name goalName, out vector spot)
+{
+    if (InStr(CurrentMap(), "06_HONGKONG") != 0)
+        return False;
+    switch (goalName)
+    {
+        case 'DeactivateWeaponLock':
+            return AtNearest(Class'Button1', 'Weapons_lock', '', spot);
+        case 'FindTracerTong':
+        case 'ReportToTong':
+        case 'ReportToTong2':
+            return WayInHongKong("06_HongKong_TongBase<06_HongKong_WanChai_Compound", spot)
+                || AtPawn('TracerTong', spot);
+        case 'RestoreAugmentations':
+            return WayInHongKong("06_HongKong_TongBase<06_HongKong_WanChai_Compound", spot)
+                || AtDataLink('DL_TongFixesKillswitch1', spot);
+        case 'CheckCompound':
+        case 'DeliverChensResponse':
+            return WayInHongKong("06_HongKong_WanChai_Compound", spot) || AtPawn('GordonQuick', spot);
+        case 'ConvinceRedArrow':
+            return WayInHongKong("06_HongKong_WanChai_Underworld", spot) || AtPawn('MaxChen', spot);
+        case 'HaveDrinksWithDragonHeads':
+            return WayInHongKong("06_HongKong_WanChai_Underworld", spot) || AtPawn('GordonQuick', spot);
+        case 'VisitMaggieChow':
+            return WayInHongKong("06_HongKong_WanChai_Street<06_HongKong_WanChai_Canal", spot)
+                || AtPawn('MaggieChow', spot);
+        case 'InvestigatePolice':
+            if (HasFlag('BeenToCops'))
+                return WayInHongKong("06_HongKong_WanChai_Street<06_HongKong_WanChai_Canal", spot)
+                    || AtPawn('MaggieChow', spot);
+            return WayInHongKong("", spot) || AtNearest(Class'DataCube', '', 'PoliceVault', spot);
+        case 'InvestigateMaggieChow':
+        case 'GetSword':
+            return WayInHongKong("06_HongKong_WanChai_Street<06_HongKong_WanChai_Canal", spot)
+                || AtNearest(Class'WeaponNanoSword', '', '', spot);
+        case 'GetROM':
+            return WayInHongKong("06_HongKong_MJ12lab<06_HongKong_VersaLife", spot)
+                || AtNearest(Class'SkillAwardTrigger', 'TongHasRom', '', spot);
+        case 'UniteTriads':
+            return WayInHongKong("06_HongKong_WanChai_Compound", spot)
+                || AtNearest(Class'PatrolPoint', 'QuickInTemple', '', spot);
+        case 'GetVirusSchematic':
+            return WayInHongKong("06_HongKong_Storage<06_HongKong_WanChai_Canal<06_HongKong_WanChai_Garage<06_HongKong_MJ12lab", spot)
+                || AtNearest(Class'ComputerPersonal', '', '', spot);
+        case 'DestroyUniversalConstructor':
+            return WayInHongKong("06_HongKong_Storage<06_HongKong_WanChai_Canal<06_HongKong_WanChai_Garage<06_HongKong_MJ12lab", spot)
+                || AtNearest(Class'CrateExplosiveSmall', 'Shocker', '', spot);
+        case 'EscapeVersaLife':
+            return AtDataLink('DL_Tong_05', spot);
+        case 'LeaveHongKong':
+            return WayInHongKong("06_HongKong_WanChai_Compound", spot) || AtJock(spot);
     }
     return False;
+}
+
+// The market is at the centre: from there, the maps given; from the others, by the market.
+function bool WayInHongKong(string route, out vector spot)
+{
+    if (route != "")
+        route = route $ "<";
+    return Way(route $ "06_HongKong_WanChai_Market<06_HongKong_WanChai_Canal<06_HongKong_WanChai_Compound<06_HongKong_VersaLife", spot);
+}
+
+// From mission 8 to the end.
+function bool FindLastSpot(name goalName, out vector spot)
+{
+    switch (goalName)
+    {
+        // Mission 8.
+        case 'FindHarleyFilben':
+            return Way("08_NYC_Bar<08_NYC_Street", spot) || AtPawn('HarleyFilben', spot);
+        case 'KillGreene':
+            return Way("08_NYC_FreeClinic<08_NYC_Street", spot) || AtPawn('JoeGreene', spot);
+        case 'MeetStantonDowd':
+            return Way("08_NYC_Street", spot) || AtPawn('StantonDowd', spot);
+        case 'GetExplosives':
+            return Way("08_NYC_Smug<08_NYC_Street", spot) || AtPawn('Smuggler', spot);
+        case 'GetBackToRoof':
+            return Way("08_NYC_Street", spot)
+                || AtNearest(Class'GoalCompleteTrigger', 'ReturnedToRoof', '', spot);
+
+        // Mission 9.
+        case 'GetAmbrosia':
+            return AtNearest(Class'VialAmbrosia', '', '', spot);
+        case 'GetIntoSubPen':
+        case 'GetAmmo':
+            return AtGoalTrigger(goalName, spot) || Way("09_NYC_Ship<09_NYC_Dockyard<09_NYC_ShipFan", spot);
+        case 'GetOntoShip':
+            return Way("09_NYC_Ship<09_NYC_Dockyard<09_NYC_ShipFan", spot) || AtDataLink('DL_ShipEntry', spot);
+        case 'GetBelowDecks':
+            return Way("09_NYC_ShipBelow<09_NYC_Ship<09_NYC_Dockyard<09_NYC_ShipFan", spot);
+        case 'CutPower':
+            return Way("09_NYC_ShipBelow<09_NYC_Ship<09_NYC_Dockyard<09_NYC_ShipFan", spot)
+                || AtNearest(Class'ControlPanel', '', 'PowerLogicTrigger', spot);
+        case 'ScuttleShip':
+            if (Way("09_NYC_ShipBelow<09_NYC_Ship<09_NYC_Dockyard<09_NYC_ShipFan", spot)
+                || AtNearest(Class'DeusExMover', 'ShipBreech', '', spot))
+                return True;
+            return InMap("09_NYC_ShipBelow") && !HasFlag('Bilge') && AtDataLink('DL_Bilge', spot);
+        case 'TalkToDowd':
+            return AtPawn('StantonDowd', spot);
+        case 'EliminateField':
+            return AtNearest(Class'BreakableWall', '', 'EMOff', spot);
+
+        // Mission 10. FindSilhouette begins in the graveyard, before the flight.
+        case 'FindSilhouette':
+            if (InMap("09_NYC_Graveyard"))
+                return AtJock(spot);
+            return Way("10_Paris_Catacombs_Tunnels<10_Paris_Catacombs<10_Paris_Catacombs_Metro<10_Paris_Entrance", spot)
+                || AtPawn('Chad', spot);
+        case 'ReportToChad':
+            return Way("10_Paris_Catacombs_Tunnels<10_Paris_Catacombs<10_Paris_Catacombs_Metro<10_Paris_Entrance", spot)
+                || AtPawn('Chad', spot);
+        case 'ClearMall':
+            return (!HasFlag('defoequestcomplete')
+                    && (Way("10_Paris_Catacombs_Metro<10_Paris_Catacombs<10_Paris_Catacombs_Tunnels<10_Paris_Entrance", spot)
+                        || AtNearest(Class'ScriptedPawn', 'mj12metroguards', '', spot)))
+                || AtBindName("Defoe", spot);
+        case 'KillGreasels':
+            return AtNearest(Class'ScriptedPawn', 'SewerGreasel', '', spot) || AtBindName("aimee", spot);
+        case 'FreeHostages':
+            return AtNearest(Class'ScriptedPawn', 'hostage', '', spot)
+                || AtNearest(Class'ScriptedPawn', 'hostage_female', '', spot);
+        case 'EscortHostages':
+            return AtNearest(Class'GoalCompleteTrigger', 'EscortHostagesGoal', '', spot);
+        case 'FindNicolette':
+            return Way("10_Paris_Club<10_Paris_Metro<10_Paris_Catacombs_Tunnels<10_Paris_Catacombs<10_Paris_Catacombs_Metro<10_Paris_Entrance", spot)
+                || AtPawn('NicoletteDuClare', spot);
+        case 'MeetNicolette':
+            return Way("10_Paris_Metro<10_Paris_Club", spot) || AtPawn('NicoletteDuClare', spot);
+        case 'MeetJaime':
+            return Way("10_Paris_Metro<10_Paris_Club", spot) || AtPawn('JaimeReyes', spot);
+        case 'GetCrack':
+            if (Player.FindInventoryType(Class'VialCrack') != None)
+                return AtBindName("Renault", spot);
+            return AtNearest(Class'VialCrack', '', '', spot);
+        case 'FindEverett':
+        case 'FindDuClareComputer':
+            return AtDataLink('DL_reached_computer', spot) || AtDataLink('DL_everettcontact', spot);
+        case 'GetKeyToCrypt':
+            return AtPawn('NicoletteDuClare', spot);
+        case 'GoToCrypt':
+            return AtDataLink('DL_entered_sewer', spot);
+
+        // Mission 11.
+        case 'AccessTemplarComputer':
+            return AtNearest(Class'GoalCompleteTrigger', 'templar_upload', '', spot);
+        case 'RecoverGold':
+            return AtNearest(Class'GoalCompleteTrigger', 'GoldGoalComplete', '', spot);
+        case 'GoToMetroStation':
+        case 'MeetTobyAtanwe':
+            return Way("11_Paris_Underground<11_Paris_Cathedral", spot) || AtPawn('TobyAtanwe', spot)
+                || AtDataLink('DL_tobywaiting', spot);
+        case 'ContactIlluminati':
+        case 'TellEverett':
+            return AtPawn('MorganEverett', spot);
+        case 'TellLucius':
+            return AtNearest(Class'DeusExDecoration', 'LuciusDeBeers', '', spot)
+                || AtPawn('LuciusDeBeers', spot);
+        case 'KillMechanic':
+            return AtBindName("Ray", spot);
+        case 'MeetJock':        // also in mission 14
+            return AtDataLink('DL_morganhelipad', spot) || AtJock(spot);
+
+        // Mission 12.
+        case 'ActivatePower':
+            return AtNearest(Class'Keypad3', '', 'overload1', spot) || AtNearest(Class'Keypad3', '', 'overload2', spot);
+        case 'DestroyBots':
+            return Way("12_Vandenberg_Cmd<12_Vandenberg_Tunnels", spot)
+                || AtNearest(Class'ScriptedPawn', 'enemy_bot', '', spot);
+        case 'GoToCommunicationsCenter':
+            return Way("12_Vandenberg_Cmd<12_Vandenberg_Tunnels", spot) || AtBindName("TonyMares", spot);
+        case 'FindGarySavage':
+            return Way("12_Vandenberg_Computer<12_Vandenberg_Cmd<12_Vandenberg_Tunnels", spot)
+                || AtPawn('GarySavage', spot);
+        case 'UplinkDaedalus':
+        case 'FixComputer':
+            return Way("12_Vandenberg_Computer<12_Vandenberg_Cmd<12_Vandenberg_Tunnels", spot)
+                || AtDataLink('DL_Heliosborn', spot);
+        case 'ListenToPage':
+            return Way("12_Vandenberg_Computer<12_Vandenberg_Cmd<12_Vandenberg_Tunnels", spot)
+                || AtNearest(Class'FlagTrigger', 'bobtalk', '', spot);
+        case 'FindJock':
+            return Way("12_Vandenberg_Cmd<12_Vandenberg_Computer<12_Vandenberg_Tunnels", spot)
+                || AtJock(spot) || AtDoor("12_Vandenberg_Gas", spot);
+        case 'RescueTiffany':
+            return Way("12_Vandenberg_Gas<12_Vandenberg_Cmd<12_Vandenberg_Computer<12_Vandenberg_Tunnels", spot)
+                || AtPawn('TiffanySavage', spot);
+        case 'ReturnToHelicopter':
+            return AtJock(spot);
+
+        // Mission 14.
+        case 'StealSub':
+            return Way("14_OceanLab_Lab<14_Vandenberg_Sub", spot);
+        case 'GetSchematic':
+            return Way("14_OceanLab_UC<14_OceanLab_Lab<14_Vandenberg_Sub", spot) || AtDataLink('DL_downloaded', spot);
+        case 'MeetSavage':
+            return Way("14_Vandenberg_Sub<14_OceanLab_Lab<14_OceanLab_UC", spot) || AtPawn('GarySavage', spot)
+                || AtJock(spot);
+        case 'AbortLaunch':
+            return AtNearest(Class'Switch1', '', 'abort', spot);
+        case 'ReprogramMissile':
+            return AtNearest(Class'ComputerSecurity', '', '', spot);
+        case 'PreventSabotage':
+            return AtPawn('HowardStrong', spot);
+
+        // Mission 15.
+        case 'EnterBlastDoors':
+            return AtDataLink('DL_Bunker_blastdoor', spot);
+        case 'PowerElevator':
+            return AtNearest(Class'Button1', '', 'power_dispatcher', spot);
+        case 'PenetrateBunker':
+            return AtDataLink('DL_tong_reached_bunker', spot);
+        case 'TalkToMorgan':
+            return AtNearest(Class'Switch2', '', 'morgan_talks', spot);
+        case 'SeeHelios':
+            return Way("15_Area51_Final<15_Area51_Entrance<15_Area51_Page", spot)
+                || AtDataLink('DL_Final_Helios_Come', spot);
+        case 'KillPage':
+            return Way("15_Area51_Page<15_Area51_Final<15_Area51_Entrance", spot)
+                || AtNearest(Class'BobPageAugmented', '', '', spot);
+        case 'OverloadForceField':
+            return Way("15_Area51_Page<15_Area51_Final<15_Area51_Entrance", spot) || AtFusionReactor(spot);
+        case 'DestroyArea51':
+            if (HasFlag('coolantcut'))
+                return False;
+            return Way("15_Area51_Page<15_Area51_Final<15_Area51_Entrance", spot)
+                || AtNearest(Class'Switch1', '', 'coolant_switch', spot);
+        case 'ReturnToReactorLab':
+            return Way("15_Area51_Final<15_Area51_Page", spot) || AtDataLink('DL_Tong4', spot);
+        case 'ActivateReactors':
+            return Way("15_Area51_Final<15_Area51_Page", spot)
+                || AtNearest(Class'Switch1', '', 'destroy_generator', spot);
+        case 'DeactivateLocks':
+            return Way("15_Area51_Page<15_Area51_Final<15_Area51_Entrance", spot)
+                || AtDataLink('DL_Final_Helios06_5', spot);
+        case 'MergeWithHelios':
+            return Way("15_Area51_Final<15_Area51_Page", spot)
+                || AtNearest(Class'DataLinkTrigger', 'Merge_helios', '', spot);
+    }
+    return False;
+}
+
+function bool HasFlag(name flagName)
+{
+    return (Player.FlagBase != None) && Player.FlagBase.GetBool(flagName);
+}
+
+function string CurrentMap()
+{
+    local DeusExLevelInfo info;
+
+    info = Player.GetLevelInfo();
+    if (info == None)
+        return "";
+    return Caps(info.MapName);
+}
+
+function bool InMap(string map)
+{
+    return CurrentMap() == Caps(map);
+}
+
+// The door towards the first map of the route, "goal<next to it<farther..." False in that map,
+// and where none of them can be reached. Doors do not move: kept for half a second.
+function bool Way(string route, out vector spot)
+{
+    local string here, map, rest;
+    local float now;
+    local int i, slot;
+
+    here = CurrentMap();
+    now = Player.Level.TimeSeconds;
+    for (i = 0; i < 12; i++)
+        if ((wayRoutes[i] == route) && (wayMaps[i] == here) && (now >= wayTimes[i]) && (now < wayTimes[i] + 0.5))
+        {
+            if (wayFound[i] == 0)
+                return False;
+            spot = waySpots[i];
+            spotFloor = wayFloors[i];
+            return True;
+        }
+    slot = nextWay;
+    nextWay = (nextWay + 1) % 12;
+    wayRoutes[slot] = route;
+    wayMaps[slot] = here;
+    wayTimes[slot] = now;
+    wayFound[slot] = 0;
+
+    rest = route;
+    while (rest != "")
+    {
+        i = InStr(rest, "<");
+        if (i < 0)
+        {
+            map = rest;
+            rest = "";
+        }
+        else
+        {
+            map = Left(rest, i);
+            rest = Mid(rest, i + 1);
+        }
+        if (Caps(map) == here)
+            return False;
+        if (AtDoor(map, spot))
+        {
+            wayFound[slot] = 1;
+            waySpots[slot] = spot;
+            wayFloors[slot] = spotFloor;
+            return True;
+        }
+    }
+    return False;
+}
+
+// The closest way to another map: also the lifts, boats and helicopters (MapExit). The whole name:
+// some begin like others.
+function bool AtDoor(string map, out vector spot)
+{
+    local NavigationPoint N;
+    local Teleporter T;
+    local MapExit E;
+    local float dist, best;
+    local bool bFound;
+
+    foreach Player.AllActors(Class'NavigationPoint', N)
+    {
+        T = Teleporter(N);
+        E = MapExit(N);
+        if (((T != None) && LeadsTo(T.URL, map)) || ((E != None) && LeadsTo(E.DestMap, map)))
+        {
+            dist = VSize(N.Location - Player.Location);
+            if (!bFound || (dist < best))
+            {
+                SetSpot(N, spot);
+                best = dist;
+                bFound = True;
+            }
+        }
+    }
+    return bFound;
+}
+
+function bool LeadsTo(string url, string map)
+{
+    local string next;
+
+    if (Caps(Left(url, Len(map))) != Caps(map))
+        return False;
+    next = Mid(url, Len(map), 1);
+    return (next == "") || (next == "#") || (next == "?") || (next == ".") || (next == " ");
+}
+
+// The closest one, even hidden (triggers), with this tag and this event ('' for any). Not those that
+// are dead, destroyed, hacked, carried, or not there yet.
+function bool AtNearest(class<Actor> kind, name tagName, name eventName, out vector spot)
+{
+    local Actor A;
+    local float dist, best;
+    local bool bFound;
+
+    foreach Player.AllActors(kind, A)
+        if (IsFor(A, tagName, eventName))
+        {
+            dist = VSize(A.Location - Player.Location);
+            if (!bFound || (dist < best))
+            {
+                SetSpot(A, spot);
+                best = dist;
+                bFound = True;
+            }
+        }
+    return bFound;
+}
+
+function bool IsFor(Actor A, name tagName, name eventName)
+{
+    if (A.bDeleteMe || ((tagName != '') && (A.Tag != tagName)) || ((eventName != '') && (A.Event != eventName)))
+        return False;
+    if ((Pawn(A) != None) && (A.bHidden || (Pawn(A).Health <= 0)))
+        return False;
+    if ((Inventory(A) != None) && (A.Owner != None))
+        return False;
+    if ((DeusExMover(A) != None) && DeusExMover(A).bDestroyed)
+        return False;
+    return (HackableDevices(A) == None) || (HackableDevices(A).hackStrength > 0.0);
+}
+
+// Where a message of the infolink is heard.
+function bool AtDataLink(name linkName, out vector spot)
+{
+    local DataLinkTrigger D;
+    local float dist, best;
+    local bool bFound;
+
+    foreach Player.AllActors(Class'DataLinkTrigger', D)
+        if (D.datalinkTag == linkName)
+        {
+            dist = VSize(D.Location - Player.Location);
+            if (!bFound || (dist < best))
+            {
+                SetSpot(D, spot);
+                best = dist;
+                bFound = True;
+            }
+        }
+    return bFound;
+}
+
+function bool AtGoalTrigger(name goalName, out vector spot)
+{
+    local GoalCompleteTrigger G;
+    local float dist, best;
+    local bool bFound;
+
+    foreach Player.AllActors(Class'GoalCompleteTrigger', G)
+        if (G.goalName == goalName)
+        {
+            dist = VSize(G.Location - Player.Location);
+            if (!bFound || (dist < best))
+            {
+                SetSpot(G, spot);
+                best = dist;
+                bFound = True;
+            }
+        }
+    return bFound;
+}
+
+// The helicopter: a character in some maps, a vehicle in others.
+function bool AtJock(out vector spot)
+{
+    local Vehicles V;
+    local bool bFound;
+
+    if (AtBindName("Jock", spot))
+        return True;
+    foreach Player.AllActors(Class'Vehicles', V)
+        if ((V.BindName ~= "Jock") && !V.bHidden && !V.bDeleteMe)
+        {
+            SetSpot(V, spot);
+            bFound = True;
+            break;
+        }
+    return bFound;
+}
+
+// The barrels of mission 3: the one of this map, or the way to those that are left.
+function bool AtBarrel(out vector spot)
+{
+    if ((InMap("03_NYC_Airfield") && !HasFlag('BoatDocksAmbrosia'))
+        || (InMap("03_NYC_AirfieldHeliBase") && !HasFlag('HelicopterBaseAmbrosia'))
+        || (InMap("03_NYC_747") && !HasFlag('747Ambrosia')))
+        return AtNearest(Class'BarrelAmbrosia', '', '', spot);
+    if (!HasFlag('HelicopterBaseAmbrosia')
+        && Way("03_NYC_AirfieldHeliBase<03_NYC_Airfield<03_NYC_MolePeople<03_NYC_Hangar<03_NYC_747", spot))
+        return True;
+    if (!HasFlag('BoatDocksAmbrosia')
+        && Way("03_NYC_Airfield<03_NYC_AirfieldHeliBase<03_NYC_Hangar<03_NYC_747<03_NYC_MolePeople", spot))
+        return True;
+    return !HasFlag('747Ambrosia')
+        && Way("03_NYC_747<03_NYC_Hangar<03_NYC_Airfield<03_NYC_AirfieldHeliBase<03_NYC_MolePeople", spot);
+}
+
+// The two computers of the headquarters, elsewhere in Revision: by the account they share.
+function bool AtKillphrase(out vector spot)
+{
+    local Computers C;
+    local float dist, best;
+    local bool bFound, bPart;
+    local int i;
+
+    if (HasFlag('KnowsAnnasKillphrase1') && HasFlag('KnowsAnnasKillphrase2'))
+        return False;
+    foreach Player.AllActors(Class'Computers', C)
+    {
+        bPart = False;
+        for (i = 0; i < 8; i++)
+            if (C.UserList[i].userName ~= "demiurge")
+                bPart = True;
+        if (bPart && !C.specialOptions[0].bAlreadyTriggered)
+        {
+            dist = VSize(C.Location - Player.Location);
+            if (!bFound || (dist < best))
+            {
+                SetSpot(C, spot);
+                best = dist;
+                bFound = True;
+            }
+        }
+    }
+    return bFound;
+}
+
+// The four of the last map, then the control room.
+function bool AtFusionReactor(out vector spot)
+{
+    if (!HasFlag('Node1_Frobbed'))
+        return AtNearest(Class'Keypad3', '', 'node1', spot);
+    if (!HasFlag('Node2_Frobbed'))
+        return AtNearest(Class'Keypad3', '', 'node2', spot);
+    if (!HasFlag('Node3_Frobbed'))
+        return AtNearest(Class'Keypad3', '', 'node3', spot);
+    if (!HasFlag('Node4_Frobbed'))
+        return AtNearest(Class'Keypad3', '', 'node4', spot);
+    return AtNearest(Class'Switch1', '', 'kill_page', spot);
 }
 
 // The feet, not the middle: someone sitting or crouching is still on the same floor. A boat is
@@ -197,14 +806,30 @@ function bool AtPawn(name pawnClass, out vector spot)
     return bFound;
 }
 
+// For a character without a class or a tag of its own: the name it has in the conversations.
+function bool AtBindName(string pawnName, out vector spot)
+{
+    local ScriptedPawn P;
+    local bool bFound;
+
+    foreach Player.AllActors(Class'ScriptedPawn', P)
+        if ((P.BindName ~= pawnName) && !P.bHidden && !P.bDeleteMe && (P.Health > 0))
+        {
+            SetSpot(P, spot);
+            bFound = True;
+            break;
+        }
+    return bFound;
+}
+
 // For what shares its class with others: the tag it has in the map.
-function bool AtTag(class<Actor> kind, name tagName, out vector spot)
+function bool AtTag(class<Actor> kind, name tagName, out vector spot, optional bool bEvenHidden)
 {
     local Actor A;
     local bool bFound;
 
     foreach Player.AllActors(kind, A, tagName)
-        if (!A.bHidden && !A.bDeleteMe && ((Pawn(A) == None) || (Pawn(A).Health > 0)))
+        if ((bEvenHidden || !A.bHidden) && !A.bDeleteMe && ((Pawn(A) == None) || (Pawn(A).Health > 0)))
         {
             SetSpot(A, spot);
             bFound = True;
@@ -228,15 +853,22 @@ function bool AtVehicle(name vehicleClass, out vector spot)
     return bFound;
 }
 
-// The door to another map: the closest one, the subway has three.
-function bool AtExit(string map, out vector spot)
+// The way back to the street of mission 2. Not from the warehouse: nothing left to do outside.
+function bool AtStreet(out vector spot)
+{
+    return !AtExit("#FromWarehouseAlley", spot) && AtExit("02_NYC_Street", spot);
+}
+
+// The door to another map: the closest one, the subway has three. Or to either of two maps.
+function bool AtExit(string map, out vector spot, optional string otherMap)
 {
     local Teleporter T;
     local float dist, best;
     local bool bFound;
 
     foreach Player.AllActors(Class'Teleporter', T)
-        if (InStr(Caps(T.URL), Caps(map)) >= 0)
+        if ((InStr(Caps(T.URL), Caps(map)) >= 0)
+            || ((otherMap != "") && (InStr(Caps(T.URL), Caps(otherMap)) >= 0)))
         {
             dist = VSize(T.Location - Player.Location);
             if (!bFound || (dist < best))
