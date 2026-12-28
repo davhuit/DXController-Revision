@@ -236,6 +236,7 @@ La liste complète, même les plus petits, en plus de ce que fait déjà DXContr
 - Munitions : A cache ou affiche les descriptions, le stick droit fait défiler
 - Pose d'une modification : la croix ne passe que sur les armes qui l'acceptent
 - Notes : créer, modifier et effacer à la manette, avec des minuscules sur le clavier virtuel
+- Images : notes ajoutées sur les photos, modifiées, effacées, affichées ou cachées à la manette
 - Notes : filtres (Datacubes, Literature, Emails, Other) à la croix
 - HumanRev : écran des augmentations entièrement à la manette, onglet Skills sauté
 

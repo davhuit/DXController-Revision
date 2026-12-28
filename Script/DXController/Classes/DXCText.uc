@@ -154,4 +154,5 @@ defaultproperties
     english(117)="Distance bonus! % points"
     english(118)="You earned "
     english(119)="XP - Next:"
+    english(120)="Hide notes"
 }

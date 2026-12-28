@@ -223,6 +223,7 @@ The whole list, even the smallest things, on top of what DXController already do
 - Ammo: A hides or shows the descriptions, the right stick scrolls
 - Installing a weapon mod: the D-pad only goes to the weapons that can take it
 - Notes: add, edit and delete with the gamepad, with lowercase on the virtual keyboard
+- Images: notes added on the pictures, edited, deleted, shown or hidden with the gamepad
 - Notes: filters (Datacubes, Literature, Emails, Other) with the D-pad
 - HumanRev: the whole augmentation screen with the gamepad, Skills tab skipped
 

@@ -7,11 +7,25 @@
 // image on the right panel. No per-row button children exist; all selection
 // state is managed by the ListWindow's native row API.
 //
-// D-pad up/down walks lstImages one row at a time with wrap-around. A (and the
-// other confirm buttons) are consumed as no-ops: the auto-display on row focus
-// already shows the image, so a separate "confirm" action is redundant.
+// D-pad up/down walks lstImages one row at a time with wrap-around.
+//
+// Revision port: the notes on the images, which needed the mouse. X adds one:
+// a small frame moves over the image (D-pad or right stick), A writes the note
+// there with the on-screen keyboard, B gives up. D-pad left/right goes from one
+// note of the image to the next; then A edits it and Y deletes it. Without a
+// note selected, A is the Show Notes checkbox.
 //=============================================================================
 class ImagesNavController extends MenuNavController;
+
+const PLACE_STEP   = 8.0;       // D-pad, in pixels of the image
+const PLACE_SPEED  = 0.012;     // right stick
+const PLACE_MARGIN = 20.0;      // from the right and bottom edges
+const PLACE_SIZE   = 6.0;
+
+var bool bPlacing;              // choosing where the new note goes
+var float placeX, placeY;       // in the image
+var PersonaImageNoteWindow selNote;
+var PersonaImageNoteWindow kbdNote;     // open in the on-screen keyboard
 
 // ----------------------------------------------------------------------
 // InitFocus — select the first image row on attach.
@@ -27,6 +41,9 @@ function InitFocus()
 
     focused = None;
     focusIndex = 0;
+    bPlacing = false;
+    selNote = None;
+    kbdNote = None;
 
     s = PersonaScreenImages(screen);
     if (s == None || s.lstImages == None)
@@ -46,6 +63,171 @@ function InitFocus()
 }
 
 // ----------------------------------------------------------------------
+// Notes (Revision port)
+// ----------------------------------------------------------------------
+
+function PersonaImageWindow ImageWindow()
+{
+    if (PersonaScreenImages(screen) == None)
+        return None;
+    return PersonaScreenImages(screen).winImage;
+}
+
+// Deleted with its window when the image changes: never use selNote without this.
+function bool IsNoteLive(PersonaImageNoteWindow note)
+{
+    return (note != None) && IsDescendantOf(ImageWindow(), note);
+}
+
+// The note after this one (dir 1) or before (-1), None past the ends. From None: the first, or
+// the last.
+function PersonaImageNoteWindow NextNote(PersonaImageNoteWindow from, int dir)
+{
+    local Window w;
+    local PersonaImageNoteWindow previous;
+    local bool bFound;
+
+    if (ImageWindow() == None)
+        return None;
+    bFound = (from == None);
+    // False: the hidden ones too, for A to show them again.
+    for (w = ImageWindow().GetBottomChild(False); w != None; w = w.GetHigherSibling(False))
+        if (PersonaImageNoteWindow(w) != None)
+        {
+            if ((dir > 0) && bFound)
+                return PersonaImageNoteWindow(w);
+            if (w == from)
+            {
+                if (dir < 0)
+                    return previous;
+                bFound = true;
+            }
+            previous = PersonaImageNoteWindow(w);
+        }
+    if ((dir < 0) && (from == None))
+        return previous;
+    return None;
+}
+
+// No engine focus on a note: its field swallows every key of the pad, see GoalsNavController.
+function ParkFocus()
+{
+    local PersonaScreenImages s;
+
+    s = PersonaScreenImages(screen);
+    if ((s != None) && (s.lstImages != None))
+        s.SetFocusWindow(s.lstImages);
+}
+
+// The screen's current note is the one Delete Note acts on.
+function SelectNote(PersonaImageNoteWindow note)
+{
+    selNote = note;
+    if (ImageWindow() != None)
+        ImageWindow().currentNoteWindow = note;
+    ParkFocus();
+    if (PersonaScreenImages(screen) != None)
+        PersonaScreenImages(screen).EnableButtons();
+}
+
+function EditNote(PersonaImageNoteWindow note)
+{
+    local ControllerRootWindow root;
+
+    root = ControllerRootWindow(screen.GetRootWindow());
+    if (root == None)
+        return;
+    kbdNote = note;
+    ParkFocus();
+    root.OpenKeyboard(note, screen, "EDIT NOTE", "", true);     // lower case allowed
+}
+
+function StartPlacing()
+{
+    local PersonaScreenImages s;
+
+    s = PersonaScreenImages(screen);
+    if ((s == None) || (s.winImage == None) || (s.winImage.GetImage() == None))
+        return;
+    // It would not be seen.
+    if (!s.winImage.bShowNotes)
+        s.chkShowNotes.PressButton();
+    SelectNote(None);
+    placeX = s.winImage.width * 0.5;
+    placeY = s.winImage.height * 0.5;
+    bPlacing = true;
+}
+
+function MovePlace(float dx, float dy)
+{
+    local PersonaImageWindow winImage;
+
+    winImage = ImageWindow();
+    if (winImage == None)
+        return;
+    placeX = FClamp(placeX + dx, 0.0, winImage.width - PLACE_MARGIN);
+    placeY = FClamp(placeY + dy, 0.0, winImage.height - PLACE_MARGIN);
+}
+
+// What PersonaImageWindow does when the image is clicked.
+function PlaceNote()
+{
+    local PersonaScreenImages s;
+    local DataVaultImageNote note;
+    local PersonaImageNoteWindow winNote;
+
+    bPlacing = false;
+    s = PersonaScreenImages(screen);
+    if ((s == None) || (s.winImage == None) || (s.winImage.GetImage() == None))
+        return;
+    note = s.player.CreateDataVaultImageNoteObject();
+    if (note == None)
+        return;
+    note.posX = int(placeX);
+    note.posY = int(placeY);
+    note.noteText = "";
+    s.winImage.GetImage().AddNote(note);
+    winNote = PersonaImageNoteWindow(s.winImage.NewChild(Class'PersonaImageNoteWindow'));
+    if (winNote == None)
+        return;
+    winNote.SetNote(note);
+    SelectNote(winNote);
+    EditNote(winNote);
+}
+
+function DeleteSelectedNote()
+{
+    if (!IsNoteLive(selNote))
+        return;
+    ImageWindow().currentNoteWindow = selNote;
+    PersonaScreenImages(screen).DeleteNote();
+    SelectNote(None);
+}
+
+// Saved now: the screen only does it when focus leaves the note. An empty one goes away.
+function KeyboardClosed()
+{
+    local PersonaImageNoteWindow note;
+
+    note = kbdNote;
+    kbdNote = None;
+    if (!IsNoteLive(note) || (note.GetNote() == None))
+        return;
+    note.GetNote().noteText = note.GetText();
+    if (note.GetText() == "")
+    {
+        selNote = note;
+        DeleteSelectedNote();
+    }
+}
+
+function NavTick(float deltaSeconds)
+{
+    if ((selNote != None) && !IsNoteLive(selNote))
+        selNote = None;
+}
+
+// ----------------------------------------------------------------------
 // HandleDPad — move list focus up or down, with wrap.
 //
 // MoveRow(MOVELIST_Down) does nothing when already on the last row, so
@@ -56,19 +238,39 @@ function InitFocus()
 function bool HandleDPad(int dx, int dy)
 {
     local PersonaScreenImages s;
+    local PersonaImageNoteWindow note;
     local int prevRowId, newRowId, newIndex, numRows;
 
-    if (dy == 0)
+    if (bPlacing)
+    {
+        MovePlace(dx * PLACE_STEP, dy * PLACE_STEP);
         return true;
+    }
 
     s = PersonaScreenImages(screen);
     if (s == None || s.lstImages == None)
+        return true;
+
+    if (dx != 0)
+    {
+        if ((s.winImage == None) || !s.winImage.bShowNotes)
+            return true;
+        if (!IsNoteLive(selNote))
+            selNote = None;
+        note = NextNote(selNote, dx);
+        if (note == None)
+            note = NextNote(None, dx);      // around
+        SelectNote(note);
+        return true;
+    }
+    if (dy == 0)
         return true;
 
     numRows = s.lstImages.GetNumRows();
     if (numRows <= 0)
         return true;
 
+    selNote = None;
     prevRowId = s.lstImages.GetFocusRow();
 
     if (dy > 0)
@@ -91,47 +293,129 @@ function bool HandleDPad(int dx, int dy)
 
     newIndex = s.lstImages.RowIdToIndex(newRowId);
     focusIndex = newIndex;
-    // focused is not a Window child in this screen; keep it None so
-    // GetFocusedRect returns false and the overlay doesn't draw a frame.
+    // focused is not a Window child in this screen; keep it None: the frame
+    // is only for the notes, see GetFocusedRect.
     focused = None;
 
     class'DXControllerDebug'.static.NavLog("DXC-NAV FOCUS images row=" $ string(focusIndex));
     return true;
 }
 
+// The right stick moves the new note's place. Up is positive.
+function bool HandleScroll(float ry)
+{
+    if (!bPlacing)
+        return false;
+    MovePlace(0.0, -ry * PLACE_SPEED);
+    return true;
+}
+
+function bool HandleScrollX(float rx)
+{
+    if (!bPlacing)
+        return false;
+    MovePlace(rx * PLACE_SPEED, 0.0);
+    return true;
+}
+
 // ----------------------------------------------------------------------
-// GetFocusedRect — no window-level focus overlay on this screen.
+// GetFocusedRect — the place of a new note, or the selected note.
 //
-// lstImages is a native ListWindow; its rows are not Window objects and
-// have no screen rect we can easily surface to MenuFocusOverlay. The list
-// renders its own focus highlight, so no overlay frame is needed.
+// Nothing for the images: lstImages is a native ListWindow; its rows are not
+// Window objects, and the list renders its own focus highlight.
 // ----------------------------------------------------------------------
 
 function bool GetFocusedRect(out float x, out float y, out float w, out float h)
 {
-    return false;
+    local PersonaImageWindow winImage;
+
+    winImage = ImageWindow();
+    if (winImage == None)
+        return false;
+    if (bPlacing)
+    {
+        winImage.ConvertCoordinates(winImage, placeX, placeY, winImage.GetRootWindow(), x, y);
+        w = PLACE_SIZE;
+        h = PLACE_SIZE;
+        return true;
+    }
+    if (!IsNoteLive(selNote))
+        return false;
+    selNote.ConvertCoordinates(selNote, 0, 0, selNote.GetRootWindow(), x, y);
+    w = selNote.width;
+    h = selNote.height;
+    return true;
 }
 
 // ----------------------------------------------------------------------
-// HandleActivate — consumed no-op.
-//
-// A button (200 = IK_Joy1 = 0xC8), X, Y, and R-stick-click are all
-// redundant here: selecting a row via D-pad already displays the image.
-// Consuming them prevents accidental button-press sounds or fallthrough.
+// HandleActivate — 200 = IK_Joy1 (A), 202 = X, 203 = Y. All consumed.
 // ----------------------------------------------------------------------
 
 function bool HandleActivate(byte button)
 {
-    return true;   // consume A / X / Y / R-stick-click — all no-ops
+    local PersonaScreenImages s;
+
+    if (bPlacing)
+    {
+        if (button == 200)
+            PlaceNote();
+        return true;
+    }
+    if (button == 202)
+        StartPlacing();
+    else if (button == 203)
+        DeleteSelectedNote();
+    else if (button == 200)
+    {
+        if (IsNoteLive(selNote))
+            EditNote(selNote);
+        else
+        {
+            s = PersonaScreenImages(screen);
+            if ((s != None) && (NextNote(None, 1) != None) && s.chkShowNotes.bIsSensitive)
+                s.chkShowNotes.PressButton();
+        }
+    }
+    return true;
 }
 
-// PersonaScreenImages has no per-row activation — A is a no-op, and
-// selecting a row with the D-pad already displays the image. So the
-// legend advertises only the persona-common controls (tab cycling and
-// menu close) that ControllerRootWindow handles for every persona
-// screen.
+// B: only gives up the new note.
+function bool HandleBack()
+{
+    if (!bPlacing)
+        return false;
+    bPlacing = false;
+    return true;
+}
+
 function BuildHints()
 {
+    if (bPlacing)
+    {
+        AddHint("dpad", "Move");
+        AddHint("rs", "Move");
+        AddHint("a", "Place");
+        AddHint("b", "Cancel");
+        return;
+    }
+    if (IsNoteLive(selNote))
+    {
+        AddHint("a", "Edit note");
+        AddHint("x", "New note");
+        AddHint("y", "Delete note");
+    }
+    else
+    {
+        if (NextNote(None, 1) != None)
+        {
+            if (ImageWindow().bShowNotes)
+                AddHint("a", "Hide notes");
+            else
+                AddHint("a", "Show notes");
+        }
+        if ((ImageWindow() != None) && (ImageWindow().GetImage() != None))
+            AddHint("x", "New note");
+    }
     AddHint("lb", "Prev tab");
     AddHint("rb", "Next tab");
     AddHint("b", "Close");

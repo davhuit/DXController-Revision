@@ -280,6 +280,7 @@ translated[116]="Tir en pleine tête ! Bonus : % points"
 translated[117]="Bonus de distance : % points"
 translated[118]="Vous avez gagné "
 translated[119]="XP - Suiv.:"
+translated[120]="Cacher les notes"
 
 [InvNavController]
 NoCompatibleWeaponLabel="Aucune arme compatible"

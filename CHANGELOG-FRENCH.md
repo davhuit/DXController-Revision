@@ -1,8 +1,8 @@
 # Historique des modifications
 
-![La secrétaire de Manderley, avec sa phrase entière en français](docs/screenshots/v2.1/janice-after.jpg)
+![La page Images, avec une note écrite sur la photo du chef des terroristes](docs/screenshots/v2.1/image-note-french.jpg)
 
-*La dernière nouveauté : la secrétaire de Manderley souhaite enfin la bienvenue au bon moment, en français.*
+*La dernière nouveauté : des notes sur les images, écrites à la manette.*
 
 [English version](CHANGELOG.md) · [README en français](README-FRENCH.md)
 
@@ -159,6 +159,17 @@ principal a le sien, remplacé par un nouveau au lancement d'une partie. Son id�
 principal, toute la page reste maintenant sur *Désactivé* et grisée, Armes, Objets et Modif. compris. La première ligne peut
 encore être sélectionnée, juste pour lire pourquoi. *Activer les cheats* est retenu, et revient dans la partie. Build 2.0.17,
 **vérifié par Hiei-**.
+
+### Des notes sur les images
+
+La page Images du PersOrdinateur permet d'écrire des notes sur les photos, mais elle attend un clic de souris : à la manette,
+Hiei- ne pouvait que passer d'une image à l'autre. Maintenant, X affiche un petit cadre, à déplacer avec la croix ou le stick
+droit, et A écrit la note à cet endroit, avec le clavier virtuel. La croix, à gauche et à droite, passe d'une note à l'autre :
+A la modifie, Y la supprime. Une note laissée vide disparaît.
+
+Build 2.0.18, où Hiei- a écrit celle du haut de la page, et trouvé deux erreurs. Sans note choisie, A les affiche ou les cache
+toutes : la légende disait toujours « Voir les notes », même pour les cacher, et une fois cachées, le bouton A disparaissait, sans
+moyen de les faire revenir. Corrigé dans le build 2.0.19, *à vérifier*.
 
 ### Des fautes dans les dialogues français
 

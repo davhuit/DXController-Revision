@@ -1,8 +1,8 @@
 # Changelog
 
-![Manderley's secretary, with her whole line in French](docs/screenshots/v2.1/janice-after.jpg)
+![The Images page, with a note written on the picture of the terrorist commander](docs/screenshots/v2.1/image-note-french.jpg)
 
-*The latest: Manderley's secretary finally says welcome at the right moment, in French.*
+*The latest: notes on the images, written with the gamepad.*
 
 [Version française](CHANGELOG-FRENCH.md) · [README](README.md)
 
@@ -154,6 +154,17 @@ Normal, but misleading: a cheat acts on the player of the current map, and the t
 one when a game starts. His idea: block them there. On the title screen, the whole page now stays *Off* and greyed out, Weapons,
 Items and Augs included. The first row can still be selected, only to read why. *Enable cheats* is remembered, and comes back in
 the game. Build 2.0.17, **checked by Hiei-**.
+
+### Notes on the images
+
+The Images page of the datavault lets you write notes on the pictures, but it waits for a click of the mouse: with the gamepad,
+Hiei- could only go from one image to the next. Now X shows a small frame, moved with the D-pad or the right stick, and A writes
+the note there, with the virtual keyboard. D-pad left and right goes through the notes already there: A edits, Y deletes. A
+note left empty goes away.
+
+Build 2.0.18, where Hiei- wrote the one above, and found two mistakes. With no note selected, A shows or hides them all: the
+legend always said "Show notes", even to hide them, and once hidden, A was gone, with no way to bring them back. Fixed in the
+build 2.0.19, *to be checked*.
 
 ### Mistakes in the French dialogues
 
