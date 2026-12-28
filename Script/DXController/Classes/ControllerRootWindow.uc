@@ -795,6 +795,61 @@ function Tick(float deltaSeconds)
     //    winComputer screen-swap detection; most controllers no-op.
     if (activeNav != None)
         activeNav.NavTick(deltaSeconds);
+
+    // 5. Last, once the buttons have their final text for this frame.
+    if (topScreen != None)
+        HideShortcutLetters(topScreen);
+}
+
+// The keyboard shortcut is the underlined letter of a button. When the word does not have it,
+// it is added behind: "Equip (U)", and most buttons of the French translation. Useless with a
+// gamepad: not shown any more. Only the text drawn is changed, not through SetButtonText,
+// which also sets the key: the shortcut itself stays.
+function HideShortcutLetters(Window w)
+{
+    local Window child;
+    local MenuUIBorderButtonWindow menuButton;
+    local PersonaBorderButtonWindow personaButton;
+    local string text;
+
+    menuButton = MenuUIBorderButtonWindow(w);
+    if (menuButton != None)
+    {
+        text = WithoutShortcutLetter(menuButton.buttonText);
+        if (text != menuButton.buttonText)
+        {
+            menuButton.buttonText = text;
+            menuButton.AskParentForReconfigure();
+        }
+        return;
+    }
+    personaButton = PersonaBorderButtonWindow(w);
+    if (personaButton != None)
+    {
+        text = WithoutShortcutLetter(personaButton.buttonText);
+        if (text != personaButton.buttonText)
+        {
+            personaButton.buttonText = text;
+            personaButton.AskParentForReconfigure();
+        }
+        return;
+    }
+    for (child = w.GetTopChild(); child != None; child = child.GetLowerSibling())
+        HideShortcutLetters(child);
+}
+
+// "Equip (|&U)" gives "Equip". Any other text is returned as it is.
+function string WithoutShortcutLetter(string text)
+{
+    local int start, i;
+
+    start = InStr(text, "(|&");
+    if ((start <= 0) || (Mid(text, start + 4, 1) != ")"))
+        return text;
+    i = start;
+    while ((i > 0) && (Mid(text, i - 1, 1) == " "))
+        i--;
+    return Left(text, i) $ Mid(text, start + 5);
 }
 
 // Override of the DeusExRootWindow.IsGamepadCursorMode hook. Vanilla

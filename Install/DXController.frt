@@ -412,14 +412,17 @@ cheatHelp[11]="Mode survie, une fois les vagues commencées. Droite : vague suiva
 
 [MenuScreenController]
 Title="Manette"
+btnLabelResetToDefaults="|&Par défaut"
 actionButtons[2]="(Action=AB_Other,Text="Ai|&des de jeu",Key="GAMEPLAY")"
 
 [MenuScreenGameplay]
 Title="Aides de jeu (1/2)"
+btnLabelResetToDefaults="Par |&défaut"
 actionButtons[2]="(Action=AB_Other,Text="|&Cheats",Key="CHEATS")"
 actionButtons[3]="(Action=AB_Other,Text="Page |&suiv.",Key="NEXTPAGE")"
 
 [MenuScreenGameplay2]
 Title="Aides de jeu (2/2)"
+btnLabelResetToDefaults="Par |&défaut"
 actionButtons[2]="(Action=AB_Other,Text="|&Cheats",Key="CHEATS")"
 actionButtons[3]="(Action=AB_Other,Text="|&Page préc.",Key="BACKPAGE")"
