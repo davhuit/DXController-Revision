@@ -199,8 +199,8 @@ The video was then watched, one picture every ten seconds, and showed other smal
   fit in the tab.
 - A missing space in the French name of an augmentation.
 
-A few shortened French lines, later in the game, were completed too. Build 2.0.14, **checked by Hiei-** for the secretary and
-the augmentations screen; the others will be seen during the rest of his run.
+A few shortened French lines, later in the game, were completed too. Build 2.0.14, **checked by Hiei-** for the secretary,
+the augmentations screen and the head shot; the others will be seen during the rest of his run.
 
 ## v2.0: third-person cover, radar, and everything since v1.5 finished
 

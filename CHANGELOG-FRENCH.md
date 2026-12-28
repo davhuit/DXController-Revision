@@ -204,7 +204,7 @@ La vidéo a ensuite été regardée, une image toutes les dix secondes, et a mon
 - « Piratage rapideMKI » a retrouvé son espace.
 
 Quelques phrases raccourcies, plus loin dans le jeu, ont aussi été complétées. Build 2.0.14, **vérifié par Hiei-** pour
-la secrétaire et l'écran des modifications ; les autres seront vus pendant la suite de sa partie.
+la secrétaire, l'écran des modifications et le tir en pleine tête ; les autres seront vus pendant la suite de sa partie.
 
 ## v2.0 : la vue à couvert, le radar, et tout ce qui a commencé depuis la v1.5
 
