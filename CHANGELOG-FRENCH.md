@@ -191,8 +191,10 @@ de suite.
 
 Une idée de Hiei- : chaque chapitre commence par un écran de chargement, resté en anglais dans un jeu en français. Le titre n'est
 pas un texte, il fait partie de l'image, une pour chacun des 13 chapitres. L'anglais a été effacé et le français dessiné à la
-place, avec une police proche de l'originale et les couleurs de chaque titre. « Chapitre » est fait avec les lettres de
-« Chapter », déplacées. Plusieurs titres sont des phrases des dialogues : ils suivent donc la version française.
+place, avec les couleurs de chaque titre. Un premier essai utilisait une police ressemblante : Hiei- a trouvé ses lettres
+bizarres et moins lisibles. Ce sont donc maintenant les vraies, découpées dans les 13 titres anglais, avec seulement les accents
+en plus, et la même taille dans tous les chapitres. « Chapitre » est fait avec les lettres de « Chapter », déplacées. Plusieurs
+titres sont des phrases des dialogues : ils restent donc proches de la version française.
 
 Ils sont dans un fichier à part, `DXCChapitresFR.utx` : celui de Revision n'est pas modifié, et un jeu en anglais, ou sans ce
 fichier, garde les écrans d'origine. Build 2.0.23, *à vérifier*. Le fichier lui-même n'est pas encore sur GitHub.

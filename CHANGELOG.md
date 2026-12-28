@@ -184,9 +184,10 @@ with which he wrote three notes in a row.
 | ![The loading screen of chapter I, in English](docs/screenshots/v2.1/chapter-english.jpg) | ![The same one in French](docs/screenshots/v2.1/chapter-french.jpg) |
 
 An idea of Hiei-'s: each chapter starts with a loading screen, still in English in a French game. The title is not a text but
-part of the picture, one for each of the 13 chapters. The English was erased and the French drawn in its place, with a font close
-to the original and the colours of each title. "Chapitre" is made of the letters of "Chapter", moved around. Several titles
-are quotes from the dialogues, so they follow the French ones.
+part of the picture, one for each of the 13 chapters. The English was erased and the French drawn in its place, in the colours of each
+title. A first try used a similar font: Hiei- found its letters odd and harder to read. So they are now the real ones, cut out
+of the 13 English titles, with only the accents added, and the same size in every chapter. "Chapitre" is made of the letters of
+"Chapter", moved around. Several titles are quotes from the dialogues, so they stay close to the French ones.
 
 They are in a file of their own, `DXCChapitresFR.utx`: Revision's is not changed, and a game in English, or without this file,
 keeps the original screens. Build 2.0.23, *to be checked*. The file itself is not on GitHub yet.
