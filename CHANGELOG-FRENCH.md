@@ -102,8 +102,9 @@ descriptions, messages, légendes, roues, radar et clavier à l'écran, avec les
 - **Un bouton par-dessus un autre.** Vu par Hiei- sur ses captures : sur les deux pages Aides de jeu, « Page suiv. » ou « Page préc. »
   recouvrait le « O » de OK. Le patch appelle Restore Defaults « Annuler changements » : trop long, et ce n'est pas ce
   que fait le bouton. Avec le mod, il devient « Par défaut » dans tous les menus, ceux de Revision compris.
-- **Les lettres entre parenthèses.** « Charger (L) », « Retour au jeu (B) » : la lettre soulignée est le raccourci
-  clavier, et le patch l'ajoute derrière quand le mot français ne la contient pas. L'anglais en a aussi quelques-unes,
+- **Les lettres entre parenthèses.** « Difficile (H) », « Retour au jeu (B) » : la lettre soulignée est le raccourci
+  clavier, et le patch l'ajoute derrière quand le mot français ne la contient pas. « Charger (L) » en avait même
+  deux, et Hiei- a remarqué que c'est Alt+C qui marche : le L était un reste. L'anglais en a aussi quelques-unes,
   « Equip (U) ». Hiei- : c'est un mod manette, on peut les enlever, et sans le mod, le patch les affiche toujours. Le mod
   les cache dans tous les menus, sans toucher aux fichiers du patch ; les raccourcis eux-mêmes devraient encore marcher.
 
