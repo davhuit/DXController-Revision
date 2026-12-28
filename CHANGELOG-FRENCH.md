@@ -1,8 +1,8 @@
 # Historique des modifications
 
-![La page Images, avec une note écrite sur la photo du chef des terroristes](docs/screenshots/v2.1/image-note-french.jpg)
+![L'écran de chargement du chapitre I en français](docs/screenshots/v2.1/chapter-french.jpg)
 
-*La dernière nouveauté : des notes sur les images, écrites à la manette.*
+*La dernière nouveauté : les écrans de chapitre en français.*
 
 [English version](CHANGELOG.md) · [README en français](README-FRENCH.md)
 
@@ -162,12 +162,14 @@ encore être sélectionnée, juste pour lire pourquoi. *Activer les cheats* est 
 
 ### Des notes sur les images
 
+![La page Images, avec une note écrite sur la photo du chef des terroristes](docs/screenshots/v2.1/image-note-french.jpg)
+
 La page Images du PersOrdinateur permet d'écrire des notes sur les photos, mais elle attend un clic de souris : à la manette,
 Hiei- ne pouvait que passer d'une image à l'autre. Maintenant, X affiche un petit cadre, à déplacer avec la croix ou le stick
 droit, et A écrit la note à cet endroit, avec le clavier virtuel. La croix, à gauche et à droite, passe d'une note à l'autre :
 A la modifie, Y la supprime. Une note laissée vide disparaît.
 
-Build 2.0.18, où Hiei- a écrit celle du haut de la page, et trouvé deux erreurs. Sans note choisie, A les affiche ou les cache
+Build 2.0.18, où Hiei- a écrit celle de l'image, et trouvé deux erreurs. Sans note choisie, A les affiche ou les cache
 toutes : la légende disait toujours « Voir les notes », même pour les cacher, et une fois cachées, le bouton A disparaissait, sans
 moyen de les faire revenir. Corrigé dans le build 2.0.19.
 
@@ -180,6 +182,20 @@ croix et le stick droit marchaient. Le build 2.0.21 cherchait une autre cause, l
 écrite : il n'en reste qu'un cadre plus grand et une précaution. Mais le stick gauche est le plus naturel pour déplacer quelque
 chose : il marche donc aussi depuis le build 2.0.22, avec lequel il a écrit trois notes
 de suite.
+
+### Les écrans de chapitre en français
+
+| Avant | Après |
+|---|---|
+| ![L'écran de chargement du chapitre I, en anglais](docs/screenshots/v2.1/chapter-english.jpg) | ![Le même en français](docs/screenshots/v2.1/chapter-french.jpg) |
+
+Une idée de Hiei- : chaque chapitre commence par un écran de chargement, resté en anglais dans un jeu en français. Le titre n'est
+pas un texte, il fait partie de l'image, une pour chacun des 13 chapitres. L'anglais a été effacé et le français dessiné à la
+place, avec une police proche de l'originale et les couleurs de chaque titre. « Chapitre » est fait avec les lettres de
+« Chapter », déplacées. Plusieurs titres sont des phrases des dialogues : ils suivent donc la version française.
+
+Ils sont dans un fichier à part, `DXCChapitresFR.utx` : celui de Revision n'est pas modifié, et un jeu en anglais, ou sans ce
+fichier, garde les écrans d'origine. Build 2.0.23, *à vérifier*. Le fichier lui-même n'est pas encore sur GitHub.
 
 ### Des fautes dans les dialogues français
 

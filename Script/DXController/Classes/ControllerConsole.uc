@@ -28,6 +28,9 @@ var float LeanPressTime;
 var int   WheelItemKey;         // X / Y pressed on the open weapon wheel, until released
 var bool  bAltHeld;             // keyboard, see IsAltTab
 const LeanHoldTime = 0.2;       // held longer leans, shorter is the belt slot
+// Package with the loading screens of the chapters in the game's language, same names as
+// Revision's. Set in DXController.frt; empty: Revision's own, in English.
+var localized string ChapterScreens;
 var float LeftTriggerTime;      // when LT was pressed (snap to target)
 const LaserTapTime = 0.25;      // with the snap on, a shorter press toggles the laser
 var float GamepadStickX, GamepadStickY, GamepadStickMag;
@@ -811,6 +814,21 @@ event PrePaintProgress(string URL, out Vector FlashFog, out Vector FlashScale)
     if (root != None && root.radial != None)
         root.radial.DropActorRefsForTravel();
     Super.PrePaintProgress(URL, FlashFog, FlashScale);
+    TranslateChapterScreen();
+}
+
+// The titles are drawn in the pictures: takes the same one from ChapterScreens. Without the file,
+// or a picture of the same name in it, the one of Revision stays.
+function TranslateChapterScreen()
+{
+    local Texture translated;
+
+    if ((ChapterScreens == "") || (ProgressScreen == None))
+        return;
+    translated = Texture(DynamicLoadObject(ChapterScreens $ ".LoadingScreens." $ string(ProgressScreen.Name),
+        Class'Engine.Texture', true));
+    if (translated != None)
+        ProgressScreen = translated;
 }
 
 // LT / RT in a menu opened during a game: for the menu's own controller only (page up / down

@@ -1,8 +1,8 @@
 # Changelog
 
-![The Images page, with a note written on the picture of the terrorist commander](docs/screenshots/v2.1/image-note-french.jpg)
+![The loading screen of chapter I in French](docs/screenshots/v2.1/chapter-french.jpg)
 
-*The latest: notes on the images, written with the gamepad.*
+*The latest: the chapter screens in French.*
 
 [Version française](CHANGELOG-FRENCH.md) · [README](README.md)
 
@@ -157,6 +157,8 @@ the game. Build 2.0.17, **checked by Hiei-**.
 
 ### Notes on the images
 
+![The Images page, with a note written on the picture of the terrorist commander](docs/screenshots/v2.1/image-note-french.jpg)
+
 The Images page of the datavault lets you write notes on the pictures, but it waits for a click of the mouse: with the gamepad,
 Hiei- could only go from one image to the next. Now X shows a small frame, moved with the D-pad or the right stick, and A writes
 the note there, with the virtual keyboard. D-pad left and right goes through the notes already there: A edits, Y deletes. A
@@ -174,6 +176,20 @@ Then a false alarm: for a second note, the frame no longer moved. Hiei- was usin
 stick worked. The build 2.0.21 had gone after another cause, the keys kept by the note just written, and only leaves a larger
 frame and a precaution. But the left stick is the natural one to move something, so it works too since the build 2.0.22,
 with which he wrote three notes in a row.
+
+### The chapter screens in French
+
+| Before | After |
+|---|---|
+| ![The loading screen of chapter I, in English](docs/screenshots/v2.1/chapter-english.jpg) | ![The same one in French](docs/screenshots/v2.1/chapter-french.jpg) |
+
+An idea of Hiei-'s: each chapter starts with a loading screen, still in English in a French game. The title is not a text but
+part of the picture, one for each of the 13 chapters. The English was erased and the French drawn in its place, with a font close
+to the original and the colours of each title. "Chapitre" is made of the letters of "Chapter", moved around. Several titles
+are quotes from the dialogues, so they follow the French ones.
+
+They are in a file of their own, `DXCChapitresFR.utx`: Revision's is not changed, and a game in English, or without this file,
+keeps the original screens. Build 2.0.23, *to be checked*. The file itself is not on GitHub yet.
 
 ### Mistakes in the French dialogues
 

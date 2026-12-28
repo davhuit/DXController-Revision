@@ -27,8 +27,6 @@ var bool bPlacing;              // choosing where the new note goes
 var float placeX, placeY;       // in the image
 var PersonaImageNoteWindow selNote;
 var PersonaImageNoteWindow kbdNote;     // open in the on-screen keyboard
-var int placeMoves;             // for the log
-var bool bFocusLogged;
 
 // ----------------------------------------------------------------------
 // InitFocus — select the first image row on attach.
@@ -122,20 +120,6 @@ function ParkFocus()
         s.SetFocusWindow(s.lstImages);
 }
 
-// For the log: what has the focus, and where the frame is.
-function LogState(string what)
-{
-    local string focusName;
-
-    if (ImageWindow() == None)
-        return;
-    if ((screen != None) && (screen.GetFocusWindow() != None))
-        focusName = string(screen.GetFocusWindow().Class);
-    Log("DXC-IMAGES " $ what $ " placing=" $ string(bPlacing) $ " x=" $ string(int(placeX))
-        $ " y=" $ string(int(placeY)) $ " moves=" $ string(placeMoves) $ " note=" $ string(selNote != None)
-        $ " width=" $ string(int(ImageWindow().width)) $ " focus=" $ focusName);
-}
-
 // The screen's current note is the one Delete Note acts on.
 function SelectNote(PersonaImageNoteWindow note)
 {
@@ -172,10 +156,7 @@ function StartPlacing()
     SelectNote(None);
     placeX = s.winImage.imageSizeX * 0.5;
     placeY = s.winImage.imageSizeY * 0.5;
-    placeMoves = 0;
-    bFocusLogged = false;
     bPlacing = true;
-    LogState("start");
 }
 
 function MovePlace(float dx, float dy)
@@ -187,9 +168,6 @@ function MovePlace(float dx, float dy)
         return;
     placeX = FClamp(placeX + dx, 0.0, winImage.imageSizeX - PLACE_MARGIN);
     placeY = FClamp(placeY + dy, 0.0, winImage.imageSizeY - PLACE_MARGIN);
-    placeMoves++;
-    if (placeMoves == 1)
-        LogState("move");
 }
 
 // What PersonaImageWindow does when the image is clicked.
@@ -199,7 +177,6 @@ function PlaceNote()
     local DataVaultImageNote note;
     local PersonaImageNoteWindow winNote;
 
-    LogState("place");
     bPlacing = false;
     s = PersonaScreenImages(screen);
     if ((s == None) || (s.winImage == None) || (s.winImage.GetImage() == None))
@@ -256,7 +233,6 @@ function KeyboardClosed()
 
     note = kbdNote;
     kbdNote = None;
-    LogState("keyboard closed");
     if (!IsNoteLive(note) || (note.GetNote() == None))
         return;
     note.GetNote().noteText = note.GetText();
@@ -275,12 +251,7 @@ function NavTick(float deltaSeconds)
     if ((screen != None) && (PersonaImageNoteWindow(screen.GetFocusWindow()) != None)
         && (ControllerRootWindow(screen.GetRootWindow()) != None)
         && (ControllerRootWindow(screen.GetRootWindow()).cursorMode == 0))
-    {
-        if (!bFocusLogged)
-            LogState("focus on a note");
-        bFocusLogged = true;
         ParkFocus();
-    }
 }
 
 // ----------------------------------------------------------------------
@@ -448,7 +419,6 @@ function bool HandleBack()
 {
     if (!bPlacing)
         return false;
-    LogState("cancel");
     bPlacing = false;
     return true;
 }

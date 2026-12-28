@@ -2,6 +2,9 @@
 AutoSaveTitle="Sauvegarde auto"
 AutoSavingLabel="Sauvegarde auto..."
 
+[ControllerConsole]
+ChapterScreens="DXCChapitresFR"
+
 [DXCConWindowActive]
 fixFrom[0]="nous ne pourront plus"
 fixTo[0]="nous ne pourrons plus"
