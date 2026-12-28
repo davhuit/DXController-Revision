@@ -99,7 +99,7 @@ Dans cette page, les versions plus anciennes gardent les noms anglais : les menu
   mais il cherchait les phrases anglaises. Il connaît maintenant aussi les françaises. *Vérifié sur les fichiers de
   texte, pas encore en jeu.*
 - **Des textes d'aide coupés.** Le cadre en bas des menus contient deux lignes, et il en faut plus en français pour
-  certaines options, comme Style de Gameplay. Le cadre s'agrandit maintenant avec le texte. *Pas encore vu en jeu.*
+  certaines options, comme Style de Gameplay. Le cadre s'agrandit maintenant avec le texte.
 - **Un bouton par-dessus un autre.** Vu par Hiei- sur ses captures : sur les deux pages Aides de jeu, « Page suiv. » ou « Page préc. »
   recouvrait le « O » de OK. Le patch appelle Restore Defaults « Annuler changements » : trop long, et ce n'est pas ce
   que fait le bouton. Avec le mod, il devient « Par défaut » dans tous les menus, ceux de Revision compris.
@@ -107,9 +107,10 @@ Dans cette page, les versions plus anciennes gardent les noms anglais : les menu
   clavier, et le patch l'ajoute derrière quand le mot français ne la contient pas. « Charger (L) » en avait même
   deux, et Hiei- a remarqué que c'est Alt+C qui marche : le L était un reste. L'anglais en a aussi quelques-unes,
   « Equip (U) ». Hiei- : c'est un mod manette, on peut les enlever, et sans le mod, le patch les affiche toujours. Le mod
-  les cache dans tous les menus, sans toucher aux fichiers du patch ; les raccourcis eux-mêmes devraient encore marcher.
+  les cache dans tous les menus, sans toucher aux fichiers du patch ; les raccourcis eux-mêmes devraient encore marcher (*pas vérifié*).
 
-Les deux premiers sont dans le build 2.0.6, les deux derniers dans le 2.0.7, **écrits mais pas encore essayés**.
+Les deux premiers sont dans le build 2.0.6, les deux derniers dans le 2.0.7. **Vérifié par Hiei-** dans les menus, en français, avec un
+journal propre ; il ne reste que l'entraînement à essayer.
 
 **De petites choses, en passant.** Deux objectifs visibles côte à côte : l'étiquette de l'un passe à gauche au lieu de
 couvrir l'icône de l'autre (*à vérifier*). Et le jeu écrit maintenant son journal après un changement de cartes seul, ou de
