@@ -192,6 +192,8 @@ of the 13 English titles, with only the accents added, and the same size in ever
 They are in a file of their own, `DXCChapitresFR.utx`: Revision's is not changed, and a game in English, or without this file,
 keeps the original screens. Build 2.0.23, *to be checked*. The file itself is not on GitHub yet.
 
+There is no chapter VII or XIII: the original game skips these numbers, nothing is missing.
+
 ### Mistakes in the French dialogues
 
 Hiei- starts his run of the game, in French, and sees mistakes in the intro: "un nouvelle ère", "la ville mythique sur la

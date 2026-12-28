@@ -199,6 +199,8 @@ titres sont des phrases des dialogues : ils restent donc proches de la version f
 Ils sont dans un fichier à part, `DXCChapitresFR.utx` : celui de Revision n'est pas modifié, et un jeu en anglais, ou sans ce
 fichier, garde les écrans d'origine. Build 2.0.23, *à vérifier*. Le fichier lui-même n'est pas encore sur GitHub.
 
+Il n'y a pas de chapitre VII ni XIII : le jeu d'origine saute ces numéros, il ne manque rien.
+
 ### Des fautes dans les dialogues français
 
 Hiei- commence sa partie, en français, et voit des fautes dans l'intro : « un nouvelle ère », « la ville mythique sur la

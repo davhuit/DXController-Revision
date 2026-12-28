@@ -255,6 +255,8 @@ The whole list, even the smallest things, on top of what DXController already do
 - The keyboard letters in brackets after some buttons, as in "Equip (U)", are no longer shown
 - The mod's own screens in French, with the French translation patch
 - Mistakes and missing sentences of the French dialogues corrected, mostly in the intro and the first mission
+- The loading screens of the 13 chapters in French (file not available yet). There is no chapter VII or XIII: the original game
+  skips these numbers
 - "Head shot!", "Distance bonus!", "You earned" and "XP - Next:", always in English in the game, translated into French
 
 **Cheats, without the console**

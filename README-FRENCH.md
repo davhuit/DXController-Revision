@@ -270,6 +270,8 @@ La liste complète, même les plus petits, en plus de ce que fait déjà DXContr
 - « Claudication » devient « Balancement caméra » dans les options
 - Les écrans du mod en français, avec le patch de traduction française
 - Des fautes et des phrases manquantes des dialogues français corrigées, surtout dans l'intro et la première mission
+- Les écrans de chargement des 13 chapitres en français (fichier pas encore disponible). Il n'y a pas de chapitre VII ni XIII :
+  le jeu d'origine saute ces numéros
 - « Head shot! », « Distance bonus! », « You earned » et « XP - Next: », restés en anglais dans le jeu, traduits en français
 
 **Cheats, sans la console**
