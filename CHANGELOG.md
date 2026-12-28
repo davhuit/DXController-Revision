@@ -91,6 +91,11 @@ No list here of what is marked, not to spoil the story: Hiei- is in the middle o
 mission 1 has been played with the markers.** The others come from the game's files: a marker may still point behind a wall
 or at a closed door. They will be corrected level by level, along his run.
 
+**Mission 1 again, to be sure.** As the code grew a lot, Hiei- played it once more with the build 2.0.17, in twelve minutes with
+the cheats, and recorded it: same markers at the same places as in the night's video, and no slowdown. One looked wrong to him:
+out of the statue, the headquarters are shown on the right, when the way goes round by the left. It is right: a marker shows
+**where** the goal is, not the way to it, as in *Human Revolution*.
+
 ### The mouse with two monitors
 
 A bug of Revision, known for years, and left alone in v2.0: with two monitors, the Windows pointer slips onto the other

@@ -93,6 +93,11 @@ Pas de liste ici de ce qui est marqué, pour ne pas dévoiler l'histoire : Hiei-
 **Seule la mission 1 a été jouée avec les marqueurs.** Les autres viennent des fichiers du jeu : un marqueur peut encore viser
 derrière un mur ou une porte fermée. Ils seront corrigés niveau par niveau, au fil de sa partie.
 
+**Encore la mission 1, pour être sûr.** Comme le code a beaucoup grossi, Hiei- l'a refaite avec le build 2.0.17, en douze minutes
+avec les cheats, et l'a enregistrée : les mêmes marqueurs aux mêmes endroits que dans la vidéo de la nuit, et pas de
+ralentissement. Un seul lui a paru faux : en sortant de la statue, le QG est indiqué à droite, alors qu'il faut contourner par la
+gauche. Il est juste : un marqueur montre **où** est l'objectif, pas le chemin pour y aller, comme dans *Human Revolution*.
+
 ### La souris avec deux écrans
 
 Un bug de Revision, connu depuis des années, et laissé de côté dans la v2.0 : avec deux écrans, le pointeur de Windows
