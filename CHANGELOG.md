@@ -16,7 +16,7 @@ Hiei- had the original idea, made suggestions, compiled the script part (UCC on 
 and did all the in-game testing (Xbox One pad, French AZERTY keyboard); "crash", "works"
 etc. below are his reports.
 
-## v2.1 (in progress): objective markers
+## v2.1 (in progress): objective markers, and the mod in French
 
 Started on December 27, right after the release of v2.0, on the `objective-markers` branch. Nothing here is in a
 release yet. This part is written along the way, tests included, with what went wrong.
@@ -85,6 +85,31 @@ puts it back when it is missing, in full screen only, and frees the mouse as soo
 
 First test: half an hour with the gamepad and several Alt+Tab, no crash, and the log shows the lock put back eight
 times. **Still to be tested with a mouse.**
+
+### The mod in French
+
+For his own run of the game, in French, Hiei- installed the French translation patch of Revision (by DXM). It only adds
+language files, but the mod's own screens stayed in English in the middle. They are now translated: menus, descriptions,
+messages, legends, wheels, radar and virtual keyboard, with the words of the official French version of *Deus Ex*, as
+the patch does. It takes one more file, `DXController.frt`, which a game in English ignores.
+
+- **The training.** The mod replaces the keyboard keys named by the instructors with the buttons of the gamepad, but it
+  was looking for the English sentences. It now knows the French ones too. *Checked on the text files, not in game yet.*
+- **Help texts cut.** The frame at the bottom of the menus holds two lines, and French needs more for some options, such
+  as Gameplay Style. The frame now grows with the text. *Not seen in game yet.*
+- **A button over another one.** Seen by Hiei- on his screenshots: on both Gameplay Assists pages, Next Page or Back Page covered the
+  "O" of OK. The patch calls Restore Defaults "Annuler changements" (cancel the changes): too long, and not what
+  it does. On the mod's pages, it becomes "Par défaut".
+- **Letters in brackets.** "Charger (L)", "Retour au jeu (B)": the underlined letter is the keyboard shortcut, and the
+  patch adds it behind when the French word does not have it. English has a few too, "Equip (U)". Hiei-: this is a gamepad
+  mod, they can go, and without the mod the patch still shows them. The mod hides them in every menu,
+  without touching the files of the patch; the shortcuts themselves should still work.
+
+The first two are in the build 2.0.6, the last two in the 2.0.7, **written but not tried yet**.
+
+**Smaller things, along the way.** Two goals in sight side by side: the label of one goes to the left instead of covering
+the icon of the other (*to be checked*). And the game now writes its log after a change of maps alone, or of New Vision,
+not only after a change of style: checked.
 
 ## v2.0: third-person cover, radar, and everything since v1.5 finished
 
