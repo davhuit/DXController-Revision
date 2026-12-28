@@ -16,7 +16,7 @@ Tout le code, les analyses et les corrections de ce portage ont été faits par 
 la partie script (UCC sous Windows) et s'est chargé de tous les tests en jeu (manette Xbox One,
 clavier AZERTY français) ; les « plante », « ça marche », etc. ci-dessous sont ses retours.
 
-## v2.1 (en cours) : les marqueurs d'objectifs
+## v2.1 (en cours) : les marqueurs d'objectifs, et le mod en français
 
 Commencée le 27 décembre, juste après la sortie de la v2.0, sur la branche `objective-markers`. Rien de tout cela
 n'est encore dans une release. Cette partie s'écrit au fur et à mesure, tests compris, avec ce qui n'a pas marché.
@@ -86,6 +86,32 @@ mod le remet maintenant quand il manque, en plein écran seulement, et libère l
 
 Premier test : une demi-heure à la manette avec plusieurs Alt+Tab, sans plantage, et le journal montre que le blocage a
 été remis huit fois. **Reste à le tester à la souris.**
+
+### Le mod en français
+
+Pour sa propre partie, en français, Hiei- a installé le patch de traduction française de Revision (par DXM). Il n'ajoute que
+des fichiers de langue, mais les écrans du mod restaient en anglais au milieu. Ils sont maintenant traduits : menus,
+descriptions, messages, légendes, roues, radar et clavier à l'écran, avec les mots de la version française officielle de
+*Deus Ex*, comme le patch. Il faut un fichier de plus, `DXController.frt`, qu'un jeu en anglais ignore.
+
+- **L'entraînement.** Le mod remplace les touches du clavier citées par les instructeurs par les boutons de la manette,
+  mais il cherchait les phrases anglaises. Il connaît maintenant aussi les françaises. *Vérifié sur les fichiers de
+  texte, pas encore en jeu.*
+- **Des textes d'aide coupés.** Le cadre en bas des menus contient deux lignes, et il en faut plus en français pour
+  certaines options, comme Style de Gameplay. Le cadre s'agrandit maintenant avec le texte. *Pas encore vu en jeu.*
+- **Un bouton par-dessus un autre.** Vu par Hiei- sur ses captures : sur les deux pages Aides de jeu, « Page suiv. » ou « Page préc. »
+  recouvrait le « O » de OK. Le patch appelle Restore Defaults « Annuler changements » : trop long, et ce n'est pas ce
+  que fait le bouton. Sur les pages du mod, il devient « Par défaut ».
+- **Les lettres entre parenthèses.** « Charger (L) », « Retour au jeu (B) » : la lettre soulignée est le raccourci
+  clavier, et le patch l'ajoute derrière quand le mot français ne la contient pas. L'anglais en a aussi quelques-unes,
+  « Equip (U) ». Hiei- : c'est un mod manette, on peut les enlever, et sans le mod, le patch les affiche toujours. Le mod
+  les cache dans tous les menus, sans toucher aux fichiers du patch ; les raccourcis eux-mêmes devraient encore marcher.
+
+Les deux premiers sont dans le build 2.0.6, les deux derniers dans le 2.0.7, **écrits mais pas encore essayés**.
+
+**De petites choses, en passant.** Deux objectifs visibles côte à côte : l'étiquette de l'un passe à gauche au lieu de
+couvrir l'icône de l'autre (*à vérifier*). Et le jeu écrit maintenant son journal après un changement de cartes seul, ou de
+New Vision, et plus seulement après un changement de style : vérifié.
 
 ## v2.0 : la vue à couvert, le radar, et tout ce qui a commencé depuis la v1.5
 
