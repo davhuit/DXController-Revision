@@ -255,6 +255,9 @@ La liste complète, même les plus petits, en plus de ce que fait déjà DXContr
 - Y passe de la page Manette à Aides de jeu, puis à Cheats
 - Légende des boutons sur tous ces écrans
 - Version du mod en bas du menu principal
+- Textes d'aide de plus de deux lignes plus jamais coupés : le cadre s'agrandit avec eux
+- Les lettres du clavier entre parenthèses après certains boutons, comme « Retour au jeu (B) », ne sont plus affichées
+- « Annuler changements » devient « Par défaut » dans tous les menus : c'est ce que fait vraiment ce bouton
 - Les écrans du mod en français, avec le patch de traduction française
 
 **Cheats, sans la console**

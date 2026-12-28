@@ -243,6 +243,8 @@ The whole list, even the smallest things, on top of what DXController already do
 - Y goes from the Controller page to Gameplay Assists, then to Cheats
 - Legend of the buttons on all these screens
 - The mod's version at the bottom of the main menu
+- Help texts of more than two lines no longer cut: the frame grows with them
+- The keyboard letters in brackets after some buttons, as in "Equip (U)", are no longer shown
 - The mod's own screens in French, with the French translation patch
 
 **Cheats, without the console**
