@@ -42,7 +42,7 @@ function bool IsCheatOn(int which)
     if (which == CHEAT_GHOST)
         return Player.IsInState('CheatFlying');
     if (which == CHEAT_INVISIBLE)
-        return !Player.bDetectable;
+        return !Player.bDetectable && !IsHiddenByGame();
     if (which == CHEAT_BEHIND)
         return Player.bBehindView;
     if (which == CHEAT_AMPHIBIOUS)
@@ -50,6 +50,13 @@ function bool IsCheatOn(int which)
     if (which == CHEAT_UNLIMITED)
         return (DXCPlayer(Player) != None) && DXCPlayer(Player).bUnlimitedAmmo;
     return (Player.ReducedDamageType == 'All');
+}
+
+// On the title screen and in the cutscenes, the game itself hides the player from everyone:
+// it is not the cheat, and the row showed On for it.
+function bool IsHiddenByGame()
+{
+    return !IsInGame() || Player.IsInState('Interpolating') || Player.IsInState('Paralyzed');
 }
 
 function ToggleCheat(int which)
@@ -120,6 +127,8 @@ function bool CanUse()
         return False;
     if (cheat == CHEAT_LEVELS)
         return IsInGame();
+    if (cheat == CHEAT_INVISIBLE)
+        return !IsHiddenByGame();
     if (cheat == CHEAT_WAVE)
         return IsSurvival();
     return True;

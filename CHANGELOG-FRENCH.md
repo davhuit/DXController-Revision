@@ -1,10 +1,10 @@
 # Historique des modifications
 
-| Avant | Après, avec le patch de traduction française |
+| Avant : *Invisible* déjà activé, au menu principal | Après |
 |---|---|
-| ![La page Gameplay Assists en anglais](docs/screenshots/v2.0/gameplay-assists.jpg) | ![La même page en français](docs/screenshots/v2.1/gameplay-assists-french.jpg) |
+| ![La page Cheats, Invisible activé](docs/screenshots/v2.1/cheats-french.jpg) | ![La même page, Invisible désactivé et grisé](docs/screenshots/v2.1/cheats-french-2.0.8.jpg) |
 
-*La dernière nouveauté : le mod en français, pour ceux qui jouent avec le patch de traduction française.*
+*La dernière nouveauté : le cheat Invisible, affiché comme activé alors qu'il ne l'était pas. Les pages en français sont nouvelles aussi.*
 
 [English version](CHANGELOG.md) · [README en français](README-FRENCH.md)
 
@@ -99,9 +99,9 @@ descriptions, messages, légendes, roues, radar et clavier à l'écran, avec les
 *Deus Ex*, comme le patch. Il faut un fichier de plus, `DXController.frt`, qu'un jeu en anglais ignore.
 Dans cette page, les versions plus anciennes gardent les noms anglais : les menus du mod l'étaient encore.
 
-| Le menu principal, sans les lettres entre parenthèses | Les cheats |
-|---|---|
-| ![Le menu principal en français](docs/screenshots/v2.1/main-menu-french.jpg) | ![La page Cheats en français](docs/screenshots/v2.1/cheats-french.jpg) |
+| Avant | Après, avec le patch de traduction française | Le menu principal, sans les lettres entre parenthèses |
+|---|---|---|
+| ![La page Gameplay Assists en anglais](docs/screenshots/v2.0/gameplay-assists.jpg) | ![La même page en français](docs/screenshots/v2.1/gameplay-assists-french.jpg) | ![Le menu principal en français](docs/screenshots/v2.1/main-menu-french.jpg) |
 
 - **L'entraînement.** Le mod remplace les touches du clavier citées par les instructeurs par les boutons de la manette,
   mais il cherchait les phrases anglaises. Il connaît maintenant aussi les françaises. *Vérifié sur les fichiers de
@@ -123,6 +123,13 @@ journal propre ; il ne reste que l'entraînement à essayer.
 **De petites choses, en passant.** Deux objectifs visibles côte à côte : l'étiquette de l'un passe à gauche au lieu de
 couvrir l'icône de l'autre (*à vérifier*). Et le jeu écrit maintenant son journal après un changement de cartes seul, ou de
 New Vision, et plus seulement après un changement de style : vérifié.
+
+### Invisible, sans le cheat
+
+Au menu principal, Hiei- a coupé puis remis *Activer les cheats* : *Invisible* était déjà activé (première image en haut
+de cette page). Ce n'était pas le cheat. Au menu principal et dans les cinématiques, le jeu cache lui-même le joueur à
+tout le monde, et la ligne de la page Cheats montre le vrai état du joueur. Elle y est maintenant désactivée et grisée.
+Build 2.0.8, vérifié par Hiei- au menu principal, avec les cheats activés puis coupés.
 
 ## v2.0 : la vue à couvert, le radar, et tout ce qui a commencé depuis la v1.5
 

@@ -1,10 +1,10 @@
 # Changelog
 
-| Before | After, with the French translation patch |
+| Before: *Invisible* already on, on the title screen | After |
 |---|---|
-| ![The Gameplay Assists page in English](docs/screenshots/v2.0/gameplay-assists.jpg) | ![The same page in French](docs/screenshots/v2.1/gameplay-assists-french.jpg) |
+| ![The Cheats page, Invisible on](docs/screenshots/v2.1/cheats-french.jpg) | ![The same page, Invisible off and greyed out](docs/screenshots/v2.1/cheats-french-2.0.8.jpg) |
 
-*The latest: the mod in French, for the players who use the French translation patch.*
+*The latest: the Invisible cheat, shown as on when it was not. The pages are in French, also new.*
 
 [Version française](CHANGELOG-FRENCH.md) · [README](README.md)
 
@@ -97,9 +97,9 @@ language files, but the mod's own screens stayed in English in the middle. They 
 messages, legends, wheels, radar and virtual keyboard, with the words of the official French version of *Deus Ex*, as
 the patch does. It takes one more file, `DXController.frt`, which a game in English ignores.
 
-| The main menu, without the letters in brackets | The cheats |
-|---|---|
-| ![The main menu in French](docs/screenshots/v2.1/main-menu-french.jpg) | ![The Cheats page in French](docs/screenshots/v2.1/cheats-french.jpg) |
+| Before | After, with the French translation patch | The main menu, without the letters in brackets |
+|---|---|---|
+| ![The Gameplay Assists page in English](docs/screenshots/v2.0/gameplay-assists.jpg) | ![The same page in French](docs/screenshots/v2.1/gameplay-assists-french.jpg) | ![The main menu in French](docs/screenshots/v2.1/main-menu-french.jpg) |
 
 - **The training.** The mod replaces the keyboard keys named by the instructors with the buttons of the gamepad, but it
   was looking for the English sentences. It now knows the French ones too. *Checked on the text files, not in game yet.*
@@ -120,6 +120,13 @@ only the training is left to try.
 **Smaller things, along the way.** Two goals in sight side by side: the label of one goes to the left instead of covering
 the icon of the other (*to be checked*). And the game now writes its log after a change of maps alone, or of New Vision,
 not only after a change of style: checked.
+
+### Invisible, without the cheat
+
+On the title screen, Hiei- turned *Enable cheats* off, then on again: *Invisible* was already on (first picture at the
+top of this page). It was not the cheat. On the title screen and in the cutscenes, the game itself hides the player from
+everyone, and the row of the Cheats page shows the player's real state. It is now off and greyed out there. Build 2.0.8,
+checked by Hiei- on the title screen, with the cheats on and off.
 
 ## v2.0: third-person cover, radar, and everything since v1.5 finished
 
