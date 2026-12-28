@@ -21,6 +21,8 @@ const CINEMATIC_MARGIN = 0.15;      // of the width, on each side
 var string cutAfter[32];            // see CutLine
 var localized string fixFrom[64];   // see FixLine, filled by the translations only
 var localized string fixTo[64];
+var localized string voiceLine[64]; // see FixVoiceLine
+var localized string voiceText[64];
 
 // Scenes the player only watches (the intro): the subtitles went from one edge of the
 // screen to the other before going to the next line, with a word or two left there.
@@ -33,7 +35,7 @@ function CreateSpeechWindow()
 
 function DisplayText(string text, Actor speakingActor)
 {
-    text = FixLine(text);
+    text = FixLine(FixVoiceLine(text));
     if (bForcePlay)
         text = CutLine(text);
     Super.DisplayText(text, speakingActor);
@@ -42,6 +44,27 @@ function DisplayText(string text, Actor speakingActor)
 function AppendText(string text)
 {
     Super.AppendText(FixLine(text));
+}
+
+// Whole lines of the translation which are not at their place: they do not say what is heard.
+// voiceLine is the conversation, the number of the recorded voice and the beginning of the
+// wrong text ("MoleConvos 269 Eh bien"), as the same text can be right somewhere else.
+function string FixVoiceLine(string text)
+{
+    local int i;
+    local string line;
+    local ConEventSpeech speech;
+
+    if ((voiceLine[0] == "") || (conPlay == None) || (conPlay.con == None))
+        return text;
+    speech = ConEventSpeech(conPlay.currentEvent);
+    if ((speech == None) || (speech.conSpeech == None))
+        return text;
+    line = Caps(string(conPlay.con.conName) @ string(speech.conSpeech.soundID) @ text);
+    for (i = 0; (i < ArrayCount(voiceLine)) && (voiceLine[i] != ""); i++)
+        if (Left(line, Len(voiceLine[i])) == Caps(voiceLine[i]))
+            return voiceText[i];
+    return text;
 }
 
 // Mistakes in the translated dialogues of the game (in DXController.<lang>, this section):

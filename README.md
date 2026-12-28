@@ -253,7 +253,7 @@ The whole list, even the smallest things, on top of what DXController already do
 - Help texts of more than two lines no longer cut: the frame grows with them
 - The keyboard letters in brackets after some buttons, as in "Equip (U)", are no longer shown
 - The mod's own screens in French, with the French translation patch
-- Some mistakes of the French dialogues corrected, in the intro for now
+- Mistakes and missing sentences of the French dialogues corrected, in the intro and the first levels for now
 
 **Cheats, without the console**
 

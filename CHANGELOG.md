@@ -1,8 +1,8 @@
 # Changelog
 
-![The Options page in French](docs/screenshots/v2.1/options-french.jpg)
+![The arms dealer of Liberty Island, with her whole line in French](docs/screenshots/v2.1/dialogue-corrected.jpg)
 
-*The latest: the Options page in French, with the rain back, Restore Defaults and Player Bob renamed, and no more letters in brackets.*
+*The latest: missing French dialogues put back. She now offers the 30.06 ammo too, and gives her advice.*
 
 [Version française](CHANGELOG-FRENCH.md) · [README](README.md)
 
@@ -135,7 +135,7 @@ Hiei- starts his run of the game, in French, and sees mistakes in the intro: "un
 Montage" (the City on the Hill had become an editing room)... Seven of them, already in the French files of the original
 game. "Primary unit" had also become "première équipe", a team, when Page means one person. The mod corrects these lines when
 they are shown, without touching the files of the translation. Mistakes found during the run can be added to the list. For now,
-only the conversations are covered, not the radio messages. Build 2.0.9, *not seen in game yet*.
+only the conversations are covered, not the radio messages. Build 2.0.9, seen during the run.
 
 ### No more rain in French, a bug of Revision
 
@@ -156,6 +156,23 @@ bot checked by Hiei-** (pictures below, in the BioMod style), the crosshair not 
 
 *Player Bob*, the camera going up and down while walking, was called "Claudication" in French, which means limping. Hiei-
 wondered what it was. With the mod, it is "Balancement caméra". Build 2.0.11, checked.
+
+![The Options page in French](docs/screenshots/v2.1/options-french.jpg)
+
+### Missing dialogues, on Liberty Island
+
+During his run, Hiei- notices that two people of the first level do not say everything in French. All the dialogues of the
+game, nearly 2,000 conversations, were then compared with the English ones.
+
+- **The arms dealer**, next to Filben: her 30.06 ammo for 300 credits and her advice, going in from the back, were missing.
+  At the end of her conversation, the texts were two lines late on the voice with the original maps: "Attendez une minute" was
+  shown while she said "I'd give you a break". Two lines, "Thanks" and the one about her dead brother, were nowhere.
+- **Filben** did not say why he needs the commander alive. The author of the patch had already added it for the maps of
+  Revision, but not for the original ones: his sentence is used. The key also was a "code".
+- **Billy**, the boy of Battery Park, did not ask for food any more. Same thing: the sentence was in the maps of Revision only.
+
+She is the only one of the whole game whose texts are shifted. As the same sentence can be right at one place and wrong at
+another, the mod recognizes these lines by the number of the recorded voice. Build 2.0.12, **checked by Hiei-** on Liberty Island.
 
 ## v2.0: third-person cover, radar, and everything since v1.5 finished
 

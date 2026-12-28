@@ -1,8 +1,8 @@
 # Historique des modifications
 
-![La page Options en français](docs/screenshots/v2.1/options-french.jpg)
+![La vendeuse d'armes de Liberty Island, avec sa phrase entière en français](docs/screenshots/v2.1/dialogue-corrected.jpg)
 
-*La dernière nouveauté : la page Options en français, avec la pluie revenue, « Par défaut », « Balancement caméra », et plus de lettres entre parenthèses.*
+*La dernière nouveauté : des dialogues français manquants remis en place. Elle propose maintenant aussi les 30.06, et donne son conseil.*
 
 [English version](CHANGELOG.md) · [README en français](README-FRENCH.md)
 
@@ -138,7 +138,7 @@ Hiei- commence sa partie, en français, et voit des fautes dans l'intro : « un 
 Montage »... Il y en a sept, déjà présentes dans les fichiers français du jeu d'origine. « Primary unit » était aussi devenu
 « première équipe », alors que Page parle d'une seule personne. Le mod corrige ces phrases quand elles s'affichent, sans toucher
 aux fichiers de la traduction. Les fautes trouvées pendant la partie pourront s'ajouter à la liste. Pour l'instant, seules les
-conversations sont concernées, pas les messages radio. Build 2.0.9, *pas encore vu en jeu*.
+conversations sont concernées, pas les messages radio. Build 2.0.9, vu pendant la partie.
 
 ### Plus de pluie en français, un bug de Revision
 
@@ -159,6 +159,24 @@ médical vérifiés par Hiei-** (images ci-dessous, en style BioMod), pas encore
 
 *Player Bob*, la caméra qui monte et descend en marchant, s'appelait « Claudication » en français, ce qui veut dire boiter.
 Hiei- s'est demandé ce que c'était. Avec le mod, c'est « Balancement caméra ». Build 2.0.11, vérifié.
+
+![La page Options en français](docs/screenshots/v2.1/options-french.jpg)
+
+### Des dialogues manquants, sur Liberty Island
+
+Pendant sa partie, Hiei- remarque que deux personnages du premier niveau ne disent pas tout en français. Tous les dialogues
+du jeu, près de 2 000 conversations, ont alors été comparés avec l'anglais.
+
+- **La vendeuse d'armes**, à côté de Filben : ses munitions 30.06 à 300 crédits et son conseil d'entrer par l'arrière manquaient.
+  À la fin de sa conversation, dans les cartes d'origine, les textes avaient deux répliques de décalage avec la voix : « Attendez
+  une minute » s'affichait pendant qu'elle disait « I'd give you a break ». Deux répliques, « Merci » et celle sur son frère
+  mort, n'existaient nulle part.
+- **Filben** ne disait pas pourquoi il veut le chef vivant. L'auteur du patch l'avait déjà ajouté pour les cartes de Revision,
+  mais pas pour celles d'origine : c'est sa phrase qui est reprise. La clé était aussi devenue un « code ».
+- **Billy**, le gamin de Battery Park, ne demandait plus à manger. Même chose : la phrase n'était que dans les cartes de Revision.
+
+C'est la seule de tout le jeu dont les textes sont décalés. Comme la même phrase peut être bonne à un endroit et fausse à un
+autre, le mod reconnaît ces répliques au numéro de la voix enregistrée. Build 2.0.12, **vérifié par Hiei-** sur Liberty Island.
 
 ## v2.0 : la vue à couvert, le radar, et tout ce qui a commencé depuis la v1.5
 
