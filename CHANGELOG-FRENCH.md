@@ -175,6 +175,11 @@ Il a ensuite cherché comment supprimer une note : il fallait d'abord la choisir
 dernière s'efface directement. Maintenant, la légende dit comment choisir une note, et Y est toujours là : il supprime la seule
 note de l'image, ou, s'il y en a plusieurs, en choisit d'abord une pour montrer laquelle va partir. Build 2.0.20, *à vérifier*.
 
+Le suivant : après une première note, X affiche bien le cadre pour en mettre une deuxième, mais il ne bouge plus. La cause n'est
+pas prouvée. La plus probable : le jeu redonne les touches à la note qui vient d'être écrite, et elle les garde pour elle, comme
+sur la page Objectifs. Le build 2.0.21 les reprend aussitôt, agrandit le cadre pour ne pas le confondre avec une note vide, et
+écrit dans le journal qui a les touches, au cas où ce ne serait pas ça. *À vérifier*.
+
 ### Des fautes dans les dialogues français
 
 Hiei- commence sa partie, en français, et voit des fautes dans l'intro : « un nouvelle ère », « la ville mythique sur la

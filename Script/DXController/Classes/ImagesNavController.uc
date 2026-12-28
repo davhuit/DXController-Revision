@@ -21,12 +21,14 @@ class ImagesNavController extends MenuNavController;
 const PLACE_STEP   = 8.0;       // D-pad, in pixels of the image
 const PLACE_SPEED  = 0.012;     // right stick
 const PLACE_MARGIN = 20.0;      // from the right and bottom edges
-const PLACE_SIZE   = 6.0;
+const PLACE_SIZE   = 14.0;      // larger than a new note's frame, not to mix them up
 
 var bool bPlacing;              // choosing where the new note goes
 var float placeX, placeY;       // in the image
 var PersonaImageNoteWindow selNote;
 var PersonaImageNoteWindow kbdNote;     // open in the on-screen keyboard
+var int placeMoves;             // for the log
+var bool bFocusLogged;
 
 // ----------------------------------------------------------------------
 // InitFocus — select the first image row on attach.
@@ -120,6 +122,20 @@ function ParkFocus()
         s.SetFocusWindow(s.lstImages);
 }
 
+// For the log: what has the focus, and where the frame is.
+function LogState(string what)
+{
+    local string focusName;
+
+    if (ImageWindow() == None)
+        return;
+    if ((screen != None) && (screen.GetFocusWindow() != None))
+        focusName = string(screen.GetFocusWindow().Class);
+    Log("DXC-IMAGES " $ what $ " placing=" $ string(bPlacing) $ " x=" $ string(int(placeX))
+        $ " y=" $ string(int(placeY)) $ " moves=" $ string(placeMoves) $ " note=" $ string(selNote != None)
+        $ " width=" $ string(int(ImageWindow().width)) $ " focus=" $ focusName);
+}
+
 // The screen's current note is the one Delete Note acts on.
 function SelectNote(PersonaImageNoteWindow note)
 {
@@ -154,9 +170,12 @@ function StartPlacing()
     if (!s.winImage.bShowNotes)
         s.chkShowNotes.PressButton();
     SelectNote(None);
-    placeX = s.winImage.width * 0.5;
-    placeY = s.winImage.height * 0.5;
+    placeX = s.winImage.imageSizeX * 0.5;
+    placeY = s.winImage.imageSizeY * 0.5;
+    placeMoves = 0;
+    bFocusLogged = false;
     bPlacing = true;
+    LogState("start");
 }
 
 function MovePlace(float dx, float dy)
@@ -166,8 +185,11 @@ function MovePlace(float dx, float dy)
     winImage = ImageWindow();
     if (winImage == None)
         return;
-    placeX = FClamp(placeX + dx, 0.0, winImage.width - PLACE_MARGIN);
-    placeY = FClamp(placeY + dy, 0.0, winImage.height - PLACE_MARGIN);
+    placeX = FClamp(placeX + dx, 0.0, winImage.imageSizeX - PLACE_MARGIN);
+    placeY = FClamp(placeY + dy, 0.0, winImage.imageSizeY - PLACE_MARGIN);
+    placeMoves++;
+    if (placeMoves == 1)
+        LogState("move");
 }
 
 // What PersonaImageWindow does when the image is clicked.
@@ -177,6 +199,7 @@ function PlaceNote()
     local DataVaultImageNote note;
     local PersonaImageNoteWindow winNote;
 
+    LogState("place");
     bPlacing = false;
     s = PersonaScreenImages(screen);
     if ((s == None) || (s.winImage == None) || (s.winImage.GetImage() == None))
@@ -233,6 +256,7 @@ function KeyboardClosed()
 
     note = kbdNote;
     kbdNote = None;
+    LogState("keyboard closed");
     if (!IsNoteLive(note) || (note.GetNote() == None))
         return;
     note.GetNote().noteText = note.GetText();
@@ -247,6 +271,16 @@ function NavTick(float deltaSeconds)
 {
     if ((selNote != None) && !IsNoteLive(selNote))
         selNote = None;
+    // Same as in GoalsNavController: the focus can come back to a note by itself.
+    if ((screen != None) && (PersonaImageNoteWindow(screen.GetFocusWindow()) != None)
+        && (ControllerRootWindow(screen.GetRootWindow()) != None)
+        && (ControllerRootWindow(screen.GetRootWindow()).cursorMode == 0))
+    {
+        if (!bFocusLogged)
+            LogState("focus on a note");
+        bFocusLogged = true;
+        ParkFocus();
+    }
 }
 
 // ----------------------------------------------------------------------
@@ -406,6 +440,7 @@ function bool HandleBack()
 {
     if (!bPlacing)
         return false;
+    LogState("cancel");
     bPlacing = false;
     return true;
 }

@@ -170,6 +170,11 @@ Then he looked for a way to delete a note: it had to be selected first, and noth
 one right away. Now the legend says how to choose a note, and Y is always there: it deletes the only note of the image, or, with
 several, selects one first to show which one is going away. Build 2.0.20, *to be checked*.
 
+The next one: after a first note, X shows the frame again for a second one, but it no longer moves. The cause is not proven. The
+likely one is that the game gives the keys back to the note just written, which then keeps them for itself, as on the Goals page.
+The build 2.0.21 takes them back at once, makes the frame larger than an empty note, and writes in the log what has the keys, in
+case that was not it. *To be checked*.
+
 ### Mistakes in the French dialogues
 
 Hiei- starts his run of the game, in French, and sees mistakes in the intro: "un nouvelle ère", "la ville mythique sur la
