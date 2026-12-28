@@ -35,7 +35,7 @@ function CreateSpeechWindow()
 
 function DisplayText(string text, Actor speakingActor)
 {
-    text = FixLine(FixVoiceLine(text));
+    text = FixSpeech(text, conPlay);
     if (bForcePlay)
         text = CutLine(text);
     Super.DisplayText(text, speakingActor);
@@ -43,41 +43,47 @@ function DisplayText(string text, Actor speakingActor)
 
 function AppendText(string text)
 {
-    Super.AppendText(FixLine(text));
+    Super.AppendText(FixSpeech(text, conPlay));
+}
+
+// Also for DXCHUDConWindowFirst, the sentences said without a conversation.
+static function string FixSpeech(string text, ConPlay play)
+{
+    return FixLine(FixVoiceLine(text, play));
 }
 
 // Whole lines of the translation which are not at their place: they do not say what is heard.
 // voiceLine is the conversation, the number of the recorded voice and the beginning of the
 // wrong text ("MoleConvos 269 Eh bien"), as the same text can be right somewhere else.
-function string FixVoiceLine(string text)
+static function string FixVoiceLine(string text, ConPlay play)
 {
     local int i;
     local string line;
     local ConEventSpeech speech;
 
-    if ((voiceLine[0] == "") || (conPlay == None) || (conPlay.con == None))
+    if ((Default.voiceLine[0] == "") || (play == None) || (play.con == None))
         return text;
-    speech = ConEventSpeech(conPlay.currentEvent);
+    speech = ConEventSpeech(play.currentEvent);
     if ((speech == None) || (speech.conSpeech == None))
         return text;
-    line = Caps(string(conPlay.con.conName) @ string(speech.conSpeech.soundID) @ text);
-    for (i = 0; (i < ArrayCount(voiceLine)) && (voiceLine[i] != ""); i++)
-        if (Left(line, Len(voiceLine[i])) == Caps(voiceLine[i]))
-            return voiceText[i];
+    line = Caps(string(play.con.conName) @ string(speech.conSpeech.soundID) @ text);
+    for (i = 0; (i < 64) && (Default.voiceLine[i] != ""); i++)
+        if (Left(line, Len(Default.voiceLine[i])) == Caps(Default.voiceLine[i]))
+            return Default.voiceText[i];
     return text;
 }
 
 // Mistakes in the translated dialogues of the game (in DXController.<lang>, this section):
 // corrected here when shown, the files of the translation are not modified.
-function string FixLine(string text)
+static function string FixLine(string text)
 {
     local int i, pos;
 
-    for (i = 0; (i < ArrayCount(fixFrom)) && (fixFrom[i] != ""); i++)
+    for (i = 0; (i < 64) && (Default.fixFrom[i] != ""); i++)
     {
-        pos = InStr(text, fixFrom[i]);
+        pos = InStr(text, Default.fixFrom[i]);
         if (pos >= 0)
-            text = Left(text, pos) $ fixTo[i] $ Mid(text, pos + Len(fixFrom[i]));
+            text = Left(text, pos) $ Default.fixTo[i] $ Mid(text, pos + Len(Default.fixFrom[i]));
     }
     return text;
 }

@@ -268,7 +268,8 @@ La liste complète, même les plus petits, en plus de ce que fait déjà DXContr
 - « Annuler changements » devient « Par défaut » dans tous les menus : c'est ce que fait vraiment ce bouton
 - « Claudication » devient « Balancement caméra » dans les options
 - Les écrans du mod en français, avec le patch de traduction française
-- Des fautes et des phrases manquantes des dialogues français corrigées, dans l'intro et les premiers niveaux pour l'instant
+- Des fautes et des phrases manquantes des dialogues français corrigées, surtout dans l'intro et la première mission
+- « Head shot! », « Distance bonus! », « You earned » et « XP - Next: », restés en anglais dans le jeu, traduits en français
 
 **Cheats, sans la console**
 

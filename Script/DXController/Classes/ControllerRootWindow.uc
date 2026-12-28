@@ -72,6 +72,7 @@ var MenuNavController activeNav;
 // Diagnostic: last reported top-screen class name from Tick, used to
 // emit a log line only on transitions (avoid per-frame spam).
 var string lastDiagTopName;
+var transient PersonaScreenBaseWindow titledScreen;   // see TranslateScreenTitles
 
 // Diagnostic: millisecond-of-day sampled at the previous Tick, for the
 // wall-clock frame-spike detector in Tick. LevelInfo's wall-clock fields
@@ -801,7 +802,76 @@ function Tick(float deltaSeconds)
     {
         HideShortcutLetters(topScreen);
         RenameResetButton(MenuUIWindow(topScreen));
+        TranslateScreenTitles(PersonaScreenBaseWindow(topScreen));
     }
+}
+
+// Messages written in English in the game's own code, whatever the language: "Head shot! 3 point
+// bonus", "Distance bonus! 2 points", "You earned". Nothing changes in English.
+function string TranslateMessage(string msg)
+{
+    local string part, points;
+    local int i;
+
+    if (Left(msg, 10) == "Head shot!")
+        part = "Head shot! % point bonus";
+    else if (Left(msg, 15) == "Distance bonus!")
+        part = "Distance bonus! % points";
+    else if (Left(msg, 11) == "You earned ")
+        return class'DXCText'.static.Tr("You earned ") $ Mid(msg, 11);
+    else
+        return msg;
+
+    i = InStr(part, "%");
+    points = string(int(Mid(msg, i)));
+    part = class'DXCText'.static.Tr(part);
+    i = InStr(part, "%");
+    return Left(part, i) $ points $ Mid(part, i + 1);
+}
+
+function bool ClientMessage(coerce string Msg, optional name Type, optional bool bBeep)
+{
+    return Super.ClientMessage(TranslateMessage(Msg), Type, bBeep);
+}
+
+// The same for "XP - Next:", on the augmentations screen of the Human Revolution style, and
+// the names of the augmentations the translation got wrong.
+function TranslateScreenTitles(PersonaScreenBaseWindow screen)
+{
+    local Window child, inner;
+    local PersonaTitleTextWindow title;
+    local Augmentation aug;
+    local DeusExPlayer player;
+    local string text, label;
+
+    if (screen == titledScreen)
+        return;
+    titledScreen = screen;
+    if (screen == None)
+        return;
+
+    player = DeusExPlayer(parentPawn);
+    if ((player != None) && (player.AugmentationSystem != None))
+        for (aug = player.AugmentationSystem.FirstAug; aug != None; aug = aug.next)
+        {
+            text = class'DXCConWindowActive'.static.FixLine(aug.AugmentationName);
+            if (text != aug.AugmentationName)
+                aug.AugmentationName = text;
+        }
+
+    label = class'DXCText'.static.Tr("XP - Next:");
+    if (label == "XP - Next:")
+        return;
+    for (child = screen.GetTopChild(); child != None; child = child.GetLowerSibling())
+        for (inner = child.GetTopChild(); inner != None; inner = inner.GetLowerSibling())
+        {
+            title = PersonaTitleTextWindow(inner);
+            if (title == None)
+                continue;
+            text = title.GetText();
+            if (Left(text, 10) == "XP - Next:")
+                title.SetText(label $ Mid(text, 10));
+        }
 }
 
 // The French translation of the game calls Restore Defaults "Annuler changements" (cancel the
@@ -1638,6 +1708,10 @@ event MutateNewChild(Window NewParent, out Class<Window> DesignatedClass)
     // Its French name was wrong.
     if (DesignatedClass == Class'DeusEx.MenuChoice_HeadBob')
         DesignatedClass = Class'DXCMenuChoice_HeadBob';
+
+    // Mistakes in the translated dialogues.
+    if (DesignatedClass == Class'DeusEx.HUDConWindowFirst')
+        DesignatedClass = Class'DXCHUDConWindowFirst';
 
     // Restore Defaults did nothing on these rows, or not the right thing.
     if (DesignatedClass == Class'DeusEx.MenuChoice_AlwaysRun')

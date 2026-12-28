@@ -150,4 +150,8 @@ defaultproperties
     english(113)=" -> slot "
     english(114)="currently: "
     english(115)="Restore Defaults"
+    english(116)="Head shot! % point bonus"
+    english(117)="Distance bonus! % points"
+    english(118)="You earned "
+    english(119)="XP - Next:"
 }

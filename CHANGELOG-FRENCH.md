@@ -1,8 +1,8 @@
 # Historique des modifications
 
-![La vendeuse d'armes de Liberty Island, avec sa phrase entière en français](docs/screenshots/v2.1/dialogue-corrected.jpg)
+![La secrétaire de Manderley, avec sa phrase entière en français](docs/screenshots/v2.1/janice-after.jpg)
 
-*La dernière nouveauté : des dialogues français manquants remis en place. Elle propose maintenant aussi les 30.06, donne son conseil, et a son propre nom.*
+*La dernière nouveauté : la secrétaire de Manderley souhaite enfin la bienvenue au bon moment, en français.*
 
 [English version](CHANGELOG.md) · [README en français](README-FRENCH.md)
 
@@ -137,8 +137,8 @@ Build 2.0.8, vérifié par Hiei- au menu principal, avec les cheats activés pui
 Hiei- commence sa partie, en français, et voit des fautes dans l'intro : « un nouvelle ère », « la ville mythique sur la
 Montage »... Il y en a sept, déjà présentes dans les fichiers français du jeu d'origine. « Primary unit » était aussi devenu
 « première équipe », alors que Page parle d'une seule personne. Le mod corrige ces phrases quand elles s'affichent, sans toucher
-aux fichiers de la traduction. Les fautes trouvées pendant la partie pourront s'ajouter à la liste. Pour l'instant, seules les
-conversations sont concernées, pas les messages radio. Build 2.0.9, vu pendant la partie.
+aux fichiers de la traduction. Les fautes trouvées pendant la partie pourront s'ajouter à la liste. Au début, seules les
+conversations étaient concernées ; depuis le build 2.0.14, les messages radio et les phrases dites en passant aussi. Build 2.0.9, vu pendant la partie.
 
 ### Plus de pluie en français, un bug de Revision
 
@@ -181,6 +181,30 @@ autre, le mod reconnaît ces répliques au numéro de la voix enregistrée. Buil
 Son nom aussi : la traduction appelle « SDF » tous les sans-abri du jeu, alors que l'anglais fait des différences. Elle
 s'appelle maintenant « Vagabonde » (Drifter Woman), les deux Hobo « Vagabond », et les quatre Homeless « Sans-abri ». Les
 autres, appelés simplement Bum, restent « SDF ». Build 2.0.13, vérifié pour elle.
+
+![La vendeuse d'armes de Liberty Island, avec sa phrase entière en français](docs/screenshots/v2.1/dialogue-corrected.jpg)
+
+### Une heure de vidéo
+
+Hiei- finit la mission 1 d'une traite, sur les cartes de Revision, en Moyen, et l'enregistre : une heure, une seule mort, et
+**tous les marqueurs justes** jusqu'au bateau. Il remarque seulement que la secrétaire de Manderley parle bizarrement : son
+« Bienvenue au QG de l'UNATCO » était passé dans la réplique suivante.
+
+| Avant | Après |
+|---|---|
+| ![Janice Reed, première phrase coupée](docs/screenshots/v2.1/janice-before.jpg) | ![La même phrase, entière](docs/screenshots/v2.1/janice-after.jpg) |
+
+La vidéo a ensuite été regardée, une image toutes les dix secondes, et a montré d'autres petites choses :
+
+- Trois fautes de plus dans les dialogues : Paul, le chef des terroristes, et JC devant Anna Navarre.
+- Des messages en anglais, écrits directement dans le code du jeu : « Head shot! », « Distance bonus! » et « You earned »
+  sont maintenant traduits.
+- « XP - Next: », sur l'écran des modifications en style Human Revolution, devient « XP - Suiv.: ». « Prochain » en entier
+  ne tenait pas dans l'onglet.
+- « Piratage rapideMKI » a retrouvé son espace.
+
+Quelques phrases raccourcies, plus loin dans le jeu, ont aussi été complétées. Build 2.0.14, **vérifié par Hiei-** pour
+la secrétaire et l'écran des modifications ; les autres seront vus pendant la suite de sa partie.
 
 ## v2.0 : la vue à couvert, le radar, et tout ce qui a commencé depuis la v1.5
 

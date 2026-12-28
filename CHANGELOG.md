@@ -1,8 +1,8 @@
 # Changelog
 
-![The arms dealer of Liberty Island, with her whole line in French](docs/screenshots/v2.1/dialogue-corrected.jpg)
+![Manderley's secretary, with her whole line in French](docs/screenshots/v2.1/janice-after.jpg)
 
-*The latest: missing French dialogues put back. She now offers the 30.06 ammo too, gives her advice, and has her own name.*
+*The latest: Manderley's secretary finally says welcome at the right moment, in French.*
 
 [Version française](CHANGELOG-FRENCH.md) · [README](README.md)
 
@@ -134,8 +134,8 @@ checked by Hiei- on the title screen, with the cheats on and off.
 Hiei- starts his run of the game, in French, and sees mistakes in the intro: "un nouvelle ère", "la ville mythique sur la
 Montage" (the City on the Hill had become an editing room)... Seven of them, already in the French files of the original
 game. "Primary unit" had also become "première équipe", a team, when Page means one person. The mod corrects these lines when
-they are shown, without touching the files of the translation. Mistakes found during the run can be added to the list. For now,
-only the conversations are covered, not the radio messages. Build 2.0.9, seen during the run.
+they are shown, without touching the files of the translation. Mistakes found during the run can be added to the list. At first,
+only the conversations were covered; since the build 2.0.14, so are the radio messages and the lines said in passing. Build 2.0.9, seen during the run.
 
 ### No more rain in French, a bug of Revision
 
@@ -177,6 +177,30 @@ another, the mod recognizes these lines by the number of the recorded voice. Bui
 Her name, too: the French translation calls all the homeless people of the game "SDF", when the English version makes a
 difference. She is now "Vagabonde" (Drifter Woman), the two Hobos are "Vagabond", and the four Homeless ones "Sans-abri". The
 others, simply called Bum, stay "SDF". Build 2.0.13, checked for her.
+
+![The arms dealer of Liberty Island, with her whole line in French](docs/screenshots/v2.1/dialogue-corrected.jpg)
+
+### One hour of video
+
+Hiei- finishes mission 1 in one go, on the maps of Revision, on Medium, and records it: one hour, a single death, and **every
+marker right** up to the boat. He only notices that Manderley's secretary talks strangely in French: her "Welcome to UNATCO
+HQ" had moved into her next line.
+
+| Before | After |
+|---|---|
+| ![Janice Reed, first line cut](docs/screenshots/v2.1/janice-before.jpg) | ![The same line, whole](docs/screenshots/v2.1/janice-after.jpg) |
+
+The video was then watched, one picture every ten seconds, and showed other small things:
+
+- Three more mistakes in the French dialogues: Paul, the terrorist commander, and JC in front of Anna Navarre.
+- Messages in English whatever the language, written in the game's own code: "Head shot!", "Distance bonus!" and "You
+  earned" are now translated.
+- "XP - Next:", on the augmentations screen of the Human Revolution style, becomes "XP - Suiv.:". The whole word did not
+  fit in the tab.
+- A missing space in the French name of an augmentation.
+
+A few shortened French lines, later in the game, were completed too. Build 2.0.14, **checked by Hiei-** for the secretary and
+the augmentations screen; the others will be seen during the rest of his run.
 
 ## v2.0: third-person cover, radar, and everything since v1.5 finished
 

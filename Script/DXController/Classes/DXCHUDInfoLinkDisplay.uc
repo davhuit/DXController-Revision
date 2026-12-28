@@ -3,6 +3,7 @@
 // keys of the keyboard and the mouse. With the gamepad in use, the text on screen
 // names its buttons instead; the voices cannot follow. The sentences are those of the
 // English game, then those of the French patch (DXM): anything else is left alone.
+// Mistakes in the translated messages are corrected first, see DXCConWindowActive.FixLine.
 // Swapped in by ControllerRootWindow.MutateNewChild.
 //=============================================================================
 class DXCHUDInfoLinkDisplay extends HUDInfoLinkDisplay;
@@ -12,12 +13,12 @@ var string padText[24];
 
 function DisplayText(string newText)
 {
-    Super.DisplayText(NameButtons(newText));
+    Super.DisplayText(NameButtons(class'DXCConWindowActive'.static.FixLine(newText)));
 }
 
 function AppendText(string newText)
 {
-    Super.AppendText(NameButtons(newText));
+    Super.AppendText(NameButtons(class'DXCConWindowActive'.static.FixLine(newText)));
 }
 
 function string NameButtons(string text)
