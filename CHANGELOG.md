@@ -1,10 +1,10 @@
 # Changelog
 
-| Before: *Invisible* already on, on the title screen | After |
+| The medical bot asks which augmentation to replace | Replaced |
 |---|---|
-| ![The Cheats page, Invisible on](docs/screenshots/v2.1/cheats-french.jpg) | ![The same page, Invisible off and greyed out](docs/screenshots/v2.1/cheats-french-2.0.8.jpg) |
+| ![Run Silent selected on the body, with A to replace and B to cancel](docs/screenshots/v2.1/medbot-replace.jpg) | ![Speed Enhancement installed in its place](docs/screenshots/v2.1/medbot-replaced.jpg) |
 
-*The latest: the Invisible cheat, shown as on when it was not. The pages are in French, also new.*
+*The latest: replacing an augmentation with the gamepad, in a game in French.*
 
 [Version française](CHANGELOG-FRENCH.md) · [README](README.md)
 
@@ -123,10 +123,13 @@ not only after a change of style: checked.
 
 ### Invisible, without the cheat
 
-On the title screen, Hiei- turned *Enable cheats* off, then on again: *Invisible* was already on (first picture at the
-top of this page). It was not the cheat. On the title screen and in the cutscenes, the game itself hides the player from
+On the title screen, Hiei- turned *Enable cheats* off, then on again: *Invisible* was already on (first picture). It was not the cheat. On the title screen and in the cutscenes, the game itself hides the player from
 everyone, and the row of the Cheats page shows the player's real state. It is now off and greyed out there. Build 2.0.8,
 checked by Hiei- on the title screen, with the cheats on and off.
+
+| Before: *Invisible* already on, on the title screen | After |
+|---|---|
+| ![The Cheats page, Invisible on](docs/screenshots/v2.1/cheats-french.jpg) | ![The same page, Invisible off and greyed out](docs/screenshots/v2.1/cheats-french-2.0.8.jpg) |
 
 ### Mistakes in the French dialogues
 
@@ -144,7 +147,8 @@ turned the rain off for real.
 
 All the other options of Revision were checked, down to the engine: they understand both words. But the mod itself made the
 same mistake twice: for the choice of the augmentation to replace at the medical bot, with the gamepad, and for a BioMod option
-which hides the crosshair of scoped weapons. All fixed in the build 2.0.10. **Weather checked by Hiei-**, the other two not yet.
+which hides the crosshair of scoped weapons. All fixed in the build 2.0.10. **Weather and medical
+bot checked by Hiei-** (pictures at the top of this page, in the BioMod style), the crosshair not yet.
 
 ## v2.0: third-person cover, radar, and everything since v1.5 finished
 

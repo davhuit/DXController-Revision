@@ -1,10 +1,10 @@
 # Historique des modifications
 
-| Avant : *Invisible* déjà activé, au menu principal | Après |
+| Le robot médical demande quelle modification remplacer | C'est fait |
 |---|---|
-| ![La page Cheats, Invisible activé](docs/screenshots/v2.1/cheats-french.jpg) | ![La même page, Invisible désactivé et grisé](docs/screenshots/v2.1/cheats-french-2.0.8.jpg) |
+| ![Course silencieuse choisie sur le corps, A pour remplacer et B pour annuler](docs/screenshots/v2.1/medbot-replace.jpg) | ![Amplificateur de vitesse installé à sa place](docs/screenshots/v2.1/medbot-replaced.jpg) |
 
-*La dernière nouveauté : le cheat Invisible, affiché comme activé alors qu'il ne l'était pas. Les pages en français sont nouvelles aussi.*
+*La dernière nouveauté : remplacer une modification à la manette, dans le jeu en français.*
 
 [English version](CHANGELOG.md) · [README en français](README-FRENCH.md)
 
@@ -126,10 +126,13 @@ New Vision, et plus seulement après un changement de style : vérifié.
 
 ### Invisible, sans le cheat
 
-Au menu principal, Hiei- a coupé puis remis *Activer les cheats* : *Invisible* était déjà activé (première image en haut
-de cette page). Ce n'était pas le cheat. Au menu principal et dans les cinématiques, le jeu cache lui-même le joueur à
+Au menu principal, Hiei- a coupé puis remis *Activer les cheats* : *Invisible* était déjà activé (première image). Ce n'était pas le cheat. Au menu principal et dans les cinématiques, le jeu cache lui-même le joueur à
 tout le monde, et la ligne de la page Cheats montre le vrai état du joueur. Elle y est maintenant désactivée et grisée.
 Build 2.0.8, vérifié par Hiei- au menu principal, avec les cheats activés puis coupés.
+
+| Avant : *Invisible* déjà activé, au menu principal | Après |
+|---|---|
+| ![La page Cheats, Invisible activé](docs/screenshots/v2.1/cheats-french.jpg) | ![La même page, Invisible désactivé et grisé](docs/screenshots/v2.1/cheats-french-2.0.8.jpg) |
 
 ### Des fautes dans les dialogues français
 
@@ -147,8 +150,8 @@ OK coupait alors la pluie pour de bon.
 
 Toutes les autres options de Revision ont été vérifiées, jusque dans le moteur : elles comprennent les deux. Mais le mod
 faisait lui-même la même erreur à deux endroits : pour le choix de la modification à remplacer au robot médical, à la manette,
-et pour une option de BioMod qui cache le viseur des armes à lunette. Tout est corrigé dans le build 2.0.10. **Météo vérifiée par
-Hiei-**, pas encore les deux autres.
+et pour une option de BioMod qui cache le viseur des armes à lunette. Tout est corrigé dans le build 2.0.10. **Météo et robot
+médical vérifiés par Hiei-** (images en haut de cette page, en style BioMod), pas encore le viseur.
 
 ## v2.0 : la vue à couvert, le radar, et tout ce qui a commencé depuis la v1.5
 
