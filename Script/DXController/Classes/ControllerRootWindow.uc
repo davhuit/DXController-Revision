@@ -798,7 +798,34 @@ function Tick(float deltaSeconds)
 
     // 5. Last, once the buttons have their final text for this frame.
     if (topScreen != None)
+    {
         HideShortcutLetters(topScreen);
+        RenameResetButton(MenuUIWindow(topScreen));
+    }
+}
+
+// The French translation of the game calls Restore Defaults "Annuler changements" (cancel the
+// changes), which is not what it does. Nothing changes in a language without its own text.
+function RenameResetButton(MenuUIWindow menu)
+{
+    local int i, action;
+    local string label;
+
+    if (menu == None)
+        return;
+    label = class'DXCText'.static.Tr("Restore Defaults");
+    if (label == "Restore Defaults")
+        return;
+    for (i = 0; i < ArrayCount(menu.actionButtons); i++)
+    {
+        action = menu.actionButtons[i].action;
+        if ((action == 3) && (menu.actionButtons[i].btn != None)       // MenuUIWindow's AB_Reset
+            && (menu.actionButtons[i].btn.buttonText != label))
+        {
+            menu.actionButtons[i].btn.buttonText = label;
+            menu.actionButtons[i].btn.AskParentForReconfigure();
+        }
+    }
 }
 
 // The keyboard shortcut is the underlined letter of a button. When the word does not have it,

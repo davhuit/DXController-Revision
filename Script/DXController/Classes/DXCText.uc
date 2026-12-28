@@ -149,4 +149,5 @@ defaultproperties
     english(112)="(empty)"
     english(113)=" -> slot "
     english(114)="currently: "
+    english(115)="Restore Defaults"
 }

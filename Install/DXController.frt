@@ -137,6 +137,7 @@ translated[111]="Tri : "
 translated[112]="(vide)"
 translated[113]=" -> raccourci "
 translated[114]="actuel : "
+translated[115]="Par défaut"
 
 [InvNavController]
 NoCompatibleWeaponLabel="Aucune arme compatible"
