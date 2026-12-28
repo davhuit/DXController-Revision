@@ -4,7 +4,7 @@
 
 > Nouveau dans la version 2.0.
 
-L'aim assist est **désactivé par défaut** : Settings > Controller > Gameplay Assists > Aim assist. Il ne marche qu'à la manette, tant que **LT** est tenu.
+L'aim assist est **désactivé par défaut** : Configuration > Manette > Aides de jeu > Aide à la visée (en anglais : Settings > Controller > Gameplay Assists > Aim assist). Il ne marche qu'à la manette, tant que **LT** est tenu.
 
 ## Ce qu'il change, et ce qu'il ne change pas
 
@@ -56,7 +56,7 @@ Au clavier et à la souris, ou à la manette sans LT, tout se joue exactement co
 
 **Lunette ajoutée à une arme :** LT accroche sans ouvrir la lunette. Un clic du stick droit en tenant LT l'ouvre ou la ferme ; relâcher LT la ferme. Un appui bref sur LT allume ou éteint le laser, s'il y en a un.
 
-**Third-person cover** (Gameplay Assists, désactivé par défaut) : en se penchant à un coin, LT accroche aussi, jusqu'à 30° du viseur. Sans LT, RT tire à l'aveugle : le tir part jusqu'à environ 3° à côté du viseur, avec toutes les armes sauf celles de mêlée.
+**Couverture en vue externe** (*Third-person cover*, dans Aides de jeu, désactivée par défaut) : en se penchant à un coin, LT accroche aussi, jusqu'à 30° du viseur. Sans LT, RT tire à l'aveugle : le tir part jusqu'à environ 3° à côté du viseur, avec toutes les armes sauf celles de mêlée.
 
 **Stands de tir** (entraînement, QG de l'UNATCO) : LT accroche aussi leurs cibles, aux mêmes distances. Pas avec les armes de mêlée.
 

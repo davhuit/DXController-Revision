@@ -17,17 +17,20 @@ version au moment de la sortie. Les autres versions ne sont pas prises en charge
 **Styles de jeu :** les cinq sont pris en charge (Normal, BioMod, Shifter, HumanRev et Vanilla). Le mod
 a été adapté à chacun quand il le fallait, puis testé en jeu (voir le [journal](CHANGELOG-FRENCH.md)).
 
+**Les noms des menus** sont ceux du jeu en français (patch de traduction de Revision), avec le nom anglais entre parenthèses la
+première fois. Les captures viennent du jeu en anglais.
+
 **Vous préférez le Deus Ex d'origine ?** Vous pouvez y jouer à travers Revision, et profiter quand même de tout ce que ce mod
 ajoute et que DXController n'a pas ([la liste](#tous-les-ajouts)). Avant de commencer une nouvelle partie, réglez :
 
-- **Gameplay Style** sur *Vanilla* (Settings > Game Options)
-- **Map Type** sur *Vanilla* (Settings > Game Options)
-- **Soundtrack** sur *Deus Ex* (Settings > Sound)
+- **Style de Gameplay** (*Gameplay Style*) sur *Vanilla* (Configuration > Options du jeu)
+- **Type de niveaux** (*Map Type*) sur *Original* (*Vanilla* en anglais ; Configuration > Options du jeu)
+- **Bande-son Revision** (*Soundtrack*) sur *Deus Ex* (Configuration > Son)
 
 Et pour les graphismes d'origine :
 
-- **New Vision**, les textures HD, sur *Disabled* (Settings > Display)
-- **HDTP**, les personnages et objets HD : *Global* sur *None* (Settings > HDTP Options)
+- **New Vision**, les textures HD, sur *Désactivé* (*Disabled* ; Configuration > Affichage)
+- **HDTP**, les personnages et objets HD : *Global* sur *None* (*HDTP Options*, dans Configuration)
 
 **Solo uniquement :** le multijoueur est laissé de côté volontairement, menus compris. Les serveurs de
 Revision vérifient l'interface de chaque joueur et déconnectent ceux dont elle est modifiée, ce que
@@ -188,26 +191,26 @@ La liste complète, même les plus petits, en plus de ce que fait déjà DXContr
 - RT tenu : le tir reprend tout seul après le rechargement
 - RT tenu avec des grenades : une seule est lancée par appui
 - Une arme avec lunette et laser : appui bref sur LT pour le laser, maintenu pour la lunette
-- Lunette ajoutée à une arme, avec l'aim assist : clic du stick droit en tenant LT pour l'ouvrir ou la fermer
+- Lunette ajoutée à une arme, avec l'aide à la visée : clic du stick droit en tenant LT pour l'ouvrir ou la fermer
 - Le clic du stick droit ne lâche plus l'arme en jeu
-- Entraînement : le texte des instructeurs donne les boutons de la manette (en anglais)
-- Entraînement, salle des mines : le texte dit aussi que LT peut viser les mines, si l'aim assist est activé
+- Entraînement : le texte des instructeurs donne les boutons de la manette (en anglais ; en français, pas encore essayé en jeu)
+- Entraînement, salle des mines : le texte dit aussi que LT peut viser les mines, si l'aide à la visée est activée
 
-**Gameplay Assists (au choix, tout est désactivé par défaut)**
+**Aides de jeu (*Gameplay Assists*, au choix, tout est désactivé par défaut)**
 
 - Coups de mêlée dans le dos plus fiables
 - Matraque dès le début de la partie
 - Trois niveaux de zoom pour le fusil de précision, le LAW et les jumelles
 - Avec ces niveaux de zoom, le zoom reste quand le gaz, le poison ou l'alcool fait trembler la vue, en BioMod, Shifter et Vanilla aussi
-- Aim assist avec LT, réglé arme par arme ; un coup de stick droit passe à la cible suivante
-- L'aim assist vise aussi les cibles des stands de tir et les mines posées aux murs
+- Aide à la visée avec LT, réglée arme par arme ; un coup de stick droit passe à la cible suivante
+- L'aide à la visée vise aussi les cibles des stands de tir et les mines posées aux murs
 - Couvert à la troisième personne, avec tir à l'aveugle
 - Medkit et biocell utilisés depuis la roue, sans lâcher l'arme
 - Roues des armes et des augmentations inversées
 - X ne range plus l'arme ; le clic du stick droit la range et la ressort
-- Objets au sol ramassés en marchant dessus, sauf ceux mis sur False dans le menu Item Refusal de Revision
-- Contenu des caisses cassées ramassé directement, sauf les objets refusés dans Item Refusal
-- Objets refusés dans le menu Item Refusal de Revision jamais pris, même au deuxième appui
+- Objets au sol ramassés en marchant dessus, sauf ceux exclus dans le menu Refus d'objets (*Item Refusal*) de Revision
+- Contenu des caisses cassées ramassé directement, sauf ceux exclus dans Refus d'objets
+- Objets exclus dans le menu Refus d'objets de Revision jamais pris, même au deuxième appui
 - Portes ouvertes directement quand on a la clé
 - Radar dans tous les styles de jeu, avec les caméras et les tourelles
 - Style HumanRev : le radar du mod à la place de celui de Revision, dès que vous avez les augmentations, avec une mémoire plus longue : 30 secondes au lieu de 10, et 60 au lieu de 20 avec l'augmentation de mémoire, la même valeur que le radar des autres styles
@@ -216,7 +219,7 @@ La liste complète, même les plus petits, en plus de ce que fait déjà DXContr
 
 - Choisir l'arme ou l'objet déjà en main le range
 - Choisir un objet allumé (Tech Goggles, HazMat, armures...) l'éteint, sauf en Vanilla
-- Le centre de la roue l'indique : PUT AWAY ou TURN OFF
+- Le centre de la roue l'indique : RANGER ou ETEINDRE
 - La roue des augmentations marche aussi en HumanRev
 
 **Inventaire et menu du personnage**
@@ -231,7 +234,7 @@ La liste complète, même les plus petits, en plus de ce que fait déjà DXContr
 **Ordinateurs, ATM et robot médical**
 
 - Y lance le piratage, avec son icône à côté du bouton Hack
-- X remplit un identifiant ou un numéro de compte déjà dans vos notes, puis A connecte. Il faut activer Password Manager, dans la page Revision des options
+- X remplit un identifiant ou un numéro de compte déjà dans vos notes, puis A connecte. Il faut activer le Gestionnaire de mots de passe (*Password Manager*), dans la page Revision des options
 - A ajoute un e-mail ou un bulletin au datavault (style HumanRev : avec l'augmentation Email Downloads, comme le demande le jeu)
 - Start valide un champ et passe au suivant, et ferme le clavier virtuel
 - Robot médical : LB / RB ou la croix pour changer d'onglet, Exit compris
@@ -246,17 +249,17 @@ La liste complète, même les plus petits, en plus de ce que fait déjà DXContr
 - Load Game et Save Game : le stick droit passe d'une sauvegarde à l'autre, plus vite quand on le pousse plus loin, et LT / RT avancent par page
 - HDTP Options : avec Global sur None ou All, les autres lignes montrent ce qui s'applique vraiment, en gris
 - La légende va à une place libre quand le menu prend toute la hauteur de l'écran
-- Reset to Defaults sur les pages Controller, Autosave, Gameplay Modifiers et Lay-D Denton
+- Par défaut (*Restore Defaults*) sur les pages Manette, Sauvegarde auto, Modificateurs de jeu et Lay-D Denton
 - Difficulté Unrealistic accessible avec X, sur Realistic (Biomod et Shifter)
 - Luminosité : réglage plus fluide, avec un message quand il faut attendre
-- Y passe de la page Controller à Gameplay Assists, puis à Cheats
+- Y passe de la page Manette à Aides de jeu, puis à Cheats
 - Légende des boutons sur tous ces écrans
 - Version du mod en bas du menu principal
 - Les écrans du mod en français, avec le patch de traduction française
 
 **Cheats, sans la console**
 
-- God mode, Ghost, Invisible, Amphibious, vue à la troisième personne, munitions illimitées, compétences, points et crédits
+- Mode Dieu, Fantôme, Invisible, Amphibie, vue externe, munitions illimitées, compétences, points et crédits
 - Aller à n'importe quel niveau de l'histoire
 - Choix de la vague en Survival
 - Armes, modifications, objets et augmentations un par un, ou tous d'un coup
@@ -301,47 +304,49 @@ de ce dépôt (pas sur le projet DXController d'origine), avec :
 Seules les sauvegardes d'une nouvelle partie lancée avec le mod, sur la **version anglaise** du jeu, sont prises en
 charge (voir [Sauvegardes](#sauvegardes)).
 
-## Gameplay Assists
+<a id="gameplay-assists"></a>
 
-Des options sur leur propre page : Settings > Controller > **Gameplay Assists** (**Y** sur la page Controller).
+## Aides de jeu (Gameplay Assists)
+
+Des options sur leur propre page : Configuration > Manette > **Aides de jeu** (**Y** sur la page Manette).
 Elles sont toutes **désactivées par défaut** : sans elles, le jeu se joue comme avant (seul le radar du style HumanRev est
 remplacé dans tous les cas).
 
 ![Adam Jensen dans Human Revolution et JC Denton dans Revision avec le mod, tous deux à couvert](docs/screenshots/v2.0/adam-and-jc.jpg)
 
-Deux pages, LB / RB passent de l'une à l'autre. Restore Defaults remet toutes les options sur Off d'un coup, depuis l'une
+Deux pages, LB / RB passent de l'une à l'autre. Par défaut (*Restore Defaults*) désactive toutes les options d'un coup, depuis l'une
 ou l'autre :
 
 | Page 1 | Page 2 |
 |---|---|
-| ![La première page de Gameplay Assists, ici avec presque tout activé](docs/screenshots/v2.0/gameplay-assists.jpg) | ![La deuxième page : ce qui va dans l'inventaire](docs/screenshots/v2.0/gameplay-assists-2.jpg) |
+| ![La première page des Aides de jeu, ici avec presque tout activé](docs/screenshots/v2.0/gameplay-assists.jpg) | ![La deuxième page : ce qui va dans l'inventaire](docs/screenshots/v2.0/gameplay-assists-2.jpg) |
 
 | Option | Effet |
 |---|---|
-| Melee back assist | Les coups dans le dos de quelqu'un qui ne vous a pas remarqué ne demandent plus de viser avec précision. Petites armes de mêlée seulement, pas sur les boss. Aussi au clavier et à la souris |
-| Start with a baton | Les nouvelles parties commencent avec une matraque |
-| Sniper zoom levels | Trois niveaux de zoom pour le fusil de précision, le LAW et les jumelles, avec la croix haut / bas ou la molette |
-| Aim assist | Maintenir LT pour viser la cible la plus proche et la suivre. Chaque arme a ses réglages : voir la [page de l'aim assist](AIM-ASSIST-FRENCH.md) |
-| Third-person cover | À l'arrêt près d'un coin, maintenir la croix à gauche ou à droite pour regarder derrière en restant caché, vu de l'extérieur comme dans Human Revolution. LT sort et vise, RT seul tire à l'aveugle. Accroupi, la tête de JC peut dépasser d'un muret à l'écran : les gardes ne se fient pas au dessin, seulement à la place qu'il occupe vraiment, qui est plus basse |
-| Quick medkit and cell | Roue des armes ouverte (LB tenu), X utilise un medkit et Y une biocell |
-| Swap wheels | LB ouvre la roue des augmentations et RB celle des armes, au lieu de l'inverse. Quick medkit and cell suit la roue des armes. Rien ne change dans les menus |
-| Keep weapon in hand | X ne range plus l'arme quand rien n'est à portée : on peut le marteler pour ramasser les objets. Un clic du stick droit range l'arme, un autre la ressort |
-| Automatic keys | Une porte verrouillée s'ouvre directement si vous avez sa clé, sans prendre le porte-clés en main. Il peut toujours servir à la reverrouiller. Aussi au clavier et à la souris |
-| Radar | Ceux que vous avez déjà vus et ceux qui en ont après vous, à votre étage. Gris : calme, orange : cherche, rouge : attaque, vert : allié. Les caméras et les tourelles aussi. Dans le style HumanRev, le radar vient des augmentations : celui-ci remplace celui de Revision dès que vous les avez, et il n'y a rien à choisir ici. Il montre aussi les autres étages, en plus foncé, et sans Radar Identify Friend Foe tout le monde est gris, alliés compris. Ceux qui sont calmes y restent 30 secondes au lieu de 10, et 60 au lieu de 20 avec Radar Memory Time Upgrade : une fois amélioré, il a la même mémoire que le radar des autres styles |
-| Walk over to pick up | Marcher sur un objet au sol, ou juste devant, le ramasse. Pas ce qui est sur une table, ce que vous venez de lâcher, ce qui appartient à quelqu'un, ni ce qui est exclu dans le menu Item Refusal de Revision : X les prend toujours (voir Strict Item Refusal). Les corps sont toujours à fouiller. Aussi au clavier et à la souris |
-| Loot broken crates | Le contenu d'une caisse, d'un carton ou d'une poubelle cassés à portée de main, avec n'importe quelle arme, va directement dans l'inventaire. Il reste par terre s'il n'y a pas la place, si vous l'avez cassée de plus loin, ou s'il est refusé dans le menu Item Refusal de Revision. Aussi au clavier et à la souris |
-| Strict Item Refusal | Pour les réglages Item Refusal de Revision (Settings > Revision). Le jeu prend quand même un objet refusé au deuxième appui, ou tout de suite si vous en avez déjà un. Avec cette option, jamais : X le laisse là, et la fouille d'un corps aussi. Une arme refusée que vous avez déjà donne quand même ses munitions. Aussi au clavier et à la souris |
+| **Coups dans le dos** (*Melee back assist*) | Les coups dans le dos de quelqu'un qui ne vous a pas remarqué ne demandent plus de viser avec précision. Petites armes de mêlée seulement, pas sur les boss. Aussi au clavier et à la souris |
+| **Matraque au départ** (*Start with a baton*) | Les nouvelles parties commencent avec une matraque |
+| **Zooms de la lunette** (*Sniper zoom levels*) | Trois niveaux de zoom pour le fusil de précision, le LAW et les jumelles, avec la croix haut / bas ou la molette |
+| **Aide à la visée** (*Aim assist*) | Maintenir LT pour viser la cible la plus proche et la suivre. Chaque arme a ses réglages : voir la [page de l'aide à la visée](AIM-ASSIST-FRENCH.md) |
+| **Couverture en vue externe** (*Third-person cover*) | À l'arrêt près d'un coin, maintenir la croix à gauche ou à droite pour regarder derrière en restant caché, vu de l'extérieur comme dans Human Revolution. LT sort et vise, RT seul tire à l'aveugle. Accroupi, la tête de JC peut dépasser d'un muret à l'écran : les gardes ne se fient pas au dessin, seulement à la place qu'il occupe vraiment, qui est plus basse |
+| **Soins rapides** (*Quick medkit and cell*) | Roue des armes ouverte (LB tenu), X utilise un medkit et Y une biocell |
+| **Inverser les roues** (*Swap wheels*) | LB ouvre la roue des augmentations et RB celle des armes, au lieu de l'inverse. Soins rapides suit la roue des armes. Rien ne change dans les menus |
+| **Garder l'arme en main** (*Keep weapon in hand*) | X ne range plus l'arme quand rien n'est à portée : on peut le marteler pour ramasser les objets. Un clic du stick droit range l'arme, un autre la ressort |
+| **Clés automatiques** (*Automatic keys*) | Une porte verrouillée s'ouvre directement si vous avez sa clé, sans prendre le porte-clés en main. Il peut toujours servir à la reverrouiller. Aussi au clavier et à la souris |
+| **Radar** | Ceux que vous avez déjà vus et ceux qui en ont après vous, à votre étage. Gris : calme, orange : cherche, rouge : attaque, vert : allié. Les caméras et les tourelles aussi. Dans le style HumanRev, le radar vient des augmentations : celui-ci remplace celui de Revision dès que vous les avez, et il n'y a rien à choisir ici. Il montre aussi les autres étages, en plus foncé, et sans Radar Identify Friend Foe tout le monde est gris, alliés compris. Ceux qui sont calmes y restent 30 secondes au lieu de 10, et 60 au lieu de 20 avec Radar Memory Time Upgrade : une fois amélioré, il a la même mémoire que le radar des autres styles |
+| **Ramasser en marchant** (*Walk over to pick up*) | Marcher sur un objet au sol, ou juste devant, le ramasse. Pas ce qui est sur une table, ce que vous venez de lâcher, ce qui appartient à quelqu'un, ni ce qui est exclu dans le menu Refus d'objets de Revision : X les prend toujours (voir Refus d'objets strict). Les corps sont toujours à fouiller. Aussi au clavier et à la souris |
+| **Butin des caisses** (*Loot broken crates*) | Le contenu d'une caisse, d'un carton ou d'une poubelle cassés à portée de main, avec n'importe quelle arme, va directement dans l'inventaire. Il reste par terre s'il n'y a pas la place, si vous l'avez cassée de plus loin, ou s'il est refusé dans le menu Refus d'objets de Revision. Aussi au clavier et à la souris |
+| **Refus d'objets strict** (*Strict Item Refusal*) | Pour les réglages Refus d'objets de Revision (Configuration > Revision). Le jeu prend quand même un objet refusé au deuxième appui, ou tout de suite si vous en avez déjà un. Avec cette option, jamais : X le laisse là, et la fouille d'un corps aussi. Une arme refusée que vous avez déjà donne quand même ses munitions. Aussi au clavier et à la souris |
 
 ![Le couvert à la troisième personne et le radar : un garde, une caméra et une tourelle](docs/screenshots/v2.0/cover-and-radar.jpg)
 
-Le bouton **Cheats** de ces pages (Y) ouvre les cheats du jeu dans des menus : god mode, ghost, armes, objets,
+Le bouton **Cheats** de ces pages (Y) ouvre les cheats du jeu dans des menus : mode Dieu, fantôme, armes, objets,
 augmentations une par une, niveaux... En utiliser un bloque les succès pour la partie en cours, comme avec la console.
-**Enable cheats** tout seul ne bloque rien, mais tant qu'il est sur On, les nouvelles sauvegardes portent la mention
-« CHEATS ENABLED », même sans aucun cheat utilisé : pensez à le remettre sur Off ensuite.
+**Activer les cheats** tout seul ne bloque rien, mais tant qu'il est activé, les nouvelles sauvegardes portent la mention
+« CHEATS ACTIVES », même sans aucun cheat utilisé : pensez à le désactiver ensuite.
 
 ## Jouer depuis un canapé
 
-Le texte est trop petit de là où vous êtes ? Mettez **Settings > Display > UI Scaling** sur **Dynamic**. Cette option de
+Le texte est trop petit de là où vous êtes ? Mettez **Configuration > Affichage > Mise à l'échelle UI** (*UI Scaling*) sur **Dynamique**. Cette option de
 Revision agrandit les menus, le HUD et les dialogues, le double en 1920x1080. Sur les
 pages les plus longues, la légende se déplace alors, pour ne pas cacher les boutons.
 
@@ -349,8 +354,7 @@ pages les plus longues, la légende se déplace alors, pour ne pas cacher les bo
 
 ## Commandes par défaut
 
-**La visée va trop vite ?** La sensibilité du stick droit est de 0.40 par défaut (Settings > Controller > Right stick
-sensitivity). Hiei- joue à **0.25** avec une manette Xbox One, et le conseille : les petits gestes sont plus précis.
+**La visée va trop vite ?** La sensibilité du stick droit est de 0.40 par défaut (Configuration > Manette > Sensibilité (stick droit)). Hiei- joue à **0.25** avec une manette Xbox One, et le conseille : les petits gestes sont plus précis.
 
 Les commandes de DXController, plus les ajouts de ce portage (marqués *portage*).
 
@@ -361,12 +365,12 @@ Les commandes de DXController, plus les ajouts de ce portage (marqués *portage*
 | Stick gauche | Se déplacer (la vitesse suit l'inclinaison : marche, puis course) |
 | Stick droit | Regarder |
 | A / B / X / Y | Sauter / Recharger / Utiliser / Changer de munitions |
-| RT / LT | Tirer / Lunette (maintenir) ou laser (bascule ; appui bref si l'arme a aussi une lunette, ou avec l'aim assist) |
-| LB (maintenir) | Roue des armes et objets ; choisir ce qui est déjà en main le range, ou l'éteint s'il est allumé (*portage*) ; avec l'option Quick medkit and cell, X utilise un medkit et Y une biocell (*portage*). Avec l'option Swap wheels : roue des augmentations (*portage*) |
-| RB (maintenir) | Roue des augmentations. Avec l'option Swap wheels : roue des armes et objets (*portage*) |
+| RT / LT | Tirer / Lunette (maintenir) ou laser (bascule ; appui bref si l'arme a aussi une lunette, ou avec l'aide à la visée) |
+| LB (maintenir) | Roue des armes et objets ; choisir ce qui est déjà en main le range, ou l'éteint s'il est allumé (*portage*) ; avec l'option Soins rapides, X utilise un medkit et Y une biocell (*portage*). Avec l'option Inverser les roues : roue des augmentations (*portage*) |
+| RB (maintenir) | Roue des augmentations. Avec l'option Inverser les roues : roue des armes et objets (*portage*) |
 | Clic stick gauche | S'accroupir (maintenir, ou bascule selon le réglage du jeu) |
-| Clic stick droit | Dans l'inventaire, lâcher l'objet sélectionné ; en jeu, en tenant LT avec l'aim assist activé, ouvrir / fermer une lunette ajoutée à l'arme ; avec l'option Keep weapon in hand, ranger l'objet en main ou le ressortir (*portage*) |
-| Croix directionnelle | Emplacements 1 à 4 de la ceinture ; à l'arrêt, maintenir gauche / droite pour se pencher, en première personne ou, avec l'option Third-person cover, vu de l'extérieur (*portage*) |
+| Clic stick droit | Dans l'inventaire, lâcher l'objet sélectionné ; en jeu, en tenant LT avec l'aide à la visée activée, ouvrir / fermer une lunette ajoutée à l'arme ; avec l'option Garder l'arme en main, ranger l'objet en main ou le ressortir (*portage*) |
+| Croix directionnelle | Emplacements 1 à 4 de la ceinture ; à l'arrêt, maintenir gauche / droite pour se pencher, en première personne ou, avec l'option Couverture en vue externe, vu de l'extérieur (*portage*) |
 | Back / Start | Menu du personnage (bascule, rouvre le dernier onglet) / Menu principal |
 
 **Dans les menus et les écrans** (une aide en bas de l'écran indique les boutons disponibles)
