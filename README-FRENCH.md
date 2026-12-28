@@ -266,6 +266,7 @@ La liste complète, même les plus petits, en plus de ce que fait déjà DXContr
 - Textes d'aide de plus de deux lignes plus jamais coupés : le cadre s'agrandit avec eux
 - Les lettres du clavier entre parenthèses après certains boutons, comme « Retour au jeu (B) », ne sont plus affichées
 - « Annuler changements » devient « Par défaut » dans tous les menus : c'est ce que fait vraiment ce bouton
+- « Claudication » devient « Balancement caméra » dans les options
 - Les écrans du mod en français, avec le patch de traduction française
 - Quelques fautes des dialogues français corrigées, dans l'intro pour l'instant
 

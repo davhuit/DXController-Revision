@@ -38,6 +38,10 @@ waitText="PATIENTEZ..."
 BothTitle="Style de jeu et cartes"
 BothMessage="Pour changer le style de jeu et les cartes, il faut redémarrer le jeu. A FAIRE UNIQUEMENT AVANT DE COMMENCER UNE NOUVELLE PARTIE. Voulez-vous redémarrer le jeu ?"
 
+[DXCMenuChoice_HeadBob]
+actionText="|&Balancement caméra"
+helpText="Si cette option est activée, la caméra monte et descend légèrement lorsque vous marchez."
+
 [DXCMenuSettings]
 ControllerButtonName="Manette"
 AutoSaveButtonName="Sauvegarde auto"

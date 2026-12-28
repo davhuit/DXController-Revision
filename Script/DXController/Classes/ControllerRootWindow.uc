@@ -1635,6 +1635,10 @@ event MutateNewChild(Window NewParent, out Class<Window> DesignatedClass)
     if (DesignatedClass == Class'Revision.RevMenuChoice_Weather')
         DesignatedClass = Class'DXCMenuChoice_Weather';
 
+    // Its French name was wrong.
+    if (DesignatedClass == Class'DeusEx.MenuChoice_HeadBob')
+        DesignatedClass = Class'DXCMenuChoice_HeadBob';
+
     // Restore Defaults did nothing on these rows, or not the right thing.
     if (DesignatedClass == Class'DeusEx.MenuChoice_AlwaysRun')
         DesignatedClass = Class'DXCMenuChoice_AlwaysRun';

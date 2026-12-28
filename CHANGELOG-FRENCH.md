@@ -1,10 +1,8 @@
 # Historique des modifications
 
-| Le robot médical demande quelle modification remplacer | C'est fait |
-|---|---|
-| ![Course silencieuse choisie sur le corps, A pour remplacer et B pour annuler](docs/screenshots/v2.1/medbot-replace.jpg) | ![Amplificateur de vitesse installé à sa place](docs/screenshots/v2.1/medbot-replaced.jpg) |
+![La page Options en français](docs/screenshots/v2.1/options-french.jpg)
 
-*La dernière nouveauté : remplacer une modification à la manette, dans le jeu en français.*
+*La dernière nouveauté : la page Options en français, avec la pluie revenue, « Par défaut », « Balancement caméra », et plus de lettres entre parenthèses.*
 
 [English version](CHANGELOG.md) · [README en français](README-FRENCH.md)
 
@@ -151,7 +149,16 @@ OK coupait alors la pluie pour de bon.
 Toutes les autres options de Revision ont été vérifiées, jusque dans le moteur : elles comprennent les deux. Mais le mod
 faisait lui-même la même erreur à deux endroits : pour le choix de la modification à remplacer au robot médical, à la manette,
 et pour une option de BioMod qui cache le viseur des armes à lunette. Tout est corrigé dans le build 2.0.10. **Météo et robot
-médical vérifiés par Hiei-** (images en haut de cette page, en style BioMod), pas encore le viseur.
+médical vérifiés par Hiei-** (images ci-dessous, en style BioMod), pas encore le viseur.
+
+| Le robot médical demande quelle modification remplacer | C'est fait |
+|---|---|
+| ![Course silencieuse choisie sur le corps, A pour remplacer et B pour annuler](docs/screenshots/v2.1/medbot-replace.jpg) | ![Amplificateur de vitesse installé à sa place](docs/screenshots/v2.1/medbot-replaced.jpg) |
+
+### Une caméra qui boite
+
+*Player Bob*, la caméra qui monte et descend en marchant, s'appelait « Claudication » en français, ce qui veut dire boiter.
+Hiei- s'est demandé ce que c'était. Avec le mod, c'est « Balancement caméra ». Build 2.0.11, vérifié.
 
 ## v2.0 : la vue à couvert, le radar, et tout ce qui a commencé depuis la v1.5
 

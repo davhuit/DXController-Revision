@@ -1,10 +1,8 @@
 # Changelog
 
-| The medical bot asks which augmentation to replace | Replaced |
-|---|---|
-| ![Run Silent selected on the body, with A to replace and B to cancel](docs/screenshots/v2.1/medbot-replace.jpg) | ![Speed Enhancement installed in its place](docs/screenshots/v2.1/medbot-replaced.jpg) |
+![The Options page in French](docs/screenshots/v2.1/options-french.jpg)
 
-*The latest: replacing an augmentation with the gamepad, in a game in French.*
+*The latest: the Options page in French, with the rain back, Restore Defaults and Player Bob renamed, and no more letters in brackets.*
 
 [Version française](CHANGELOG-FRENCH.md) · [README](README.md)
 
@@ -148,7 +146,16 @@ turned the rain off for real.
 All the other options of Revision were checked, down to the engine: they understand both words. But the mod itself made the
 same mistake twice: for the choice of the augmentation to replace at the medical bot, with the gamepad, and for a BioMod option
 which hides the crosshair of scoped weapons. All fixed in the build 2.0.10. **Weather and medical
-bot checked by Hiei-** (pictures at the top of this page, in the BioMod style), the crosshair not yet.
+bot checked by Hiei-** (pictures below, in the BioMod style), the crosshair not yet.
+
+| The medical bot asks which augmentation to replace | Replaced |
+|---|---|
+| ![Run Silent selected on the body, with A to replace and B to cancel](docs/screenshots/v2.1/medbot-replace.jpg) | ![Speed Enhancement installed in its place](docs/screenshots/v2.1/medbot-replaced.jpg) |
+
+### A limping camera
+
+*Player Bob*, the camera going up and down while walking, was called "Claudication" in French, which means limping. Hiei-
+wondered what it was. With the mod, it is "Balancement caméra". Build 2.0.11, checked.
 
 ## v2.0: third-person cover, radar, and everything since v1.5 finished
 
