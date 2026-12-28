@@ -170,10 +170,10 @@ Then he looked for a way to delete a note: it had to be selected first, and noth
 one right away. Now the legend says how to choose a note, and Y is always there: it deletes the only note of the image, or, with
 several, selects one first to show which one is going away. Build 2.0.20, *to be checked*.
 
-The next one: after a first note, X shows the frame again for a second one, but it no longer moves. The cause is not proven. The
-likely one is that the game gives the keys back to the note just written, which then keeps them for itself, as on the Goals page.
-The build 2.0.21 takes them back at once, makes the frame larger than an empty note, and writes in the log what has the keys, in
-case that was not it. *To be checked*.
+Then a false alarm: for a second note, the frame no longer moved. Hiei- was using the left stick, when only the D-pad and the right
+stick worked. The build 2.0.21 had gone after another cause, the keys kept by the note just written, and only leaves a larger
+frame and a precaution. But the left stick is the natural one to move something, so it works too since the build 2.0.22, *to be
+checked*.
 
 ### Mistakes in the French dialogues
 

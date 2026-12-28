@@ -10,7 +10,7 @@
 // D-pad up/down walks lstImages one row at a time with wrap-around.
 //
 // Revision port: the notes on the images, which needed the mouse. X adds one:
-// a small frame moves over the image (D-pad or right stick), A writes the note
+// a small frame moves over the image (D-pad or either stick), A writes the note
 // there with the on-screen keyboard, B gives up. D-pad left/right goes from one
 // note of the image to the next; then A edits it and Y deletes it. Without a
 // note selected, A is the Show Notes checkbox, and Y deletes the only note, or
@@ -19,7 +19,7 @@
 class ImagesNavController extends MenuNavController;
 
 const PLACE_STEP   = 8.0;       // D-pad, in pixels of the image
-const PLACE_SPEED  = 0.012;     // right stick
+const PLACE_SPEED  = 0.012;     // sticks
 const PLACE_MARGIN = 20.0;      // from the right and bottom edges
 const PLACE_SIZE   = 14.0;      // larger than a new note's frame, not to mix them up
 
@@ -374,6 +374,14 @@ function bool HandleScrollX(float rx)
     return true;
 }
 
+function bool HandleLeftStick(float lx, float ly)
+{
+    if (!bPlacing)
+        return false;
+    MovePlace(lx * PLACE_SPEED, -ly * PLACE_SPEED);
+    return true;
+}
+
 // ----------------------------------------------------------------------
 // GetFocusedRect — the place of a new note, or the selected note.
 //
@@ -450,7 +458,7 @@ function BuildHints()
     if (bPlacing)
     {
         AddHint("dpad", "Move");
-        AddHint("rs", "Move");
+        AddHint("ls", "Move");
         AddHint("a", "Place");
         AddHint("b", "Cancel");
         return;

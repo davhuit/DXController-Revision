@@ -391,11 +391,17 @@ event bool KeyEvent(EInputKey Key, EInputAction Action, FLOAT Delta)
         if (Key == IK_JoyX)
         {
             OnGamepadLeftStick(Delta, GamepadStickY);
+            root = ControllerRootWindow(p.rootWindow);
+            if (root != None && root.activeNav != None)
+                return root.activeNav.HandleLeftStick(Delta, 0.0);
             return false;
         }
         if (Key == IK_JoyY)
         {
             OnGamepadLeftStick(GamepadStickX, Delta);
+            root = ControllerRootWindow(p.rootWindow);
+            if (root != None && root.activeNav != None)
+                return root.activeNav.HandleLeftStick(0.0, Delta);
             return false;
         }
         if (Key == IK_JoyU || Key == IK_JoyV)

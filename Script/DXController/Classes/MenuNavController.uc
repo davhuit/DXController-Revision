@@ -121,6 +121,13 @@ function bool HandleScrollX(float rx)
     return false;
 }
 
+// Revision port: L-stick, one axis per call, the other is 0. Raw values, up is positive.
+// Return true to consume.
+function bool HandleLeftStick(float lx, float ly)
+{
+    return false;
+}
+
 // Analog trigger. side: 0 = LT (IK_JoyZ), 1 = RT (IK_JoyR). value is the
 // raw axis value. Return true to consume — ControllerConsole then skips
 // its UI-foreground force-zero and suppresses binding dispatch.
