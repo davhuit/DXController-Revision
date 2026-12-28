@@ -168,12 +168,12 @@ build 2.0.19.
 
 Then he looked for a way to delete a note: it had to be selected first, and nothing said so, when the mouse can delete the last
 one right away. Now the legend says how to choose a note, and Y is always there: it deletes the only note of the image, or, with
-several, selects one first to show which one is going away. Build 2.0.20, *to be checked*.
+several, selects one first to show which one is going away. Build 2.0.20.
 
 Then a false alarm: for a second note, the frame no longer moved. Hiei- was using the left stick, when only the D-pad and the right
 stick worked. The build 2.0.21 had gone after another cause, the keys kept by the note just written, and only leaves a larger
-frame and a precaution. But the left stick is the natural one to move something, so it works too since the build 2.0.22, *to be
-checked*.
+frame and a precaution. But the left stick is the natural one to move something, so it works too since the build 2.0.22,
+with which he wrote three notes in a row.
 
 ### Mistakes in the French dialogues
 

@@ -173,12 +173,13 @@ moyen de les faire revenir. Corrigé dans le build 2.0.19.
 
 Il a ensuite cherché comment supprimer une note : il fallait d'abord la choisir, et rien ne le disait, alors qu'à la souris la
 dernière s'efface directement. Maintenant, la légende dit comment choisir une note, et Y est toujours là : il supprime la seule
-note de l'image, ou, s'il y en a plusieurs, en choisit d'abord une pour montrer laquelle va partir. Build 2.0.20, *à vérifier*.
+note de l'image, ou, s'il y en a plusieurs, en choisit d'abord une pour montrer laquelle va partir. Build 2.0.20.
 
 Puis une fausse alerte : pour une deuxième note, le cadre ne bougeait plus. Hiei- utilisait le stick gauche, alors que seuls la
 croix et le stick droit marchaient. Le build 2.0.21 cherchait une autre cause, les touches gardées par la note qui vient d'être
 écrite : il n'en reste qu'un cadre plus grand et une précaution. Mais le stick gauche est le plus naturel pour déplacer quelque
-chose : il marche donc aussi depuis le build 2.0.22, *à vérifier*.
+chose : il marche donc aussi depuis le build 2.0.22, avec lequel il a écrit trois notes
+de suite.
 
 ### Des fautes dans les dialogues français
 
