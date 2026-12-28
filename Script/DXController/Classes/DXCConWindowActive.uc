@@ -132,6 +132,9 @@ function RehideCursorOnGamepad()
 
 function AddButton(ConChoiceWindow newButton)
 {
+    // The answers too; the button already has its text here.
+    if ((newButton != None) && (fixFrom[0] != ""))
+        newButton.SetText(FixLine(newButton.GetText()));
     Super.AddButton(newButton);
     RehideCursorOnGamepad();
 }

@@ -194,6 +194,13 @@ keeps the original screens. Build 2.0.23, *to be checked*. The file itself is no
 
 There is no chapter VII or XIII: the original game skips these numbers, nothing is missing.
 
+### The boy of Battery Park
+
+Hiei- asks if his dialogues, at the start of the second mission, had been checked. Not really: Claude had only seen a few of his
+lines in a video, and had mixed him up with another boy of the same mission. All his texts have now been compared with the English
+ones: nothing is missing, and only two small mistakes are corrected. One of them is in an answer of JC to choose, and the mod did
+not correct the answers yet: it does now. Build 2.0.24, *to be checked*.
+
 ### Mistakes in the French dialogues
 
 Hiei- starts his run of the game, in French, and sees mistakes in the intro: "un nouvelle ère", "la ville mythique sur la

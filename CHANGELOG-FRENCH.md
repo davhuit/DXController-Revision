@@ -201,6 +201,13 @@ fichier, garde les écrans d'origine. Build 2.0.23, *à vérifier*. Le fichier l
 
 Il n'y a pas de chapitre VII ni XIII : le jeu d'origine saute ces numéros, il ne manque rien.
 
+### L'enfant de Battery Park
+
+Hiei- demande si ses dialogues, au début de la deuxième mission, ont été vérifiés. Pas vraiment : Claude n'en avait vu que
+quelques phrases dans une vidéo, et l'avait confondu avec un autre enfant de la même mission. Tous ses textes ont maintenant été
+comparés avec l'anglais : rien ne manque, et il n'y avait que deux petites fautes à corriger. L'une est dans une réponse de JC à
+choisir, et le mod ne corrigeait pas encore les réponses : il le fait maintenant. Build 2.0.24, *à vérifier*.
+
 ### Des fautes dans les dialogues français
 
 Hiei- commence sa partie, en français, et voit des fautes dans l'intro : « un nouvelle ère », « la ville mythique sur la
