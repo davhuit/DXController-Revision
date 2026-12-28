@@ -96,7 +96,7 @@ the patch does. It takes one more file, `DXController.frt`, which a game in Engl
 - **The training.** The mod replaces the keyboard keys named by the instructors with the buttons of the gamepad, but it
   was looking for the English sentences. It now knows the French ones too. *Checked on the text files, not in game yet.*
 - **Help texts cut.** The frame at the bottom of the menus holds two lines, and French needs more for some options, such
-  as Gameplay Style. The frame now grows with the text. *Not seen in game yet.*
+  as Gameplay Style. The frame now grows with the text.
 - **A button over another one.** Seen by Hiei- on his screenshots: on both Gameplay Assists pages, Next Page or Back Page covered the
   "O" of OK. The patch calls Restore Defaults "Annuler changements" (cancel the changes): too long, and not what
   it does. With the mod, it becomes "Par défaut" in every menu, those of Revision included.
@@ -104,9 +104,10 @@ the patch does. It takes one more file, `DXController.frt`, which a game in Engl
   patch adds it behind when the French word does not have it. "Charger (L)" even had two, and Hiei- noticed that
   Alt+C is the one that works: the L was a leftover. English has a few too, "Equip (U)". Hiei-: this is a gamepad
   mod, they can go, and without the mod the patch still shows them. The mod hides them in every menu,
-  without touching the files of the patch; the shortcuts themselves should still work.
+  without touching the files of the patch; the shortcuts themselves should still work (*not checked*).
 
-The first two are in the build 2.0.6, the last two in the 2.0.7, **written but not tried yet**.
+The first two are in the build 2.0.6, the last two in the 2.0.7. **Checked by Hiei-** in the menus, in French, with a clean log;
+only the training is left to try.
 
 **Smaller things, along the way.** Two goals in sight side by side: the label of one goes to the left instead of covering
 the icon of the other (*to be checked*). And the game now writes its log after a change of maps alone, or of New Vision,
