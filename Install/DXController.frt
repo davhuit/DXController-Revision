@@ -281,6 +281,7 @@ translated[117]="Bonus de distance : % points"
 translated[118]="Vous avez gagné "
 translated[119]="XP - Suiv.:"
 translated[120]="Cacher les notes"
+translated[121]="Choisir une note"
 
 [InvNavController]
 NoCompatibleWeaponLabel="Aucune arme compatible"

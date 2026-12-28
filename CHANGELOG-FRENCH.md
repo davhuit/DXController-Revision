@@ -169,7 +169,11 @@ A la modifie, Y la supprime. Une note laissée vide disparaît.
 
 Build 2.0.18, où Hiei- a écrit celle du haut de la page, et trouvé deux erreurs. Sans note choisie, A les affiche ou les cache
 toutes : la légende disait toujours « Voir les notes », même pour les cacher, et une fois cachées, le bouton A disparaissait, sans
-moyen de les faire revenir. Corrigé dans le build 2.0.19, *à vérifier*.
+moyen de les faire revenir. Corrigé dans le build 2.0.19.
+
+Il a ensuite cherché comment supprimer une note : il fallait d'abord la choisir, et rien ne le disait, alors qu'à la souris la
+dernière s'efface directement. Maintenant, la légende dit comment choisir une note, et Y est toujours là : il supprime la seule
+note de l'image, ou, s'il y en a plusieurs, en choisit d'abord une pour montrer laquelle va partir. Build 2.0.20, *à vérifier*.
 
 ### Des fautes dans les dialogues français
 

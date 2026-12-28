@@ -155,4 +155,5 @@ defaultproperties
     english(118)="You earned "
     english(119)="XP - Next:"
     english(120)="Hide notes"
+    english(121)="Choose a note"
 }

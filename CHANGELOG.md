@@ -164,7 +164,11 @@ note left empty goes away.
 
 Build 2.0.18, where Hiei- wrote the one above, and found two mistakes. With no note selected, A shows or hides them all: the
 legend always said "Show notes", even to hide them, and once hidden, A was gone, with no way to bring them back. Fixed in the
-build 2.0.19, *to be checked*.
+build 2.0.19.
+
+Then he looked for a way to delete a note: it had to be selected first, and nothing said so, when the mouse can delete the last
+one right away. Now the legend says how to choose a note, and Y is always there: it deletes the only note of the image, or, with
+several, selects one first to show which one is going away. Build 2.0.20, *to be checked*.
 
 ### Mistakes in the French dialogues
 

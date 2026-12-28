@@ -13,7 +13,8 @@
 // a small frame moves over the image (D-pad or right stick), A writes the note
 // there with the on-screen keyboard, B gives up. D-pad left/right goes from one
 // note of the image to the next; then A edits it and Y deletes it. Without a
-// note selected, A is the Show Notes checkbox.
+// note selected, A is the Show Notes checkbox, and Y deletes the only note, or
+// selects one first.
 //=============================================================================
 class ImagesNavController extends MenuNavController;
 
@@ -195,6 +196,27 @@ function PlaceNote()
     EditNote(winNote);
 }
 
+// None selected: the only note, as the mouse does with the last one used. With several, one is
+// only selected, to see which one goes away.
+function PressDelete()
+{
+    local PersonaImageNoteWindow last;
+
+    if (!IsNoteLive(selNote))
+    {
+        selNote = None;
+        if ((ImageWindow() == None) || !ImageWindow().bShowNotes)
+            return;
+        last = NextNote(None, -1);
+        if (last == None)
+            return;
+        SelectNote(last);
+        if (NextNote(last, -1) != None)
+            return;
+    }
+    DeleteSelectedNote();
+}
+
 function DeleteSelectedNote()
 {
     if (!IsNoteLive(selNote))
@@ -364,7 +386,7 @@ function bool HandleActivate(byte button)
     if (button == 202)
         StartPlacing();
     else if (button == 203)
-        DeleteSelectedNote();
+        PressDelete();
     else if (button == 200)
     {
         if (IsNoteLive(selNote))
@@ -398,6 +420,8 @@ function BuildHints()
         AddHint("b", "Cancel");
         return;
     }
+    if ((NextNote(None, 1) != None) && ImageWindow().bShowNotes)
+        AddHint("dpad", "Choose a note");
     if (IsNoteLive(selNote))
     {
         AddHint("a", "Edit note");
@@ -415,6 +439,8 @@ function BuildHints()
         }
         if ((ImageWindow() != None) && (ImageWindow().GetImage() != None))
             AddHint("x", "New note");
+        if ((NextNote(None, 1) != None) && ImageWindow().bShowNotes)
+            AddHint("y", "Delete note");
     }
     AddHint("lb", "Prev tab");
     AddHint("rb", "Next tab");
