@@ -1,10 +1,10 @@
 # Historique des modifications
 
-| Avant | Après |
+| Avant | Après, avec le patch de traduction française |
 |---|---|
-| ![Le QG de l'UNATCO, sans marqueurs](docs/screenshots/v2.1/markers-off.jpg) | ![Le même endroit, avec les objectifs à l'écran et sur le radar](docs/screenshots/v2.1/markers-on.jpg) |
+| ![La page Gameplay Assists en anglais](docs/screenshots/v2.0/gameplay-assists.jpg) | ![La même page en français](docs/screenshots/v2.1/gameplay-assists-french.jpg) |
 
-*La dernière nouveauté : les marqueurs d'objectifs, en cours.*
+*La dernière nouveauté : le mod en français, pour ceux qui jouent avec le patch de traduction française.*
 
 [English version](CHANGELOG.md) · [README en français](README-FRENCH.md)
 
@@ -22,6 +22,10 @@ Commencée le 27 décembre, juste après la sortie de la v2.0, sur la branche `o
 n'est encore dans une release. Cette partie s'écrit au fur et à mesure, tests compris, avec ce qui n'a pas marché.
 
 ### Savoir où aller, comme dans Human Revolution
+
+| Avant | Après |
+|---|---|
+| ![Le QG de l'UNATCO, sans marqueurs](docs/screenshots/v2.1/markers-off.jpg) | ![Le même endroit, avec les objectifs à l'écran et sur le radar](docs/screenshots/v2.1/markers-on.jpg) |
 
 Une idée de Hiei-, qui ne connaît pas le jeu par cœur : les objectifs de *Deus Ex* ne sont que des textes, et rien ne
 montre où ils se trouvent. Dans *Human Revolution*, un marqueur le fait. *Marqueurs d'objectifs* (*Objective markers*),
@@ -59,7 +63,7 @@ par cœur : tout ce qui servira aux autres niveaux se règle donc là.
 Un deuxième passage, sur toute la mission, en a trouvé d'autres. Corrigé dans le build 2.0.1 :
 
 - **Le mauvais étage.** Au QG de l'UNATCO, Anna Navarre avait une croix depuis le Level 2, alors qu'elle est au Level 1,
-  et Manderley aussi depuis l'étage au-dessus de lui. On le voit sur l'image tout en haut de cette page : S1, c'est Anna, et sa
+  et Manderley aussi depuis l'étage au-dessus de lui. On le voit sur l'image plus haut : S1, c'est Anna, et sa
   croix devrait être un triangle. Les étages du QG sont proches, environ 2 mètres entre Manderley et la salle de pause,
   et le mod en voulait 3. Il comparait aussi le milieu des corps, et Manderley est assis, sur une estrade.
   Il compare maintenant le sol sous chacun, avec des hauteurs lues dans les sauvegardes de Hiei-. **Vérifié**
@@ -94,6 +98,10 @@ des fichiers de langue, mais les écrans du mod restaient en anglais au milieu. 
 descriptions, messages, légendes, roues, radar et clavier à l'écran, avec les mots de la version française officielle de
 *Deus Ex*, comme le patch. Il faut un fichier de plus, `DXController.frt`, qu'un jeu en anglais ignore.
 Dans cette page, les versions plus anciennes gardent les noms anglais : les menus du mod l'étaient encore.
+
+| Le menu principal, sans les lettres entre parenthèses | Les cheats |
+|---|---|
+| ![Le menu principal en français](docs/screenshots/v2.1/main-menu-french.jpg) | ![La page Cheats en français](docs/screenshots/v2.1/cheats-french.jpg) |
 
 - **L'entraînement.** Le mod remplace les touches du clavier citées par les instructeurs par les boutons de la manette,
   mais il cherchait les phrases anglaises. Il connaît maintenant aussi les françaises. *Vérifié sur les fichiers de

@@ -1,10 +1,10 @@
 # Changelog
 
-| Before | After |
+| Before | After, with the French translation patch |
 |---|---|
-| ![The UNATCO HQ, without markers](docs/screenshots/v2.1/markers-off.jpg) | ![The same place, with the goals on screen and on the radar](docs/screenshots/v2.1/markers-on.jpg) |
+| ![The Gameplay Assists page in English](docs/screenshots/v2.0/gameplay-assists.jpg) | ![The same page in French](docs/screenshots/v2.1/gameplay-assists-french.jpg) |
 
-*The latest: objective markers, in progress.*
+*The latest: the mod in French, for the players who use the French translation patch.*
 
 [Version française](CHANGELOG-FRENCH.md) · [README](README.md)
 
@@ -22,6 +22,10 @@ Started on December 27, right after the release of v2.0, on the `objective-marke
 release yet. This part is written along the way, tests included, with what went wrong.
 
 ### Where to go, as in Human Revolution
+
+| Before | After |
+|---|---|
+| ![The UNATCO HQ, without markers](docs/screenshots/v2.1/markers-off.jpg) | ![The same place, with the goals on screen and on the radar](docs/screenshots/v2.1/markers-on.jpg) |
 
 An idea of Hiei-'s, who does not know the game by heart: the goals of *Deus Ex* are only texts, and nothing shows
 where they are. In *Human Revolution*, a marker does. *Objective markers*, on the second Gameplay Assists page, is
@@ -59,7 +63,7 @@ now, so everything that will serve for the other levels is settled there.
 A second run, on the whole mission, found more. Fixed in the build 2.0.1:
 
 - **The wrong floor.** In the UNATCO HQ, Anna Navarre had a cross from Level 2, though she is on Level 1, and so did
-  Manderley from the floor above him. It can be seen in the picture at the top of this page: S1 is Anna, and her cross should
+  Manderley from the floor above him. It can be seen in the picture above: S1 is Anna, and her cross should
   be a triangle. The floors of the HQ are close together, about 2 metres between Manderley and the break room, and the mod
   wanted 3. It also compared the middle of the bodies, and Manderley is sitting, on a platform. Now it compares
   the floor under each one, with heights read in Hiei-'s saves. **Checked** on a new visit of the HQ: no more
@@ -92,6 +96,10 @@ For his own run of the game, in French, Hiei- installed the French translation p
 language files, but the mod's own screens stayed in English in the middle. They are now translated: menus, descriptions,
 messages, legends, wheels, radar and virtual keyboard, with the words of the official French version of *Deus Ex*, as
 the patch does. It takes one more file, `DXController.frt`, which a game in English ignores.
+
+| The main menu, without the letters in brackets | The cheats |
+|---|---|
+| ![The main menu in French](docs/screenshots/v2.1/main-menu-french.jpg) | ![The Cheats page in French](docs/screenshots/v2.1/cheats-french.jpg) |
 
 - **The training.** The mod replaces the keyboard keys named by the instructors with the buttons of the gamepad, but it
   was looking for the English sentences. It now knows the French ones too. *Checked on the text files, not in game yet.*
