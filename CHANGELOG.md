@@ -99,7 +99,7 @@ the patch does. It takes one more file, `DXController.frt`, which a game in Engl
   as Gameplay Style. The frame now grows with the text. *Not seen in game yet.*
 - **A button over another one.** Seen by Hiei- on his screenshots: on both Gameplay Assists pages, Next Page or Back Page covered the
   "O" of OK. The patch calls Restore Defaults "Annuler changements" (cancel the changes): too long, and not what
-  it does. On the mod's pages, it becomes "Par défaut".
+  it does. With the mod, it becomes "Par défaut" in every menu, those of Revision included.
 - **Letters in brackets.** "Charger (L)", "Retour au jeu (B)": the underlined letter is the keyboard shortcut, and the
   patch adds it behind when the French word does not have it. English has a few too, "Equip (U)". Hiei-: this is a gamepad
   mod, they can go, and without the mod the patch still shows them. The mod hides them in every menu,
