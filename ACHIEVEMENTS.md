@@ -67,10 +67,10 @@ Each press plays one of two tunes, at random, and only one of them unlocks the a
 |---|---|
 | **Primary Objective Focus** | Finish the statue in under 3 minutes of play time. |
 | **Not So Fast, J.C.** | Deal with the commander, dead or spared, without having talked to Paul first. |
-| **As Ordered** | Talk to the NSF commander at the top of the statue and leave him unharmed. |
+| **As Ordered** | Top of the statue: give the NSF commander the second answer ("Tell me about the shipment..."). |
 | **Over the Line** | Kill the NSF commander. |
 | **Change of Heart** \* | Win peacefully with the commander, then kill him anyway. |
-| **All Bark, No Bite** | Attack the commander but let him live, then finish the mission with Paul. |
+| **All Bark, No Bite** | Give the commander the first answer ("Except send YOU back to the people..."), leave him alive and conscious, then talk to Paul outside, before entering the HQ. |
 | **AM I BEING DETAINED** | Knock out nearly every NSF on the island, without killing them: 42 on Easy and Medium, 45 on Hard and Realistic. |
 | **Orbital Bombardment** | From the top of the statue, kill one of the terrorists on the dock. |
 | **No Regard For Authority** | Have an assault rifle after injuring or killing the trooper guarding the prisoner. |

@@ -67,10 +67,10 @@ Chaque appui joue au hasard l'un des deux airs, et un seul débloque le succès.
 |---|---|
 | **Primary Objective Focus** | Terminez la statue en moins de 3 minutes de jeu. |
 | **Not So Fast, J.C.** | Réglez le cas du commandant, mort ou épargné, sans avoir parlé à Paul avant. |
-| **As Ordered** | Parlez au commandant NSF en haut de la statue et laissez-le indemne. |
+| **As Ordered** | En haut de la statue, choisissez la deuxième réponse face au commandant NSF (« Parlez-moi de la cargaison... »). |
 | **Over the Line** | Tuez le commandant NSF. |
 | **Change of Heart** \* | Réglez l'affaire en paix avec le commandant, puis tuez-le quand même. |
-| **All Bark, No Bite** | Attaquez le commandant mais laissez-le en vie, puis terminez la mission avec Paul. |
+| **All Bark, No Bite** | Choisissez la première réponse face au commandant (« Si ce n'est VOUS renvoyer au peuple... »), laissez-le vivant et conscient, puis parlez à Paul dehors, avant d'entrer au QG. |
 | **AM I BEING DETAINED** | Assommez presque tous les NSF de l'île, sans les tuer : 42 en Facile et Moyen, 45 en Difficile et Réaliste. |
 | **Orbital Bombardment** | Depuis le haut de la statue, tuez un des terroristes du quai. |
 | **No Regard For Authority** | Ayez un fusil d'assaut après avoir blessé ou tué le soldat qui garde le prisonnier. |
