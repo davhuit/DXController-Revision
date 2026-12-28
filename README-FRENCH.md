@@ -18,7 +18,7 @@ version au moment de la sortie. Les autres versions ne sont pas prises en charge
 a été adapté à chacun quand il le fallait, puis testé en jeu (voir le [journal](CHANGELOG-FRENCH.md)).
 
 **Les noms des menus** sont ceux du jeu en français (patch de traduction de Revision), avec le nom anglais entre parenthèses la
-première fois. Les captures viennent du jeu en anglais.
+première fois. Quelques captures viennent encore du jeu en anglais.
 
 **Vous préférez le Deus Ex d'origine ?** Vous pouvez y jouer à travers Revision, et profiter quand même de tout ce que ce mod
 ajoute et que DXController n'a pas ([la liste](#tous-les-ajouts)). Avant de commencer une nouvelle partie, réglez :
@@ -322,7 +322,7 @@ ou l'autre :
 
 | Page 1 | Page 2 |
 |---|---|
-| ![La première page des Aides de jeu, ici avec presque tout activé](docs/screenshots/v2.0/gameplay-assists.jpg) | ![La deuxième page : ce qui va dans l'inventaire](docs/screenshots/v2.0/gameplay-assists-2.jpg) |
+| ![La première page des Aides de jeu, ici avec presque tout activé](docs/screenshots/v2.1/gameplay-assists-french.jpg) | ![La deuxième page : ce qui va dans l'inventaire, et les marqueurs d'objectifs](docs/screenshots/v2.1/gameplay-assists-2-french.jpg) |
 
 | Option | Effet |
 |---|---|
