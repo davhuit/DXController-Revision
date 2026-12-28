@@ -24,8 +24,8 @@ n'est encore dans une release. Cette partie s'écrit au fur et à mesure, tests 
 ### Savoir où aller, comme dans Human Revolution
 
 Une idée de Hiei-, qui ne connaît pas le jeu par cœur : les objectifs de *Deus Ex* ne sont que des textes, et rien ne
-montre où ils se trouvent. Dans *Human Revolution*, un marqueur le fait. *Objective markers*, sur la deuxième page de
-Gameplay Assists, est **désactivé par défaut**, et marche aussi au clavier et à la souris.
+montre où ils se trouvent. Dans *Human Revolution*, un marqueur le fait. *Marqueurs d'objectifs* (*Objective markers*),
+sur la deuxième page des Aides de jeu (*Gameplay Assists*), est **désactivé par défaut**, et marche aussi au clavier et à la souris.
 
 - **Doré** pour les objectifs principaux (M1, M2...), **bleu** pour les secondaires (S1, S2...), avec la distance en
   mètres. Les numéros suivent la liste de l'écran Goals, l'objectif le plus récent en premier : ils **peuvent donc
@@ -36,7 +36,7 @@ Gameplay Assists, est **désactivé par défaut**, et marche aussi au clavier et
 - Hors de vue, le marqueur glisse sur un ovale autour du réticule, avec une petite flèche qui dit où tourner. L'ovale
   a été mesuré sur des captures de Human Revolution.
 - Le radar montre les mêmes icônes.
-- Au choix : tous (*All*), les principaux (*Primary*) ou les secondaires (*Secondary*).
+- Au choix : *Tous* (*All*), *Principal* (*Primary*) ou *Secondaire* (*Secondary*).
 
 **Comment il trouve l'endroit.** Les fichiers du jeu disent quand chaque objectif commence et finit, mais pas où il se
 trouve. Le mod vise un personnage, un objet ou une porte vers une autre carte, pas un point fixe. Un marqueur suit donc
@@ -93,6 +93,7 @@ Pour sa propre partie, en français, Hiei- a installé le patch de traduction fr
 des fichiers de langue, mais les écrans du mod restaient en anglais au milieu. Ils sont maintenant traduits : menus,
 descriptions, messages, légendes, roues, radar et clavier à l'écran, avec les mots de la version française officielle de
 *Deus Ex*, comme le patch. Il faut un fichier de plus, `DXController.frt`, qu'un jeu en anglais ignore.
+Dans cette page, les versions plus anciennes gardent les noms anglais : les menus du mod l'étaient encore.
 
 - **L'entraînement.** Le mod remplace les touches du clavier citées par les instructeurs par les boutons de la manette,
   mais il cherchait les phrases anglaises. Il connaît maintenant aussi les françaises. *Vérifié sur les fichiers de
