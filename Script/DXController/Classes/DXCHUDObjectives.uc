@@ -147,6 +147,7 @@ function bool FindSpot(name goalName, out vector spot)
         // Mission 1, headquarters.
         case 'ReportToBase':
         case 'ReportToManderley':
+        case 'SeeManderley':
         case 'Briefing':
             return AtExit("UNATCOHQ", spot) || AtPawn('JosephManderley', spot);
         case 'MedicalCheckup':
@@ -248,12 +249,59 @@ function bool AtExit(string map, out vector spot)
     return bFound;
 }
 
+// Where a marker is on the screen (x, y), and its direction from the centre as a part of the oval
+// (dx, dy). False when it is out of sight: then on the oval itself.
+function bool Locate(int i, vector eye, out float x, out float y, out float dx, out float dy)
+{
+    local vector offset;
+    local rotator turn;
+    local float dist;
+    local bool bSeen;
+
+    offset = (spots[i] - eye) << Player.ViewRotation;       // X ahead, Y to the right, Z up
+    bSeen = (offset.X > 0) && ConvertVectorToCoordinates(spots[i], x, y);
+    if (bSeen)
+    {
+        dx = (x - width * 0.5) / (width * OVAL_X);
+        dy = (y - height * 0.5) / (height * OVAL_Y);
+    }
+    else
+    {
+        // How much to turn and to look up. Not the view's axes: for what is behind, they
+        // swap up and down with the slightest look at the floor.
+        turn = rotator(spots[i] - eye);
+        dx = SignedAngle(turn.Yaw - Player.ViewRotation.Yaw) * Cos(SignedAngle(turn.Pitch) * Pi / 32768.0)
+            / (width * OVAL_X);
+        dy = -SignedAngle(turn.Pitch - Player.ViewRotation.Pitch) / (height * OVAL_Y);
+    }
+    dist = Sqrt(dx * dx + dy * dy);
+    if (!bSeen || (dist > 1.0))
+    {
+        bSeen = False;
+        if (dist < 0.000001)
+        {
+            dx = 0;
+            dy = 1;
+        }
+        else
+        {
+            dx /= dist;
+            dy /= dist;
+        }
+        x = width * (0.5 + dx * OVAL_X);
+        y = height * (0.5 + dy * OVAL_Y);
+    }
+    return bSeen;
+}
+
 event DrawWindow(GC gc)
 {
     local vector offset, eye;
     local rotator turn;
-    local float x, y, dx, dy, dist, labelX, labelY;
+    local float x, y, dx, dy, labelX, labelY;
     local float usedX[12], usedY[12];
+    local float seenX[12], seenY[12];
+    local byte bInSight[12];
     local float s, size, labelW, labelH;
     local bool bSeen;
     local int i, j, k, placed;
@@ -275,45 +323,20 @@ event DrawWindow(GC gc)
 
     eye = Player.Location;
     eye.Z += Player.BaseEyeHeight;
+    for (i = 0; i < markCount; i++)
+        if (Locate(i, eye, x, y, dx, dy))
+        {
+            bInSight[i] = 1;
+            seenX[i] = x;
+            seenY[i] = y;
+        }
+
     // Those in sight first: they keep their place next to their icon, and the others, whose icon
     // moves with the label, go around them.
     for (k = 0; k < markCount * 2; k++)
     {
         i = k % markCount;
-        // Where it is, from the centre, as a part of the oval.
-        offset = (spots[i] - eye) << Player.ViewRotation;       // X ahead, Y to the right, Z up
-        bSeen = (offset.X > 0) && ConvertVectorToCoordinates(spots[i], x, y);
-        if (bSeen)
-        {
-            dx = (x - width * 0.5) / (width * OVAL_X);
-            dy = (y - height * 0.5) / (height * OVAL_Y);
-        }
-        else
-        {
-            // How much to turn and to look up. Not the view's axes: for what is behind, they
-            // swap up and down with the slightest look at the floor.
-            turn = rotator(spots[i] - eye);
-            dx = SignedAngle(turn.Yaw - Player.ViewRotation.Yaw) * Cos(SignedAngle(turn.Pitch) * Pi / 32768.0)
-                / (width * OVAL_X);
-            dy = -SignedAngle(turn.Pitch - Player.ViewRotation.Pitch) / (height * OVAL_Y);
-        }
-        dist = Sqrt(dx * dx + dy * dy);
-        if (!bSeen || (dist > 1.0))
-        {
-            bSeen = False;
-            if (dist < 0.000001)
-            {
-                dx = 0;
-                dy = 1;
-            }
-            else
-            {
-                dx /= dist;
-                dy /= dist;
-            }
-            x = width * (0.5 + dx * OVAL_X);
-            y = height * (0.5 + dy * OVAL_Y);
-        }
+        bSeen = Locate(i, eye, x, y, dx, dy);
         if (bSeen != (k < markCount))
             continue;
         bMarkSeen = bSeen;
@@ -327,6 +350,15 @@ event DrawWindow(GC gc)
             labelX = int(x - LABEL_GAP * s - labelW);
         else
             labelX = int(x + LABEL_GAP * s);
+        // Side by side: not over the icon of the next one.
+        if (bSeen && (labelX > x) && (x - LABEL_GAP * s - labelW > width * 0.2))
+            for (j = 0; j < markCount; j++)
+                if ((j != i) && (bInSight[j] != 0) && (seenX[j] > x) && (seenX[j] - ICON * s * 0.5 < labelX + labelW)
+                    && (Abs(seenY[j] - y) < labelH))
+                {
+                    labelX = int(x - LABEL_GAP * s - labelW);
+                    break;
+                }
         labelY = int(y - labelH * 0.5);
         for (j = 0; j < placed; j++)
             if ((Abs(labelX - usedX[j]) < labelW + ICON * s) && (Abs(labelY - usedY[j]) < labelH + 2.0))

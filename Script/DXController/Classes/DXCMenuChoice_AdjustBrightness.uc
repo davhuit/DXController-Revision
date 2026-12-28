@@ -18,7 +18,7 @@ var float flushTimer;           // 0: nothing to reload
 var int framesLeft;             // after the reload, before the message goes
 var bool bWaiting;
 var TextWindow winMessage;
-var string waitText;
+var localized string waitText;
 var color colMessage;
 
 function LoadSetting()

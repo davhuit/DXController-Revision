@@ -36,7 +36,8 @@ fait ce mod. Pour jouer en ligne, remettez d'abord les lignes ini d'origine (voi
 
 **Traductions :** rapidement testé avec le patch de traduction française de Revision, et tout
 semble fonctionner (le patch n'ajoute que des fichiers de traduction et ne touche pas aux
-paquets de code du jeu). Les écrans et les aides propres au mod restent en anglais.
+paquets de code du jeu). Les écrans du mod sont aussi en français, avec un fichier de plus,
+[`DXController.frt`](Install/DXController.frt), à copier à côté de `DXController.u` : un jeu en anglais l'ignore.
 **Les rapports de bugs ne sont acceptés que pour la version anglaise du jeu.**
 
 ## Crédits
@@ -251,6 +252,7 @@ La liste complète, même les plus petits, en plus de ce que fait déjà DXContr
 - Y passe de la page Controller à Gameplay Assists, puis à Cheats
 - Légende des boutons sur tous ces écrans
 - Version du mod en bas du menu principal
+- Les écrans du mod en français, avec le patch de traduction française
 
 **Cheats, sans la console**
 

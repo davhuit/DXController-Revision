@@ -38,7 +38,7 @@ const ALERT_ATTACK  = 2;
 // This radar rather than Revision's.
 var bool bOurs;
 var bool bAugInfo;              // see UpdateAugInfo
-var string infoRange, infoColours, infoMemory;
+var localized string infoRange, infoColours, infoMemory;
 
 // What it shows. Human Revolution style: from the augmentations.
 var bool bAugs;                 // that style
@@ -199,9 +199,9 @@ function DrawRadar(GC gc)
     gc.DrawTexture(0, LABEL_H, BOX_W, BOX_H, 0, 0, Texture'DXController.RadarFrame');
 
     if (highest == ALERT_ATTACK)
-        DrawLabel(gc, "HOSTILE", colAttack);
+        DrawLabel(gc, class'DXCText'.static.Tr("HOSTILE"), colAttack);
     else if (highest == ALERT_SEARCH)
-        DrawLabel(gc, "ALARMED", colSearch);
+        DrawLabel(gc, class'DXCText'.static.Tr("ALARMED"), colSearch);
 }
 
 // Where it goes in the box. False if it is outside; bEdge: kept on the edge instead.

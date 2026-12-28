@@ -167,7 +167,7 @@ function DoAutoSave(DeusExPlayer p)
             si = saveDir.GetSaveInfoFromDirectoryIndex(i);
             if (si == None)
                 continue;
-            if (Left(si.Description, Len(prefix)) ~= prefix)
+            if ((Left(si.Description, Len(prefix)) ~= prefix) || (Left(si.Description, 11) ~= "Auto Save -"))   // also those made in English
             {
                 scanDate[poolCount]  = (si.Year * 100 + si.Month) * 100 + si.Day;
                 scanTime[poolCount]  = (si.Hour * 100 + si.Minute) * 100 + si.Second;

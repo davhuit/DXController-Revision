@@ -76,12 +76,12 @@ function CreateChoices()
     // us overlapping vizs. Keep this in sync with WIN_HEIGHT if it changes.
     vizLeft  = ControllerCurvePreview(winClient.NewChild(Class'ControllerCurvePreview'));
     vizLeft.stickIdx  = 0;
-    vizLeft.lblPrefix = "Left stick: ";
+    vizLeft.lblPrefix = class'DXCText'.static.Tr("Left stick: ");
     vizLeft.SetPos(540, 8);
 
     vizRight = ControllerCurvePreview(winClient.NewChild(Class'ControllerCurvePreview'));
     vizRight.stickIdx  = 1;
-    vizRight.lblPrefix = "Right stick: ";
+    vizRight.lblPrefix = class'DXCText'.static.Tr("Right stick: ");
     vizRight.SetPos(540, 8 + 188 + 14);
 
     // Re-Refresh after both previews exist and parent linkage is final, so

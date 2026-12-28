@@ -1279,20 +1279,27 @@ function bool IsAnyUIForeground()
 function KeepLogOnRestart(Window topScreen)
 {
     local RevMenuUICommandMessageBoxWindow box;
+    local RFMenuUICommandMessageBoxWindow boxRF;
     local int i;
 
     box = RevMenuUICommandMessageBoxWindow(topScreen);
-    if (box == None)
-        return;
-    for (i = 0; i < ArrayCount(box.ConsoleCommands); i++)
-    {
-        if (box.ConsoleCommands[i] == "RELAUNCH -NEWWINDOW")
-        {
-            Class'GameplaySettings'.Default.RestartLog = (Class'GameplaySettings'.Default.RestartLog % 3) + 1;
-            Class'GameplaySettings'.static.StaticSaveConfig();
-            box.ConsoleCommands[i] = "RELAUNCH -NEWWINDOW LOG=Revision-restart" $ Class'GameplaySettings'.Default.RestartLog $ ".log";
-        }
-    }
+    if (box != None)
+        for (i = 0; i < ArrayCount(box.ConsoleCommands); i++)
+            if (box.ConsoleCommands[i] == "RELAUNCH -NEWWINDOW")
+                box.ConsoleCommands[i] = NextRestartCommand();
+    // Map Type alone, and New Vision: the same box, but another class.
+    boxRF = RFMenuUICommandMessageBoxWindow(topScreen);
+    if (boxRF != None)
+        for (i = 0; i < ArrayCount(boxRF.ConsoleCommands); i++)
+            if (boxRF.ConsoleCommands[i] == "RELAUNCH -NEWWINDOW")
+                boxRF.ConsoleCommands[i] = NextRestartCommand();
+}
+
+function string NextRestartCommand()
+{
+    Class'GameplaySettings'.Default.RestartLog = (Class'GameplaySettings'.Default.RestartLog % 3) + 1;
+    Class'GameplaySettings'.static.StaticSaveConfig();
+    return "RELAUNCH -NEWWINDOW LOG=Revision-restart" $ Class'GameplaySettings'.Default.RestartLog $ ".log";
 }
 
 // Revision: on the HDTP pages, with Global on None or All, the game ignores all the other
@@ -1509,6 +1516,10 @@ event MutateNewChild(Window NewParent, out Class<Window> DesignatedClass)
         DesignatedClass = Class'DXCMenuChoice_GameplayMode';
     else if (DesignatedClass == Class'Revision.RevMenuChoice_Maps')
         DesignatedClass = Class'DXCMenuChoice_Maps';
+
+    // Help texts of more than two lines were cut.
+    if (DesignatedClass == Class'DeusEx.MenuUIHelpWindow')
+        DesignatedClass = Class'DXCMenuUIHelpWindow';
 
     // The mod's version, below Revision's.
     if (DesignatedClass == Class'Revision.RevMenuMain')

@@ -304,7 +304,7 @@ function LoadSetting()
     else if (GetAugLevel() >= aug.MaxLevel)
         SetValue(VALUE_MAX);
     else
-        btnInfo.SetButtonText("Level" @ string(GetAugLevel() + 1));
+        btnInfo.SetButtonText(class'DXCText'.static.Tr("Level") @ string(GetAugLevel() + 1));
     btnAction.SetSensitivity(CanUse());
     SetSensitivity(CanUse());
     btnAction.Show((action != "") || (itemClass != None) || (aug != None) || (map != ""));

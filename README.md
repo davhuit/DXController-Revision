@@ -35,7 +35,8 @@ online, put the original ini lines back first (see [Installation](#installation)
 
 **Translations:** quickly tested with the French translation patch for Revision, and
 everything seems fine (the patch only adds localization files and does not touch the
-game's code packages). The mod's own screens and button hints stay in English.
+game's code packages). The mod's own screens are in French too, with one more file,
+[`DXController.frt`](Install/DXController.frt), to copy next to `DXController.u`: a game in English ignores it.
 **Bug reports are only accepted for the English version of the game.**
 
 ## Credits
@@ -242,6 +243,7 @@ The whole list, even the smallest things, on top of what DXController already do
 - Y goes from the Controller page to Gameplay Assists, then to Cheats
 - Legend of the buttons on all these screens
 - The mod's version at the bottom of the main menu
+- The mod's own screens in French, with the French translation patch
 
 **Cheats, without the console**
 
