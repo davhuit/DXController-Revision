@@ -559,8 +559,8 @@ function DrawItemHints(GC gc, float cx, float y)
     local string medkits, cells;
     local float w, x;
 
-    medkits = "Medkit (" $ string(CountItem(Class'MedKit')) $ ")";
-    cells = "Bioelectric cell (" $ string(CountItem(Class'BioelectricCell')) $ ")";
+    medkits = class'DXCText'.static.Tr("Medkit") $ " (" $ string(CountItem(Class'MedKit')) $ ")";
+    cells = class'DXCText'.static.Tr("Bioelectric cell") $ " (" $ string(CountItem(Class'BioelectricCell')) $ ")";
     w = class'ControllerButtonHint'.static.MeasureHint(gc, "x", medkits) + 16.0
         + class'ControllerButtonHint'.static.MeasureHint(gc, "y", cells);
     x = class'ControllerButtonHint'.static.DrawHint(gc, cx - w * 0.5, y, "x", medkits);
@@ -838,7 +838,7 @@ function DrawCentreReadout(GC gc, float cx, float cy, Color tintText)
         inv = belt.objects[highlightedSlot].GetItem();
         if (inv == None)
         {
-            nameLine   = "(empty)";
+            nameLine   = class'DXCText'.static.Tr("(empty)");
             statusLine = "";
         }
         else
@@ -849,16 +849,16 @@ function DrawCentreReadout(GC gc, float cx, float cy, Color tintText)
                 statusLine = string(dxWeapon.AmmoType.AmmoAmount)
                            $ " / " $ string(dxWeapon.AmmoType.MaxAmmo);
             else if (IsQuickItem(inv))
-                statusLine = "Use (" $ string(CountItem(inv.Class)) $ " left)";
+                statusLine = class'DXCText'.static.Tr("Use (") $ string(CountItem(inv.Class)) $ class'DXCText'.static.Tr(" left)");
             else
                 statusLine = "";
             if ((ChargedPickup(inv) != None) && ChargedPickup(inv).IsActive() && !ChargedPickup(inv).bOneUseOnly)
-                statusLine = "TURN OFF";
+                statusLine = class'DXCText'.static.Tr("TURN OFF");
             else if (IsHeld(inv) && !IsQuickItem(inv))
             {
                 if (statusLine != "")
                     statusLine = statusLine $ "  ";
-                statusLine = statusLine $ "PUT AWAY";
+                statusLine = statusLine $ class'DXCText'.static.Tr("PUT AWAY");
             }
         }
     }
@@ -867,31 +867,31 @@ function DrawCentreReadout(GC gc, float cx, float cy, Color tintText)
         aug = augSlots[highlightedSlot];
         if (aug == None)
         {
-            nameLine   = "(unassigned)";
+            nameLine   = class'DXCText'.static.Tr("(unassigned)");
             statusLine = "";
         }
         else
         {
             nameLine = aug.AugmentationName;
             if (aug.IsActive())
-                statusLine = string(Int(aug.EnergyRate)) $ "/min  ACTIVE";
+                statusLine = string(Int(aug.EnergyRate)) $ class'DXCText'.static.Tr("/min  ACTIVE");
             else
-                statusLine = string(Int(aug.EnergyRate)) $ "/min  OFF";
+                statusLine = string(Int(aug.EnergyRate)) $ class'DXCText'.static.Tr("/min  OFF");
         }
     }
     else if (mode == WM_BeltAssign)
     {
         if (sourceItem != None)
         {
-            nameLine = sourceItem.ItemName $ " -> slot " $ string(highlightedSlot);
+            nameLine = sourceItem.ItemName $ class'DXCText'.static.Tr(" -> slot ") $ string(highlightedSlot);
             root = DeusExRootWindow(GetRootWindow());
             if (root != None && root.hud != None && root.hud.belt != None)
             {
                 inv = root.hud.belt.objects[highlightedSlot].GetItem();
                 if (inv == None)
-                    statusLine = "(empty)";
+                    statusLine = class'DXCText'.static.Tr("(empty)");
                 else
-                    statusLine = "currently: " $ inv.ItemName;
+                    statusLine = class'DXCText'.static.Tr("currently: ") $ inv.ItemName;
             }
             else
             {

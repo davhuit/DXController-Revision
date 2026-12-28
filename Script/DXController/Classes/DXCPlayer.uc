@@ -1437,19 +1437,19 @@ function UseWheelItem(bool bMedkit)
     if (bMedkit)
     {
         if (FindInventoryType(Class'MedKit') == None)
-            ClientMessage("No medkit");
+            ClientMessage(class'DXCText'.static.Tr("No medkit"));
         else if ((HealthHead >= 100) && (HealthTorso >= 100) && (HealthArmLeft >= 100)
             && (HealthArmRight >= 100) && (HealthLegLeft >= 100) && (HealthLegRight >= 100))
-            ClientMessage("Already at full health");
+            ClientMessage(class'DXCText'.static.Tr("Already at full health"));
         else
             ActivateMedkit();
     }
     else
     {
         if (FindInventoryType(Class'BioelectricCell') == None)
-            ClientMessage("No bioelectric cell");
+            ClientMessage(class'DXCText'.static.Tr("No bioelectric cell"));
         else if (int(Energy) >= int(EnergyMax))
-            ClientMessage("Already at full energy");
+            ClientMessage(class'DXCText'.static.Tr("Already at full energy"));
         else
             ActivateBioCell();
     }

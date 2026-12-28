@@ -61,11 +61,17 @@ PAGES = [
         single_set=True,
     ),
     # Revision port: MenuScreenGameplay.uc. One row per option on that page.
-    # (Its second page, MenuScreenGameplay2.uc, uses the autosave tiles: 3 rows too.)
     dict(
         prefix="MenuGameplayBackground",
         client_w=400, client_h=408, help_y=368, row_y0=14,
         row_counts=[10],
+        single_set=True,
+    ),
+    # Its second page, MenuScreenGameplay2.uc.
+    dict(
+        prefix="MenuGameplay2Background",
+        client_w=400, client_h=236, help_y=196,
+        row_counts=[4],
         single_set=True,
     ),
     # Revision port: MenuScreenCheats.uc and MenuScreenCheatList.uc. Rows a little closer, to leave

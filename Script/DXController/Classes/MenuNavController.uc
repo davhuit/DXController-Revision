@@ -40,6 +40,7 @@ var bool bFocusInitDone;
 // context-expression limit. See the CLAUDE.md quirk.
 var string hintIds[16];     // 16 is more than any screen needs; AddHint drops past this
 var string hintLabels[16];  // parallel to hintIds
+var string hintSource[16];  // Revision port: the English label hintLabels was translated from (DXCText)
 var int    hintCount;       // number of populated hints; valid indices 0..hintCount-1
 
 // Legend placement, read each frame by ControllerHintOverlay:
@@ -355,7 +356,11 @@ function AddHint(string id, string label)
     if (hintCount >= ArrayCount(hintIds))
         return;
     hintIds[hintCount] = id;
-    hintLabels[hintCount] = label;
+    if (hintSource[hintCount] != label)     // every frame: translated only when it changes
+    {
+        hintSource[hintCount] = label;
+        hintLabels[hintCount] = class'DXCText'.static.Tr(label);
+    }
     hintCount++;
 }
 

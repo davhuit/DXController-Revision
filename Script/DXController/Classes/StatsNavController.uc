@@ -436,7 +436,7 @@ function BuildHints()
         }
         if (headerCount > 0)
         {
-            AddHint("x", "Sort by "
+            AddHint("x", class'DXCText'.static.Tr("Sort by ")
                 $ headers[(sortHeader + 1) % headerCount].buttonText);
         }
         if ((headerCount > 0) && (sortHeader >= 0))

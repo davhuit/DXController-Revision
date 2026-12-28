@@ -795,6 +795,88 @@ function Tick(float deltaSeconds)
     //    winComputer screen-swap detection; most controllers no-op.
     if (activeNav != None)
         activeNav.NavTick(deltaSeconds);
+
+    // 5. Last, once the buttons have their final text for this frame.
+    if (topScreen != None)
+    {
+        HideShortcutLetters(topScreen);
+        RenameResetButton(MenuUIWindow(topScreen));
+    }
+}
+
+// The French translation of the game calls Restore Defaults "Annuler changements" (cancel the
+// changes), which is not what it does. Nothing changes in a language without its own text.
+function RenameResetButton(MenuUIWindow menu)
+{
+    local int i, action;
+    local string label;
+
+    if (menu == None)
+        return;
+    label = class'DXCText'.static.Tr("Restore Defaults");
+    if (label == "Restore Defaults")
+        return;
+    for (i = 0; i < ArrayCount(menu.actionButtons); i++)
+    {
+        action = menu.actionButtons[i].action;
+        if ((action == 3) && (menu.actionButtons[i].btn != None)       // MenuUIWindow's AB_Reset
+            && (menu.actionButtons[i].btn.buttonText != label))
+        {
+            menu.actionButtons[i].btn.buttonText = label;
+            menu.actionButtons[i].btn.AskParentForReconfigure();
+        }
+    }
+}
+
+// The keyboard shortcut is the underlined letter of a button. When the word does not have it,
+// it is added behind: "Equip (U)", and most buttons of the French translation. Useless with a
+// gamepad: not shown any more. Only the text drawn is changed, not through SetButtonText,
+// which also sets the key: the shortcut itself stays.
+function HideShortcutLetters(Window w)
+{
+    local Window child;
+    local MenuUIBorderButtonWindow menuButton;
+    local PersonaBorderButtonWindow personaButton;
+    local string text;
+
+    menuButton = MenuUIBorderButtonWindow(w);
+    if (menuButton != None)
+    {
+        text = WithoutShortcutLetter(menuButton.buttonText);
+        if (text != menuButton.buttonText)
+        {
+            menuButton.buttonText = text;
+            menuButton.AskParentForReconfigure();
+        }
+        return;
+    }
+    personaButton = PersonaBorderButtonWindow(w);
+    if (personaButton != None)
+    {
+        text = WithoutShortcutLetter(personaButton.buttonText);
+        if (text != personaButton.buttonText)
+        {
+            personaButton.buttonText = text;
+            personaButton.AskParentForReconfigure();
+        }
+        return;
+    }
+    for (child = w.GetTopChild(); child != None; child = child.GetLowerSibling())
+        HideShortcutLetters(child);
+}
+
+// "Equip (|&U)" gives "Equip". Any other text is returned as it is.
+function string WithoutShortcutLetter(string text)
+{
+    local int start, i;
+
+    start = InStr(text, "(|&");
+    if ((start <= 0) || (Mid(text, start + 4, 1) != ")"))
+        return text;
+    i = start;
+    while ((i > 0) && (Mid(text, i - 1, 1) == " "))
+        i--;
+    return Left(text, i) $ Mid(text, start + 5);
 }
 
 // Override of the DeusExRootWindow.IsGamepadCursorMode hook. Vanilla
@@ -1279,20 +1361,27 @@ function bool IsAnyUIForeground()
 function KeepLogOnRestart(Window topScreen)
 {
     local RevMenuUICommandMessageBoxWindow box;
+    local RFMenuUICommandMessageBoxWindow boxRF;
     local int i;
 
     box = RevMenuUICommandMessageBoxWindow(topScreen);
-    if (box == None)
-        return;
-    for (i = 0; i < ArrayCount(box.ConsoleCommands); i++)
-    {
-        if (box.ConsoleCommands[i] == "RELAUNCH -NEWWINDOW")
-        {
-            Class'GameplaySettings'.Default.RestartLog = (Class'GameplaySettings'.Default.RestartLog % 3) + 1;
-            Class'GameplaySettings'.static.StaticSaveConfig();
-            box.ConsoleCommands[i] = "RELAUNCH -NEWWINDOW LOG=Revision-restart" $ Class'GameplaySettings'.Default.RestartLog $ ".log";
-        }
-    }
+    if (box != None)
+        for (i = 0; i < ArrayCount(box.ConsoleCommands); i++)
+            if (box.ConsoleCommands[i] == "RELAUNCH -NEWWINDOW")
+                box.ConsoleCommands[i] = NextRestartCommand();
+    // Map Type alone, and New Vision: the same box, but another class.
+    boxRF = RFMenuUICommandMessageBoxWindow(topScreen);
+    if (boxRF != None)
+        for (i = 0; i < ArrayCount(boxRF.ConsoleCommands); i++)
+            if (boxRF.ConsoleCommands[i] == "RELAUNCH -NEWWINDOW")
+                boxRF.ConsoleCommands[i] = NextRestartCommand();
+}
+
+function string NextRestartCommand()
+{
+    Class'GameplaySettings'.Default.RestartLog = (Class'GameplaySettings'.Default.RestartLog % 3) + 1;
+    Class'GameplaySettings'.static.StaticSaveConfig();
+    return "RELAUNCH -NEWWINDOW LOG=Revision-restart" $ Class'GameplaySettings'.Default.RestartLog $ ".log";
 }
 
 // Revision: on the HDTP pages, with Global on None or All, the game ignores all the other
@@ -1509,6 +1598,10 @@ event MutateNewChild(Window NewParent, out Class<Window> DesignatedClass)
         DesignatedClass = Class'DXCMenuChoice_GameplayMode';
     else if (DesignatedClass == Class'Revision.RevMenuChoice_Maps')
         DesignatedClass = Class'DXCMenuChoice_Maps';
+
+    // Help texts of more than two lines were cut.
+    if (DesignatedClass == Class'DeusEx.MenuUIHelpWindow')
+        DesignatedClass = Class'DXCMenuUIHelpWindow';
 
     // The mod's version, below Revision's.
     if (DesignatedClass == Class'Revision.RevMenuMain')

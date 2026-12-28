@@ -94,13 +94,13 @@ function Open(EditWindow t, Window ownerScreen, string label,
 
     target      = t;
     targetScreen = ownerScreen;
-    promptLabel = label;
+    promptLabel = class'DXCText'.static.Tr(label);
     allowedChars = allowed;
     bOpen       = true;
     focusRow    = 1;   // home cell = 'Q'
     bLowerCase  = false;
     bCaseToggle = bAllowLowerCase;
-    startLabel  = startText;
+    startLabel  = class'DXCText'.static.Tr(startText);
     focusCol    = 0;
 
     // Insertion point to end of any existing text so typing appends.
@@ -415,9 +415,9 @@ function DrawSpecialRow(GC gc, float x, float y, float gridW, Color textCol)
     local float gap;
 
     gap = gridW - 2.0 * SPECIAL_W;   // space between the two keys
-    DrawKey(gc, x, y, SPECIAL_W, KEY_H, "SPACE", textCol,
+    DrawKey(gc, x, y, SPECIAL_W, KEY_H, class'DXCText'.static.Tr("SPACE"), textCol,
             (focusRow == ROW_SPECIAL && focusCol == SPECIAL_SPACE));
-    DrawKey(gc, x + SPECIAL_W + gap, y, SPECIAL_W, KEY_H, "BACKSPACE",
+    DrawKey(gc, x + SPECIAL_W + gap, y, SPECIAL_W, KEY_H, class'DXCText'.static.Tr("BACKSPACE"),
             textCol,
             (focusRow == ROW_SPECIAL && focusCol == SPECIAL_BKSP));
 }
@@ -456,9 +456,9 @@ function DrawFooter(GC gc, float x, float y)
     if (startLabel != "")
         gap = 14.0;   // four hints: keep the strip inside the panel
     fx = x;
-    fx = class'ControllerButtonHint'.static.DrawHint(gc, fx, y, "a", "Select");
+    fx = class'ControllerButtonHint'.static.DrawHint(gc, fx, y, "a", class'DXCText'.static.Tr("Select"));
     fx += gap;
-    fx = class'ControllerButtonHint'.static.DrawHint(gc, fx, y, "x", "Backspace");
+    fx = class'ControllerButtonHint'.static.DrawHint(gc, fx, y, "x", class'DXCText'.static.Tr("Backspace"));
     fx += gap;
     if (bCaseToggle)
     {
@@ -472,12 +472,12 @@ function DrawFooter(GC gc, float x, float y)
     {
         fx = class'ControllerButtonHint'.static.DrawHint(gc, fx, y, "start", startLabel);
         fx += gap;
-        class'ControllerButtonHint'.static.DrawHint(gc, fx, y, "b", "Close");
+        class'ControllerButtonHint'.static.DrawHint(gc, fx, y, "b", class'DXCText'.static.Tr("Close"));
     }
     else
     {
         fx = class'ControllerButtonHint'.static.DrawHint(gc, fx, y, "b", "");
-        class'ControllerButtonHint'.static.DrawHint(gc, fx, y, "start", "Close");
+        class'ControllerButtonHint'.static.DrawHint(gc, fx, y, "start", class'DXCText'.static.Tr("Close"));
     }
 }
 

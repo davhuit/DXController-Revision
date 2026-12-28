@@ -70,6 +70,11 @@ class DXControllerTextures extends Object;
 #exec TEXTURE IMPORT NAME=RadarDevices FILE=Textures\RadarDevices.pcx GROUP=Radar MIPS=Off
 #exec TEXTURE IMPORT NAME=RadarMinute FILE=Textures\RadarMinute.pcx GROUP=Radar MIPS=Off
 
+// --- Objective markers (Revision port, DXCHUDObjectives): additive icons and frame, modulation veil ---
+#exec TEXTURE IMPORT NAME=ObjectiveIcons FILE=Textures\ObjectiveIcons.pcx GROUP=Objectives MIPS=Off
+#exec TEXTURE IMPORT NAME=ObjectiveFrame FILE=Textures\ObjectiveFrame.pcx GROUP=Objectives MIPS=Off
+#exec TEXTURE IMPORT NAME=ObjectiveBack FILE=Textures\ObjectiveBack.pcx GROUP=Objectives MIPS=Off
+
 // --- Slice-highlight wedges (NON-masked greyscale, Group=Wheel) ---
 #exec TEXTURE IMPORT NAME=Wedge0 FILE=Textures\wedge0.pcx GROUP=Wheel MIPS=On
 #exec TEXTURE IMPORT NAME=Wedge1 FILE=Textures\wedge1.pcx GROUP=Wheel MIPS=On
@@ -140,6 +145,8 @@ class DXControllerTextures extends Object;
 #exec TEXTURE IMPORT NAME=MenuGameplayBackground_2 FILE=Textures\MenuGameplayBackground_2.pcx GROUP=MenuGameplayBackground MIPS=Off
 #exec TEXTURE IMPORT NAME=MenuGameplayBackground_3 FILE=Textures\MenuGameplayBackground_3.pcx GROUP=MenuGameplayBackground MIPS=Off
 #exec TEXTURE IMPORT NAME=MenuGameplayBackground_4 FILE=Textures\MenuGameplayBackground_4.pcx GROUP=MenuGameplayBackground MIPS=Off
+#exec TEXTURE IMPORT NAME=MenuGameplay2Background_1 FILE=Textures\MenuGameplay2Background_1.pcx GROUP=MenuGameplayBackground MIPS=Off
+#exec TEXTURE IMPORT NAME=MenuGameplay2Background_2 FILE=Textures\MenuGameplay2Background_2.pcx GROUP=MenuGameplayBackground MIPS=Off
 
 // --- Cheats page (Revision port), four tiles (2 x 2) ---
 #exec TEXTURE IMPORT NAME=MenuCheatsBackground_1 FILE=Textures\MenuCheatsBackground_1.pcx GROUP=MenuCheatsBackground MIPS=Off

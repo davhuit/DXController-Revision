@@ -219,7 +219,7 @@ function string BuildLabelSuffix()
     {
         if (stickIdx == 0) p1 = Class'ControllerSettings'.Default.StickCurvePowerLeft;
         else               p1 = Class'ControllerSettings'.Default.StickCurvePowerRight;
-        return "Power (k=" $ FmtF1(p1) $ ")";
+        return class'DXCText'.static.Tr("Power") $ " (k=" $ FmtF1(p1) $ ")";
     }
     if (curveType ~= "Expo")
     {
@@ -241,9 +241,9 @@ function string BuildLabelSuffix()
             p2 = Class'ControllerSettings'.Default.StickCurveSigmoidMidpointRight;
             p3 = Class'ControllerSettings'.Default.StickCurveSigmoidStrengthRight;
         }
-        return "Sigmoid (k=" $ FmtF1(p1) $ ", c=" $ FmtF2(p2) $ ", w=" $ FmtF2(p3) $ ")";
+        return class'DXCText'.static.Tr("Sigmoid") $ " (k=" $ FmtF1(p1) $ ", c=" $ FmtF2(p2) $ ", w=" $ FmtF2(p3) $ ")";
     }
-    return "Linear";
+    return class'DXCText'.static.Tr("Linear");
 }
 
 // Format float to 1 decimal place: "2.0", "6.5".

@@ -146,14 +146,14 @@ function DrawScopeHints(GC gc)
 {
     local float w, x, y;
 
-    w = class'ControllerButtonHint'.static.MeasureHint(gc, "dpad_up", "Zoom in")
+    w = class'ControllerButtonHint'.static.MeasureHint(gc, "dpad_up", class'DXCText'.static.Tr("Zoom in"))
         + HINT_GAP
-        + class'ControllerButtonHint'.static.MeasureHint(gc, "dpad_down", "Zoom out");
+        + class'ControllerButtonHint'.static.MeasureHint(gc, "dpad_down", class'DXCText'.static.Tr("Zoom out"));
     x = FMax((width - w) * 0.5, STRIP_PADX);
     y = height - STRIP_H - STRIP_MARGIN;
 
-    x = class'ControllerButtonHint'.static.DrawHint(gc, x, y, "dpad_up", "Zoom in");
-    class'ControllerButtonHint'.static.DrawHint(gc, x + HINT_GAP, y, "dpad_down", "Zoom out");
+    x = class'ControllerButtonHint'.static.DrawHint(gc, x, y, "dpad_up", class'DXCText'.static.Tr("Zoom in"));
+    class'ControllerButtonHint'.static.DrawHint(gc, x + HINT_GAP, y, "dpad_down", class'DXCText'.static.Tr("Zoom out"));
 }
 
 // Revision port: a screen as tall as the viewport (UI scaling on Dynamic or HiDPI in 1920x1080)

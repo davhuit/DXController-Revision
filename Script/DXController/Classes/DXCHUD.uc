@@ -6,11 +6,22 @@
 //=============================================================================
 class DXCHUD extends RevHUD;
 
+var DXCHUDObjectives objectives;
+
 event InitWindow()
 {
     Super.InitWindow();
     if (radarDisplay == None)
         radarDisplay = RevHUDRadarDisplay(NewChild(Class'DXCHUDRadarDisplay'));
+    objectives = DXCHUDObjectives(NewChild(Class'DXCHUDObjectives'));
+    objectives.Lower();     // under the other displays
+}
+
+event DescendantRemoved(Window descendant)
+{
+    if (descendant == objectives)
+        objectives = None;
+    Super.DescendantRemoved(descendant);
 }
 
 // The damage icons and the direction of the hits have the same place: put them under
@@ -20,6 +31,8 @@ function ConfigurationChanged()
     local float w, h;
 
     Super.ConfigurationChanged();
+    if (objectives != None)
+        objectives.ConfigureChild(0, 0, width, height);
     if ((radarDisplay != None) && (damageDisplay != None)
         && (DXCHUDRadarDisplay(radarDisplay) != None) && DXCHUDRadarDisplay(radarDisplay).bOurs)
     {
