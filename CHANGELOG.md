@@ -2,7 +2,7 @@
 
 ![The arms dealer of Liberty Island, with her whole line in French](docs/screenshots/v2.1/dialogue-corrected.jpg)
 
-*The latest: missing French dialogues put back. She now offers the 30.06 ammo too, and gives her advice.*
+*The latest: missing French dialogues put back. She now offers the 30.06 ammo too, gives her advice, and has her own name.*
 
 [Version française](CHANGELOG-FRENCH.md) · [README](README.md)
 
@@ -173,6 +173,10 @@ game, nearly 2,000 conversations, were then compared with the English ones.
 
 She is the only one of the whole game whose texts are shifted. As the same sentence can be right at one place and wrong at
 another, the mod recognizes these lines by the number of the recorded voice. Build 2.0.12, **checked by Hiei-** on Liberty Island.
+
+Her name, too: the French translation calls all the homeless people of the game "SDF", when the English version makes a
+difference. She is now "Vagabonde" (Drifter Woman), the two Hobos are "Vagabond", and the four Homeless ones "Sans-abri". The
+others, simply called Bum, stay "SDF". Build 2.0.13, checked for her.
 
 ## v2.0: third-person cover, radar, and everything since v1.5 finished
 

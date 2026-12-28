@@ -160,6 +160,8 @@ var transient float LootRadius;
 
 // GameplaySettings.StrictRefusal: the game's own message says to try again.
 var localized string StrictRefusedString;
+var localized string nameOf[16];     // see GetDisplayName
+var localized string nameShown[16];
 
 // Items on the floor (GameplaySettings.WalkPickUp): see UpdateWalkPickUp.
 var transient float WalkPickUpTime;
@@ -535,6 +537,19 @@ function PreTravel()
     if (ControllerRootWindow(rootWindow) != None)
         ControllerRootWindow(rootWindow).PreTravelNotify();
     Super.PreTravel();
+}
+
+// Names badly translated, corrected when shown (in DXController.<lang>): nameOf is the
+// character's BindName, the same in every language. Empty in English.
+function string GetDisplayName(Actor actor, optional bool bUseFamiliar)
+{
+    local int i;
+
+    if ((actor != None) && (actor.BindName != ""))
+        for (i = 0; (i < ArrayCount(nameOf)) && (nameOf[i] != ""); i++)
+            if (actor.BindName ~= nameOf[i])
+                return nameShown[i];
+    return Super.GetDisplayName(actor, bUseFamiliar);
 }
 
 // DXController's override of PlayerPawn.UpdateRotation: the stock code adds

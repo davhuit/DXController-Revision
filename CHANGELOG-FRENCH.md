@@ -2,7 +2,7 @@
 
 ![La vendeuse d'armes de Liberty Island, avec sa phrase entière en français](docs/screenshots/v2.1/dialogue-corrected.jpg)
 
-*La dernière nouveauté : des dialogues français manquants remis en place. Elle propose maintenant aussi les 30.06, et donne son conseil.*
+*La dernière nouveauté : des dialogues français manquants remis en place. Elle propose maintenant aussi les 30.06, donne son conseil, et a son propre nom.*
 
 [English version](CHANGELOG.md) · [README en français](README-FRENCH.md)
 
@@ -177,6 +177,10 @@ du jeu, près de 2 000 conversations, ont alors été comparés avec l'anglais.
 
 C'est la seule de tout le jeu dont les textes sont décalés. Comme la même phrase peut être bonne à un endroit et fausse à un
 autre, le mod reconnaît ces répliques au numéro de la voix enregistrée. Build 2.0.12, **vérifié par Hiei-** sur Liberty Island.
+
+Son nom aussi : la traduction appelle « SDF » tous les sans-abri du jeu, alors que l'anglais fait des différences. Elle
+s'appelle maintenant « Vagabonde » (Drifter Woman), les deux Hobo « Vagabond », et les quatre Homeless « Sans-abri ». Les
+autres, appelés simplement Bum, restent « SDF ». Build 2.0.13, vérifié pour elle.
 
 ## v2.0 : la vue à couvert, le radar, et tout ce qui a commencé depuis la v1.5
 

@@ -99,6 +99,20 @@ ControllerButtonName="Manette"
 AutoSaveButtonName="Sauvegarde auto"
 
 [DXCPlayer]
+nameOf[0]="Mole"
+nameShown[0]="Vagabonde"
+nameOf[1]="StreetBum2"
+nameShown[1]="Vagabond"
+nameOf[2]="AlleyBum2"
+nameShown[2]="Vagabond"
+nameOf[3]="StreetBum3"
+nameShown[3]="Sans-abri"
+nameOf[4]="ExMolePerson"
+nameShown[4]="Sans-abri"
+nameOf[5]="ClinicMaleBum1"
+nameShown[5]="Sans-abri"
+nameOf[6]="ClinicFemaleBum1"
+nameShown[6]="Sans-abri"
 StrictRefusedString="Vous refusez cet objet : %s. Pour changer ce choix : Configuration > Revision > Refus d'objets."
 
 [DXCText]
