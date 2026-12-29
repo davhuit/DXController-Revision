@@ -105,6 +105,11 @@ corrigée par le mod pendant la conversation restait fausse dans la page Convers
 maintenant corrigée aussi, y compris pour les conversations déjà enregistrées. Un accent manquant est aussi corrigé. Build
 2.0.27, *à vérifier*.
 
+**La suite de la mission 2, Hell's Kitchen et le quartier des entrepôts,** une heure quarante avec le build 2.0.26. Les
+marqueurs sont encore bons : objectifs principal et secondaires en même temps, chemin à travers les autres cartes, étage
+au-dessus ou en dessous. Les dialogues vus dans la vidéo ont été relus, et 13 petites fautes de français sont corrigées. Build
+2.0.28, *à vérifier*.
+
 ### La souris avec deux écrans
 
 Un bug de Revision, connu depuis des années, et laissé de côté dans la v2.0 : avec deux écrans, le pointeur de Windows

@@ -102,6 +102,10 @@ floor. The dialogues of this video were all read too. One line corrected by the 
 in the Conversations page, which keeps the text of the game: the page is now corrected as well, conversations already recorded
 included. A missing accent is also corrected. Build 2.0.27, *to be checked*.
 
+**The rest of mission 2, Hell's Kitchen and the warehouse district,** an hour and forty minutes with the build 2.0.26. The markers
+are right again: main and secondary goals together, the way through other maps, the floor above or below. The dialogues seen in
+the video were read, and 13 small French mistakes are corrected. Build 2.0.28, *to be checked*.
+
 ### The mouse with two monitors
 
 A bug of Revision, known for years, and left alone in v2.0: with two monitors, the Windows pointer slips onto the other
