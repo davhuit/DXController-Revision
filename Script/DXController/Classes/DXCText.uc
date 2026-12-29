@@ -156,6 +156,4 @@ defaultproperties
     english(119)="XP - Next:"
     english(120)="Hide notes"
     english(121)="Choose a note"
-    english(122)="Already fully loaded"
-    english(123)="No ammo left to load"
 }

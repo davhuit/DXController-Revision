@@ -289,8 +289,6 @@ translated[118]="Vous avez gagné "
 translated[119]="XP - Suiv.:"
 translated[120]="Cacher les notes"
 translated[121]="Choisir une note"
-translated[122]="Chargeur déjà plein"
-translated[123]="Plus de munitions à charger"
 
 [InvNavController]
 NoCompatibleWeaponLabel="Aucune arme compatible"

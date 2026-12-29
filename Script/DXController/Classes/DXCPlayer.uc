@@ -1606,17 +1606,10 @@ exec function ReloadWeapon()
         && (w != None) && !RestrictInput() && !w.bHandToHand && (int(w.ReloadCount) > 0)
         && (w.AmmoType != None) && (w.AmmoType.AmmoAmount > 0) && !w.IsInState('Reload'))
     {
+        // No message: the button is often pressed again and again in a fight.
         loaded = w.AmmoLeftInClip();
-        if (loaded >= int(w.ReloadCount))
-        {
-            ClientMessage(class'DXCText'.static.Tr("Already fully loaded"));
+        if ((loaded >= int(w.ReloadCount)) || (loaded >= w.AmmoType.AmmoAmount))
             return;
-        }
-        if (loaded >= w.AmmoType.AmmoAmount)
-        {
-            ClientMessage(class'DXCText'.static.Tr("No ammo left to load"));
-            return;
-        }
     }
     Super.ReloadWeapon();
 }

@@ -1,6 +1,6 @@
 # Historique des modifications
 
-![Le pistolet en main, et le message « Chargeur déjà plein »](docs/screenshots/v2.1/reload-full-french.jpg)
+![La deuxième page des Aides de jeu, avec la nouvelle option](docs/screenshots/v2.1/gameplay-assists-2-french.jpg)
 
 *La dernière nouveauté : une arme pleine ne se recharge plus pour rien.*
 
@@ -215,6 +215,9 @@ jeu : il ne regarde jamais ce qui reste dans l'arme. Cela ne coûte pas de munit
 n'aide pas à savoir si l'arme est pleine. Une nouvelle option des Aides de jeu, désactivée par défaut comme les autres, l'empêche :
 le bouton ne fait rien, et un message dit que le chargeur est plein. Build 2.0.25, vérifié en jeu à la manette, au clavier et à la
 souris.
+
+En plein combat, Hiei- appuie tout le temps sur B, et le message revient sans arrêt. Il disparaît dans le build 2.0.26, *à
+vérifier* : le bouton ne fait simplement rien, comme dans les autres jeux. Le message, pour mémoire :
 
 ![Le pistolet en main, et le message « Chargeur déjà plein »](docs/screenshots/v2.1/reload-full-french.jpg)
 
