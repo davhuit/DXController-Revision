@@ -163,6 +163,15 @@ var localized string StrictRefusedString;
 var localized string nameOf[16];     // see GetDisplayName
 var localized string nameShown[16];
 
+// Tidying the inventory: see TidyInventory. Only used within one call.
+var transient byte PackGrid[64];
+var transient Inventory PackItems[40];
+var transient int PackCount;
+var transient int PackX[40];
+var transient int PackY[40];
+var transient int PackBestX[40];
+var transient int PackBestY[40];
+
 // Items on the floor (GameplaySettings.WalkPickUp): see UpdateWalkPickUp.
 var transient float WalkPickUpTime;
 var transient Inventory WalkLeft[16];   // refused by the game or dropped by the player
@@ -1762,6 +1771,334 @@ function UpdateWalkPickUp(float DeltaTime)
     }
     if (count > 0)
         FrobTarget = None;
+}
+
+// ---- Tidying the inventory ----
+// The size of the grid is read each time (maxInvCols, maxInvRows). Nothing is moved before a whole
+// new layout has been found, with every item in it.
+
+function PackClear()
+{
+    local int i;
+
+    for (i = 0; i < ArrayCount(PackGrid); i++)
+        PackGrid[i] = 0;
+}
+
+function PackMark(Inventory item, int col, int row)
+{
+    local int x, y;
+
+    for (y = 0; y < item.invSlotsY; y++)
+        for (x = 0; x < item.invSlotsX; x++)
+            PackGrid[(row + y) * maxInvCols + col + x] = 1;
+}
+
+function bool PackFree(Inventory item, int col, int row)
+{
+    local int x, y;
+
+    if ((col < 0) || (row < 0) || (col + item.invSlotsX > maxInvCols) || (row + item.invSlotsY > maxInvRows))
+        return False;
+    for (y = 0; y < item.invSlotsY; y++)
+        for (x = 0; x < item.invSlotsX; x++)
+            if (PackGrid[(row + y) * maxInvCols + col + x] != 0)
+                return False;
+    return True;
+}
+
+// The items with a place in the grid, then the one to make room for, if any. False if the grid
+// or the list is not one we can deal with.
+function bool PackList(Inventory extra)
+{
+    local Inventory item;
+
+    PackCount = 0;
+    if ((Level.NetMode != NM_Standalone) || (maxInvCols * maxInvRows > ArrayCount(PackGrid)))
+        return False;
+    for (item = Inventory; item != None; item = item.Inventory)
+    {
+        if (!item.bDisplayableInv || (item.invPosX < 0) || (item.invPosY < 0) || (item == extra))
+            continue;
+        if ((PackCount >= ArrayCount(PackItems) - 1) || (item.invPosX + item.invSlotsX > maxInvCols)
+            || (item.invPosY + item.invSlotsY > maxInvRows))
+            return False;
+        PackItems[PackCount] = item;
+        PackCount++;
+    }
+    if (extra != None)
+    {
+        PackItems[PackCount] = extra;
+        PackCount++;
+    }
+    return (PackCount > 0);
+}
+
+// Which one to place first. order 0: the biggest, 1: the widest, 2: the highest. Same size: as
+// they were, from the top left, with the new item last.
+function bool PackBefore(Inventory a, Inventory b, int order)
+{
+    local int sizeA, sizeB;
+
+    if (order == 1)
+    {
+        sizeA = a.invSlotsX * 10 + a.invSlotsY;
+        sizeB = b.invSlotsX * 10 + b.invSlotsY;
+    }
+    else if (order == 2)
+    {
+        sizeA = a.invSlotsY * 10 + a.invSlotsX;
+        sizeB = b.invSlotsY * 10 + b.invSlotsX;
+    }
+    else
+    {
+        sizeA = a.invSlotsX * a.invSlotsY * 10 + a.invSlotsX;
+        sizeB = b.invSlotsX * b.invSlotsY * 10 + b.invSlotsX;
+    }
+    if (sizeA != sizeB)
+        return (sizeA > sizeB);
+    if (a.Owner != b.Owner)
+        return (a.Owner == Self);
+    return (a.invPosY * maxInvCols + a.invPosX < b.invPosY * maxInvCols + b.invPosX);
+}
+
+function PackSort(int order)
+{
+    local int i, j;
+    local Inventory item;
+
+    for (i = 1; i < PackCount; i++)
+    {
+        item = PackItems[i];
+        for (j = i; (j > 0) && PackBefore(item, PackItems[j - 1], order); j--)
+            PackItems[j] = PackItems[j - 1];
+        PackItems[j] = item;
+    }
+}
+
+// Each item at the first free place, row by row or column by column. In PackX, PackY.
+function bool PackPlace(bool bColumns)
+{
+    local int i, n, col, row;
+    local bool bPlaced;
+
+    PackClear();
+    for (i = 0; i < PackCount; i++)
+    {
+        bPlaced = False;
+        for (n = 0; (n < maxInvCols * maxInvRows) && !bPlaced; n++)
+        {
+            if (bColumns)
+            {
+                col = n / maxInvRows;
+                row = n - col * maxInvRows;
+            }
+            else
+            {
+                row = n / maxInvCols;
+                col = n - row * maxInvCols;
+            }
+            bPlaced = PackFree(PackItems[i], col, row);
+        }
+        if (!bPlaced)
+            return False;
+        PackX[i] = col;
+        PackY[i] = row;
+        PackMark(PackItems[i], col, row);
+    }
+    return True;
+}
+
+// The biggest free rectangle of PackGrid, in squares. One column wide is of no use to a weapon.
+function int PackRoom()
+{
+    local int col, row, x, y, wide, best;
+
+    for (row = 0; row < maxInvRows; row++)
+        for (col = 0; col < maxInvCols; col++)
+        {
+            wide = maxInvCols - col;
+            for (y = row; (y < maxInvRows) && (wide > 0); y++)
+            {
+                for (x = 0; x < wide; x++)
+                    if (PackGrid[y * maxInvCols + col + x] != 0)
+                        wide = x;
+                if (wide > 1)
+                    best = Max(best, wide * (y - row + 1));
+                else if (wide == 1)
+                    best = Max(best, 1);
+            }
+        }
+    return best;
+}
+
+// Moves everything to PackX, PackY. The new item, if any, is left to the game.
+function PackApply(Inventory extra)
+{
+    local int i;
+
+    for (i = 0; i < PackCount; i++)
+        if (PackItems[i] != extra)
+        {
+            PackItems[i].invPosX = PackX[i];
+            PackItems[i].invPosY = PackY[i];
+        }
+    ClearInventorySlots();
+    for (i = 0; i < PackCount; i++)
+    {
+        if (PackItems[i] != extra)
+            SetInvSlots(PackItems[i], 1);
+        PackItems[i] = None;
+    }
+    PackCount = 0;
+}
+
+// Big items first, small ones in the holes. False, and nothing moved, if the free space
+// cannot be made bigger that way.
+function bool TidyInventory()
+{
+    local Inventory best[40];
+    local int i, n, room, bestRoom;
+    local bool bFound;
+
+    if (!PackList(None))
+        return False;
+    PackClear();
+    for (i = 0; i < PackCount; i++)
+        PackMark(PackItems[i], PackItems[i].invPosX, PackItems[i].invPosY);
+    bestRoom = PackRoom();
+    for (n = 0; n < 6; n++)
+    {
+        PackSort(n / 2);
+        if (!PackPlace((n & 1) == 1))
+            continue;
+        room = PackRoom();
+        if (room > bestRoom)
+        {
+            bestRoom = room;
+            bFound = True;
+            for (i = 0; i < PackCount; i++)
+            {
+                best[i] = PackItems[i];
+                PackBestX[i] = PackX[i];
+                PackBestY[i] = PackY[i];
+            }
+        }
+    }
+    if (!bFound)
+        return False;
+    for (i = 0; i < PackCount; i++)
+    {
+        PackItems[i] = best[i];
+        PackX[i] = PackBestX[i];
+        PackY[i] = PackBestY[i];
+    }
+    PackApply(None);
+    return True;
+}
+
+// The same, only to make room for an item. False, and nothing moved, if there is no way.
+function bool MakeRoomFor(Inventory item)
+{
+    local int n;
+
+    if (!PackList(item))
+        return False;
+    for (n = 0; n < 6; n++)
+    {
+        PackSort(n / 2);
+        if (PackPlace((n & 1) == 1))
+        {
+            PackApply(item);
+            return True;
+        }
+    }
+    return False;
+}
+
+// An item put down on others, in the inventory screen: they go where it was if they can, or to the
+// closest free place. In PackX, PackY, for PackApply. False if one of them has nowhere to go.
+function bool PlanSwap(Inventory moved, int col, int row)
+{
+    local int i, n, pick, x, y, away, bestAway;
+    local Inventory item;
+    local byte bWaiting[40];
+
+    if ((moved == None) || !PackList(None))
+        return False;
+    PackClear();
+    if (!PackFree(moved, col, row))
+        return False;       // out of the grid
+    PackMark(moved, col, row);
+    for (i = 0; i < PackCount; i++)
+    {
+        item = PackItems[i];
+        PackX[i] = item.invPosX;
+        PackY[i] = item.invPosY;
+        if (item == moved)
+        {
+            PackX[i] = col;
+            PackY[i] = row;
+        }
+        else if ((item.invPosX < col + moved.invSlotsX) && (col < item.invPosX + item.invSlotsX)
+            && (item.invPosY < row + moved.invSlotsY) && (row < item.invPosY + item.invSlotsY))
+        {
+            bWaiting[i] = 1;
+            n++;
+        }
+        else
+            PackMark(item, item.invPosX, item.invPosY);
+    }
+    while (n > 0)
+    {
+        n--;
+        pick = -1;
+        for (i = 0; i < PackCount; i++)
+            if ((bWaiting[i] != 0) && ((pick < 0) || (PackItems[i].invSlotsX * PackItems[i].invSlotsY
+                > PackItems[pick].invSlotsX * PackItems[pick].invSlotsY)))
+                pick = i;
+        bWaiting[pick] = 0;
+        item = PackItems[pick];
+        bestAway = 1000;
+        for (y = 0; y < maxInvRows; y++)
+            for (x = 0; x < maxInvCols; x++)
+            {
+                if (!PackFree(item, x, y))
+                    continue;
+                away = Abs(x - item.invPosX) + Abs(y - item.invPosY);
+                if ((x >= moved.invPosX) && (x < moved.invPosX + moved.invSlotsX)
+                    && (y >= moved.invPosY) && (y < moved.invPosY + moved.invSlotsY))
+                    away -= 100;
+                if (away < bestAway)
+                {
+                    bestAway = away;
+                    PackX[pick] = x;
+                    PackY[pick] = y;
+                }
+            }
+        if (bestAway == 1000)
+            return False;
+        PackMark(item, PackX[pick], PackY[pick]);
+    }
+    return True;
+}
+
+// GameplaySettings.AutoTidy: an item refused for lack of room, when there would be some with a
+// better layout. The game calls this one before taking anything.
+function bool FindInventorySlot(Inventory anItem, optional bool bSearchOnly)
+{
+    local int x, y;
+
+    if (Super.FindInventorySlot(anItem, bSearchOnly))
+        return True;
+    if (!Class'GameplaySettings'.Default.AutoTidy || (anItem == None) || (anItem.Owner == Self)
+        || (Level.NetMode != NM_Standalone) || GetItemRefusalSetting(anItem))
+        return False;
+    // There is a place: refused for another reason.
+    if (FindInventorySlotXY(anItem.invSlotsX, anItem.invSlotsY, x, y) || !MakeRoomFor(anItem))
+        return False;
+    ClientMessage(class'DXCText'.static.Tr("Inventory reorganized"));
+    return Super.FindInventorySlot(anItem, bSearchOnly);
 }
 
 function NoteWalkLeft(Inventory item)

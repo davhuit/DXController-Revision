@@ -1013,6 +1013,21 @@ event MouseMoved(float newX, float newY)
     Super.MouseMoved(newX, newY);
 }
 
+// For the nav controllers, which cannot name the keys (Object scope): is this direction of the
+// D-pad held? 0, 0: the R-stick click.
+function bool IsPadHeld(int dx, int dy)
+{
+    if (dx < 0)
+        return IsKeyDown(IK_JoyPovLeft);
+    if (dx > 0)
+        return IsKeyDown(IK_JoyPovRight);
+    if (dy < 0)
+        return IsKeyDown(IK_JoyPovUp);
+    if (dy > 0)
+        return IsKeyDown(IK_JoyPovDown);
+    return IsKeyDown(IK_Joy10);
+}
+
 event bool VirtualKeyPressed(EInputKey key, bool bRepeat)
 {
     local DeusExPlayer p;

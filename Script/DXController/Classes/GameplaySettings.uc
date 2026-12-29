@@ -60,6 +60,10 @@ var config bool StrictRefusal;
 // Keyboard and mouse too.
 var config bool NoFullReload;
 
+// An item that does not fit: the inventory is tidied if that makes room for it, see
+// DXCPlayer.FindInventorySlot. Keyboard and mouse too.
+var config bool AutoTidy;
+
 // See DXCHUDRadarDisplay. 0: off, 3: on. Not read in the Human Revolution style: its radar
 // comes from the augmentations. 1 and 2: on and off, from the first versions.
 var config int RadarMode;
@@ -72,7 +76,7 @@ var config int ObjectiveMode;
 // DXCPlayer.UpdateRotation turns them on again.
 var config bool CheatsEnabled;
 
-// Restore Defaults, from either page: the fifteen options. Not the cheats, which are not on
+// Restore Defaults, from either page: the sixteen options. Not the cheats, which are not on
 // these pages.
 static function ResetAll()
 {
@@ -90,6 +94,7 @@ static function ResetAll()
     Default.LootCrates = False;
     Default.StrictRefusal = False;
     Default.NoFullReload = False;
+    Default.AutoTidy = False;
     Default.ObjectiveMode = 0;
     StaticSaveConfig();
 }
@@ -109,6 +114,7 @@ defaultproperties
     AutoKeys=False
     StrictRefusal=False
     NoFullReload=False
+    AutoTidy=False
     ObjectiveMode=0
     RadarMode=0
     CheatsEnabled=False

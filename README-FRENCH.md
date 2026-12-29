@@ -235,6 +235,9 @@ La liste complète, même les plus petits, en plus de ce que fait déjà DXContr
 
 - Porte-clés et boîte de munitions accessibles à la croix, au bout de la grille
 - Munitions : A cache ou affiche les descriptions, le stick droit fait défiler
+- LT réorganise la grille : les gros objets d'abord, les petits dans les trous. La barre de raccourcis ne change pas
+- Déplacer un objet sur d'autres les échange, et la croix continue tant qu'on reste appuyé
+- Clic du stick droit maintenu : jette toute la pile
 - Pose d'une modification : la croix ne passe que sur les armes qui l'acceptent
 - Notes : créer, modifier et effacer à la manette, avec des minuscules sur le clavier virtuel
 - Images : notes ajoutées sur les photos, modifiées, effacées, affichées ou cachées à la manette
@@ -355,6 +358,7 @@ ou l'autre :
 | **Refus d'objets strict** (*Strict Item Refusal*) | Pour les réglages Refus d'objets de Revision (Configuration > Revision). Le jeu prend quand même un objet refusé au deuxième appui, ou tout de suite si vous en avez déjà un. Avec cette option, jamais : X le laisse là, et la fouille d'un corps aussi. Une arme refusée que vous avez déjà donne quand même ses munitions. Aussi au clavier et à la souris |
 | **Marqueurs d'objectifs** (*Objective markers*) | Montre où sont vos objectifs, et à quelle distance : doré pour les principaux, bleu pour les secondaires, à l'écran et sur le radar. Tous, Principal ou Secondaire. En cours : toute l'histoire est couverte, seules les missions 1 et 2 sont testées. Aussi au clavier et à la souris |
 | **Pas de recharge inutile** (*No needless reload*) | Le jeu refait tout le rechargement même si l'arme est pleine. Avec cette option, le bouton ne fait alors rien, ni quand toutes les munitions restantes sont déjà dans l'arme. Changer de munitions marche comme avant. Aussi au clavier et à la souris |
+| **Rangement auto** (*Automatic tidying*) | Le jeu refuse un objet quand aucune place libre n'a sa forme, même s'il reste assez de cases éparpillées. Avec cette option, l'inventaire est réorganisé pour lui faire de la place, si c'est possible. Aussi au clavier et à la souris |
 
 ![Le couvert à la troisième personne et le radar : un garde, une caméra et une tourelle](docs/screenshots/v2.0/cover-and-radar.jpg)
 

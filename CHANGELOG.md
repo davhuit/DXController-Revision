@@ -106,6 +106,22 @@ included. A missing accent is also corrected. Build 2.0.27, *to be checked*.
 are right again: main and secondary goals together, the way through other maps, the floor above or below. The dialogues seen in
 the video were read, and 13 small French mistakes are corrected. Build 2.0.28, *to be checked*.
 
+### An inventory that is less of a puzzle
+
+Hiei- fought with his inventory during the whole second mission, and had to refuse sodas that would have helped him later. *Deus Ex*
+looks for a free space of the right shape, and refuses the item if there is none, even with enough free squares here and there.
+With the mouse, an item can be put down on another one to swap them. With the gamepad, the square only turned red: in a full
+bag, almost nothing could be moved. In the build 2.0.29, *to be checked*:
+
+- **Swap:** an item can be put down on others. They go where it was, or to the closest free place.
+- **LT reorganizes** the grid: big items first, small ones in the holes. Nothing moves if it does not free a bigger space, and the
+  belt stays as it is.
+- The D-pad goes on while held when moving an item, and the R-stick click held drops the whole stack.
+- **Automatic tidying**, a new option of Gameplay Assists, off by default: an item that does not fit is taken if reorganizing makes
+  room for it. Tried first on 2,415 made-up bags where the item was refused with enough free squares: 2,412 could take it.
+
+A bigger inventory is next, as another option.
+
 ### The mouse with two monitors
 
 A bug of Revision, known for years, and left alone in v2.0: with two monitors, the Windows pointer slips onto the other

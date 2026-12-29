@@ -7,7 +7,7 @@
 //=============================================================================
 class DXCMenuMain extends RevMenuMain;
 
-const DXCVersion = "DXController-Revision v2.0.28";
+const DXCVersion = "DXController-Revision v2.0.29";
 
 function ShowVersionInfo()
 {

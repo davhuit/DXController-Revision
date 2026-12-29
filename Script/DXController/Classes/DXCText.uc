@@ -10,8 +10,8 @@
 //=============================================================================
 class DXCText extends Object;
 
-var string english[128];
-var localized string translated[128];
+var string english[160];
+var localized string translated[160];
 
 static function string Tr(string label)
 {
@@ -19,7 +19,7 @@ static function string Tr(string label)
 
     if ((Default.translated[0] == "") || (label == ""))
         return label;
-    for (i = 1; i < 128; i++)
+    for (i = 1; i < 160; i++)
     {
         if (Default.english[i] == "")
             break;
@@ -156,4 +156,8 @@ defaultproperties
     english(119)="XP - Next:"
     english(120)="Hide notes"
     english(121)="Choose a note"
+    english(122)="Swap"
+    english(123)="Reorganize"
+    english(124)="Inventory reorganized"
+    english(125)="Nothing to reorganize"
 }

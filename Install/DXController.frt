@@ -317,6 +317,10 @@ translated[118]="Vous avez gagné "
 translated[119]="XP - Suiv.:"
 translated[120]="Cacher les notes"
 translated[121]="Choisir une note"
+translated[122]="Echanger"
+translated[123]="Réorganiser"
+translated[124]="Inventaire réorganisé"
+translated[125]="Rien à réorganiser"
 
 [InvNavController]
 NoCompatibleWeaponLabel="Aucune arme compatible"
@@ -332,6 +336,12 @@ enumText[0]="Désactivé"
 enumText[1]="Activé"
 actionText="Clés automatiques"
 helpText="Une porte verrouillée s'ouvre si vous avez sa clé, sans prendre le nano-sélecteur en main. Clavier et souris aussi."
+
+[MenuChoice_AutoTidy]
+enumText[0]="Désactivé"
+enumText[1]="Activé"
+actionText="Rangement auto"
+helpText="Quand un objet ne rentre pas, l'inventaire est réorganisé pour lui faire de la place, si c'est possible. Clavier et souris aussi."
 
 [MenuChoice_AutoSaveEnabled]
 enumText[0]="Désactivé"

@@ -222,6 +222,9 @@ The whole list, even the smallest things, on top of what DXController already do
 
 - Key ring and ammo box reached with the D-pad, at the end of the grid
 - Ammo: A hides or shows the descriptions, the right stick scrolls
+- LT reorganizes the grid: big items first, small ones in the holes. The belt does not change
+- Moving an item onto others swaps them, and the D-pad goes on while held
+- R-stick click held: drops the whole stack
 - Installing a weapon mod: the D-pad only goes to the weapons that can take it
 - Notes: add, edit and delete with the gamepad, with lowercase on the virtual keyboard
 - Images: notes added on the pictures, edited, deleted, shown or hidden with the gamepad
@@ -335,6 +338,7 @@ Two pages, LB / RB go from one to the other. Restore Defaults turns all the opti
 | Strict Item Refusal | For Revision's own Item Refusal settings (Settings > Revision). The game still takes a refused item at the second press, or at once if you already have one. With this option, never: X leaves it there, and so does searching a body. A refused weapon you already have still gives its ammo. Keyboard and mouse too |
 | Objective markers | Shows where your goals are, and how far: gold for the primary ones, blue for the secondary ones, on screen and on the radar. All, Primary or Secondary. In progress: the whole story is covered, only missions 1 and 2 are tested. Keyboard and mouse too |
 | No needless reload | The game plays the whole reload again even with a full weapon. With this option, the button does nothing then, nor when all the ammo left is already in the weapon. Changing ammo works as before. Keyboard and mouse too |
+| Automatic tidying | The game refuses an item when no free space has its shape, even with enough free squares here and there. With this option, the inventory is reorganized to make room for it, if possible. Keyboard and mouse too |
 
 ![Third-person cover and the radar: a guard, a camera and a turret](docs/screenshots/v2.0/cover-and-radar.jpg)
 
@@ -373,7 +377,7 @@ DXController's controls, plus the additions of this port (marked *port*).
 | LB (hold) | Weapon / item wheel; choosing what is already in hand puts it away, or turns it off if it is on (*port*); with the Quick medkit and cell option, X uses a medkit and Y a bioelectric cell (*port*). With the Swap wheels option: augmentation wheel (*port*) |
 | RB (hold) | Augmentation wheel. With the Swap wheels option: weapon / item wheel (*port*) |
 | L-stick click | Crouch (hold, or toggle if the game's own crouch option is set that way) |
-| R-stick click | In the inventory, drop the selected item; in game, with LT held and the aim assist on, open / close a scope added to the weapon; with the Keep weapon in hand option, put the item in hand away or take it back (*port*) |
+| R-stick click | In the inventory, drop the selected item, or the whole stack if held (*port*); in game, with LT held and the aim assist on, open / close a scope added to the weapon; with the Keep weapon in hand option, put the item in hand away or take it back (*port*) |
 | D-pad | Belt slots 1-4; standing still, hold left / right to lean, in first person or, with the Third-person cover option, seen from the outside (*port*) |
 | Back / Start | Player menu (toggle, reopens the last tab) / Main menu |
 

@@ -25,7 +25,8 @@
 //   X (Joy3/202)          — open belt-assign wheel sub-dialog
 //   Y (Joy4/203)          — enter move-item mode
 //   L-stick click (Joy9/208) — change ammo on selected weapon
-//   R-stick click (Joy10/209) — drop selected item
+//   R-stick click (Joy10/209) — drop selected item; held: the whole stack
+//   LT                    — tidy the grid (DXCPlayer.TidyInventory)
 //   R-stick Y (JoyV)      — scroll the item-description panel (winInfo)
 //
 // Revision port: right of the grid come the key ring and the ammo box (they were for the
@@ -33,7 +34,8 @@
 //
 // Move sub-dialog: while moving, the D-pad nudges the selected item one
 // grid cell at a time (clamped on-grid, no wrap), tinting it green if the
-// cells are free or red if it would overlap another item. A places it
+// cells are free, or if the items there can go elsewhere (they are swapped, see
+// DXCPlayer.PlanSwap), red otherwise. Held, the D-pad goes on. A places it
 // (only when green), B cancels back to the original cell. The screen's
 // bDragging flag is held for the duration to suppress the periodic
 // item-button rebuild; Detach restores the item if the menu closes
@@ -81,6 +83,20 @@ var int cursorX, cursorY;
 // button's dragPos slides for preview), so PlaceItemInSlot(moveOrigX,
 // moveOrigY) refills the original cells on cancel.
 var int moveOrigX, moveOrigY;
+var bool bMoveSwaps;            // green, but there are items under it
+
+// --- Held buttons (NavTick) ---
+const TidyOn          = 500.0;  // LT
+const TidyOff         = 300.0;
+const MoveFirstDelay  = 0.35;   // seconds before a held D-pad direction goes on
+const MoveRepeatDelay = 0.12;
+const DropAllDelay    = 0.6;    // seconds before a held R-stick click drops the whole stack
+
+var bool  bTidyHeld;
+var int   holdDX, holdDY;
+var float holdTimer;
+var DeusExPickup dropStack;     // one was just dropped, the click may still be held
+var float dropTimer;
 
 function InitFocus()
 {
@@ -445,6 +461,9 @@ function bool HandleDPad(int dx, int dy)
     if (subDialogActive == 'Move')
     {
         MoveNudge(dx, dy);
+        holdDX = dx;
+        holdDY = dy;
+        holdTimer = MoveFirstDelay;
         return true;
     }
 
@@ -722,7 +741,15 @@ function bool HandleActivate(byte button)
     if (button == 209)        // IK_Joy10 (R-stick click): drop.
     {
         if (s.btnDrop != None && s.btnDrop.bIsSensitive)
+        {
+            dropStack = None;
+            if (s.selectedItem != None)
+                dropStack = DeusExPickup(s.selectedItem.GetClientObject());
+            if ((dropStack != None) && (dropStack.NumCopies < 2))
+                dropStack = None;
+            dropTimer = DropAllDelay;
             s.btnDrop.PressButton();
+        }
         return true;
     }
 
@@ -1025,6 +1052,9 @@ function EnterMove(PersonaScreenInventory s)
                                         // on exit
     s.player.SetInvSlots(inv, 0);       // free the item's own cells
 
+    bMoveSwaps = false;
+    holdDX = 0;
+    holdDY = 0;
     focused.Raise();                                          // draw on top
     PersonaInventoryItemButton(focused).SetDropFill(True);    // start green
 
@@ -1067,7 +1097,11 @@ function MoveNudge(int dx, int dy)
         ny = maxY;
 
     s.SetItemButtonPos(btn, nx, ny);
-    btn.SetDropFill(s.player.IsEmptyItemSlot(inv, nx, ny));
+    if (s.player.IsEmptyItemSlot(inv, nx, ny))
+        bMoveSwaps = false;
+    else
+        bMoveSwaps = (DXCPlayer(s.player) != None) && DXCPlayer(s.player).PlanSwap(inv, nx, ny);
+    btn.SetDropFill(bMoveSwaps || s.player.IsEmptyItemSlot(inv, nx, ny));
 }
 
 // ----------------------------------------------------------------------
@@ -1108,6 +1142,15 @@ function ResolveMove(byte button)
             class'DXControllerDebug'.static.NavLog(
                 "DXC-NAV MOVE PLACE x=" $ string(btn.dragPosX) $ " y=" $ string(btn.dragPosY));
         }
+        else if (bMoveSwaps && DXCPlayer(s.player).PlanSwap(inv, btn.dragPosX, btn.dragPosY))
+        {
+            DXCPlayer(s.player).PackApply(None);
+            SyncButtons(s);
+            EndMove();
+            s.SelectInventory(btn);
+            class'DXControllerDebug'.static.NavLog(
+                "DXC-NAV MOVE SWAP x=" $ string(btn.dragPosX) $ " y=" $ string(btn.dragPosY));
+        }
         // else: invalid (red) — no-op; B exits, so no soft-lock.
     }
     else if (button == 201)   // B: cancel, restore original position.
@@ -1133,6 +1176,120 @@ function EndMove()
     if (s != None)
         s.bDragging = False;
     subDialogActive = '';
+    bMoveSwaps = false;
+    holdDX = 0;
+    holdDY = 0;
+}
+
+// The buttons, where their items now are. Not the ammo, which has no place in the grid.
+function SyncButtons(PersonaScreenInventory s)
+{
+    local Window w;
+    local PersonaInventoryItemButton btn;
+    local Inventory inv;
+
+    for (w = s.winItems.GetBottomChild(); w != None; w = w.GetHigherSibling())
+    {
+        btn = PersonaInventoryItemButton(w);
+        if (btn == None)
+            continue;
+        inv = Inventory(btn.GetClientObject());
+        if ((inv != None) && (inv.invPosX >= 0) && (inv.invPosY >= 0))
+            s.SetItemButtonPos(btn, inv.invPosX, inv.invPosY);
+    }
+}
+
+// LT: big items first, small ones in the holes. The belt does not change.
+function Tidy()
+{
+    local PersonaScreenInventory s;
+
+    s = PersonaScreenInventory(screen);
+    if ((s == None) || (subDialogActive != '') || s.bDragging || (DXCPlayer(s.player) == None))
+        return;
+    if (DXCPlayer(s.player).TidyInventory())
+    {
+        SyncButtons(s);
+        SeedCursor(focused);
+        s.winStatus.AddText(class'DXCText'.static.Tr("Inventory reorganized"));
+    }
+    else
+        s.winStatus.AddText(class'DXCText'.static.Tr("Nothing to reorganize"));
+}
+
+// Returns false: the console still zeroes the gameplay trigger.
+function bool HandleTrigger(int side, float value)
+{
+    if (side != 0)
+        return false;
+    if ((value >= TidyOn) && !bTidyHeld)
+    {
+        bTidyHeld = true;
+        Tidy();
+    }
+    else if (value < TidyOff)
+        bTidyHeld = false;
+    return false;
+}
+
+// The rest of the stack, as a single item on the floor.
+function DropRest(PersonaScreenInventory s)
+{
+    local DeusExPickup stack;
+    local int n;
+
+    stack = dropStack;
+    dropStack = None;
+    if ((s.selectedItem == None) || (s.selectedItem.GetClientObject() != stack) || (stack.NumCopies < 1))
+        return;
+    n = stack.NumCopies;
+    stack.NumCopies = 1;            // the game then drops the item itself, not a copy
+    s.DropSelectedItem();
+    if (!stack.bDeleteMe)
+        stack.NumCopies = n;
+}
+
+function NavTick(float deltaSeconds)
+{
+    local PersonaScreenInventory s;
+    local ControllerRootWindow root;
+
+    s = PersonaScreenInventory(screen);
+    if (s == None)
+        return;
+    root = ControllerRootWindow(s.GetRootWindow());
+    if (root == None)
+        return;
+
+    if ((subDialogActive == 'Move') && ((holdDX != 0) || (holdDY != 0)))
+    {
+        if (!root.IsPadHeld(holdDX, holdDY))
+        {
+            holdDX = 0;
+            holdDY = 0;
+        }
+        else
+        {
+            holdTimer -= deltaSeconds;
+            if (holdTimer <= 0.0)
+            {
+                holdTimer = MoveRepeatDelay;
+                MoveNudge(holdDX, holdDY);
+            }
+        }
+    }
+
+    if (dropStack != None)
+    {
+        if ((subDialogActive != '') || !root.IsPadHeld(0, 0))
+            dropStack = None;
+        else
+        {
+            dropTimer -= deltaSeconds;
+            if (dropTimer <= 0.0)
+                DropRest(s);
+        }
+    }
 }
 
 // ----------------------------------------------------------------------
@@ -1147,6 +1304,11 @@ function Detach()
 {
     local PersonaScreenInventory s;
     local Inventory inv;
+
+    dropStack = None;
+    bTidyHeld = false;
+    holdDX = 0;
+    holdDY = 0;
 
     if (subDialogActive == 'Move')
     {
@@ -1181,7 +1343,10 @@ function BuildHints()
     }
     if (subDialogActive == 'Move')
     {
-        AddHint("a", "Place");
+        if (bMoveSwaps)
+            AddHint("a", "Swap");
+        else
+            AddHint("a", "Place");
         AddHint("b", "Cancel");
         return;
     }
@@ -1240,6 +1405,7 @@ function BuildHints()
 
     AddHint("x", "Assign slot");
     AddHint("y", "Move");
+    AddHint("lt", "Reorganize");
     if (s != None && s.btnChangeAmmo != None && s.btnChangeAmmo.bIsSensitive)
         AddHint("ls", "Change ammo");
     AddHint("rs", "Drop/Scroll info");

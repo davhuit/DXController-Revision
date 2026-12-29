@@ -110,6 +110,23 @@ marqueurs sont encore bons : objectifs principal et secondaires en même temps, 
 au-dessus ou en dessous. Les dialogues vus dans la vidéo ont été relus, et 13 petites fautes de français sont corrigées. Build
 2.0.28, *à vérifier*.
 
+### Un inventaire qui n'est plus un casse-tête
+
+Hiei- s'est battu avec son inventaire pendant toute la deuxième mission, et a dû refuser des sodas qui l'auraient bien aidé
+ensuite. *Deus Ex* cherche une place libre de la bonne forme, et refuse l'objet s'il n'y en a pas, même s'il reste assez de cases
+éparpillées. À la souris, on peut poser un objet sur un autre pour les échanger. À la manette, la case devenait seulement rouge :
+dans un sac plein, on ne pouvait presque rien bouger. Dans le build 2.0.29, *à vérifier* :
+
+- **Échanger :** un objet peut être posé sur d'autres. Ils prennent sa place, ou vont à la place libre la plus proche.
+- **LT réorganise** la grille : les gros objets d'abord, les petits dans les trous. Rien ne bouge si cela ne libère pas une plus
+  grande place, et la barre de raccourcis ne change pas.
+- La croix continue tant qu'on reste appuyé en déplaçant un objet, et le clic du stick droit maintenu jette toute la pile.
+- **Rangement auto**, une nouvelle option des Aides de jeu, désactivée par défaut : un objet qui ne rentre pas est pris si on peut lui
+  faire de la place en réorganisant. Essayé d'abord sur 2 415 sacs inventés où l'objet était refusé alors qu'il restait assez de
+  cases : 2 412 ont pu le prendre.
+
+La suite : un inventaire plus grand, dans une autre option.
+
 ### La souris avec deux écrans
 
 Un bug de Revision, connu depuis des années, et laissé de côté dans la v2.0 : avec deux écrans, le pointeur de Windows
