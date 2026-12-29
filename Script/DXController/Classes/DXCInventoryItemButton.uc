@@ -7,6 +7,8 @@
 //=============================================================================
 class DXCInventoryItemButton extends PersonaInventoryItemButton;
 
+var color colBeltNumber;     // white, as in the belt
+
 const IconScale = 0.717;    // 38 / 53, the squares of DXCPersonaScreenInventory and the game's
 
 event DrawWindow(GC gc)
@@ -42,7 +44,7 @@ event DrawWindow(GC gc)
         {
             gc.SetFont(Font'DeusExUI.FontMenuSmall_DS');
             gc.SetAlignments(HALIGN_Right, VALIGN_Center);
-            gc.SetTextColor(colHeaderText);
+            gc.SetTextColor(colBeltNumber);
             gc.GetTextExtent(0, w, h, string(anItem.beltPos));
             gc.DrawText(width - w - 3, 2, w, h, string(anItem.beltPos));
         }
@@ -132,4 +134,5 @@ function DrawLabel(GC gc, string label)
 
 defaultproperties
 {
+    colBeltNumber=(R=255,G=255,B=255)
 }

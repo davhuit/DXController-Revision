@@ -152,7 +152,8 @@ picking up beyond 30 squares and loading a save are checked in game, *the rest i
   only a number, as "Count: 5" is wider than a square. With
   the bag full, these numbers were hard to read on bright icons, such as the boxes of weapon mods: they are now in the corner, with
   a black outline (build 2.0.31, checked in game). Some items then showed two bare numbers, the one at the top being their place in
-  the belt: a count is now written "x7" (build 2.0.32, *not tested yet*).
+  the belt: a count is now written "x7", and the number of the belt is white, as in the belt itself (build 2.0.33, *not tested
+  yet*).
 - **Thirty, everywhere.** The game remembers the taken squares in a list of 30, not one more. The mod keeps its own list of 64.
 - **Turning it off** with more than 30 squares of items: the option first looks for a way to put everything in the small grid, and
   says no if there is none. Nothing is dropped.
