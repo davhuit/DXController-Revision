@@ -336,8 +336,8 @@ Each press plays one of two tunes, at random, and only one of them unlocks the a
 | **Complete Collection** | Carry one of each of the 8 weapon mods at once. |
 | **Decked Out** | Put a silencer, a laser and a scope on the same weapon (not the mini-crossbow). |
 | **Boomstick** | Raise the sawed-off shotgun's clip to 9 shells. |
-| **Infiltrator** | Carry the maximum number of lockpicks and multitools. |
-| **Ready for Action** | Carry the maximum number of medkits and bioelectric cells. |
+| **Infiltrator** | Carry the maximum number of lockpicks and multitools: 20 of each, even with the mod's *Stacks of 99*. |
+| **Ready for Action** | Carry the maximum number of medkits and bioelectric cells: 15 and 30, even with the mod's *Stacks of 99*. |
 | **Low-Tech Augmentations** | Use each of the five wearables: thermoptic camo, ballistic armor, hazmat suit, rebreather, tech goggles. |
 | **Critic** | Smoke, drink a forty, liquor, wine and soda, eat soy food and a candy bar, and take zyme. |
 | **Inventory Priorities** | Carry liquor, a forty and wine at once. |

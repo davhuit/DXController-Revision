@@ -336,8 +336,8 @@ Chaque appui joue au hasard l'un des deux airs, et un seul débloque le succès.
 | **Complete Collection** | Portez à la fois un exemplaire des 8 modifications d'arme. |
 | **Decked Out** | Mettez un silencieux, un laser et une lunette sur la même arme (pas la mini-arbalète). |
 | **Boomstick** | Montez le chargeur du fusil à canon scié à 9 cartouches. |
-| **Infiltrator** | Ayez le maximum de passe-partout et de décodeurs. |
-| **Ready for Action** | Ayez le maximum de médikits et de cellules bio-électriques. |
+| **Infiltrator** | Ayez le maximum de passe-partout et de décodeurs : 20 de chaque, même avec l'option *Piles de 99* du mod. |
+| **Ready for Action** | Ayez le maximum de médikits et de cellules bio-électriques : 15 et 30, même avec l'option *Piles de 99* du mod. |
 | **Low-Tech Augmentations** | Utilisez les cinq équipements : camouflage, gilet pare-balles, combinaison, respirateur, nano-lunettes. |
 | **Critic** | Fumez, buvez une bière, un alcool fort, du vin et un soda, mangez du soja et une barre chocolatée, et prenez du zyme. |
 | **Inventory Priorities** | Portez à la fois un alcool fort, une bière et du vin. |
