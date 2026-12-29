@@ -1,8 +1,8 @@
 # Changelog
 
-![The bigger inventory in French, with its 56 squares full](docs/screenshots/v2.1/bag-56-full-french.jpg)
+![The bigger inventory in French, with 99 soy foods in one square](docs/screenshots/v2.1/stack-99-french.jpg)
 
-*The latest: an optional bigger inventory, 56 squares in the same screen.*
+*The latest: an optional bigger inventory, 56 squares in the same screen, and stacks of 99.*
 
 [Version française](CHANGELOG-FRENCH.md) · [README](README.md)
 
@@ -154,11 +154,14 @@ picking up beyond 30 squares and loading a save are checked in game, *the rest i
   a black outline (build 2.0.31, checked in game). Some items then showed two bare numbers, the one at the top being their place in
   the belt: a count is now written "x7", and the number of the belt is white and in the opposite corner, at the top left
   (build 2.0.34, checked in game).
+
+![The 56 squares full](docs/screenshots/v2.1/bag-56-full-french.jpg)
+
 - **Thirty, everywhere.** The game remembers the taken squares in a list of 30, not one more. The mod keeps its own list of 64.
 - **Turning it off** with more than 30 squares of items: the option first looks for a way to put everything in the small grid, and
   says no if there is none. Nothing is dropped.
 
-![The second page of Gameplay Assists in French, now with seven options](docs/screenshots/v2.1/gameplay-assists-2-bag-french.jpg)
+![The second page of Gameplay Assists in French, now with eight options](docs/screenshots/v2.1/gameplay-assists-2-bag-french.jpg)
 
 ### 509 sodas
 
@@ -176,7 +179,8 @@ were counted, on the floor and in the crates, without what people carry:
 | Forties | 10 | 341 | 177 |
 
 So *Stacks of 99*, a new option, **off by default**: *Food* (with the drinks, and the cigarettes up to 50) or *All*. Turned off with 40
-sodas, they stay, and the game takes no more until there are fewer than 10. Build 2.0.35, *not compiled nor tested yet*.
+sodas, they stay, and the game takes no more until there are fewer than 10. Build 2.0.35, first test
+in game: 99 soy foods in one square, and the 100th refused. *Turning it off is still to be tested*.
 
 ### The mouse with two monitors
 

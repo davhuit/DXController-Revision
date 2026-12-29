@@ -1,8 +1,8 @@
 # Historique des modifications
 
-![L'inventaire agrandi, avec ses 56 cases pleines](docs/screenshots/v2.1/bag-56-full-french.jpg)
+![L'inventaire agrandi, avec 99 sojas dans une case](docs/screenshots/v2.1/stack-99-french.jpg)
 
-*La dernière nouveauté : un inventaire agrandi, en option, avec 56 cases dans le même écran.*
+*La dernière nouveauté : un inventaire agrandi, en option, avec 56 cases dans le même écran, et des piles de 99.*
 
 [English version](CHANGELOG.md) · [README en français](README-FRENCH.md)
 
@@ -159,11 +159,14 @@ le ramassage au-delà de 30 cases et le chargement d'une sauvegarde sont vérifi
   contour noir (build 2.0.31, vérifié en jeu). Certains objets montraient alors deux chiffres tout seuls, celui du haut étant leur
   place dans la barre de raccourcis : la quantité s'écrit maintenant « x7 », et le numéro de la barre est en blanc, dans le coin opposé,
   en haut à gauche (build 2.0.34, vérifié en jeu).
+
+![Les 56 cases pleines](docs/screenshots/v2.1/bag-56-full-french.jpg)
+
 - **Trente, partout.** Le jeu retient les cases prises dans une liste de 30, pas une de plus. Le mod a la sienne, de 64.
 - **La désactiver** avec plus de 30 cases d'objets : l'option cherche d'abord comment tout mettre dans la petite grille, et refuse
   s'il n'y a pas moyen. Rien n'est jeté.
 
-![La deuxième page des Aides de jeu, avec maintenant sept options](docs/screenshots/v2.1/gameplay-assists-2-bag-french.jpg)
+![La deuxième page des Aides de jeu, avec maintenant huit options](docs/screenshots/v2.1/gameplay-assists-2-bag-french.jpg)
 
 ### 509 sodas
 
@@ -181,8 +184,8 @@ dans le jeu ? Les cartes ont été comptées, au sol et dans les caisses, sans c
 | Gnôles | 10 | 341 | 177 |
 
 D'où *Piles de 99*, une nouvelle option, **désactivée par défaut** : *Nourriture* (avec les boissons, et les cigarettes jusqu'à 50) ou
-*Tout*. Si on la désactive avec 40 sodas, on les garde, et le jeu n'en prend plus tant qu'il en reste 10 ou plus. Build 2.0.35, *pas
-encore compilé ni testé*.
+*Tout*. Si on la désactive avec 40 sodas, on les garde, et le jeu n'en prend plus tant qu'il en reste 10 ou plus. Build 2.0.35,
+premier essai en jeu : 99 sojas dans une case, et le 100e refusé. *Reste à tester la désactivation*.
 
 ### La souris avec deux écrans
 
