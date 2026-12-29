@@ -132,6 +132,8 @@ Hiei- a ensuite tout éparpillé exprès pour tester l'option : 15 cases vides, 
 | ![L'inventaire éparpillé](docs/screenshots/v2.1/inventory-before-french.jpg) | ![L'inventaire après avoir tout ramassé](docs/screenshots/v2.1/inventory-after-french.jpg) |
 | ![Le fusil d'assaut est refusé](docs/screenshots/v2.1/inventory-refused-french.jpg) | En plus du fusil d'assaut, le fusil à lunette, le canon scié, l'arbalète et une bière rentrent aussi |
 
+![La deuxième page des Aides de jeu, avec maintenant six options](docs/screenshots/v2.1/gameplay-assists-2-tidying-french.jpg)
+
 La suite : un inventaire plus grand, dans une autre option.
 
 ### La souris avec deux écrans

@@ -127,6 +127,8 @@ Hiei- then scattered everything on purpose, to test the option: 15 free squares,
 | ![The scattered inventory](docs/screenshots/v2.1/inventory-before-french.jpg) | ![The inventory after picking everything up](docs/screenshots/v2.1/inventory-after-french.jpg) |
 | ![The assault rifle is refused](docs/screenshots/v2.1/inventory-refused-french.jpg) | Not only the assault rifle: the sniper rifle, the sawed-off shotgun, the crossbow and a beer fit too |
 
+![The second page of Gameplay Assists in French, now with six options](docs/screenshots/v2.1/gameplay-assists-2-tidying-french.jpg)
+
 A bigger inventory is next, as another option.
 
 ### The mouse with two monitors
