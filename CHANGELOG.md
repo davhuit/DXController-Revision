@@ -135,8 +135,8 @@ Hiei- then scattered everything on purpose, to test the option: 15 free squares,
 
 The next idea of Hiei-'s, still for the same bag: *Bigger inventory*, a new option of Gameplay Assists, **off by default**. The game
 has a mode where every weapon takes a single square, but a rifle as big as a soda did not appeal to him. So the items keep their
-shape, and the squares get smaller: 7 x 8 of them in the same frame. Build 2.0.30: the display, LT and
-picking up beyond 30 squares and loading a save are checked in game, *the rest is being tested*.
+shape, and the squares get smaller: 7 x 8 of them in the same frame. Build 2.0.30: the display, LT,
+picking up beyond 30 squares, swapping two items and loading a save are checked in game, *the rest is being tested*.
 
 | Without the option | With it |
 |---|---|
@@ -161,7 +161,9 @@ picking up beyond 30 squares and loading a save are checked in game, *the rest i
 - **Turning it off** with more than 30 squares of items: the option first looks for a way to put everything in the small grid, and
   says no if there is none. Nothing is dropped.
 
-![The second page of Gameplay Assists in French, now with eight options](docs/screenshots/v2.1/gameplay-assists-2-bag-french.jpg)
+![The option refuses to be turned off with a full bag](docs/screenshots/v2.1/bag-56-refused-french.jpg)
+
+*"Too many items for 30 squares: drop some of them before turning it off."*
 
 ### 509 sodas
 

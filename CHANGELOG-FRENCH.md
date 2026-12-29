@@ -141,7 +141,7 @@ Hiei- a ensuite tout éparpillé exprès pour tester l'option : 15 cases vides, 
 L'idée suivante de Hiei-, toujours pour le même sac : *Inventaire agrandi*, une nouvelle option des Aides de jeu, **désactivée par
 défaut**. Le jeu a un mode où chaque arme ne prend qu'une case, mais un fusil aussi gros qu'un soda, ça ne lui plaisait pas. Les
 objets gardent donc leur forme, et ce sont les cases qui rétrécissent : 7 x 8 dans le même cadre. Build 2.0.30 : l'affichage, LT
-le ramassage au-delà de 30 cases et le chargement d'une sauvegarde sont vérifiés en jeu, *le reste est en cours de test*.
+le ramassage au-delà de 30 cases, l'échange de deux objets et le chargement d'une sauvegarde sont vérifiés en jeu, *le reste est en cours de test*.
 
 | Sans l'option | Avec |
 |---|---|
@@ -166,7 +166,7 @@ le ramassage au-delà de 30 cases et le chargement d'une sauvegarde sont vérifi
 - **La désactiver** avec plus de 30 cases d'objets : l'option cherche d'abord comment tout mettre dans la petite grille, et refuse
   s'il n'y a pas moyen. Rien n'est jeté.
 
-![La deuxième page des Aides de jeu, avec maintenant huit options](docs/screenshots/v2.1/gameplay-assists-2-bag-french.jpg)
+![L'option refuse de se désactiver avec un sac plein](docs/screenshots/v2.1/bag-56-refused-french.jpg)
 
 ### 509 sodas
 
