@@ -56,6 +56,10 @@ var config bool LootCrates;
 // see DXCPlayer.ParseRightClick. Keyboard and mouse too.
 var config bool StrictRefusal;
 
+// The reload button does nothing when there is nothing to reload, see DXCPlayer.ReloadWeapon.
+// Keyboard and mouse too.
+var config bool NoFullReload;
+
 // See DXCHUDRadarDisplay. 0: off, 3: on. Not read in the Human Revolution style: its radar
 // comes from the augmentations. 1 and 2: on and off, from the first versions.
 var config int RadarMode;
@@ -68,7 +72,7 @@ var config int ObjectiveMode;
 // DXCPlayer.UpdateRotation turns them on again.
 var config bool CheatsEnabled;
 
-// Restore Defaults, from either page: the fourteen options. Not the cheats, which are not on
+// Restore Defaults, from either page: the fifteen options. Not the cheats, which are not on
 // these pages.
 static function ResetAll()
 {
@@ -85,6 +89,7 @@ static function ResetAll()
     Default.WalkPickUp = False;
     Default.LootCrates = False;
     Default.StrictRefusal = False;
+    Default.NoFullReload = False;
     Default.ObjectiveMode = 0;
     StaticSaveConfig();
 }
@@ -103,6 +108,7 @@ defaultproperties
     LootCrates=False
     AutoKeys=False
     StrictRefusal=False
+    NoFullReload=False
     ObjectiveMode=0
     RadarMode=0
     CheatsEnabled=False

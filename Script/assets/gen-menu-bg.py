@@ -70,8 +70,8 @@ PAGES = [
     # Its second page, MenuScreenGameplay2.uc.
     dict(
         prefix="MenuGameplay2Background",
-        client_w=400, client_h=236, help_y=196,
-        row_counts=[4],
+        client_w=400, client_h=236, help_y=196, row_y0=14,
+        row_counts=[5],
         single_set=True,
     ),
     # Revision port: MenuScreenCheats.uc and MenuScreenCheatList.uc. Rows a little closer, to leave

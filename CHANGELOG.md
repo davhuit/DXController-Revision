@@ -201,6 +201,13 @@ lines in a video, and had mixed him up with another boy of the same mission. All
 ones: nothing is missing, and only two small mistakes are corrected. One of them is in an answer of JC to choose, and the mod did
 not correct the answers yet: it does now. Build 2.0.24, *to be checked*.
 
+### Reloading a full weapon
+
+While starting the second mission, Hiei- wonders why the game lets you reload again and again without firing. It is the game
+itself: it never looks at what is left in the weapon. It costs no ammo, only the time of the reload, and it is no help to know
+whether the weapon is full. A new option of Gameplay Assists, off by default like the others, stops it: the button does nothing,
+and a message says that the weapon is full. Build 2.0.25, *to be checked*.
+
 ### Mistakes in the French dialogues
 
 Hiei- starts his run of the game, in French, and sees mistakes in the intro: "un nouvelle ère", "la ville mythique sur la

@@ -289,6 +289,8 @@ translated[118]="Vous avez gagné "
 translated[119]="XP - Suiv.:"
 translated[120]="Cacher les notes"
 translated[121]="Choisir une note"
+translated[122]="Chargeur déjà plein"
+translated[123]="Plus de munitions à charger"
 
 [InvNavController]
 NoCompatibleWeaponLabel="Aucune arme compatible"
@@ -376,6 +378,12 @@ enumText[0]="Désactivé"
 enumText[1]="Activé"
 actionText="Coups dans le dos"
 helpText="Plus besoin de viser juste pour frapper dans le dos quelqu'un qui ne vous a pas vu. Sauf épées et boss."
+
+[MenuChoice_NoFullReload]
+enumText[0]="Désactivé"
+enumText[1]="Activé"
+actionText="Pas de recharge inutile"
+helpText="Le bouton pour recharger ne fait rien si l'arme est déjà pleine. Sans cela, le jeu refait tout le rechargement. Clavier et souris aussi."
 
 [MenuChoice_ObjectiveMarkers]
 enumText[0]="Désactivé"

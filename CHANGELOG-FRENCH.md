@@ -208,6 +208,13 @@ quelques phrases dans une vidéo, et l'avait confondu avec un autre enfant de la
 comparés avec l'anglais : rien ne manque, et il n'y avait que deux petites fautes à corriger. L'une est dans une réponse de JC à
 choisir, et le mod ne corrigeait pas encore les réponses : il le fait maintenant. Build 2.0.24, *à vérifier*.
 
+### Recharger une arme pleine
+
+En commençant la deuxième mission, Hiei- se demande pourquoi le jeu permet de recharger plusieurs fois sans tirer. Cela vient du
+jeu : il ne regarde jamais ce qui reste dans l'arme. Cela ne coûte pas de munitions, seulement le temps du rechargement, et cela
+n'aide pas à savoir si l'arme est pleine. Une nouvelle option des Aides de jeu, désactivée par défaut comme les autres, l'empêche :
+le bouton ne fait rien, et un message dit que le chargeur est plein. Build 2.0.25, *à vérifier*.
+
 ### Des fautes dans les dialogues français
 
 Hiei- commence sa partie, en français, et voit des fautes dans l'intro : « un nouvelle ère », « la ville mythique sur la

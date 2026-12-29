@@ -220,6 +220,7 @@ La liste complète, même les plus petits, en plus de ce que fait déjà DXContr
 - Contenu des caisses cassées ramassé directement, sauf ceux exclus dans Refus d'objets
 - Objets exclus dans le menu Refus d'objets de Revision jamais pris, même au deuxième appui
 - Portes ouvertes directement quand on a la clé
+- Pas de rechargement si l'arme est déjà pleine, ou si toutes les munitions restantes y sont déjà
 - Radar dans tous les styles de jeu, avec les caméras et les tourelles
 - Style HumanRev : le radar du mod à la place de celui de Revision, dès que vous avez les augmentations, avec une mémoire plus longue : 30 secondes au lieu de 10, et 60 au lieu de 20 avec l'augmentation de mémoire, la même valeur que le radar des autres styles
 
@@ -353,6 +354,7 @@ ou l'autre :
 | **Butin des caisses** (*Loot broken crates*) | Le contenu d'une caisse, d'un carton ou d'une poubelle cassés à portée de main, avec n'importe quelle arme, va directement dans l'inventaire. Il reste par terre s'il n'y a pas la place, si vous l'avez cassée de plus loin, ou s'il est refusé dans le menu Refus d'objets de Revision. Aussi au clavier et à la souris |
 | **Refus d'objets strict** (*Strict Item Refusal*) | Pour les réglages Refus d'objets de Revision (Configuration > Revision). Le jeu prend quand même un objet refusé au deuxième appui, ou tout de suite si vous en avez déjà un. Avec cette option, jamais : X le laisse là, et la fouille d'un corps aussi. Une arme refusée que vous avez déjà donne quand même ses munitions. Aussi au clavier et à la souris |
 | **Marqueurs d'objectifs** (*Objective markers*) | Montre où sont vos objectifs, et à quelle distance : doré pour les principaux, bleu pour les secondaires, à l'écran et sur le radar. Tous, Principal ou Secondaire. En cours : toute l'histoire est couverte, seule la mission 1 est testée. Aussi au clavier et à la souris |
+| **Pas de recharge inutile** (*No needless reload*) | Le jeu refait tout le rechargement même si l'arme est pleine. Avec cette option, le bouton ne fait alors rien, et un message dit que le chargeur est plein, ou qu'il ne reste plus de munitions à charger. Changer de munitions marche comme avant. Aussi au clavier et à la souris |
 
 ![Le couvert à la troisième personne et le radar : un garde, une caméra et une tourelle](docs/screenshots/v2.0/cover-and-radar.jpg)
 

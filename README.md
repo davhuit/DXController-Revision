@@ -207,6 +207,7 @@ The whole list, even the smallest things, on top of what DXController already do
 - Contents of broken crates picked up at once, except the items refused in Item Refusal
 - Items refused in Revision's Item Refusal menu never taken, not even with a second press
 - Doors opened at once when the player has the key
+- No reload when the weapon is already full, or when all the ammo left is already in it
 - Radar in every gameplay style, with the cameras and the turrets
 - HumanRev style: the mod's radar instead of Revision's, once you have the augmentations, with a longer memory: 30 seconds instead of 10, and 60 instead of 20 with the memory augmentation, the same as the radar of the other styles
 
@@ -333,6 +334,7 @@ Two pages, LB / RB go from one to the other. Restore Defaults turns all the opti
 | Loot broken crates | Break a crate, a box or a trash can within reach, with any weapon, and what was inside goes straight to your inventory. It stays on the floor if there is no room, if you broke it from farther away, or if Revision's own Item Refusal settings exclude it. Keyboard and mouse too |
 | Strict Item Refusal | For Revision's own Item Refusal settings (Settings > Revision). The game still takes a refused item at the second press, or at once if you already have one. With this option, never: X leaves it there, and so does searching a body. A refused weapon you already have still gives its ammo. Keyboard and mouse too |
 | Objective markers | Shows where your goals are, and how far: gold for the primary ones, blue for the secondary ones, on screen and on the radar. All, Primary or Secondary. In progress: the whole story is covered, only mission 1 is tested. Keyboard and mouse too |
+| No needless reload | The game plays the whole reload again even with a full weapon. With this option, the button does nothing then, and a message says that the weapon is full, or that there is no ammo left to load. Changing ammo works as before. Keyboard and mouse too |
 
 ![Third-person cover and the radar: a guard, a camera and a turret](docs/screenshots/v2.0/cover-and-radar.jpg)
 

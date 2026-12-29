@@ -1594,6 +1594,33 @@ function LootBrokenCrate()
         FrobTarget = None;
 }
 
+// NoFullReload: the game plays the whole reload again even when the weapon is full, or when
+// all the ammo left is already in it. Changing ammo does not go through here.
+exec function ReloadWeapon()
+{
+    local DeusExWeapon w;
+    local int loaded;
+
+    w = DeusExWeapon(Weapon);
+    if (Class'GameplaySettings'.Default.NoFullReload && (Level.NetMode == NM_Standalone)
+        && (w != None) && !RestrictInput() && !w.bHandToHand && (int(w.ReloadCount) > 0)
+        && (w.AmmoType != None) && (w.AmmoType.AmmoAmount > 0) && !w.IsInState('Reload'))
+    {
+        loaded = w.AmmoLeftInClip();
+        if (loaded >= int(w.ReloadCount))
+        {
+            ClientMessage(class'DXCText'.static.Tr("Already fully loaded"));
+            return;
+        }
+        if (loaded >= w.AmmoType.AmmoAmount)
+        {
+            ClientMessage(class'DXCText'.static.Tr("No ammo left to load"));
+            return;
+        }
+    }
+    Super.ReloadWeapon();
+}
+
 // X or right click. AutoKeys: a locked door is first unlocked if its key is on the key
 // ring, then opens as usual. The key ring in hand still works, also to lock it again.
 exec function ParseRightClick()
