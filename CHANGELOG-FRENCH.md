@@ -158,7 +158,7 @@ le ramassage au-delà de 30 cases et le chargement d'une sauvegarde sont vérifi
   lisaient mal sur les icônes chargées, comme les boîtes de modifications d'armes : ils sont maintenant dans le coin, avec un
   contour noir (build 2.0.31, vérifié en jeu). Certains objets montraient alors deux chiffres tout seuls, celui du haut étant leur
   place dans la barre de raccourcis : la quantité s'écrit maintenant « x7 », et le numéro de la barre est en blanc, dans le coin opposé,
-  en haut à gauche (build 2.0.34, *pas encore testé*).
+  en haut à gauche (build 2.0.34, vérifié en jeu).
 - **Trente, partout.** Le jeu retient les cases prises dans une liste de 30, pas une de plus. Le mod a la sienne, de 64.
 - **La désactiver** avec plus de 30 cases d'objets : l'option cherche d'abord comment tout mettre dans la petite grille, et refuse
   s'il n'y a pas moyen. Rien n'est jeté.
