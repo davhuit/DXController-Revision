@@ -111,7 +111,7 @@ the video were read, and 13 small French mistakes are corrected. Build 2.0.28, *
 Hiei- fought with his inventory during the whole second mission, and had to refuse sodas that would have helped him later. *Deus Ex*
 looks for a free space of the right shape, and refuses the item if there is none, even with enough free squares here and there.
 With the mouse, an item can be put down on another one to swap them. With the gamepad, the square only turned red: in a full
-bag, almost nothing could be moved. In the build 2.0.29, *to be checked*:
+bag, almost nothing could be moved. In the build 2.0.29, the first three checked in game, the option *to be checked*:
 
 - **Swap:** an item can be put down on others. They go where it was, or to the closest free place.
 - **LT reorganizes** the grid: big items first, small ones in the holes. Nothing moves if it does not free a bigger space, and the

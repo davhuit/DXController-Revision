@@ -115,7 +115,8 @@ au-dessus ou en dessous. Les dialogues vus dans la vidéo ont été relus, et 13
 Hiei- s'est battu avec son inventaire pendant toute la deuxième mission, et a dû refuser des sodas qui l'auraient bien aidé
 ensuite. *Deus Ex* cherche une place libre de la bonne forme, et refuse l'objet s'il n'y en a pas, même s'il reste assez de cases
 éparpillées. À la souris, on peut poser un objet sur un autre pour les échanger. À la manette, la case devenait seulement rouge :
-dans un sac plein, on ne pouvait presque rien bouger. Dans le build 2.0.29, *à vérifier* :
+dans un sac plein, on ne pouvait presque rien bouger. Dans le build 2.0.29, les trois premiers points vérifiés en jeu, l'option
+*à vérifier* :
 
 - **Échanger :** un objet peut être posé sur d'autres. Ils prennent sa place, ou vont à la place libre la plus proche.
 - **LT réorganise** la grille : les gros objets d'abord, les petits dans les trous. Rien ne bouge si cela ne libère pas une plus
