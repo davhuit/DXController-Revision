@@ -43,10 +43,10 @@ event DrawWindow(GC gc)
         if (anItem.bInObjectBelt)
         {
             gc.SetFont(Font'DeusExUI.FontMenuSmall_DS');
-            gc.SetAlignments(HALIGN_Right, VALIGN_Center);
+            gc.SetAlignments(HALIGN_Left, VALIGN_Center);
             gc.SetTextColor(colBeltNumber);
             gc.GetTextExtent(0, w, h, string(anItem.beltPos));
-            gc.DrawText(width - w - 3, 2, w, h, string(anItem.beltPos));
+            gc.DrawText(4, 2, w, h, string(anItem.beltPos));
         }
 
         // How many are left, or the ammo loaded.
