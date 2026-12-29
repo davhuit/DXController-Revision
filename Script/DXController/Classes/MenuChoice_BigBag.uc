@@ -9,9 +9,17 @@ const ON  = 1;
 
 var localized string TooManyText;
 
+// On as long as the inventory is the big one: a save made with the option, with too many items
+// for 30 squares, stays big even with the option off (DXCPlayer.SyncBag).
+function bool IsShownOn()
+{
+    return Class'GameplaySettings'.Default.BigBag
+        || ((DXCPlayer(player) != None) && DXCPlayer(player).IsBigBag());
+}
+
 function LoadSetting()
 {
-    if (Class'GameplaySettings'.Default.BigBag)
+    if (IsShownOn())
         SetValue(ON);
     else
         SetValue(OFF);
@@ -28,7 +36,7 @@ function CycleNextValue()
     local bool bWanted;
     local DeusExRootWindow r;
 
-    bWanted = !Class'GameplaySettings'.Default.BigBag;
+    bWanted = !IsShownOn();
     PlaySound(Sound'Menu_Press', 0.25);
     if ((DXCPlayer(player) != None) && !DXCPlayer(player).SetBagSize(bWanted) && !bWanted)
     {

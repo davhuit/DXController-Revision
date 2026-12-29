@@ -173,6 +173,10 @@ Avec 28 cases prises, elle accepte, et remet tout dans la petite grille :
 
 ![Retour à 30 cases, avec tous les objets](docs/screenshots/v2.1/bag-back-to-30-french.jpg)
 
+Et une sauvegarde faite avec le grand sac, chargée avec l'option désactivée ? Hiei- a posé la question, puis essayé : le sac reste
+grand s'il y a trop d'objets, mais le menu disait *Désactivé* avec 56 cases sous les yeux. Il dit maintenant *Activé* tant que le sac
+est vraiment grand (build 2.0.36, *pas encore testé*).
+
 ### 509 sodas
 
 Le sac plein, Hiei- s'est demandé combien de sodas tiennent dans une case : 10, et le jeu refuse le 11e même s'il reste des cases.
