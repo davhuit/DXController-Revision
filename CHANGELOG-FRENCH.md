@@ -98,6 +98,13 @@ avec les cheats, et l'a enregistrée : les mêmes marqueurs aux mêmes endroits 
 ralentissement. Un seul lui a paru faux : en sortant de la statue, le QG est indiqué à droite, alors qu'il faut contourner par la
 gauche. Il est juste : un marqueur montre **où** est l'objectif, pas le chemin pour y aller, comme dans *Human Revolution*.
 
+**Le début de la mission 2, Battery Park,** une heure enregistrée avec le build 2.0.25. Les marqueurs sont bons d'un bout à
+l'autre : le baril, puis la personne à qui faire son rapport, puis le chemin vers la carte suivante, avec le triangle vers le
+haut ou vers le bas quand l'objectif est à un autre étage. Les dialogues de cette vidéo ont aussi tous été relus. Une réplique
+corrigée par le mod pendant la conversation restait fausse dans la page Conversations, qui garde le texte du jeu : la page est
+maintenant corrigée aussi, y compris pour les conversations déjà enregistrées. Un accent manquant est aussi corrigé. Build
+2.0.27, *à vérifier*.
+
 ### La souris avec deux écrans
 
 Un bug de Revision, connu depuis des années, et laissé de côté dans la v2.0 : avec deux écrans, le pointeur de Windows

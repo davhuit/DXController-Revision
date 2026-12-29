@@ -50,6 +50,7 @@ function InitFocus()
     if (s.lstCons.GetNumRows() <= 0)
         return;                       // list not populated yet — retry next frame
 
+    FixHistory(s.player);
     firstRowId = s.lstCons.IndexToRowId(0);
     // bSelect=True, bClearRows=True → selects and scrolls into view.
     // Also fires ListSelectionChanged, populating conWindow automatically.
@@ -59,6 +60,20 @@ function InitFocus()
     // Without this the Tick retry would re-run InitFocus every frame
     // (focused stays None on list screens) and snap selection to row 0.
     bFocusInitDone = True;
+}
+
+// Revision port: the translated lines corrected when they are said are corrected here too.
+function FixHistory(DeusExPlayer p)
+{
+    local ConHistory h;
+    local ConHistoryEvent e;
+
+    // Nothing to correct in English.
+    if ((p == None) || (Class'DXCConWindowActive'.Default.fixFrom[0] == ""))
+        return;
+    for (h = p.conHistory; h != None; h = h.next)
+        for (e = h.firstEvent; e != None; e = e.next)
+            e.speech = Class'DXCConWindowActive'.static.FixHistory(e.speech, e.soundID);
 }
 
 // ----------------------------------------------------------------------

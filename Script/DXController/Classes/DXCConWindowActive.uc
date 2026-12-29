@@ -73,6 +73,23 @@ static function string FixVoiceLine(string text, ConPlay play)
     return text;
 }
 
+// The same for the Conversations page, which keeps the text as the game has it: the event has
+// the number of the voice, not the name of the conversation. See ConvNavController.
+static function string FixHistory(string text, int soundID)
+{
+    local int i;
+    local string line, start;
+
+    line = Caps(string(soundID) @ text);
+    for (i = 0; (i < 64) && (Default.voiceLine[i] != ""); i++)
+    {
+        start = Caps(Mid(Default.voiceLine[i], InStr(Default.voiceLine[i], " ") + 1));
+        if (Left(line, Len(start)) == start)
+            return Default.voiceText[i];
+    }
+    return FixLine(text);
+}
+
 // Mistakes in the translated dialogues of the game (in DXController.<lang>, this section):
 // corrected here when shown, the files of the translation are not modified.
 static function string FixLine(string text)

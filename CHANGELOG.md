@@ -96,6 +96,12 @@ the cheats, and recorded it: same markers at the same places as in the night's v
 out of the statue, the headquarters are shown on the right, when the way goes round by the left. It is right: a marker shows
 **where** the goal is, not the way to it, as in *Human Revolution*.
 
+**The start of mission 2, Battery Park,** one hour recorded with the build 2.0.25. The markers are right from end to end: the
+barrel, then the person to report to, then the way to the next map, with the triangle up or down when the goal is on another
+floor. The dialogues of this video were all read too. One line corrected by the mod in the conversation was still the wrong one
+in the Conversations page, which keeps the text of the game: the page is now corrected as well, conversations already recorded
+included. A missing accent is also corrected. Build 2.0.27, *to be checked*.
+
 ### The mouse with two monitors
 
 A bug of Revision, known for years, and left alone in v2.0: with two monitors, the Windows pointer slips onto the other
