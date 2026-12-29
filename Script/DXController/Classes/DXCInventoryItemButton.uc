@@ -2,7 +2,8 @@
 // DXCInventoryItemButton -- an item of DXCPersonaScreenInventory.
 //
 // The game cuts an icon bigger than its square instead of making it smaller. Same drawing
-// here, with the icon scaled and shorter texts: a count is only a number.
+// here, with the icon scaled and shorter texts: "x5" for a count, as the number at the top is
+// the one of the belt.
 //=============================================================================
 class DXCInventoryItemButton extends PersonaInventoryItemButton;
 
@@ -65,7 +66,7 @@ event DrawWindow(GC gc)
         if (label != "")
             DrawLabel(gc, label);
         else if (count > 0)
-            DrawCount(gc, string(count));
+            DrawCount(gc, "x" $ string(count));
     }
 
     if (bSelected)
