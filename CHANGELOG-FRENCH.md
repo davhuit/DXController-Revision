@@ -102,8 +102,10 @@ gauche. Il est juste : un marqueur montre **où** est l'objectif, pas le chemin 
 l'autre : le baril, puis la personne à qui faire son rapport, puis le chemin vers la carte suivante, avec le triangle vers le
 haut ou vers le bas quand l'objectif est à un autre étage. Les dialogues de cette vidéo ont aussi tous été relus. Une réplique
 corrigée par le mod pendant la conversation restait fausse dans la page Conversations, qui garde le texte du jeu : la page est
-maintenant corrigée aussi, y compris pour les conversations déjà enregistrées. Un accent manquant est aussi corrigé. Build
-2.0.27, *à vérifier*.
+maintenant corrigée aussi, y compris pour les conversations déjà enregistrées, vérifié en jeu avec le build 2.0.29. Un accent
+manquant est aussi corrigé.
+
+![La page Conversations, avec la réplique de Billy en entier](docs/screenshots/v2.1/conversations-billy-french.jpg)
 
 **La suite de la mission 2, Hell's Kitchen et le quartier des entrepôts,** une heure quarante avec le build 2.0.26. Les
 marqueurs sont encore bons : objectifs principal et secondaires en même temps, chemin à travers les autres cartes, étage

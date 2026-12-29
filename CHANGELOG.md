@@ -100,7 +100,9 @@ out of the statue, the headquarters are shown on the right, when the way goes ro
 barrel, then the person to report to, then the way to the next map, with the triangle up or down when the goal is on another
 floor. The dialogues of this video were all read too. One line corrected by the mod in the conversation was still the wrong one
 in the Conversations page, which keeps the text of the game: the page is now corrected as well, conversations already recorded
-included. A missing accent is also corrected. Build 2.0.27, *to be checked*.
+included, checked in game with the build 2.0.29. A missing accent is also corrected.
+
+![The Conversations page in French, with Billy's whole line](docs/screenshots/v2.1/conversations-billy-french.jpg)
 
 **The rest of mission 2, Hell's Kitchen and the warehouse district,** an hour and forty minutes with the build 2.0.26. The markers
 are right again: main and secondary goals together, the way through other maps, the floor above or below. The dialogues seen in
