@@ -165,6 +165,25 @@ le ramassage au-delà de 30 cases et le chargement d'une sauvegarde sont vérifi
 
 ![La deuxième page des Aides de jeu, avec maintenant sept options](docs/screenshots/v2.1/gameplay-assists-2-bag-french.jpg)
 
+### 509 sodas
+
+Le sac plein, Hiei- s'est demandé combien de sodas tiennent dans une case : 10, et le jeu refuse le 11e même s'il reste des cases.
+Aucune raison technique, juste un nombre dans chaque objet. Sa première idée était 99, puis un doute : y a-t-il seulement 99 médikits
+dans le jeu ? Les cartes ont été comptées, au sol et dans les caisses, sans ce que portent les personnages :
+
+| | Limite du jeu | Cartes Revision | Cartes d'origine |
+|---|---|---|---|
+| Médikits | 15 | 111 | 66 |
+| Décodeurs | 20 | 150 | 128 |
+| Passe-partout | 20 | 74 | 55 |
+| Cellules bioélectriques | 30 | 186 | 125 |
+| Sodas | 10 | **509** | 198 |
+| Gnôles | 10 | 341 | 177 |
+
+D'où *Piles de 99*, une nouvelle option, **désactivée par défaut** : *Nourriture* (avec les boissons, et les cigarettes jusqu'à 50) ou
+*Tout*. Si on la désactive avec 40 sodas, on les garde, et le jeu n'en prend plus tant qu'il en reste 10 ou plus. Build 2.0.35, *pas
+encore compilé ni testé*.
+
 ### La souris avec deux écrans
 
 Un bug de Revision, connu depuis des années, et laissé de côté dans la v2.0 : avec deux écrans, le pointeur de Windows

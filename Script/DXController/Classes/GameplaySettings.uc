@@ -67,6 +67,10 @@ var config bool AutoTidy;
 // 56 squares instead of 30, see DXCPlayer.SyncBag. Keyboard and mouse too.
 var config bool BigBag;
 
+// Stacks of 99, see DXCPlayer.SyncStacks. Keyboard and mouse too. 0: off, 1: food, drinks and
+// cigarettes, 2: everything that stacks.
+var config int StackMode;
+
 // See DXCHUDRadarDisplay. 0: off, 3: on. Not read in the Human Revolution style: its radar
 // comes from the augmentations. 1 and 2: on and off, from the first versions.
 var config int RadarMode;
@@ -79,7 +83,7 @@ var config int ObjectiveMode;
 // DXCPlayer.UpdateRotation turns them on again.
 var config bool CheatsEnabled;
 
-// Restore Defaults, from either page: the seventeen options. Not the cheats, which are not on
+// Restore Defaults, from either page: the eighteen options. Not the cheats, which are not on
 // these pages.
 static function ResetAll()
 {
@@ -99,6 +103,7 @@ static function ResetAll()
     Default.NoFullReload = False;
     Default.AutoTidy = False;
     Default.BigBag = False;
+    Default.StackMode = 0;
     Default.ObjectiveMode = 0;
     StaticSaveConfig();
 }
@@ -120,6 +125,7 @@ defaultproperties
     NoFullReload=False
     AutoTidy=False
     BigBag=False
+    StackMode=0
     ObjectiveMode=0
     RadarMode=0
     CheatsEnabled=False

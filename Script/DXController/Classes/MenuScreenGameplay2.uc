@@ -1,18 +1,19 @@
 //=============================================================================
 // MenuScreenGameplay2 -- second page of MenuScreenGameplay: what goes to the inventory, the
-// objective markers, the reload button, the tidying and the bigger inventory.
+// objective markers, the reload button, the tidying, the bigger inventory
+// and the stacks.
 //
-// Background: MenuGameplay2Background_1 to _4 (assets/gen-menu-bg.py), seven rows.
+// Background: MenuGameplay2Background_1 to _4 (assets/gen-menu-bg.py), eight rows.
 //=============================================================================
 class MenuScreenGameplay2 extends MenuScreenGameplay;
 
 defaultproperties
 {
     Title="Gameplay Assists (2/2)"
-    ClientHeight=291
+    ClientHeight=326
     choiceStartY=9
     choiceVerticalGap=35
-    helpPosY=251
+    helpPosY=286
     actionButtons(3)=(Action=AB_Other,Text="|&Back Page",Key="BACKPAGE")
     choices(0)=Class'DXController.MenuChoice_WalkPickUp'
     choices(1)=Class'DXController.MenuChoice_LootCrates'
@@ -21,7 +22,7 @@ defaultproperties
     choices(4)=Class'DXController.MenuChoice_NoFullReload'
     choices(5)=Class'DXController.MenuChoice_AutoTidy'
     choices(6)=Class'DXController.MenuChoice_BigBag'
-    choices(7)=None
+    choices(7)=Class'DXController.MenuChoice_BigStacks'
     choices(8)=None
     choices(9)=None
     clientTextures(0)=Texture'DXController.MenuGameplay2Background_1'

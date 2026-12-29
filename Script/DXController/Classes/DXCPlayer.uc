@@ -181,6 +181,11 @@ const BigBagRows = 8;
 var travel byte BagSlots[64];
 var transient float NextBagCheck;
 
+// --- Stacks of 99 (GameplaySettings.StackMode, off by default) ---------------
+const BigStack   = 99;
+const SmokeStack = 50;          // cigarettes: the game remembers the picture of each pack, up to 50
+var transient float NextStackCheck;
+
 // Items on the floor (GameplaySettings.WalkPickUp): see UpdateWalkPickUp.
 var transient float WalkPickUpTime;
 var transient Inventory WalkLeft[16];   // refused by the game or dropped by the player
@@ -593,6 +598,8 @@ function UpdateRotation(float DeltaTime, float maxPitch)
     if (!bCheatsEnabled && Class'GameplaySettings'.Default.CheatsEnabled && (Level.NetMode == NM_Standalone))
         bCheatsEnabled = True;
     SyncBag();
+    if ((Level.TimeSeconds >= NextStackCheck) || (NextStackCheck > Level.TimeSeconds + 1.0))
+        SyncStacks();
     UpdateLeanView(DeltaTime);
     AddSnapKick();
     if (bUnlimitedAmmo && bCheatsEnabled)
@@ -1977,6 +1984,52 @@ exec function DumpInventoryGrid()
         for (x = 0; x < maxInvCols; x++)
             line = line $ string(BagSlots[y * maxInvCols + x]) $ " ";
         Log(line);
+    }
+}
+
+// ---- Stacks of 99 ----
+// The game goes by the limit of the item carried, not of the one on the floor.
+
+function bool IsFood(Inventory item)
+{
+    return (Sodacan(item) != None) || (SoyFood(item) != None) || (Candybar(item) != None)
+        || (Liquor40oz(item) != None) || (LiquorBottle(item) != None) || (WineBottle(item) != None)
+        || (Cigarettes(item) != None);
+}
+
+// Never less than what is carried: turned off with 40 sodas, they stay, and the game takes no
+// more of them.
+function int GetStackLimit(DeusExPickup item)
+{
+    local int limit, mode;
+
+    limit = item.Default.MaxCopies;
+    mode = Class'GameplaySettings'.Default.StackMode;
+    if ((mode == 2) || ((mode == 1) && IsFood(item)))
+    {
+        if (Cigarettes(item) != None)
+            limit = Max(limit, SmokeStack);
+        else
+            limit = Max(limit, BigStack);
+    }
+    return Max(limit, item.NumCopies);
+}
+
+function SyncStacks()
+{
+    local Inventory item;
+    local DeusExPickup stack;
+
+    NextStackCheck = Level.TimeSeconds + 0.5;
+    if (Level.NetMode != NM_Standalone)
+        return;
+    for (item = Inventory; item != None; item = item.Inventory)
+    {
+        stack = DeusExPickup(item);
+        // 1: a mode of Revision without stacks. 0: no limit.
+        if ((stack != None) && stack.bCanHaveMultipleCopies && (stack.MaxCopies > 1)
+            && (stack.Default.MaxCopies > 1))
+            stack.MaxCopies = GetStackLimit(stack);
     }
 }
 

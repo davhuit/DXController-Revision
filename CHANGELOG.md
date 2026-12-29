@@ -160,6 +160,24 @@ picking up beyond 30 squares and loading a save are checked in game, *the rest i
 
 ![The second page of Gameplay Assists in French, now with seven options](docs/screenshots/v2.1/gameplay-assists-2-bag-french.jpg)
 
+### 509 sodas
+
+With the bag full, Hiei- wondered how many sodas fit in one square: 10, and the game refuses the 11th even with free squares. No
+technical reason, only a number in each item. His first idea was 99, then a doubt: are there even 99 medkits in the game? The maps
+were counted, on the floor and in the crates, without what people carry:
+
+| | The game's limit | Revision's maps | Original maps |
+|---|---|---|---|
+| Medkits | 15 | 111 | 66 |
+| Multitools | 20 | 150 | 128 |
+| Lockpicks | 20 | 74 | 55 |
+| Bioelectric cells | 30 | 186 | 125 |
+| Sodas | 10 | **509** | 198 |
+| Forties | 10 | 341 | 177 |
+
+So *Stacks of 99*, a new option, **off by default**: *Food* (with the drinks, and the cigarettes up to 50) or *All*. Turned off with 40
+sodas, they stay, and the game takes no more until there are fewer than 10. Build 2.0.35, *not compiled nor tested yet*.
+
 ### The mouse with two monitors
 
 A bug of Revision, known for years, and left alone in v2.0: with two monitors, the Windows pointer slips onto the other

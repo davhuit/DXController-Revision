@@ -364,6 +364,13 @@ actionText="Inventaire agrandi"
 helpText="56 cases au lieu de 30, plus petites, dans le même écran. Sauf dans les modes Trench-coat et Un objet. Clavier et souris aussi."
 TooManyText="Trop d'objets pour 30 cases : jetez-en quelques-uns avant de désactiver."
 
+[MenuChoice_BigStacks]
+enumText[0]="Désactivé"
+enumText[1]="Nourriture"
+enumText[2]="Tout"
+actionText="Piles de 99"
+helpText="Jusqu'à 99 exemplaires d'un même objet, au lieu de 10 à 50. Nourriture : aussi les boissons et les cigarettes. Clavier et souris aussi."
+
 [MenuChoice_Cheat]
 enumText[0]="Désactivé"
 enumText[1]="Activé"
