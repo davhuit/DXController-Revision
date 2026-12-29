@@ -1,8 +1,8 @@
 # Historique des modifications
 
-![La deuxième page des Aides de jeu, avec la nouvelle option](docs/screenshots/v2.1/gameplay-assists-2-french.jpg)
+![L'inventaire après le rangement auto](docs/screenshots/v2.1/inventory-after-french.jpg)
 
-*La dernière nouveauté : une arme pleine ne se recharge plus pour rien.*
+*La dernière nouveauté : l'inventaire se réorganise avec une touche, ou tout seul pour faire de la place à un objet.*
 
 [English version](CHANGELOG.md) · [README en français](README-FRENCH.md)
 
@@ -115,8 +115,7 @@ au-dessus ou en dessous. Les dialogues vus dans la vidéo ont été relus, et 13
 Hiei- s'est battu avec son inventaire pendant toute la deuxième mission, et a dû refuser des sodas qui l'auraient bien aidé
 ensuite. *Deus Ex* cherche une place libre de la bonne forme, et refuse l'objet s'il n'y en a pas, même s'il reste assez de cases
 éparpillées. À la souris, on peut poser un objet sur un autre pour les échanger. À la manette, la case devenait seulement rouge :
-dans un sac plein, on ne pouvait presque rien bouger. Dans le build 2.0.29, les trois premiers points vérifiés en jeu, l'option
-*à vérifier* :
+dans un sac plein, on ne pouvait presque rien bouger. Dans le build 2.0.29, vérifié en jeu :
 
 - **Échanger :** un objet peut être posé sur d'autres. Ils prennent sa place, ou vont à la place libre la plus proche.
 - **LT réorganise** la grille : les gros objets d'abord, les petits dans les trous. Rien ne bouge si cela ne libère pas une plus
@@ -125,6 +124,13 @@ dans un sac plein, on ne pouvait presque rien bouger. Dans le build 2.0.29, les 
 - **Rangement auto**, une nouvelle option des Aides de jeu, désactivée par défaut : un objet qui ne rentre pas est pris si on peut lui
   faire de la place en réorganisant. Essayé d'abord sur 2 415 sacs inventés où l'objet était refusé alors qu'il restait assez de
   cases : 2 412 ont pu le prendre.
+
+Hiei- a ensuite tout éparpillé exprès pour tester l'option : 15 cases vides, et un fusil d'assaut qui demande une place de 2 x 2.
+
+| Sans l'option | Avec |
+|---|---|
+| ![L'inventaire éparpillé](docs/screenshots/v2.1/inventory-before-french.jpg) | ![L'inventaire après avoir tout ramassé](docs/screenshots/v2.1/inventory-after-french.jpg) |
+| ![Le fusil d'assaut est refusé](docs/screenshots/v2.1/inventory-refused-french.jpg) | En plus du fusil d'assaut, le fusil à lunette, le canon scié, l'arbalète et une bière rentrent aussi |
 
 La suite : un inventaire plus grand, dans une autre option.
 

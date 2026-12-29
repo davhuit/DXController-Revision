@@ -1,8 +1,8 @@
 # Changelog
 
-![The second page of Gameplay Assists in French, with the new option](docs/screenshots/v2.1/gameplay-assists-2-french.jpg)
+![The inventory in French, after the automatic tidying](docs/screenshots/v2.1/inventory-after-french.jpg)
 
-*The latest: a full weapon is no longer reloaded for nothing.*
+*The latest: the inventory can be reorganized with one button, or by itself to make room for an item.*
 
 [Version française](CHANGELOG-FRENCH.md) · [README](README.md)
 
@@ -111,7 +111,7 @@ the video were read, and 13 small French mistakes are corrected. Build 2.0.28, *
 Hiei- fought with his inventory during the whole second mission, and had to refuse sodas that would have helped him later. *Deus Ex*
 looks for a free space of the right shape, and refuses the item if there is none, even with enough free squares here and there.
 With the mouse, an item can be put down on another one to swap them. With the gamepad, the square only turned red: in a full
-bag, almost nothing could be moved. In the build 2.0.29, the first three checked in game, the option *to be checked*:
+bag, almost nothing could be moved. In the build 2.0.29, checked in game:
 
 - **Swap:** an item can be put down on others. They go where it was, or to the closest free place.
 - **LT reorganizes** the grid: big items first, small ones in the holes. Nothing moves if it does not free a bigger space, and the
@@ -119,6 +119,13 @@ bag, almost nothing could be moved. In the build 2.0.29, the first three checked
 - The D-pad goes on while held when moving an item, and the R-stick click held drops the whole stack.
 - **Automatic tidying**, a new option of Gameplay Assists, off by default: an item that does not fit is taken if reorganizing makes
   room for it. Tried first on 2,415 made-up bags where the item was refused with enough free squares: 2,412 could take it.
+
+Hiei- then scattered everything on purpose, to test the option: 15 free squares, and an assault rifle that needs a place of 2 x 2.
+
+| Without the option | With it |
+|---|---|
+| ![The scattered inventory](docs/screenshots/v2.1/inventory-before-french.jpg) | ![The inventory after picking everything up](docs/screenshots/v2.1/inventory-after-french.jpg) |
+| ![The assault rifle is refused](docs/screenshots/v2.1/inventory-refused-french.jpg) | Not only the assault rifle: the sniper rifle, the sawed-off shotgun, the crossbow and a beer fit too |
 
 A bigger inventory is next, as another option.
 
