@@ -176,7 +176,7 @@ Avec 28 cases prises, elle accepte, et remet tout dans la petite grille :
 Et une sauvegarde faite avec le grand sac, chargée avec l'option désactivée ? Hiei- a posé la question, puis essayé : le sac restait
 grand, vu le nombre d'objets, mais le menu disait *Désactivé* avec 56 cases sous les yeux, et il aurait rétréci tout seul plus tard.
 Maintenant, c'est la sauvegarde qui décide : faite avec le grand sac, elle réactive l'option, et seul le joueur la désactive (idée de
-Hiei-, build 2.0.37, *pas encore testé*).
+Hiei-, build 2.0.37, vérifié en jeu).
 
 ### 509 sodas
 

@@ -170,8 +170,8 @@ back in the small grid:
 
 And a save made with the big inventory, loaded with the option off? Hiei- asked, then tried: the inventory stayed big, as
 there were too many items, but the menu said *Off* with 56 squares in front of him, and it would have shrunk by itself later. The save
-now decides: made with the big inventory, it turns the option back on, and only the player turns it off (build 2.0.37, *not tested
-yet*).
+now decides: made with the big inventory, it turns the option back on, and only the player turns it off (build 2.0.37, checked
+in game).
 
 ### 509 sodas
 
