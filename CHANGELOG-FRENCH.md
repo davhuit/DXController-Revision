@@ -197,7 +197,7 @@ en plus, et la même taille dans tous les chapitres. « Chapitre » est fait ave
 titres sont des phrases des dialogues : ils restent donc proches de la version française.
 
 Ils sont dans un fichier à part, `DXCChapitresFR.utx` : celui de Revision n'est pas modifié, et un jeu en anglais, ou sans ce
-fichier, garde les écrans d'origine. Build 2.0.23, le premier chapitre vu en jeu. Le fichier lui-même n'est pas encore sur GitHub.
+fichier, garde les écrans d'origine. Build 2.0.23, les deux premiers chapitres vus en jeu. Le fichier lui-même n'est pas encore sur GitHub.
 
 Il n'y a pas de chapitre VII ni XIII : le jeu d'origine saute ces numéros, il ne manque rien.
 
