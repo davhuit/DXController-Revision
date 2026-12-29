@@ -1,6 +1,6 @@
 # Changelog
 
-![The bigger inventory in French, with 56 squares](docs/screenshots/v2.1/bag-56-tidied-french.jpg)
+![The bigger inventory in French, with its 56 squares full](docs/screenshots/v2.1/bag-56-full-french.jpg)
 
 *The latest: an optional bigger inventory, 56 squares in the same screen.*
 
@@ -135,8 +135,8 @@ Hiei- then scattered everything on purpose, to test the option: 15 free squares,
 
 The next idea of Hiei-'s, still for the same bag: *Bigger inventory*, a new option of Gameplay Assists, **off by default**. The game
 has a mode where every weapon takes a single square, but a rifle as big as a soda did not appeal to him. So the items keep their
-shape, and the squares get smaller: 7 x 8 of them in the same frame. Build 2.0.30: the display and LT are
-checked in game, *the rest is being tested*.
+shape, and the squares get smaller: 7 x 8 of them in the same frame. Build 2.0.30: the display, LT and
+picking up beyond 30 squares are checked in game, *the rest is being tested*.
 
 | Without the option | With it |
 |---|---|
@@ -149,7 +149,9 @@ checked in game, *the rest is being tested*.
 - **The grid** is part of the game's background picture. The mod draws the picture around it, and the new grid with pieces of the old
   one: no new picture, and the colours still follow the theme.
 - **The icons.** The game cuts an icon that is too big instead of making it smaller, so the mod draws the items itself. A count is now
-  only a number, as "Count: 5" is wider than a square.
+  only a number, as "Count: 5" is wider than a square. With
+  the bag full, these numbers were hard to read on bright icons, such as the boxes of weapon mods: they are now in the corner, with
+  a black outline (build 2.0.31, *not tested yet*).
 - **Thirty, everywhere.** The game remembers the taken squares in a list of 30, not one more. The mod keeps its own list of 64.
 - **Turning it off** with more than 30 squares of items: the option first looks for a way to put everything in the small grid, and
   says no if there is none. Nothing is dropped.

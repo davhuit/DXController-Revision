@@ -13,6 +13,7 @@ event DrawWindow(GC gc)
     local Inventory anItem;
     local DeusExWeapon weapon;
     local string label;
+    local int count;
     local float w, h;
 
     if (!bDragging || bValidSlot)
@@ -48,7 +49,7 @@ event DrawWindow(GC gc)
         // How many are left, or the ammo loaded.
         weapon = DeusExWeapon(anItem);
         if (DeusExAmmo(anItem) != None)
-            label = string(DeusExAmmo(anItem).AmmoAmount);
+            count = DeusExAmmo(anItem).AmmoAmount;
         else if (weapon != None)
         {
             if (weapon.AmmoType != None)
@@ -56,13 +57,15 @@ event DrawWindow(GC gc)
                 if (!weapon.bHandToHand)
                     label = weapon.AmmoType.beltDescription;
                 else if (weapon.AmmoName != Class'DeusEx.AmmoNone')
-                    label = string(weapon.AmmoType.AmmoAmount);
+                    count = weapon.AmmoType.AmmoAmount;
             }
         }
         else if ((DeusExPickup(anItem) != None) && (NanoKeyRing(anItem) == None) && (DeusExPickup(anItem).NumCopies > 1))
-            label = string(DeusExPickup(anItem).NumCopies);
+            count = DeusExPickup(anItem).NumCopies;
         if (label != "")
             DrawLabel(gc, label);
+        else if (count > 0)
+            DrawCount(gc, string(count));
     }
 
     if (bSelected)
@@ -71,6 +74,27 @@ event DrawWindow(GC gc)
         gc.SetStyle(DSTY_Masked);
         gc.DrawBorders(0, 0, width, height, 0, 0, 0, 0, texBorders);
     }
+}
+
+// In the corner, where it hides less of the icon, with a black outline: some icons are as bright
+// as the number.
+function DrawCount(GC gc, string label)
+{
+    local float w, h, x, y;
+    local color black;
+
+    gc.SetFont(Font'DeusExUI.FontMenuSmall_DS');
+    gc.SetAlignments(HALIGN_Left, VALIGN_Top);
+    gc.GetTextExtent(0, w, h, label);
+    x = width - w - 3;
+    y = height - h - 1;
+    gc.SetTextColor(black);
+    gc.DrawText(x - 1, y, w, h, label);
+    gc.DrawText(x + 1, y, w, h, label);
+    gc.DrawText(x, y - 1, w, h, label);
+    gc.DrawText(x, y + 1, w, h, label);
+    gc.SetTextColor(colHeaderText);
+    gc.DrawText(x, y, w, h, label);
 }
 
 // At the bottom. Too wide: in the font of the belt, which has no shadow of its own, then only

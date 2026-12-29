@@ -1,6 +1,6 @@
 # Historique des modifications
 
-![L'inventaire agrandi, avec 56 cases](docs/screenshots/v2.1/bag-56-tidied-french.jpg)
+![L'inventaire agrandi, avec ses 56 cases pleines](docs/screenshots/v2.1/bag-56-full-french.jpg)
 
 *La dernière nouveauté : un inventaire agrandi, en option, avec 56 cases dans le même écran.*
 
@@ -140,8 +140,8 @@ Hiei- a ensuite tout éparpillé exprès pour tester l'option : 15 cases vides, 
 
 L'idée suivante de Hiei-, toujours pour le même sac : *Inventaire agrandi*, une nouvelle option des Aides de jeu, **désactivée par
 défaut**. Le jeu a un mode où chaque arme ne prend qu'une case, mais un fusil aussi gros qu'un soda, ça ne lui plaisait pas. Les
-objets gardent donc leur forme, et ce sont les cases qui rétrécissent : 7 x 8 dans le même cadre. Build 2.0.30 : l'affichage et LT
-sont vérifiés en jeu, *le reste est en cours de test*.
+objets gardent donc leur forme, et ce sont les cases qui rétrécissent : 7 x 8 dans le même cadre. Build 2.0.30 : l'affichage, LT
+et le ramassage au-delà de 30 cases sont vérifiés en jeu, *le reste est en cours de test*.
 
 | Sans l'option | Avec |
 |---|---|
@@ -154,7 +154,9 @@ sont vérifiés en jeu, *le reste est en cours de test*.
 - **La grille** fait partie de l'image de fond du jeu. Le mod dessine l'image autour, et la nouvelle grille avec des morceaux de
   l'ancienne : aucune image nouvelle, et les couleurs suivent toujours le thème.
 - **Les icônes.** Le jeu coupe une icône trop grande au lieu de la réduire : le mod dessine donc les objets lui-même. Un nombre
-  d'exemplaires n'est plus qu'un chiffre, car « Nombre: 5 » est plus large qu'une case.
+  d'exemplaires n'est plus qu'un chiffre, car « Nombre: 5 » est plus large qu'une case. Une fois le sac plein, ces chiffres se
+  lisaient mal sur les icônes chargées, comme les boîtes de modifications d'armes : ils sont maintenant dans le coin, avec un
+  contour noir (build 2.0.31, *pas encore testé*).
 - **Trente, partout.** Le jeu retient les cases prises dans une liste de 30, pas une de plus. Le mod a la sienne, de 64.
 - **La désactiver** avec plus de 30 cases d'objets : l'option cherche d'abord comment tout mettre dans la petite grille, et refuse
   s'il n'y a pas moyen. Rien n'est jeté.
