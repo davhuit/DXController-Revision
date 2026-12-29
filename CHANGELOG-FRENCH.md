@@ -1,8 +1,8 @@
 # Historique des modifications
 
-![L'écran de chargement du chapitre I en français](docs/screenshots/v2.1/chapter-french.jpg)
+![Le pistolet en main, et le message « Chargeur déjà plein »](docs/screenshots/v2.1/reload-full-french.jpg)
 
-*La dernière nouveauté : les écrans de chapitre en français.*
+*La dernière nouveauté : une arme pleine ne se recharge plus pour rien.*
 
 [English version](CHANGELOG.md) · [README en français](README-FRENCH.md)
 
@@ -213,7 +213,12 @@ choisir, et le mod ne corrigeait pas encore les réponses : il le fait maintenan
 En commençant la deuxième mission, Hiei- se demande pourquoi le jeu permet de recharger plusieurs fois sans tirer. Cela vient du
 jeu : il ne regarde jamais ce qui reste dans l'arme. Cela ne coûte pas de munitions, seulement le temps du rechargement, et cela
 n'aide pas à savoir si l'arme est pleine. Une nouvelle option des Aides de jeu, désactivée par défaut comme les autres, l'empêche :
-le bouton ne fait rien, et un message dit que le chargeur est plein. Build 2.0.25, *à vérifier*.
+le bouton ne fait rien, et un message dit que le chargeur est plein. Build 2.0.25, vérifié en jeu à la manette, au clavier et à la
+souris.
+
+![Le pistolet en main, et le message « Chargeur déjà plein »](docs/screenshots/v2.1/reload-full-french.jpg)
+
+![La deuxième page des Aides de jeu, avec la nouvelle option](docs/screenshots/v2.1/gameplay-assists-2-french.jpg)
 
 ### Des fautes dans les dialogues français
 

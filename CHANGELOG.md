@@ -1,8 +1,8 @@
 # Changelog
 
-![The loading screen of chapter I in French](docs/screenshots/v2.1/chapter-french.jpg)
+![The pistol in hand, and the message that it is already fully loaded, in French](docs/screenshots/v2.1/reload-full-french.jpg)
 
-*The latest: the chapter screens in French.*
+*The latest: a full weapon is no longer reloaded for nothing.*
 
 [Version française](CHANGELOG-FRENCH.md) · [README](README.md)
 
@@ -206,7 +206,11 @@ not correct the answers yet: it does now. Build 2.0.24, *to be checked*.
 While starting the second mission, Hiei- wonders why the game lets you reload again and again without firing. It is the game
 itself: it never looks at what is left in the weapon. It costs no ammo, only the time of the reload, and it is no help to know
 whether the weapon is full. A new option of Gameplay Assists, off by default like the others, stops it: the button does nothing,
-and a message says that the weapon is full. Build 2.0.25, *to be checked*.
+and a message says that the weapon is full. Build 2.0.25, checked in game with the gamepad, the keyboard and the mouse.
+
+![The pistol in hand, and the message that it is already fully loaded, in French](docs/screenshots/v2.1/reload-full-french.jpg)
+
+![The second page of Gameplay Assists in French, with the new option](docs/screenshots/v2.1/gameplay-assists-2-french.jpg)
 
 ### Mistakes in the French dialogues
 
