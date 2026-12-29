@@ -168,9 +168,10 @@ back in the small grid:
 
 ![Back to 30 squares, every item in place](docs/screenshots/v2.1/bag-back-to-30-french.jpg)
 
-And a save made with the big inventory, loaded with the option off? Hiei- asked, then tried: the inventory stays big if there are
-too many items, but the menu said *Off* with 56 squares in front of him. It now says *On* as long as the inventory is the big one
-(build 2.0.36, *not tested yet*).
+And a save made with the big inventory, loaded with the option off? Hiei- asked, then tried: the inventory stayed big, as
+there were too many items, but the menu said *Off* with 56 squares in front of him, and it would have shrunk by itself later. The save
+now decides: made with the big inventory, it turns the option back on, and only the player turns it off (build 2.0.37, *not tested
+yet*).
 
 ### 509 sodas
 

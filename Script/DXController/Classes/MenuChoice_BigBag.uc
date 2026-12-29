@@ -9,8 +9,8 @@ const ON  = 1;
 
 var localized string TooManyText;
 
-// On as long as the inventory is the big one: a save made with the option, with too many items
-// for 30 squares, stays big even with the option off (DXCPlayer.SyncBag).
+// On as long as the inventory is the big one: right after loading a save made with it, the option
+// may not have followed yet (DXCPlayer.SyncBag).
 function bool IsShownOn()
 {
     return Class'GameplaySettings'.Default.BigBag

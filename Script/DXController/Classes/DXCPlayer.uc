@@ -179,7 +179,6 @@ const BagRows    = 6;
 const BigBagCols = 7;
 const BigBagRows = 8;
 var travel byte BagSlots[64];
-var transient float NextBagCheck;
 
 // --- Stacks of 99 (GameplaySettings.StackMode, off by default) ---------------
 const BigStack   = 99;
@@ -1861,20 +1860,9 @@ function bool SetBagSize(bool bBig)
     return False;
 }
 
-// Squares taken by the items.
-function int CountBagSquares()
-{
-    local Inventory item;
-    local int n;
-
-    for (item = Inventory; item != None; item = item.Inventory)
-        if (item.bDisplayableInv && (item.invPosX >= 0) && (item.invPosY >= 0))
-            n += item.invSlotsX * item.invSlotsY;
-    return n;
-}
-
-// The option and the inventory can differ: a save made with the other setting, a new game,
-// Restore Defaults. Not while a menu or the inventory itself is open.
+// The option and the inventory can differ: a save made with the other setting, a new game. The big
+// one always wins: a small inventory grows, and a save made with the big one turns the option on.
+// Only the player makes it small again, in the menu. Not while a menu or the inventory is open.
 function SyncBag()
 {
     local DeusExRootWindow r;
@@ -1884,18 +1872,13 @@ function SyncBag()
     r = DeusExRootWindow(rootWindow);
     if ((Level.NetMode != NM_Standalone) || (r == None) || (r.GetTopWindow() != None))
         return;
-    if (Class'GameplaySettings'.Default.BigBag)
+    if (IsBigBag())
     {
-        if ((maxInvCols == BagCols) && (maxInvRows == BagRows))
-            SetBagSize(True);
+        Class'GameplaySettings'.Default.BigBag = True;
+        Class'GameplaySettings'.static.StaticSaveConfig();
     }
-    else if (Level.TimeSeconds >= NextBagCheck)
-    {
-        // Too many items: it stays big, and shrinks once they fit.
-        NextBagCheck = Level.TimeSeconds + 5.0;
-        if (CountBagSquares() <= BagCols * BagRows)
-            SetBagSize(False);
-    }
+    else if ((maxInvCols == BagCols) && (maxInvRows == BagRows))
+        SetBagSize(True);
 }
 
 function ClearInventorySlots()

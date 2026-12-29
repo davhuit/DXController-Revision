@@ -11,8 +11,17 @@ class MenuScreenGameplay extends MenuUIScreenWindow;
 
 function ResetToDefaults()
 {
+    local DXCPlayer p;
+
     // Both pages: the second one uses it too.
     Class'GameplaySettings'.static.ResetAll();
+    // Too many items for the small inventory: that option stays on.
+    p = DXCPlayer(root.parentPawn);
+    if ((p != None) && !p.SetBagSize(False))
+    {
+        Class'GameplaySettings'.Default.BigBag = True;
+        Class'GameplaySettings'.static.StaticSaveConfig();
+    }
     ReloadRows();
 }
 
