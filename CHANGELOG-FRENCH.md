@@ -1,8 +1,8 @@
 # Historique des modifications
 
-![L'inventaire après le rangement auto](docs/screenshots/v2.1/inventory-after-french.jpg)
+![L'inventaire agrandi, avec 56 cases](docs/screenshots/v2.1/bag-56-tidied-french.jpg)
 
-*La dernière nouveauté : l'inventaire se réorganise avec une touche, ou tout seul pour faire de la place à un objet.*
+*La dernière nouveauté : un inventaire agrandi, en option, avec 56 cases dans le même écran.*
 
 [English version](CHANGELOG.md) · [README en français](README-FRENCH.md)
 
@@ -140,8 +140,16 @@ Hiei- a ensuite tout éparpillé exprès pour tester l'option : 15 cases vides, 
 
 L'idée suivante de Hiei-, toujours pour le même sac : *Inventaire agrandi*, une nouvelle option des Aides de jeu, **désactivée par
 défaut**. Le jeu a un mode où chaque arme ne prend qu'une case, mais un fusil aussi gros qu'un soda, ça ne lui plaisait pas. Les
-objets gardent donc leur forme, et ce sont les cases qui rétrécissent : 7 x 8 dans le même cadre. Build 2.0.30, *pas encore compilé
-ni testé en jeu*.
+objets gardent donc leur forme, et ce sont les cases qui rétrécissent : 7 x 8 dans le même cadre. Build 2.0.30 : l'affichage et LT
+sont vérifiés en jeu, *le reste est en cours de test*.
+
+| Sans l'option | Avec |
+|---|---|
+| ![L'inventaire habituel, 30 cases](docs/screenshots/v2.1/bag-30-french.jpg) | ![Les mêmes objets dans 56 cases](docs/screenshots/v2.1/bag-56-french.jpg) |
+
+![Le même inventaire après LT](docs/screenshots/v2.1/bag-56-tidied-french.jpg)
+
+*Un appui sur LT, et la moitié du sac est libre.*
 
 - **La grille** fait partie de l'image de fond du jeu. Le mod dessine l'image autour, et la nouvelle grille avec des morceaux de
   l'ancienne : aucune image nouvelle, et les couleurs suivent toujours le thème.
@@ -150,6 +158,8 @@ ni testé en jeu*.
 - **Trente, partout.** Le jeu retient les cases prises dans une liste de 30, pas une de plus. Le mod a la sienne, de 64.
 - **La désactiver** avec plus de 30 cases d'objets : l'option cherche d'abord comment tout mettre dans la petite grille, et refuse
   s'il n'y a pas moyen. Rien n'est jeté.
+
+![La deuxième page des Aides de jeu, avec maintenant sept options](docs/screenshots/v2.1/gameplay-assists-2-bag-french.jpg)
 
 ### La souris avec deux écrans
 

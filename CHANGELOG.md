@@ -1,8 +1,8 @@
 # Changelog
 
-![The inventory in French, after the automatic tidying](docs/screenshots/v2.1/inventory-after-french.jpg)
+![The bigger inventory in French, with 56 squares](docs/screenshots/v2.1/bag-56-tidied-french.jpg)
 
-*The latest: the inventory can be reorganized with one button, or by itself to make room for an item.*
+*The latest: an optional bigger inventory, 56 squares in the same screen.*
 
 [Version française](CHANGELOG-FRENCH.md) · [README](README.md)
 
@@ -135,7 +135,16 @@ Hiei- then scattered everything on purpose, to test the option: 15 free squares,
 
 The next idea of Hiei-'s, still for the same bag: *Bigger inventory*, a new option of Gameplay Assists, **off by default**. The game
 has a mode where every weapon takes a single square, but a rifle as big as a soda did not appeal to him. So the items keep their
-shape, and the squares get smaller: 7 x 8 of them in the same frame. Build 2.0.30, *not compiled nor tested in game yet*.
+shape, and the squares get smaller: 7 x 8 of them in the same frame. Build 2.0.30: the display and LT are
+checked in game, *the rest is being tested*.
+
+| Without the option | With it |
+|---|---|
+| ![The usual inventory, 30 squares](docs/screenshots/v2.1/bag-30-french.jpg) | ![The same items in 56 squares](docs/screenshots/v2.1/bag-56-french.jpg) |
+
+![The same inventory after LT](docs/screenshots/v2.1/bag-56-tidied-french.jpg)
+
+*One press on LT, and half of the bag is free.*
 
 - **The grid** is part of the game's background picture. The mod draws the picture around it, and the new grid with pieces of the old
   one: no new picture, and the colours still follow the theme.
@@ -144,6 +153,8 @@ shape, and the squares get smaller: 7 x 8 of them in the same frame. Build 2.0.3
 - **Thirty, everywhere.** The game remembers the taken squares in a list of 30, not one more. The mod keeps its own list of 64.
 - **Turning it off** with more than 30 squares of items: the option first looks for a way to put everything in the small grid, and
   says no if there is none. Nothing is dropped.
+
+![The second page of Gameplay Assists in French, now with seven options](docs/screenshots/v2.1/gameplay-assists-2-bag-french.jpg)
 
 ### The mouse with two monitors
 

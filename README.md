@@ -339,7 +339,7 @@ Two pages, LB / RB go from one to the other. Restore Defaults turns all the opti
 | Objective markers | Shows where your goals are, and how far: gold for the primary ones, blue for the secondary ones, on screen and on the radar. All, Primary or Secondary. In progress: the whole story is covered, only missions 1 and 2 are tested. Keyboard and mouse too |
 | No needless reload | The game plays the whole reload again even with a full weapon. With this option, the button does nothing then, nor when all the ammo left is already in the weapon. Changing ammo works as before. Keyboard and mouse too |
 | Automatic tidying | The game refuses an item when no free space has its shape, even with enough free squares here and there. With this option, the inventory is reorganized to make room for it, if possible. Keyboard and mouse too |
-| Bigger inventory | 56 smaller squares (7 x 8) instead of 30 (5 x 6), in the same screen. Can be changed during a game: to turn it off, the items must fit in 30 squares again, or the option says no. Nothing is ever lost. No effect in Revision's Trench Coat and One Item modes. Turn it off before going back to an older version of the mod. New, not tested in game yet. Keyboard and mouse too |
+| Bigger inventory | 56 smaller squares (7 x 8) instead of 30 (5 x 6), in the same screen. Can be changed during a game: to turn it off, the items must fit in 30 squares again, or the option says no. Nothing is ever lost. No effect in Revision's Trench Coat and One Item modes. Turn it off before going back to an older version of the mod. New, still being tested. Keyboard and mouse too |
 
 ![Third-person cover and the radar: a guard, a camera and a turret](docs/screenshots/v2.0/cover-and-radar.jpg)
 
