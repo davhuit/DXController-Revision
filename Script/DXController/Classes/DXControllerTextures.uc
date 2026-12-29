@@ -147,6 +147,8 @@ class DXControllerTextures extends Object;
 #exec TEXTURE IMPORT NAME=MenuGameplayBackground_4 FILE=Textures\MenuGameplayBackground_4.pcx GROUP=MenuGameplayBackground MIPS=Off
 #exec TEXTURE IMPORT NAME=MenuGameplay2Background_1 FILE=Textures\MenuGameplay2Background_1.pcx GROUP=MenuGameplayBackground MIPS=Off
 #exec TEXTURE IMPORT NAME=MenuGameplay2Background_2 FILE=Textures\MenuGameplay2Background_2.pcx GROUP=MenuGameplayBackground MIPS=Off
+#exec TEXTURE IMPORT NAME=MenuGameplay2Background_3 FILE=Textures\MenuGameplay2Background_3.pcx GROUP=MenuGameplayBackground MIPS=Off
+#exec TEXTURE IMPORT NAME=MenuGameplay2Background_4 FILE=Textures\MenuGameplay2Background_4.pcx GROUP=MenuGameplayBackground MIPS=Off
 
 // --- Cheats page (Revision port), four tiles (2 x 2) ---
 #exec TEXTURE IMPORT NAME=MenuCheatsBackground_1 FILE=Textures\MenuCheatsBackground_1.pcx GROUP=MenuCheatsBackground MIPS=Off

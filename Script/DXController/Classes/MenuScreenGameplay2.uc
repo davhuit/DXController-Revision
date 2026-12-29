@@ -1,18 +1,18 @@
 //=============================================================================
 // MenuScreenGameplay2 -- second page of MenuScreenGameplay: what goes to the inventory, the
-// objective markers, the reload button and the tidying.
+// objective markers, the reload button, the tidying and the bigger inventory.
 //
-// Background: MenuGameplay2Background_1 and _2 (assets/gen-menu-bg.py), six rows.
+// Background: MenuGameplay2Background_1 to _4 (assets/gen-menu-bg.py), seven rows.
 //=============================================================================
 class MenuScreenGameplay2 extends MenuScreenGameplay;
 
 defaultproperties
 {
     Title="Gameplay Assists (2/2)"
-    ClientHeight=256
+    ClientHeight=291
     choiceStartY=9
     choiceVerticalGap=35
-    helpPosY=216
+    helpPosY=251
     actionButtons(3)=(Action=AB_Other,Text="|&Back Page",Key="BACKPAGE")
     choices(0)=Class'DXController.MenuChoice_WalkPickUp'
     choices(1)=Class'DXController.MenuChoice_LootCrates'
@@ -20,14 +20,14 @@ defaultproperties
     choices(3)=Class'DXController.MenuChoice_ObjectiveMarkers'
     choices(4)=Class'DXController.MenuChoice_NoFullReload'
     choices(5)=Class'DXController.MenuChoice_AutoTidy'
-    choices(6)=None
+    choices(6)=Class'DXController.MenuChoice_BigBag'
     choices(7)=None
     choices(8)=None
     choices(9)=None
     clientTextures(0)=Texture'DXController.MenuGameplay2Background_1'
     clientTextures(1)=Texture'DXController.MenuGameplay2Background_2'
-    clientTextures(2)=None
-    clientTextures(3)=None
-    textureRows=1
+    clientTextures(2)=Texture'DXController.MenuGameplay2Background_3'
+    clientTextures(3)=Texture'DXController.MenuGameplay2Background_4'
+    textureRows=2
     textureCols=2
 }

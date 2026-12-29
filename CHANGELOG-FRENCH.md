@@ -136,7 +136,20 @@ Hiei- a ensuite tout éparpillé exprès pour tester l'option : 15 cases vides, 
 
 ![La deuxième page des Aides de jeu, avec maintenant six options](docs/screenshots/v2.1/gameplay-assists-2-tidying-french.jpg)
 
-La suite : un inventaire plus grand, dans une autre option.
+### 56 cases au lieu de 30
+
+L'idée suivante de Hiei-, toujours pour le même sac : *Inventaire agrandi*, une nouvelle option des Aides de jeu, **désactivée par
+défaut**. Le jeu a un mode où chaque arme ne prend qu'une case, mais un fusil aussi gros qu'un soda, ça ne lui plaisait pas. Les
+objets gardent donc leur forme, et ce sont les cases qui rétrécissent : 7 x 8 dans le même cadre. Build 2.0.30, *pas encore compilé
+ni testé en jeu*.
+
+- **La grille** fait partie de l'image de fond du jeu. Le mod dessine l'image autour, et la nouvelle grille avec des morceaux de
+  l'ancienne : aucune image nouvelle, et les couleurs suivent toujours le thème.
+- **Les icônes.** Le jeu coupe une icône trop grande au lieu de la réduire : le mod dessine donc les objets lui-même. Un nombre
+  d'exemplaires n'est plus qu'un chiffre, car « Nombre: 5 » est plus large qu'une case.
+- **Trente, partout.** Le jeu retient les cases prises dans une liste de 30, pas une de plus. Le mod a la sienne, de 64.
+- **La désactiver** avec plus de 30 cases d'objets : l'option cherche d'abord comment tout mettre dans la petite grille, et refuse
+  s'il n'y a pas moyen. Rien n'est jeté.
 
 ### La souris avec deux écrans
 

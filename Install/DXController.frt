@@ -337,12 +337,6 @@ enumText[1]="Activé"
 actionText="Clés automatiques"
 helpText="Une porte verrouillée s'ouvre si vous avez sa clé, sans prendre le nano-sélecteur en main. Clavier et souris aussi."
 
-[MenuChoice_AutoTidy]
-enumText[0]="Désactivé"
-enumText[1]="Activé"
-actionText="Rangement auto"
-helpText="Quand un objet ne rentre pas, l'inventaire est réorganisé pour lui faire de la place, si c'est possible. Clavier et souris aussi."
-
 [MenuChoice_AutoSaveEnabled]
 enumText[0]="Désactivé"
 enumText[1]="Activé"
@@ -356,6 +350,19 @@ helpText="Secondes de jeu entre deux sauvegardes auto. Le temps passé en pause o
 [MenuChoice_AutoSaveMaxSaves]
 actionText="Sauvegardes à garder"
 helpText="Nombre de sauvegardes auto à garder. La plus ancienne est effacée quand une nouvelle est faite. De 1 à 100.  *  LB / RB : plus vite"
+
+[MenuChoice_AutoTidy]
+enumText[0]="Désactivé"
+enumText[1]="Activé"
+actionText="Rangement auto"
+helpText="Quand un objet ne rentre pas, l'inventaire est réorganisé pour lui faire de la place, si c'est possible. Clavier et souris aussi."
+
+[MenuChoice_BigBag]
+enumText[0]="Désactivé"
+enumText[1]="Activé"
+actionText="Inventaire agrandi"
+helpText="56 cases au lieu de 30, plus petites, dans le même écran. Sauf dans les modes Trench-coat et Un objet. Clavier et souris aussi."
+TooManyText="Trop d'objets pour 30 cases : jetez-en quelques-uns avant de désactiver."
 
 [MenuChoice_Cheat]
 enumText[0]="Désactivé"
@@ -577,11 +584,11 @@ actionButtons[0]="(Action=AB_Other,Text="|&Page préc.",Key="BACKPAGE")"
 actionButtons[2]="(Action=AB_Other,Text="Page |&suiv.",Key="NEXTPAGE")"
 
 [MenuScreenCheats]
+titleHelp="Les cheats s'activent uniquement une fois une partie lancée. Votre dernier choix y est gardé."
 Title="Cheats"
 actionButtons[0]="(Action=AB_Other,Text="|&Armes",Key="WEAPONS")"
 actionButtons[2]="(Action=AB_Other,Text="|&Objets",Key="ITEMS")"
 actionButtons[3]="(Action=AB_Other,Text="|&Modif.",Key="AUGS")"
-titleHelp="Les cheats s'activent uniquement une fois une partie lancée. Votre dernier choix y est gardé."
 cheatText[0]="Activer les cheats"
 cheatHelp[0]="Autorise les cheats ci-dessous. S'ils sont activés, vos sauvegardes affichent CHEATS ACTIVES. Utiliser un cheat bloque les succès."
 cheatText[1]="Mode Dieu"

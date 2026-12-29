@@ -509,7 +509,13 @@ event DescendantAdded(Window descendant)
     if (persona != None && FindPersonaScreenIndex(persona.Class) >= 0)
     {
         if (GetControllerConsole() != None)
-            GetControllerConsole().LastPersonaScreen = persona.Class;
+        {
+            // Ours is only for the bigger inventory: MutateNewChild chooses each time.
+            if (DXCPersonaScreenInventory(persona) != None)
+                GetControllerConsole().LastPersonaScreen = Class'DeusEx.PersonaScreenInventory';
+            else
+                GetControllerConsole().LastPersonaScreen = persona.Class;
+        }
     }
 
     if (descendant.GetParent() != None)
@@ -1683,6 +1689,17 @@ event MutateNewChild(Window NewParent, out Class<Window> DesignatedClass)
         DesignatedClass = Class'DXCMenuChoice_GameplayMode';
     else if (DesignatedClass == Class'Revision.RevMenuChoice_Maps')
         DesignatedClass = Class'DXCMenuChoice_Maps';
+
+    // The bigger inventory (GameplaySettings.BigBag): screen, background and items.
+    if ((DXCPlayer(parentPawn) != None) && DXCPlayer(parentPawn).IsBigBag())
+    {
+        if (DesignatedClass == Class'Revision.RevPersonaScreenInventory')
+            DesignatedClass = Class'DXCPersonaScreenInventory';
+        else if (DesignatedClass == Class'DeusEx.PersonaInventoryItemButton')
+            DesignatedClass = Class'DXCInventoryItemButton';
+        else if ((DesignatedClass == Class'DeusEx.PersonaClientWindow') && (DXCPersonaScreenInventory(NewParent) != None))
+            DesignatedClass = Class'DXCInventoryClientWindow';
+    }
 
     // Help texts of more than two lines were cut.
     if (DesignatedClass == Class'DeusEx.MenuUIHelpWindow')

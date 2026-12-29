@@ -1064,7 +1064,7 @@ function EnterMove(PersonaScreenInventory s)
 
 // ----------------------------------------------------------------------
 // MoveNudge — D-pad in Move mode. Shifts the item's anchor one cell,
-// clamped so its footprint stays on the 5x6 grid (no wrap), slides the
+// clamped so its footprint stays on the grid (no wrap), slides the
 // button there, and recolours green (free) / red (would overlap).
 // ----------------------------------------------------------------------
 function MoveNudge(int dx, int dy)

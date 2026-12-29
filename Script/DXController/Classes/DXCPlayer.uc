@@ -165,12 +165,21 @@ var localized string nameShown[16];
 
 // Tidying the inventory: see TidyInventory. Only used within one call.
 var transient byte PackGrid[64];
-var transient Inventory PackItems[40];
+var transient Inventory PackItems[60];
 var transient int PackCount;
-var transient int PackX[40];
-var transient int PackY[40];
-var transient int PackBestX[40];
-var transient int PackBestY[40];
+var transient int PackX[60];
+var transient int PackY[60];
+var transient int PackBestX[60];
+var transient int PackBestY[60];
+
+// --- Bigger inventory (GameplaySettings.BigBag, off by default) --------------
+// The game's own grid of taken squares, invSlots, stops at 30: this one replaces it.
+const BagCols    = 5;           // the game's
+const BagRows    = 6;
+const BigBagCols = 7;
+const BigBagRows = 8;
+var travel byte BagSlots[64];
+var transient float NextBagCheck;
 
 // Items on the floor (GameplaySettings.WalkPickUp): see UpdateWalkPickUp.
 var transient float WalkPickUpTime;
@@ -539,6 +548,13 @@ function ResetPlayerToDefaults()
 {
     Super.ResetPlayerToDefaults();
     ForgetHeldItems();
+    // The inventory is empty. The new game chooses its rows (Trench Coat...) but not always its
+    // columns: SyncBag makes it bigger again if it can.
+    if (maxInvCols == BigBagCols)
+        maxInvCols = BagCols;
+    if (maxInvRows == BigBagRows)
+        maxInvRows = BagRows;
+    ClearInventorySlots();
 }
 
 function PreTravel()
@@ -576,6 +592,7 @@ function UpdateRotation(float DeltaTime, float maxPitch)
     // The game turns them off when a save is loaded.
     if (!bCheatsEnabled && Class'GameplaySettings'.Default.CheatsEnabled && (Level.NetMode == NM_Standalone))
         bCheatsEnabled = True;
+    SyncBag();
     UpdateLeanView(DeltaTime);
     AddSnapKick();
     if (bUnlimitedAmmo && bCheatsEnabled)
@@ -1773,6 +1790,196 @@ function UpdateWalkPickUp(float DeltaTime)
         FrobTarget = None;
 }
 
+// ---- Bigger inventory ----
+// 7 x 8 smaller squares in the same window (DXCPersonaScreenInventory). maxInvCols and
+// maxInvRows are saved, and kept from one level to the next, like the places of the items.
+
+function bool IsBigBag()
+{
+    return (maxInvCols == BigBagCols) && (maxInvRows == BigBagRows);
+}
+
+// Too many squares for the game's own array.
+function bool UsesBagSlots()
+{
+    return (maxInvCols * maxInvRows > ArrayCount(invSlots));
+}
+
+// False, and nothing changed, if it cannot be done: the Trench Coat and One Item modes keep
+// their size, and to go back to 30 squares, every item must fit in them.
+function bool SetBagSize(bool bBig)
+{
+    local Inventory item;
+    local int n;
+    local bool bInside;
+
+    if ((Level.NetMode != NM_Standalone) || (bBig == IsBigBag()))
+        return (bBig == IsBigBag());
+    if (bBig)
+    {
+        if ((maxInvCols != BagCols) || (maxInvRows != BagRows))
+            return False;
+        maxInvCols = BigBagCols;
+        maxInvRows = BigBagRows;
+        MarkStartingItems();
+        return True;
+    }
+
+    bInside = True;
+    for (item = Inventory; item != None; item = item.Inventory)
+        if (item.bDisplayableInv && (item.invPosX >= 0) && (item.invPosY >= 0)
+            && ((item.invPosX + item.invSlotsX > BagCols) || (item.invPosY + item.invSlotsY > BagRows)))
+            bInside = False;
+    // The list first: it refuses items outside the grid.
+    if (!bInside && !PackList(None))
+        return False;
+    maxInvCols = BagCols;
+    maxInvRows = BagRows;
+    if (bInside)
+    {
+        MarkStartingItems();
+        return True;
+    }
+    for (n = 0; n < 6; n++)
+    {
+        PackSort(n / 2);
+        if (PackPlace((n & 1) == 1))
+        {
+            PackApply(None);
+            return True;
+        }
+    }
+    maxInvCols = BigBagCols;
+    maxInvRows = BigBagRows;
+    return False;
+}
+
+// Squares taken by the items.
+function int CountBagSquares()
+{
+    local Inventory item;
+    local int n;
+
+    for (item = Inventory; item != None; item = item.Inventory)
+        if (item.bDisplayableInv && (item.invPosX >= 0) && (item.invPosY >= 0))
+            n += item.invSlotsX * item.invSlotsY;
+    return n;
+}
+
+// The option and the inventory can differ: a save made with the other setting, a new game,
+// Restore Defaults. Not while a menu or the inventory itself is open.
+function SyncBag()
+{
+    local DeusExRootWindow r;
+
+    if (Class'GameplaySettings'.Default.BigBag == IsBigBag())
+        return;
+    r = DeusExRootWindow(rootWindow);
+    if ((Level.NetMode != NM_Standalone) || (r == None) || (r.GetTopWindow() != None))
+        return;
+    if (Class'GameplaySettings'.Default.BigBag)
+    {
+        if ((maxInvCols == BagCols) && (maxInvRows == BagRows))
+            SetBagSize(True);
+    }
+    else if (Level.TimeSeconds >= NextBagCheck)
+    {
+        // Too many items: it stays big, and shrinks once they fit.
+        NextBagCheck = Level.TimeSeconds + 5.0;
+        if (CountBagSquares() <= BagCols * BagRows)
+            SetBagSize(False);
+    }
+}
+
+function ClearInventorySlots()
+{
+    local int i;
+
+    Super.ClearInventorySlots();
+    for (i = 0; i < ArrayCount(BagSlots); i++)
+        BagSlots[i] = 0;
+}
+
+function SetInvSlots(Inventory anItem, int newValue)
+{
+    local int x, y;
+
+    if (!UsesBagSlots())
+    {
+        Super.SetInvSlots(anItem, newValue);
+        return;
+    }
+    if ((anItem == None) || (anItem.invPosX < 0) || (anItem.invPosY < 0)
+        || (anItem.invPosX + anItem.invSlotsX > maxInvCols) || (anItem.invPosY + anItem.invSlotsY > maxInvRows))
+        return;
+    for (y = 0; y < anItem.invSlotsY; y++)
+        for (x = 0; x < anItem.invSlotsX; x++)
+            BagSlots[(anItem.invPosY + y) * maxInvCols + anItem.invPosX + x] = newValue;
+}
+
+function bool IsEmptyItemSlot(Inventory anItem, int col, int row)
+{
+    local DeusExRootWindow r;
+    local PersonaScreenInventory winInv;
+    local Inventory item;
+
+    if (!UsesBagSlots())
+        return Super.IsEmptyItemSlot(anItem, col, row);
+    if (anItem == None)
+        return False;
+    // As the game does: everything carried is marked first, except while an item is being moved.
+    r = DeusExRootWindow(rootWindow);
+    if (r != None)
+        winInv = PersonaScreenInventory(r.GetTopWindow());
+    if ((winInv == None) || !winInv.bDragging)
+        for (item = Inventory; item != None; item = item.Inventory)
+            SetInvSlots(item, 1);
+    return IsEmptyItemSlotXY(anItem.invSlotsX, anItem.invSlotsY, col, row);
+}
+
+function bool IsEmptyItemSlotXY(int invSlotsX, int invSlotsY, int col, int row)
+{
+    local int x, y;
+
+    if (!UsesBagSlots())
+        return Super.IsEmptyItemSlotXY(invSlotsX, invSlotsY, col, row);
+    if ((col < 0) || (row < 0) || (col + invSlotsX > maxInvCols) || (row + invSlotsY > maxInvRows))
+        return False;
+    for (y = 0; y < invSlotsY; y++)
+        for (x = 0; x < invSlotsX; x++)
+            if (BagSlots[(row + y) * maxInvCols + col + x] == 1)
+                return False;
+    return True;
+}
+
+// Squares marked as taken with nothing in them.
+function RepairInventory()
+{
+    if (UsesBagSlots())
+        MarkStartingItems();
+    else
+        Super.RepairInventory();
+}
+
+exec function DumpInventoryGrid()
+{
+    local int x, y;
+    local string line;
+
+    if (!UsesBagSlots())
+    {
+        Super.DumpInventoryGrid();
+        return;
+    }
+    for (y = 0; y < maxInvRows; y++)
+    {
+        line = "DXC-BAG row " $ string(y) $ ": ";
+        for (x = 0; x < maxInvCols; x++)
+            line = line $ string(BagSlots[y * maxInvCols + x]) $ " ";
+        Log(line);
+    }
+}
+
 // ---- Tidying the inventory ----
 // The size of the grid is read each time (maxInvCols, maxInvRows). Nothing is moved before a whole
 // new layout has been found, with every item in it.
@@ -1957,7 +2164,7 @@ function PackApply(Inventory extra)
 // cannot be made bigger that way.
 function bool TidyInventory()
 {
-    local Inventory best[40];
+    local Inventory best[60];
     local int i, n, room, bestRoom;
     local bool bFound;
 
@@ -2022,7 +2229,7 @@ function bool PlanSwap(Inventory moved, int col, int row)
 {
     local int i, n, pick, x, y, away, bestAway;
     local Inventory item;
-    local byte bWaiting[40];
+    local byte bWaiting[60];
 
     if ((moved == None) || !PackList(None))
         return False;

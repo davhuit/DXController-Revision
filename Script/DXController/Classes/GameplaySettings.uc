@@ -64,6 +64,9 @@ var config bool NoFullReload;
 // DXCPlayer.FindInventorySlot. Keyboard and mouse too.
 var config bool AutoTidy;
 
+// 56 squares instead of 30, see DXCPlayer.SyncBag. Keyboard and mouse too.
+var config bool BigBag;
+
 // See DXCHUDRadarDisplay. 0: off, 3: on. Not read in the Human Revolution style: its radar
 // comes from the augmentations. 1 and 2: on and off, from the first versions.
 var config int RadarMode;
@@ -76,7 +79,7 @@ var config int ObjectiveMode;
 // DXCPlayer.UpdateRotation turns them on again.
 var config bool CheatsEnabled;
 
-// Restore Defaults, from either page: the sixteen options. Not the cheats, which are not on
+// Restore Defaults, from either page: the seventeen options. Not the cheats, which are not on
 // these pages.
 static function ResetAll()
 {
@@ -95,6 +98,7 @@ static function ResetAll()
     Default.StrictRefusal = False;
     Default.NoFullReload = False;
     Default.AutoTidy = False;
+    Default.BigBag = False;
     Default.ObjectiveMode = 0;
     StaticSaveConfig();
 }
@@ -115,6 +119,7 @@ defaultproperties
     StrictRefusal=False
     NoFullReload=False
     AutoTidy=False
+    BigBag=False
     ObjectiveMode=0
     RadarMode=0
     CheatsEnabled=False
