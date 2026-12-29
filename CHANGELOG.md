@@ -192,6 +192,11 @@ So *Stacks of 99*, a new option, **off by default**: *Food* (with the drinks, an
 sodas, they stay, and the game takes no more until there are fewer than 10. Build 2.0.35, first test
 in game: 99 soy foods in one square, and the 100th refused.
 
+Two achievements ask to carry the maximum: *Infiltrator* (lockpicks and multitools) and *Ready for Action* (medkits and bioelectric
+cells). The game compares with the limit, so *All* asked for 99 of each, when the maps only have 74 lockpicks. The mod now gives them
+at the usual numbers, 20 and 20, 15 and 30, through the game's own function: still not after cheats (idea of Hiei-, build 2.0.38, *not
+tested yet*).
+
 ### The mouse with two monitors
 
 A bug of Revision, known for years, and left alone in v2.0: with two monitors, the Windows pointer slips onto the other

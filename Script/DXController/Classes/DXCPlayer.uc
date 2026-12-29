@@ -184,6 +184,7 @@ var travel byte BagSlots[64];
 const BigStack   = 99;
 const SmokeStack = 50;          // cigarettes: the game remembers the picture of each pack, up to 50
 var transient float NextStackCheck;
+var transient bool bToolsFull, bHealFull;       // see CheckFullStacks
 
 // Items on the floor (GameplaySettings.WalkPickUp): see UpdateWalkPickUp.
 var transient float WalkPickUpTime;
@@ -2013,6 +2014,43 @@ function SyncStacks()
         if ((stack != None) && stack.bCanHaveMultipleCopies && (stack.MaxCopies > 1)
             && (stack.Default.MaxCopies > 1))
             stack.MaxCopies = GetStackLimit(stack);
+    }
+    if (Class'GameplaySettings'.Default.StackMode == 2)
+        CheckFullStacks();
+}
+
+// Two achievements ask for full stacks. With stacks of 99, still the game's own numbers.
+function CheckFullStacks()
+{
+    local bool bTools, bHeal;
+
+    bTools = IsFullStack(Class'DeusEx.Lockpick') && IsFullStack(Class'DeusEx.Multitool');
+    bHeal = IsFullStack(Class'DeusEx.MedKit') && IsFullStack(Class'DeusEx.BioelectricCell');
+    if (bTools && !bToolsFull)
+        GiveStackAchievement("Infiltrator", "ACH_Misc_MaxMultitoolsLockpicks");
+    if (bHeal && !bHealFull)
+        GiveStackAchievement("Ready for Action", "ACH_Misc_MaxMedkitsBiocells");
+    bToolsFull = bTools;
+    bHealFull = bHeal;
+}
+
+function bool IsFullStack(Class<Inventory> kind)
+{
+    local DeusExPickup stack;
+
+    stack = DeusExPickup(FindInventoryType(kind));
+    return (stack != None) && (stack.NumCopies >= stack.Default.MaxCopies);
+}
+
+// SetAchievement refuses by itself after cheats, but with a message: no need for it here.
+function GiveStackAchievement(string title, string id)
+{
+    if (flagBase.GetBool('PlayerHasCheated'))
+        Log("DXC-STACK " $ title $ ": full, but cheats were used");
+    else
+    {
+        Log("DXC-STACK " $ title $ ": full");
+        SetAchievement(id);
     }
 }
 

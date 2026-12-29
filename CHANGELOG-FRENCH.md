@@ -197,6 +197,11 @@ D'où *Piles de 99*, une nouvelle option, **désactivée par défaut** : *Nourri
 *Tout*. Si on la désactive avec 40 sodas, on les garde, et le jeu n'en prend plus tant qu'il en reste 10 ou plus. Build 2.0.35,
 premier essai en jeu : 99 sojas dans une case, et le 100e refusé.
 
+Deux succès demandent de porter le maximum : *Infiltrator* (passe-partout et décodeurs) et *Ready for Action* (médikits et cellules
+bioélectriques). Le jeu compare avec la limite, donc *Tout* en demandait 99 de chaque, alors que les cartes n'ont que 74 passe-partout.
+Le mod les donne maintenant aux nombres habituels, 20 et 20, 15 et 30, avec la fonction du jeu : toujours pas après des cheats (idée de
+Hiei-, build 2.0.38, *pas encore testé*).
+
 ### La souris avec deux écrans
 
 Un bug de Revision, connu depuis des années, et laissé de côté dans la v2.0 : avec deux écrans, le pointeur de Windows
