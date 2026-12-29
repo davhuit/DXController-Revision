@@ -140,8 +140,9 @@ Hiei- a ensuite tout éparpillé exprès pour tester l'option : 15 cases vides, 
 
 L'idée suivante de Hiei-, toujours pour le même sac : *Inventaire agrandi*, une nouvelle option des Aides de jeu, **désactivée par
 défaut**. Le jeu a un mode où chaque arme ne prend qu'une case, mais un fusil aussi gros qu'un soda, ça ne lui plaisait pas. Les
-objets gardent donc leur forme, et ce sont les cases qui rétrécissent : 7 x 8 dans le même cadre. Build 2.0.30 : l'affichage, LT
-le ramassage au-delà de 30 cases, l'échange de deux objets et le chargement d'une sauvegarde sont vérifiés en jeu, *le reste est en cours de test*.
+objets gardent donc leur forme, et ce sont les cases qui rétrécissent : 7 x 8 dans le même cadre. Builds 2.0.30 à 2.0.35, tout
+vérifié en jeu : LT, le ramassage au-delà de 30 cases, l'échange à la manette et à la souris, le chargement d'une sauvegarde, le
+changement de carte.
 
 | Sans l'option | Avec |
 |---|---|
@@ -168,6 +169,10 @@ le ramassage au-delà de 30 cases, l'échange de deux objets et le chargement d'
 
 ![L'option refuse de se désactiver avec un sac plein](docs/screenshots/v2.1/bag-56-refused-french.jpg)
 
+Avec 28 cases prises, elle accepte, et remet tout dans la petite grille :
+
+![Retour à 30 cases, avec tous les objets](docs/screenshots/v2.1/bag-back-to-30-french.jpg)
+
 ### 509 sodas
 
 Le sac plein, Hiei- s'est demandé combien de sodas tiennent dans une case : 10, et le jeu refuse le 11e même s'il reste des cases.
@@ -185,7 +190,7 @@ dans le jeu ? Les cartes ont été comptées, au sol et dans les caisses, sans c
 
 D'où *Piles de 99*, une nouvelle option, **désactivée par défaut** : *Nourriture* (avec les boissons, et les cigarettes jusqu'à 50) ou
 *Tout*. Si on la désactive avec 40 sodas, on les garde, et le jeu n'en prend plus tant qu'il en reste 10 ou plus. Build 2.0.35,
-premier essai en jeu : 99 sojas dans une case, et le 100e refusé. *Reste à tester la désactivation*.
+premier essai en jeu : 99 sojas dans une case, et le 100e refusé.
 
 ### La souris avec deux écrans
 

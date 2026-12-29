@@ -135,8 +135,8 @@ Hiei- then scattered everything on purpose, to test the option: 15 free squares,
 
 The next idea of Hiei-'s, still for the same bag: *Bigger inventory*, a new option of Gameplay Assists, **off by default**. The game
 has a mode where every weapon takes a single square, but a rifle as big as a soda did not appeal to him. So the items keep their
-shape, and the squares get smaller: 7 x 8 of them in the same frame. Build 2.0.30: the display, LT,
-picking up beyond 30 squares, swapping two items and loading a save are checked in game, *the rest is being tested*.
+shape, and the squares get smaller: 7 x 8 of them in the same frame. Builds 2.0.30 to 2.0.35, all checked
+in game: LT, picking up beyond 30 squares, swapping with the gamepad and the mouse, loading a save, going to another level.
 
 | Without the option | With it |
 |---|---|
@@ -163,7 +163,10 @@ picking up beyond 30 squares, swapping two items and loading a save are checked 
 
 ![The option refuses to be turned off with a full bag](docs/screenshots/v2.1/bag-56-refused-french.jpg)
 
-*"Too many items for 30 squares: drop some of them before turning it off."*
+*"Too many items for 30 squares: drop some of them before turning it off."* With 28 squares left, it accepts, and puts everything
+back in the small grid:
+
+![Back to 30 squares, every item in place](docs/screenshots/v2.1/bag-back-to-30-french.jpg)
 
 ### 509 sodas
 
@@ -182,7 +185,7 @@ were counted, on the floor and in the crates, without what people carry:
 
 So *Stacks of 99*, a new option, **off by default**: *Food* (with the drinks, and the cigarettes up to 50) or *All*. Turned off with 40
 sodas, they stay, and the game takes no more until there are fewer than 10. Build 2.0.35, first test
-in game: 99 soy foods in one square, and the 100th refused. *Turning it off is still to be tested*.
+in game: 99 soy foods in one square, and the 100th refused.
 
 ### The mouse with two monitors
 
