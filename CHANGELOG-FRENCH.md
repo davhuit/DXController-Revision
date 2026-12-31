@@ -21,6 +21,20 @@ clavier AZERTY français) ; les « plante », « ça marche », etc. ci-dessous 
 Commencée le 27 décembre, juste après la sortie de la v2.0, sur la branche `objective-markers`, fusionnée dans la
 principale le 28 décembre. Rien de tout cela n'est encore dans une release. Cette partie s'écrit au fur et à mesure, tests compris, avec ce qui n'a pas marché.
 
+### La cape, et la roue qui glissait
+
+Dans l'entrepôt de la mission 4, Hiei- a vu des soldats dans l'escalier, s'est mis sur le côté, a activé sa cape, et ils lui ont tiré dessus quand même.
+L'enregistrement a montré deux choses différentes.
+
+**La roue a choisi la mauvaise augmentation.** La cape était bien sélectionnée, mais au moment de relâcher, le stick a glissé sur la case voisine pendant une image,
+un trentième de seconde, juste avant que la roue se ferme : c'est l'Invisibilité radar qui s'est activée. Son arme, qui devient transparente avec la cape,
+n'avait pas changé. Une case seulement effleurée en relâchant ne compte plus : c'est celle tenue juste avant qui est choisie, sur la roue des armes aussi.
+
+**Même avec la bonne cape, ils auraient continué à tirer.** Le jeu rend invisible un joueur sous cape, mais ceux qui l'attaquent déjà visent sa vraie
+position tant qu'ils n'ont pas passé environ cinq secondes sans le voir. Nouvelle option, **Cape : ennemis semés** (*Aides de jeu*, deuxième page, désactivée
+par défaut) : quand une cape se met à agir, ceux qui attaquent partent tout de suite à sa recherche, là où il était. Pareil avec l'Invisibilité radar pour les robots ;
+les tourelles et les caméras le perdaient déjà tout de suite. Quelqu'un qu'il bouscule réagit toujours. Build 2.0.48, encore à vérifier en jeu.
+
 ### La mission 4, première partie
 
 **La première partie de la mission 4,** 54 minutes en deux enregistrements, une image toutes les vingt secondes : les marqueurs sont bons sauf un, du QG de l'UNATCO

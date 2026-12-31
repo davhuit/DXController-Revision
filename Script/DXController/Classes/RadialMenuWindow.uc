@@ -70,6 +70,16 @@ var int   lastFocusedSlot;
 // never started this open-cycle.
 var float lastFocusTime;
 
+// When letting go of the stick and the button together, the stick often slides to the next slot
+// for an instant, and that one was chosen. A slot counts once the stick has stayed on it for
+// SettleTime; one left for less than that before the button is released is a slip, and the slot
+// before it is chosen (see SlippedFrom). A quick flick to a first slot is not one.
+const SettleTime = 0.1;
+const SlipTime   = 0.15;        // since the slot before was left
+var float slotTime;             // when the stick reached highlightedSlot
+var int   settledSlot;          // the last slot that counted, -1 for none
+var float settledTime;          // when the stick left it
+
 // Diagnostic: set by Open, cleared by the next DrawWindow, so the root
 // child order is logged once at paint time as well as at Open.
 var bool  bLogOrderOnDraw;
@@ -85,6 +95,9 @@ function Open(int newMode, optional Inventory item, optional bool bStickyMode, o
     highlightedSlot = -1;
     lastFocusedSlot = -1;
     lastFocusTime = 0.0;
+    slotTime = 0.0;
+    settledSlot = -1;
+    settledTime = 0.0;
     bSticky = bStickyMode;
     sourceItem = item;
     stickySourceScreen = sourceScreen;
@@ -243,6 +256,13 @@ function Close(bool bApply)
         }
     }
 
+    if (!bSticky && bApply && (highlightedSlot >= 0) && (SlippedFrom(highlightedSlot) >= 0))
+    {
+        class'DXControllerDebug'.static.NavLog("DXC-WHEEL SLIP slot=" $ string(highlightedSlot)
+            $ " back to " $ string(settledSlot));
+        highlightedSlot = settledSlot;
+    }
+
     // Grace fallback: if the stick is in the deadzone at close time but
     // a slot was recently focused, dispatch that slot. Covers the
     // recentre-then-release muscle pattern.
@@ -378,6 +398,19 @@ function float ComputeAngleDegrees(float x, float y)
     return angle;
 }
 
+// The slot to choose instead of this one, where the stick has just arrived by accident. -1: none.
+function int SlippedFrom(int slot)
+{
+    local float now;
+
+    if ((player == None) || (settledSlot < 0) || (settledSlot == slot))
+        return -1;
+    now = player.Level.TimeSeconds;
+    if ((now - slotTime >= SettleTime) || (now - settledTime >= SlipTime))
+        return -1;
+    return settledSlot;
+}
+
 function UpdateStick(float x, float y)
 {
     local float mag, angle;
@@ -405,6 +438,19 @@ function UpdateStick(float x, float y)
         // collapse this to a plain integer divide.
         slot = int((angle + 18.0) / 36.0) % 10;
         highlightedSlot = slot;
+    }
+
+    if ((highlightedSlot != oldSlot) && (player != None))
+    {
+        // Back to the middle through the next slot: the one before it.
+        if ((highlightedSlot < 0) && (SlippedFrom(oldSlot) >= 0))
+            lastFocusedSlot = settledSlot;
+        if ((oldSlot >= 0) && (player.Level.TimeSeconds - slotTime >= SettleTime))
+        {
+            settledSlot = oldSlot;
+            settledTime = player.Level.TimeSeconds;
+        }
+        slotTime = player.Level.TimeSeconds;
     }
 
     if (highlightedSlot >= 0)

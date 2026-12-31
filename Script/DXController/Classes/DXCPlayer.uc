@@ -189,6 +189,7 @@ var travel byte BagSlots[64];
 const BigStack   = 99;
 const SmokeStack = 50;          // cigarettes: the game remembers the picture of each pack, up to 50
 var transient float NextStackCheck;
+var bool bHidHumans, bHidRobots;               // see LoseEnemies
 var transient bool bHangarKeypadDone;          // see FixHangarKeypad
 var transient bool bToolsFull, bHealFull;       // see CheckFullStacks
 
@@ -670,6 +671,39 @@ function int RadarBit(Augmentation aug)
     return 0;
 }
 
+// GameplaySettings.CloakEscape: in the game, whoever is already attacking goes on aiming and
+// shooting at a player who has just vanished, until the time without seeing him is over (about
+// five seconds). Here that time is over at once: they go looking where he was. Only when the
+// cloak starts to work, so those he bumps into, or who hear him, react as usual. People: the
+// cloak and the thermoptic camo; robots: radar transparency.
+function LoseEnemies()
+{
+    local ScriptedPawn P;
+    local bool bHumans, bRobots, bNew;
+
+    if (!Class'GameplaySettings'.Default.CloakEscape || (Level.NetMode != NM_Standalone))
+        return;
+    bHumans = bHidHumans;
+    bRobots = bHidRobots;
+    foreach AllActors(Class'ScriptedPawn', P)
+    {
+        if (P.IsA('Robot'))
+        {
+            bRobots = (CalculatePlayerVisibility(P) <= 0.0);
+            bNew = bRobots && !bHidRobots;
+        }
+        else
+        {
+            bHumans = (CalculatePlayerVisibility(P) <= 0.0);
+            bNew = bHumans && !bHidHumans;
+        }
+        if (bNew && (P.Enemy == Self) && (P.EnemyTimeout > 0) && P.IsInState('Attacking'))
+            P.EnemyLastSeen = P.EnemyTimeout + 1.0;
+    }
+    bHidHumans = bHumans;
+    bHidRobots = bRobots;
+}
+
 // The Radar option in the Human Revolution style: all the radar augmentations are installed, as
 // the other styles have the radar without paying for it. Those the player had bought are paid
 // back, once. That style keeps its augmentations in a class of its own, laid out differently:
@@ -796,6 +830,7 @@ function UpdateRotation(float DeltaTime, float maxPitch)
         SyncRadarAugs();
         KeepCheats();
         GiveHelicopterGoal();
+        LoseEnemies();
     }
     if (!bHangarKeypadDone)
         FixHangarKeypad();

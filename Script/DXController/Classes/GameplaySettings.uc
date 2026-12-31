@@ -71,6 +71,10 @@ var config bool BigBag;
 // cigarettes, 2: everything that stacks.
 var config int StackMode;
 
+// Enemies already attacking lose the player when a cloak is turned on, see
+// DXCPlayer.LoseEnemies. Keyboard and mouse too.
+var config bool CloakEscape;
+
 // See DXCHUDRadarDisplay. 0: off, 3: on. In the Human Revolution style, on installs all
 // its radar augmentations, see DXCPlayer.SyncRadarAugs. 1 and 2: on and off, from the first versions.
 var config int RadarMode;
@@ -83,7 +87,7 @@ var config int ObjectiveMode;
 // DXCPlayer.UpdateRotation turns them on again.
 var config bool CheatsEnabled;
 
-// Restore Defaults, from either page: the eighteen options. Not the cheats, which are not on
+// Restore Defaults, from either page: the nineteen options. Not the cheats, which are not on
 // these pages.
 static function ResetAll()
 {
@@ -105,6 +109,7 @@ static function ResetAll()
     Default.BigBag = False;
     Default.StackMode = 0;
     Default.ObjectiveMode = 0;
+    Default.CloakEscape = False;
     StaticSaveConfig();
 }
 
@@ -127,6 +132,7 @@ defaultproperties
     BigBag=False
     StackMode=0
     ObjectiveMode=0
+    CloakEscape=False
     RadarMode=0
     CheatsEnabled=False
 }

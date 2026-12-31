@@ -21,6 +21,20 @@ etc. below are his reports.
 Started on December 27, right after the release of v2.0, on the `objective-markers` branch, merged into the main one on December
 28. Nothing here is in a release yet. This part is written along the way, tests included, with what went wrong.
 
+### The cloak, and the wheel that slipped
+
+In the warehouse of mission 4, Hiei- saw soldiers on the stairs, stepped aside, turned his cloak on, and they shot him all the same. The recording
+showed two different things.
+
+**The wheel chose the wrong augmentation.** The cloak was highlighted, but as he let go, the stick slid to the next slot for one picture, a thirtieth
+of a second, just before the wheel closed: Radar Transparency was turned on instead. His weapon, which goes see-through with the cloak, had not
+changed. A slot only brushed while letting go no longer counts: the one held before it is chosen, on the weapon wheel too.
+
+**Even with the right cloak, they would have gone on shooting.** The game makes a cloaked player invisible, but whoever is already attacking keeps
+aiming at his real position until about five seconds have passed without seeing him. New option, **Cloak loses enemies** (*Gameplay Assists*, second page,
+off by default): when a cloak starts to work, the people attacking go looking for him at once, where he was. The same with Radar Transparency for the robots;
+the turrets and the cameras already lost him at once. Anyone he bumps into still reacts. Build 2.0.48, still to be checked in the game.
+
 ### Mission 4, the first part
 
 **The first part of mission 4,** 54 minutes in two recordings, one picture every twenty seconds: the markers are right but for one, from the UNATCO HQ to the two

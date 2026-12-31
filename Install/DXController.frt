@@ -418,6 +418,12 @@ actionHelp[4]="Toutes les images du jeu, dans l'onglet Images."
 actionLabel[5]="Toutes les modifications"
 actionHelp[5]="Toutes les modifications à leur niveau maximum."
 
+[MenuChoice_CloakEscape]
+enumText[0]="Désactivé"
+enumText[1]="Activé"
+actionText="Cape : ennemis semés"
+helpText="Les ennemis qui vous attaquent vous perdent dès que vous activez une cape, et partent à votre recherche. Clavier et souris aussi."
+
 [MenuChoice_InvertLookY]
 enumText[0]="Non"
 enumText[1]="Oui"
