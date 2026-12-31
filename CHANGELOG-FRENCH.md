@@ -361,7 +361,7 @@ en cours. Désactivée, elle reprend ce qu'elle a donné : impossible de gagner 
 
 **Le premier essai n'a rien fait.** Hiei- avait acheté les sept, et son stock est resté à 3 points au lieu de 10. Ce style range ses augmentations
 dans une classe à lui, organisée autrement : le mod lisait la liste des autres styles, vide ici. Le nom resté sans son espace
-avait la même cause. Corrigé dans le build 2.0.43, *à vérifier*.
+avait la même cause. Corrigé dans le build 2.0.43, **vérifié par Hiei-**, dans sa partie en cours et dans une nouvelle.
 
 ### Des fautes dans les dialogues français
 

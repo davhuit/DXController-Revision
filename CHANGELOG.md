@@ -349,7 +349,7 @@ in progress too. Turned off, it takes away what it gave, so the points cannot be
 
 **The first try did nothing.** Hiei- had bought all seven, and his stock stayed at 3 points instead of 10. This style keeps its augmentations
 in a class of its own, laid out differently: the mod read the list of the other styles, empty there. The name of an
-augmentation left without its space had the same cause. Corrected in the build 2.0.43, *to be checked*.
+augmentation left without its space had the same cause. Corrected in the build 2.0.43, **checked by Hiei-**, in his game in progress and in a new one.
 
 ### Mistakes in the French dialogues
 
