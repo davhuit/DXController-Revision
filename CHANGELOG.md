@@ -126,6 +126,9 @@ Lebedev stayed open, and its marker showed the plane; and if he kills him, it cl
 did not play for him. The mod now plays it once out of the plane, and the marker follows. Build 2.0.45, **checked by Hiei-** in both cases, and with Anna alive, where
 the game gives the goal itself and the mod stays out of it.
 
+**The first part of mission 4,** 54 minutes in two recordings, one picture every twenty seconds: the markers are right, from the UNATCO HQ to the two
+computers of the warehouse. Three more mistakes in the French dialogues, one of them made 22 times ("Et bien" for "Eh bien"), corrected in the build 2.0.46.
+
 ### An inventory that is less of a puzzle
 
 Hiei- fought with his inventory during the whole second mission, and had to refuse sodas that would have helped him later. *Deus Ex*

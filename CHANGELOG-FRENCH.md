@@ -131,6 +131,9 @@ Lebedev restait ouvert, et son marqueur montrait l'avion ; et s'il le tue, il se
 il ne s'est pas joué chez lui. Le mod le lance maintenant à la sortie de l'avion, et le marqueur suit. Build 2.0.45, **vérifié par Hiei-** dans les deux cas, et avec Anna vivante, où
 le jeu donne l'objectif lui-même et le mod ne s'en mêle pas.
 
+**La première partie de la mission 4,** 54 minutes en deux enregistrements, une image toutes les vingt secondes : les marqueurs sont bons, du QG de l'UNATCO
+aux deux ordinateurs de l'entrepôt. Trois fautes de plus dans les dialogues français, dont une faite 22 fois (« Et bien » pour « Eh bien »), corrigées dans le build 2.0.46.
+
 ### Un inventaire qui n'est plus un casse-tête
 
 Hiei- s'est battu avec son inventaire pendant toute la deuxième mission, et a dû refuser des sodas qui l'auraient bien aidé
