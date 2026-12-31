@@ -422,7 +422,7 @@ actionHelp[5]="Toutes les modifications à leur niveau maximum."
 enumText[0]="Désactivé"
 enumText[1]="Activé"
 actionText="Cape : ennemis semés"
-helpText="Les ennemis qui vous attaquent vous perdent dès que vous activez une cape, et partent à votre recherche. Clavier et souris aussi."
+helpText="Tant que vous êtes invisible, on ne vous tire plus dessus, sauf si vous touchez quelqu'un : on vous cherche seulement. Clavier et souris aussi."
 
 [MenuChoice_InvertLookY]
 enumText[0]="Non"

@@ -71,7 +71,7 @@ var config bool BigBag;
 // cigarettes, 2: everything that stacks.
 var config int StackMode;
 
-// Enemies already attacking lose the player when a cloak is turned on, see
+// Enemies do not shoot at a player they cannot see, cloak on, see
 // DXCPlayer.LoseEnemies. Keyboard and mouse too.
 var config bool CloakEscape;
 

@@ -39,5 +39,5 @@ defaultproperties
     enumText(0)="Off"
     enumText(1)="On"
     actionText="Cloak loses enemies"
-    helpText="Enemies already attacking you lose you as soon as you turn a cloak on, and go looking for you. Keyboard and mouse too."
+    helpText="While you are invisible, nobody shoots at you any more, unless you touch them: they only go looking for you. Keyboard and mouse too."
 }

@@ -225,7 +225,7 @@ La liste complète, même les plus petits, en plus de ce que fait déjà DXContr
 - Objets exclus dans le menu Refus d'objets de Revision jamais pris, même au deuxième appui
 - Portes ouvertes directement quand on a la clé
 - Pas de rechargement si l'arme est déjà pleine, ou si toutes les munitions restantes y sont déjà
-- Les ennemis qui vous attaquent déjà vous perdent dès que vous activez une cape ; les robots aussi, avec l'Invisibilité radar
+- Sous cape, les ennemis ne vous tirent plus dessus, ils vous cherchent seulement ; les robots aussi, avec l'Invisibilité radar
 - Radar dans tous les styles de jeu, avec les caméras et les tourelles
 - Style HumanRev : l'option Radar installe toutes les augmentations du radar, et rend les points qui y ont été mis
 - Style HumanRev : le radar du mod à la place de celui de Revision, dès que vous avez les augmentations, avec une mémoire plus longue : 30 secondes au lieu de 10, et 60 au lieu de 20 avec l'augmentation de mémoire, la même valeur que le radar des autres styles
@@ -369,7 +369,7 @@ ou l'autre :
 | **Rangement auto** (*Automatic tidying*) | Le jeu refuse un objet quand aucune place libre n'a sa forme, même s'il reste assez de cases éparpillées. Avec cette option, l'inventaire est réorganisé pour lui faire de la place, si c'est possible. Aussi au clavier et à la souris |
 | **Inventaire agrandi** (*Bigger inventory*) | 56 cases plus petites (7 x 8) au lieu de 30 (5 x 6), dans le même écran. Se change en cours de partie : pour la désactiver, il faut que les objets rentrent à nouveau dans 30 cases, sinon l'option refuse. Rien n'est jamais perdu. Sans effet dans les modes Trench-coat et Un objet de Revision. À désactiver avant de revenir à une version plus ancienne du mod. Aussi au clavier et à la souris |
 | **Piles de 99** (*Stacks of 99*) | Le jeu s'arrête à 10 sodas, 15 médikits ou 20 passe-partout, même s'il reste des cases. *Nourriture* : jusqu'à 99 pour la nourriture et les boissons, 50 pour les cigarettes. *Tout* : aussi les médikits, passe-partout, décodeurs, cellules, fusées éclairantes, modifications d'armes... Une fois désactivé, vous gardez ce que vous avez. Les succès qui demandent une pile pleine (*Infiltrator*, *Ready for Action*) se débloquent aux valeurs d'origine du jeu : 20 passe-partout et 20 décodeurs, 15 médikits et 30 cellules. Aussi au clavier et à la souris |
-| **Cape : ennemis semés** (*Cloak loses enemies*) | Dans le jeu, ceux qui vous attaquent déjà continuent à vous viser et à tirer environ cinq secondes après votre disparition. Avec cette option, ils vous perdent dès que la cape ou le camouflage thermo-optique est actif, et vont chercher là où vous étiez. Pareil pour les robots avec l'Invisibilité radar. Si vous les bousculez, ils réagissent comme d'habitude. Aussi au clavier et à la souris |
+| **Cape : ennemis semés** (*Cloak loses enemies*) | Dans le jeu, ceux qui vous attaquent continuent à vous viser et à tirer environ cinq secondes après votre disparition, et quelqu'un que vous assommez sous cape dit aux autres exactement où vous êtes. Avec cette option, personne ne vous tire dessus tant que la cape ou le camouflage thermo-optique est actif : ils vont chercher là où vous étiez. Pareil pour les robots avec l'Invisibilité radar. Si vous les touchez, ils réagissent comme d'habitude. Aussi au clavier et à la souris |
 
 ![Le couvert à la troisième personne et le radar : un garde, une caméra et une tourelle](docs/screenshots/v2.0/cover-and-radar.jpg)
 

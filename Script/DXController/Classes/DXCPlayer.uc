@@ -189,7 +189,6 @@ var travel byte BagSlots[64];
 const BigStack   = 99;
 const SmokeStack = 50;          // cigarettes: the game remembers the picture of each pack, up to 50
 var transient float NextStackCheck;
-var bool bHidHumans, bHidRobots;               // see LoseEnemies
 var transient bool bHangarKeypadDone;          // see FixHangarKeypad
 var transient bool bToolsFull, bHealFull;       // see CheckFullStacks
 
@@ -671,37 +670,34 @@ function int RadarBit(Augmentation aug)
     return 0;
 }
 
-// GameplaySettings.CloakEscape: in the game, whoever is already attacking goes on aiming and
-// shooting at a player who has just vanished, until the time without seeing him is over (about
-// five seconds). Here that time is over at once: they go looking where he was. Only when the
-// cloak starts to work, so those he bumps into, or who hear him, react as usual. People: the
-// cloak and the thermoptic camo; robots: radar transparency.
+// GameplaySettings.CloakEscape: in the game, whoever is attacking goes on aiming and shooting at a
+// player who has vanished, until the time without seeing him is over (about five seconds), and one
+// who is knocked out tells the others exactly where the player is. Here that time is over at once,
+// for as long as the player cannot be seen: they still go looking where he was, but do not shoot
+// at what they do not see. Except those he touches. People: the cloak and the thermoptic camo;
+// robots: radar transparency. The game does the rest, see Tick in ScriptedPawn's state Attacking.
 function LoseEnemies()
 {
-    local ScriptedPawn P;
-    local bool bHumans, bRobots, bNew;
+    local Pawn P;
+    local ScriptedPawn SP;
+    local vector gap;
 
     if (!Class'GameplaySettings'.Default.CloakEscape || (Level.NetMode != NM_Standalone))
         return;
-    bHumans = bHidHumans;
-    bRobots = bHidRobots;
-    foreach AllActors(Class'ScriptedPawn', P)
+    for (P = Level.PawnList; P != None; P = P.NextPawn)
     {
-        if (P.IsA('Robot'))
-        {
-            bRobots = (CalculatePlayerVisibility(P) <= 0.0);
-            bNew = bRobots && !bHidRobots;
-        }
-        else
-        {
-            bHumans = (CalculatePlayerVisibility(P) <= 0.0);
-            bNew = bHumans && !bHidHumans;
-        }
-        if (bNew && (P.Enemy == Self) && (P.EnemyTimeout > 0) && P.IsInState('Attacking'))
-            P.EnemyLastSeen = P.EnemyTimeout + 1.0;
+        if (P.Enemy != Self)
+            continue;
+        SP = ScriptedPawn(P);
+        if ((SP == None) || (SP.EnemyTimeout <= 0) || (SP.EnemyLastSeen > SP.EnemyTimeout)
+            || !SP.IsInState('Attacking') || (CalculatePlayerVisibility(SP) > 0.0))
+            continue;
+        gap = SP.Location - Location;
+        if ((Abs(gap.Z) < SP.CollisionHeight + CollisionHeight + 8.0)
+            && (VSize(gap * vect(1,1,0)) < SP.CollisionRadius + CollisionRadius + 8.0))
+            continue;
+        SP.EnemyLastSeen = SP.EnemyTimeout + 1.0;
     }
-    bHidHumans = bHumans;
-    bHidRobots = bRobots;
 }
 
 // The Radar option in the Human Revolution style: all the radar augmentations are installed, as
@@ -824,13 +820,13 @@ function UpdateRotation(float DeltaTime, float maxPitch)
     if (!bCheatsEnabled && Class'GameplaySettings'.Default.CheatsEnabled && (Level.NetMode == NM_Standalone))
         bCheatsEnabled = True;
     SyncBag();
+    LoseEnemies();
     if ((Level.TimeSeconds >= NextStackCheck) || (NextStackCheck > Level.TimeSeconds + 1.0))
     {
         SyncStacks();
         SyncRadarAugs();
         KeepCheats();
         GiveHelicopterGoal();
-        LoseEnemies();
     }
     if (!bHangarKeypadDone)
         FixHangarKeypad();

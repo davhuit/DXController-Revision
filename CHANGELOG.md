@@ -33,7 +33,12 @@ changed. A slot only brushed while letting go no longer counts: the one held bef
 **Even with the right cloak, they would have gone on shooting.** The game makes a cloaked player invisible, but whoever is already attacking keeps
 aiming at his real position until about five seconds have passed without seeing him. New option, **Cloak loses enemies** (*Gameplay Assists*, second page,
 off by default): when a cloak starts to work, the people attacking go looking for him at once, where he was. The same with Radar Transparency for the robots;
-the turrets and the cameras already lost him at once. Anyone he bumps into still reacts. Build 2.0.48, still to be checked in the game.
+the turrets and the cameras already lost him at once. Anyone he bumps into still reacts. Build 2.0.48.
+
+**The first try was not enough.** Still cloaked, Hiei- knocked out a soldier with the baton, and the two next to him shot at him. In the game, the victim
+warns the others, and the warning gives them the exact position of the player: they were attacking again, for another five seconds. The first try only
+acted at the moment the cloak was turned on; it now acts for as long as he is invisible. They are alarmed and search, as they should, but do not shoot at what they
+cannot see, unless he touches them. Build 2.0.49, still to be checked in the game.
 
 ### Mission 4, the first part
 

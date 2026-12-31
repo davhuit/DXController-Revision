@@ -33,7 +33,12 @@ n'avait pas changé. Une case seulement effleurée en relâchant ne compte plus 
 **Même avec la bonne cape, ils auraient continué à tirer.** Le jeu rend invisible un joueur sous cape, mais ceux qui l'attaquent déjà visent sa vraie
 position tant qu'ils n'ont pas passé environ cinq secondes sans le voir. Nouvelle option, **Cape : ennemis semés** (*Aides de jeu*, deuxième page, désactivée
 par défaut) : quand une cape se met à agir, ceux qui attaquent partent tout de suite à sa recherche, là où il était. Pareil avec l'Invisibilité radar pour les robots ;
-les tourelles et les caméras le perdaient déjà tout de suite. Quelqu'un qu'il bouscule réagit toujours. Build 2.0.48, encore à vérifier en jeu.
+les tourelles et les caméras le perdaient déjà tout de suite. Quelqu'un qu'il bouscule réagit toujours. Build 2.0.48.
+
+**Le premier essai ne suffisait pas.** Toujours sous cape, Hiei- a assommé un soldat à la matraque, et les deux d'à côté lui ont tiré dessus. Dans le jeu, la victime
+prévient les autres, et cette alerte leur donne la position exacte du joueur : ils repassaient à l'attaque, pour cinq secondes de plus. Le premier essai
+n'agissait qu'au moment où la cape s'active ; il agit maintenant tant qu'il est invisible. Ils s'alarment et cherchent, c'est normal, mais ne tirent pas sur ce qu'ils
+ne voient pas, sauf s'il les touche. Build 2.0.49, encore à vérifier en jeu.
 
 ### La mission 4, première partie
 
