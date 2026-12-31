@@ -396,7 +396,8 @@ The video was then watched, one picture every ten seconds, and showed other smal
   earned" are now translated.
 - "XP - Next:", on the augmentations screen of the Human Revolution style, becomes "XP - Suiv.:". The whole word did not
   fit in the tab.
-- A missing space in the French name of an augmentation.
+- A missing space in the French name of an augmentation. On December 31, with the build 2.0.39, Hiei- saw that it was still
+  missing: the title on screen is now corrected itself, in the build 2.0.40, *to be checked*.
 
 A few shortened French lines, later in the game, were completed too. Build 2.0.14, **checked by Hiei-** for the secretary,
 the augmentations screen and the head shot; the others will be seen during the rest of his run.

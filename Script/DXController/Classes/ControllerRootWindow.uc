@@ -809,6 +809,29 @@ function Tick(float deltaSeconds)
         HideShortcutLetters(topScreen);
         RenameResetButton(MenuUIWindow(topScreen));
         TranslateScreenTitles(PersonaScreenBaseWindow(topScreen));
+        FixAugTitle(PersonaScreenAugmentations(topScreen));
+    }
+}
+
+// The name of the selected augmentation, on the pages of the augmentations screen: the names
+// corrected below are not always those shown there. Looked at every frame, changed only when wrong.
+function FixAugTitle(PersonaScreenAugmentations screen)
+{
+    local Window child;
+    local TextWindow title;
+    local string text, fixed;
+
+    if ((screen == None) || (screen.winInfo == None))
+        return;
+    for (child = screen.winInfo.GetTopChild(); child != None; child = child.GetLowerSibling())
+    {
+        title = TextWindow(child);
+        if (title == None)
+            continue;
+        text = title.GetText();
+        fixed = class'DXCConWindowActive'.static.FixLine(text);
+        if (fixed != text)
+            title.SetText(fixed);
     }
 }
 
