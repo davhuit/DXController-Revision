@@ -1,9 +1,8 @@
 # Historique des modifications
 
-![Une porte du hangar dans la mission 3, son digicode, et les marqueurs d'objectifs](docs/screenshots/v2.1/hangar-keypad.jpg)
+![Un soldat tire sur le joueur, puis le perd quand la cape s'active](docs/screenshots/v2.1/cloak-before-after.jpg)
 
-*Les dernières nouveautés : la mission 3 jouée en entier, avec un digicode qui se pirate et le retour à l'hélicoptère, tout le radar gratuit dans le style
-Human Revolution, et des cheats qui restent activés d'une carte à l'autre.*
+*Les dernières nouveautés : avec une nouvelle option, les ennemis ne vous tirent plus dessus tant que votre cape est active. À gauche, juste avant ; à droite, juste après.*
 
 [English version](CHANGELOG.md) · [README en français](README-FRENCH.md)
 
@@ -38,7 +37,12 @@ les tourelles et les caméras le perdaient déjà tout de suite. Quelqu'un qu'il
 **Le premier essai ne suffisait pas.** Toujours sous cape, Hiei- a assommé un soldat à la matraque, et les deux d'à côté lui ont tiré dessus. Dans le jeu, la victime
 prévient les autres, et cette alerte leur donne la position exacte du joueur : ils repassaient à l'attaque, pour cinq secondes de plus. Le premier essai
 n'agissait qu'au moment où la cape s'active ; il agit maintenant tant qu'il est invisible. Ils s'alarment et cherchent, c'est normal, mais ne tirent pas sur ce qu'ils
-ne voient pas, sauf s'il les touche. Build 2.0.49, encore à vérifier en jeu.
+ne voient pas, sauf s'il les touche. Build 2.0.49.
+
+![Le même soldat, avant et après la cape](docs/screenshots/v2.1/cloak-before-after.jpg)
+
+**Vu sur l'enregistrement suivant de Hiei- :** sous le feu, il active la cape, et le soldat s'arrête aussitôt (« Il a réussi à s'enfuir », dit-il). Plus tard, toujours sous cape, il assomme deux
+soldats proches l'un de l'autre, l'un après l'autre, et personne ne lui tire dessus. Reste à voir : un robot, avec l'Invisibilité radar.
 
 ### La mission 4, première partie
 

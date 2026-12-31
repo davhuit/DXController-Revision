@@ -1,9 +1,8 @@
 # Changelog
 
-![A door of the hangar in mission 3, its keypad, and the markers of the goals](docs/screenshots/v2.1/hangar-keypad.jpg)
+![A soldier shooting at the player, then losing him as the cloak is turned on](docs/screenshots/v2.1/cloak-before-after.jpg)
 
-*The latest: mission 3 played from end to end, with a keypad that can be hacked and the way back to the helicopter, the whole radar for free in the Human
-Revolution style, and cheats that stay on from one map to the next.*
+*The latest: with a new option, enemies no longer shoot at you while your cloak is on. On the left, just before; on the right, just after.*
 
 [Version française](CHANGELOG-FRENCH.md) · [README](README.md)
 
@@ -38,7 +37,12 @@ the turrets and the cameras already lost him at once. Anyone he bumps into still
 **The first try was not enough.** Still cloaked, Hiei- knocked out a soldier with the baton, and the two next to him shot at him. In the game, the victim
 warns the others, and the warning gives them the exact position of the player: they were attacking again, for another five seconds. The first try only
 acted at the moment the cloak was turned on; it now acts for as long as he is invisible. They are alarmed and search, as they should, but do not shoot at what they
-cannot see, unless he touches them. Build 2.0.49, still to be checked in the game.
+cannot see, unless he touches them. Build 2.0.49.
+
+![The same soldier, before and after the cloak](docs/screenshots/v2.1/cloak-before-after.jpg)
+
+**Seen on Hiei-'s next recording:** under fire, he turns the cloak on, and the soldier stops at once ("he got away", he says). Later, still cloaked, he knocks out two
+soldiers close to each other, one after the other, and nobody shoots at him. Still to be seen: a robot, with Radar Transparency.
 
 ### Mission 4, the first part
 
