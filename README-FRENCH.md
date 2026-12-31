@@ -283,6 +283,7 @@ La liste complète, même les plus petits, en plus de ce que fait déjà DXContr
 
 **Cheats, sans la console**
 
+- Les cheats restent activés quand la carte change (le jeu oublie Mode Dieu, Fantôme, Invisible et Vue externe)
 - Mode Dieu, Fantôme, Invisible, Amphibie, vue externe, munitions illimitées, compétences, points et crédits
 - Aller à n'importe quel niveau de l'histoire
 - Choix de la vague en Survival

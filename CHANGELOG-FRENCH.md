@@ -277,6 +277,16 @@ principal, toute la page reste maintenant sur *Désactivé* et grisée, Armes, O
 encore être sélectionnée, juste pour lire pourquoi. *Activer les cheats* est retenu, et revient dans la partie. Build 2.0.17,
 **vérifié par Hiei-**.
 
+### Des cheats perdus dans un ascenseur
+
+| Avant l'ascenseur | En haut |
+|---|---|
+| ![Mode Dieu et Invisible sont activés](docs/screenshots/v2.1/cheats-lift-before.jpg) | ![Les deux sont désactivés](docs/screenshots/v2.1/cheats-lift-after.jpg) |
+
+Hiei- prend un ascenseur pendant un test, et ses cheats sont désactivés en haut. Cet ascenseur mène à une autre carte, et le jeu oublie Mode Dieu, Fantôme,
+Invisible et Vue externe à chaque changement de carte. Ils restent maintenant activés jusqu'à ce qu'on les désactive, comme Munitions illimitées
+et Amphibie le faisaient déjà. Build 2.0.42, *à vérifier*.
+
 ### Des notes sur les images
 
 ![La page Images, avec une note écrite sur la photo du chef des terroristes](docs/screenshots/v2.1/image-note-french.jpg)

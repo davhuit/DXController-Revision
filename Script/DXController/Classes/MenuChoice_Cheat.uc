@@ -202,6 +202,8 @@ function CycleNextValue()
     else
     {
         ToggleCheat(cheat);
+        if ((DXCPlayer(Player) != None) && (cheat != CHEAT_MASTER) && !IsHiddenByGame())
+            DXCPlayer(Player).NoteCheats();
         page.LoadSettings();
     }
 }

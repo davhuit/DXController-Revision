@@ -268,6 +268,7 @@ The whole list, even the smallest things, on top of what DXController already do
 
 **Cheats, without the console**
 
+- The cheats stay on when the map changes (the game forgets God Mode, Ghost, Invisible and Behind View)
 - God mode, Ghost, Invisible, Amphibious, third-person view, unlimited ammo, skills, skill points and credits
 - Go to any level of the story
 - Choice of the wave in Survival

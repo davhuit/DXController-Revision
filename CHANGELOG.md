@@ -268,6 +268,16 @@ one when a game starts. His idea: block them there. On the title screen, the who
 Items and Augs included. The first row can still be selected, only to read why. *Enable cheats* is remembered, and comes back in
 the game. Build 2.0.17, **checked by Hiei-**.
 
+### Cheats lost in a lift
+
+| Before the lift | Upstairs |
+|---|---|
+| ![God Mode and Invisible are on](docs/screenshots/v2.1/cheats-lift-before.jpg) | ![Both are off](docs/screenshots/v2.1/cheats-lift-after.jpg) |
+
+Hiei- takes a lift while testing, and his cheats are off upstairs. That lift leads to another map, and the game forgets God Mode, Ghost, Invisible
+and Behind View each time the map changes. They now stay on until they are turned off, as Unlimited Ammo and Amphibious already
+did. Build 2.0.42, *to be checked*.
+
 ### Notes on the images
 
 ![The Images page, with a note written on the picture of the terrorist commander](docs/screenshots/v2.1/image-note-french.jpg)

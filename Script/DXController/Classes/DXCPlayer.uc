@@ -178,6 +178,9 @@ const BagCols    = 5;           // the game's
 const BagRows    = 6;
 const BigBagCols = 7;
 const BigBagRows = 8;
+// The cheats that were on, see KeepCheats.
+var travel bool bKeptGod, bKeptGhost, bKeptInvisible, bKeptBehind;
+var transient int KeptChecks;
 var travel int RadarGiven;              // see SyncRadarAugs
 var localized string RadarRefundText;
 var travel byte BagSlots[64];
@@ -556,6 +559,10 @@ function ResetPlayerToDefaults()
 {
     Super.ResetPlayerToDefaults();
     RadarGiven = 0;
+    bKeptGod = False;
+    bKeptGhost = False;
+    bKeptInvisible = False;
+    bKeptBehind = False;
     ForgetHeldItems();
     // The inventory is empty. The new game chooses its rows (Trench Coat...) but not always its
     // columns: SyncBag makes it bigger again if it can.
@@ -584,6 +591,42 @@ function string GetDisplayName(Actor actor, optional bool bUseFamiliar)
             if (actor.BindName ~= nameOf[i])
                 return nameShown[i];
     return Super.GetDisplayName(actor, bUseFamiliar);
+}
+
+// The game forgets God Mode, Ghost, Invisible and Behind View when the map changes: they are
+// noted twice a second and turned on again on the next map, for three seconds, as some missions
+// reset them when they start. Not in the conversations and the cutscenes, which use the same
+// variables. Unlimited Ammo and Amphibious travel by themselves.
+function KeepCheats()
+{
+    if ((Level.NetMode != NM_Standalone) || !bCheatsEnabled
+        || !(IsInState('PlayerWalking') || IsInState('PlayerSwimming') || IsInState('PlayerFlying') || IsInState('CheatFlying')))
+        return;
+    if (KeptChecks >= 6)
+    {
+        NoteCheats();
+        return;
+    }
+    KeptChecks++;
+    if (bKeptGod && (ReducedDamageType != 'All'))
+        God();
+    if (bKeptInvisible && bDetectable)
+        Invisible(True);
+    if (bKeptBehind && !bBehindView)
+        BehindView(True);
+    if (bKeptGhost && !IsInState('CheatFlying'))
+        Ghost();
+}
+
+// Also called by the Cheats page: the player's choice counts at once.
+function NoteCheats()
+{
+    KeptChecks = 6;
+    bKeptGod = (ReducedDamageType == 'All');
+    bKeptInvisible = !bDetectable;
+    bKeptGhost = IsInState('CheatFlying');
+    if (!bLeanBehind)           // the view of the third-person cover
+        bKeptBehind = bBehindView;
 }
 
 // The seven radar augmentations of the Human Revolution style, one bit each. That style's classes
@@ -725,6 +768,7 @@ function UpdateRotation(float DeltaTime, float maxPitch)
     {
         SyncStacks();
         SyncRadarAugs();
+        KeepCheats();
     }
     if (!bHangarKeypadDone)
         FixHangarKeypad();
