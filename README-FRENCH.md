@@ -179,6 +179,8 @@ Revision, et même un qui était déjà dans le Deus Ex d'origine, en 2000. Ils 
   session a le sien, `Revision-restart1.log`, `2` ou `3`.
 - En français, Effets météo s'affichait toujours sur Désactivé, et sortir de la page avec OK coupait la pluie. Avec
   le mod, le bon réglage est affiché et gardé.
+- Sur l'aérodrome des cartes de Revision, le digicode d'une porte du hangar avait un code au hasard, écrit nulle part, et ne se
+  piratait pas. Avec le mod, il se pirate, comme celui de l'autre porte.
 
 **Pas corrigé : la souris avec plusieurs écrans.** À la souris, un clic peut faire passer le jeu en arrière-plan, comme un
 Alt+Tab, surtout après un vrai Alt+Tab. C'est un bug de Revision, pas du mod, et

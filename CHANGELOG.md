@@ -112,6 +112,14 @@ the video were read, and 13 small French mistakes are corrected. Build 2.0.28, *
 every twenty seconds was watched: on all of those in game with a goal to reach, the marker was there, from one map to the next, the floor
 and the distance following his moves. Three more mistakes in the French subtitles (plurals, and a misspelt word), fixed in the build 2.0.39.
 
+**A keypad with no code.** Hiei- lost time on the airfield, in front of a door of the hangar (on Revision's maps only).
+
+![The door of the hangar and its keypad](docs/screenshots/v2.1/hangar-keypad.jpg)
+
+The makers of the map wrote `????` as its code. For the game, that means four random digits: they are written nowhere, and the
+keypad could not be hacked either. He saw three ways out: give it a code that exists, switch it off, or make it hackable. The last one
+was chosen: it takes as many multitools as the other door of the hangar, whose code can be found. Build 2.0.39, *to be checked*.
+
 ### An inventory that is less of a puzzle
 
 Hiei- fought with his inventory during the whole second mission, and had to refuse sodas that would have helped him later. *Deus Ex*

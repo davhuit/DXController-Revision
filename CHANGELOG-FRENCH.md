@@ -117,6 +117,14 @@ une image toutes les vingt secondes a été regardée : sur toutes celles en jeu
 carte à l'autre, l'étage et la distance suivant ses déplacements. Trois fautes de plus dans les sous-titres français (des pluriels, et « Sécessioniste »),
 corrigées dans le build 2.0.39.
 
+**Un digicode sans code.** Hiei- a perdu du temps sur l'aérodrome, devant une porte du hangar (seulement sur les cartes de Revision).
+
+![La porte du hangar et son digicode](docs/screenshots/v2.1/hangar-keypad.jpg)
+
+Les créateurs de la carte ont écrit `????` comme code. Pour le jeu, ça veut dire quatre chiffres au hasard : ils ne sont écrits
+nulle part, et le digicode ne se piratait pas non plus. Il voyait trois solutions : lui donner un code qui existe, le désactiver, ou le rendre
+piratable. C'est la dernière qui a été retenue : il demande autant de passes que l'autre porte du hangar, dont le code se trouve. Build 2.0.39, *à vérifier*.
+
 ### Un inventaire qui n'est plus un casse-tête
 
 Hiei- s'est battu avec son inventaire pendant toute la deuxième mission, et a dû refuser des sodas qui l'auraient bien aidé

@@ -166,6 +166,8 @@ even one that was already in the original Deus Ex, back in 2000. They are fixed 
   session has its own, `Revision-restart1.log`, `2` or `3`.
 - In a translated game, Weather Effects always showed Off, and leaving the page with OK turned the rain off. With the
   mod, it shows and keeps the right setting.
+- On Revision's airfield, the keypad of one door of the hangar had a random code, written nowhere, and could not be
+  hacked. With the mod, it can be hacked, like the one of the other door.
 
 **Not fixed: the mouse with several monitors.** With a mouse, a click can send the game to the background, as Alt+Tab
 would, mostly after a real Alt+Tab. It is a bug of Revision, not of the mod, and

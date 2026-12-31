@@ -184,6 +184,7 @@ var travel byte BagSlots[64];
 const BigStack   = 99;
 const SmokeStack = 50;          // cigarettes: the game remembers the picture of each pack, up to 50
 var transient float NextStackCheck;
+var transient bool bHangarKeypadDone;          // see FixHangarKeypad
 var transient bool bToolsFull, bHealFull;       // see CheckFullStacks
 
 // Items on the floor (GameplaySettings.WalkPickUp): see UpdateWalkPickUp.
@@ -582,6 +583,28 @@ function string GetDisplayName(Actor actor, optional bool bUseFamiliar)
     return Super.GetDisplayName(actor, bUseFamiliar);
 }
 
+// The second door of the hangar, on Revision's airfield: its code is "????", four random digits
+// written nowhere, and its keypad could not be hacked. Now it can be, like the one of the first
+// door (60%). Once per map: a keypad already changed, in a save, keeps what is left to hack.
+function FixHangarKeypad()
+{
+    local DeusExLevelInfo info;
+    local Keypad K;
+
+    info = GetLevelInfo();
+    if (info == None)
+        return;
+    bHangarKeypadDone = True;
+    if (!(info.mapName ~= "03_NYC_Airfield"))
+        return;
+    foreach AllActors(Class'Keypad', K)
+        if ((K.Event == 'HangarDoorOpen2') && !K.bHackable)
+        {
+            K.bHackable = True;
+            K.hackStrength = 0.6;
+        }
+}
+
 // DXController's override of PlayerPawn.UpdateRotation: the stock code adds
 // 32*DeltaTime*aTurn straight into the int rotation, truncating the fraction
 // every frame, so small (scoped) stick deflections produce no motion at all.
@@ -600,6 +623,8 @@ function UpdateRotation(float DeltaTime, float maxPitch)
     SyncBag();
     if ((Level.TimeSeconds >= NextStackCheck) || (NextStackCheck > Level.TimeSeconds + 1.0))
         SyncStacks();
+    if (!bHangarKeypadDone)
+        FixHangarKeypad();
     UpdateLeanView(DeltaTime);
     AddSnapKick();
     if (bUnlimitedAmmo && bCheatsEnabled)
