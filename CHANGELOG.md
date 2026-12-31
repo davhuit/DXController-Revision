@@ -118,7 +118,7 @@ and the distance following his moves. Three more mistakes in the French subtitle
 
 The makers of the map wrote `????` as its code. For the game, that means four random digits: they are written nowhere, and the
 keypad could not be hacked either. He saw three ways out: give it a code that exists, switch it off, or make it hackable. The last one
-was chosen: it takes as many multitools as the other door of the hangar, whose code can be found. Build 2.0.39, *to be checked*.
+was chosen: it takes as many multitools as the other door of the hangar, whose code can be found. Build 2.0.39, **checked by Hiei-** in game.
 
 ### An inventory that is less of a puzzle
 
