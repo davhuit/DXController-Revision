@@ -43,7 +43,8 @@ cannot see, unless he touches them. Build 2.0.49.
 
 **Seen on Hiei-'s next recording:** under fire, he turns the cloak on, and the soldier stops at once ("he got away", he says). Later, still cloaked, he knocks out two
 soldiers close to each other, one after the other, and nobody shoots at him. Bumped into, they turn round and move, but do not shoot:
-kept that way, **checked by Hiei-**. Still to be seen: a robot, with Radar Transparency.
+kept that way, **checked by Hiei-**. A robot, with Radar Transparency: it stops
+shooting when he vanishes, and kills him when he comes back in front of it. **Checked by Hiei-** too.
 
 ### Mission 4, the first part
 
