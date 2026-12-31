@@ -123,7 +123,7 @@ corrigées dans le build 2.0.39.
 
 Les créateurs de la carte ont écrit `????` comme code. Pour le jeu, ça veut dire quatre chiffres au hasard : ils ne sont écrits
 nulle part, et le digicode ne se piratait pas non plus. Il voyait trois solutions : lui donner un code qui existe, le désactiver, ou le rendre
-piratable. C'est la dernière qui a été retenue : il demande autant de passes que l'autre porte du hangar, dont le code se trouve. Build 2.0.39, *à vérifier*.
+piratable. C'est la dernière qui a été retenue : il demande autant de décodeurs que l'autre porte du hangar, dont le code se trouve. Build 2.0.39, *à vérifier*.
 
 ### Un inventaire qui n'est plus un casse-tête
 
