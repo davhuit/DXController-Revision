@@ -42,7 +42,8 @@ cannot see, unless he touches them. Build 2.0.49.
 ![The same soldier, before and after the cloak](docs/screenshots/v2.1/cloak-before-after.jpg)
 
 **Seen on Hiei-'s next recording:** under fire, he turns the cloak on, and the soldier stops at once ("he got away", he says). Later, still cloaked, he knocks out two
-soldiers close to each other, one after the other, and nobody shoots at him. Still to be seen: a robot, with Radar Transparency.
+soldiers close to each other, one after the other, and nobody shoots at him. Bumped into, they turn round and move, but do not shoot:
+kept that way, **checked by Hiei-**. Still to be seen: a robot, with Radar Transparency.
 
 ### Mission 4, the first part
 

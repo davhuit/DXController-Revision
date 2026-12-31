@@ -42,7 +42,8 @@ ne voient pas, sauf s'il les touche. Build 2.0.49.
 ![Le même soldat, avant et après la cape](docs/screenshots/v2.1/cloak-before-after.jpg)
 
 **Vu sur l'enregistrement suivant de Hiei- :** sous le feu, il active la cape, et le soldat s'arrête aussitôt (« Il a réussi à s'enfuir », dit-il). Plus tard, toujours sous cape, il assomme deux
-soldats proches l'un de l'autre, l'un après l'autre, et personne ne lui tire dessus. Reste à voir : un robot, avec l'Invisibilité radar.
+soldats proches l'un de l'autre, l'un après l'autre, et personne ne lui tire dessus. Bousculés, ils se retournent et bougent, mais ne tirent pas :
+gardé comme ça, **vérifié par Hiei-**. Reste à voir : un robot, avec l'Invisibilité radar.
 
 ### La mission 4, première partie
 
