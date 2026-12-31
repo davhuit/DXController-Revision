@@ -135,7 +135,7 @@ le jeu donne l'objectif lui-même et le mod ne s'en mêle pas.
 aux deux ordinateurs de l'entrepôt. Trois fautes de plus dans les dialogues français, dont une faite 22 fois (« Et bien » pour « Eh bien »), corrigées dans le build 2.0.46.
 
 Hiei- a vu ce que les images n'avaient pas montré : après la discussion avec Manderley, aucun marqueur dans le QG de l'UNATCO, seulement une fois dehors. Cet
-objectif, aller à l'héliport, sert dans deux missions, et la sortie du QG n'était connue que pour l'autre. Build 2.0.47, *à vérifier*.
+objectif, aller à l'héliport, sert dans deux missions, et la sortie du QG n'était connue que pour l'autre. Build 2.0.47, **vérifié par Hiei-**.
 
 ### Un inventaire qui n'est plus un casse-tête
 
