@@ -1,8 +1,9 @@
 # Changelog
 
-![The bigger inventory in French, with 99 soy foods in one square](docs/screenshots/v2.1/stack-99-french.jpg)
+![A door of the hangar in mission 3, its keypad, and the markers of the goals](docs/screenshots/v2.1/hangar-keypad.jpg)
 
-*The latest: an optional bigger inventory, 56 squares in the same screen, and stacks of 99.*
+*The latest: mission 3 played from end to end, with a keypad that can be hacked and the way back to the helicopter, the whole radar for free in the Human
+Revolution style, and cheats that stay on from one map to the next.*
 
 [Version française](CHANGELOG-FRENCH.md) · [README](README.md)
 
@@ -122,7 +123,8 @@ was chosen: it takes as many multitools as the other door of the hangar, whose c
 
 **The way back, at the end of mission 3.** *(spoiler for mission 3)* With Anna Navarre dead, Hiei- had nothing telling him to go back to the helicopter: the goal about
 Lebedev stayed open, and its marker showed the plane; and if he kills him, it closes, but nothing replaces it. The game has a radio message that closes that goal and gives the helicopter's, but it
-did not play for him. The mod now plays it once out of the plane, and the marker follows. Build 2.0.45, **checked by Hiei-** in both cases.
+did not play for him. The mod now plays it once out of the plane, and the marker follows. Build 2.0.45, **checked by Hiei-** in both cases, and with Anna alive, where
+the game gives the goal itself and the mod stays out of it.
 
 ### An inventory that is less of a puzzle
 
@@ -213,6 +215,8 @@ cells). The game compares with the limit, so *All* asked for 99 of each, when th
 at the usual numbers, 20 and 20, 15 and 30, through the game's own function: still not after cheats (idea of Hiei-, build 2.0.38, *not
 tested yet*).
 
+![The bigger inventory in French, with 99 soy foods in one square](docs/screenshots/v2.1/stack-99-french.jpg)
+
 ### The mouse with two monitors
 
 A bug of Revision, known for years, and left alone in v2.0: with two monitors, the Windows pointer slips onto the other
@@ -280,7 +284,7 @@ the game. Build 2.0.17, **checked by Hiei-**.
 
 Hiei- takes a lift while testing, and his cheats are off upstairs. That lift leads to another map, and the game forgets God Mode, Ghost, Invisible
 and Behind View each time the map changes. They now stay on until they are turned off, as Unlimited Ammo and Amphibious already
-did. Build 2.0.42, *to be checked*.
+did. Build 2.0.42, **checked by Hiei-** with the same lift.
 
 ### Notes on the images
 

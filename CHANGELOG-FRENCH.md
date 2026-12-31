@@ -1,8 +1,9 @@
 # Historique des modifications
 
-![L'inventaire agrandi, avec 99 sojas dans une case](docs/screenshots/v2.1/stack-99-french.jpg)
+![Une porte du hangar dans la mission 3, son digicode, et les marqueurs d'objectifs](docs/screenshots/v2.1/hangar-keypad.jpg)
 
-*La dernière nouveauté : un inventaire agrandi, en option, avec 56 cases dans le même écran, et des piles de 99.*
+*Les dernières nouveautés : la mission 3 jouée en entier, avec un digicode qui se pirate et le retour à l'hélicoptère, tout le radar gratuit dans le style
+Human Revolution, et des cheats qui restent activés d'une carte à l'autre.*
 
 [English version](CHANGELOG.md) · [README en français](README-FRENCH.md)
 
@@ -127,7 +128,8 @@ piratable. C'est la dernière qui a été retenue : il demande autant de décode
 
 **Le retour, à la fin de la mission 3.** *(spoiler de la mission 3)* Avec Anna Navarre morte, rien ne disait à Hiei- de retourner à l'hélicoptère : l'objectif sur
 Lebedev restait ouvert, et son marqueur montrait l'avion ; et s'il le tue, il se ferme, mais rien ne le remplace. Le jeu a un message radio qui ferme cet objectif et donne celui de l'hélicoptère, mais
-il ne s'est pas joué chez lui. Le mod le lance maintenant à la sortie de l'avion, et le marqueur suit. Build 2.0.45, **vérifié par Hiei-** dans les deux cas.
+il ne s'est pas joué chez lui. Le mod le lance maintenant à la sortie de l'avion, et le marqueur suit. Build 2.0.45, **vérifié par Hiei-** dans les deux cas, et avec Anna vivante, où
+le jeu donne l'objectif lui-même et le mod ne s'en mêle pas.
 
 ### Un inventaire qui n'est plus un casse-tête
 
@@ -219,6 +221,8 @@ bioélectriques). Le jeu compare avec la limite, donc *Tout* en demandait 99 de 
 Le mod les donne maintenant aux nombres habituels, 20 et 20, 15 et 30, avec la fonction du jeu : toujours pas après des cheats (idée de
 Hiei-, build 2.0.38, *pas encore testé*).
 
+![L'inventaire agrandi, avec 99 sojas dans une case](docs/screenshots/v2.1/stack-99-french.jpg)
+
 ### La souris avec deux écrans
 
 Un bug de Revision, connu depuis des années, et laissé de côté dans la v2.0 : avec deux écrans, le pointeur de Windows
@@ -289,7 +293,7 @@ encore être sélectionnée, juste pour lire pourquoi. *Activer les cheats* est 
 
 Hiei- prend un ascenseur pendant un test, et ses cheats sont désactivés en haut. Cet ascenseur mène à une autre carte, et le jeu oublie Mode Dieu, Fantôme,
 Invisible et Vue externe à chaque changement de carte. Ils restent maintenant activés jusqu'à ce qu'on les désactive, comme Munitions illimitées
-et Amphibie le faisaient déjà. Build 2.0.42, *à vérifier*.
+et Amphibie le faisaient déjà. Build 2.0.42, **vérifié par Hiei-** avec le même ascenseur.
 
 ### Des notes sur les images
 
