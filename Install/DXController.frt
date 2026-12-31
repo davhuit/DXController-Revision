@@ -106,6 +106,16 @@ fixFrom[48]="s de maison vers"
 fixTo[48]="s de maisons vers"
 fixFrom[49]="m'a faites parvenir"
 fixTo[49]="m'a fait parvenir"
+fixFrom[50]="grand'chose"
+fixTo[50]="grand-chose"
+fixFrom[51]="partie d'un organisation"
+fixTo[51]="partie d'une organisation"
+fixFrom[52]="nous avions récupéré sur"
+fixTo[52]="nous avions récupérés sur"
+fixFrom[53]="entre autre,"
+fixTo[53]="entre autres,"
+fixFrom[54]="centre d'opération des"
+fixTo[54]="centre d'opérations des"
 voiceLine[0]="MoleConvos 268 C'est à cause"
 voiceText[0]="Merci."
 voiceLine[1]="MoleConvos 269 Eh bien"
@@ -337,6 +347,9 @@ translated[125]="Rien à réorganiser"
 
 [InvNavController]
 NoCompatibleWeaponLabel="Aucune arme compatible"
+
+[MedBotHealthNavController]
+ShortRechargingText="|nLe robot-med se recharge, patientez."
 
 [MenuChoice_AimSnap]
 enumText[0]="Désactivé"
@@ -656,3 +669,6 @@ Title="Aides de jeu (2/2)"
 btnLabelResetToDefaults="Par |&défaut"
 actionButtons[2]="(Action=AB_Other,Text="|&Cheats",Key="CHEATS")"
 actionButtons[3]="(Action=AB_Other,Text="|&Page préc.",Key="BACKPAGE")"
+
+[RechargeNavController]
+ShortRechargingText="|n|nLe robot-mec se recharge, patientez."

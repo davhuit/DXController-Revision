@@ -20,6 +20,16 @@ etc. below are his reports.
 Started on December 27, right after the release of v2.0, on the `objective-markers` branch, merged into the main one on December
 28. Nothing here is in a release yet. This part is written along the way, tests included, with what went wrong.
 
+### A repair bot that says too much
+
+![The repair bot's window in French: the text is cut at the top and at the bottom](docs/screenshots/v2.1/repair-bot-before-french.jpg)
+
+While a repair bot recharges, its French message takes one line more than the window has: as the text is centred, everything moves up, and it is cut on both sides.
+Hiei- saw it go off centre "sometimes": only while recharging. The mod now puts a shorter message there, for the medical bot too. And the help at the bottom said
+"A: Recharge" even with the button greyed out: no more.
+
+Five more mistakes in the French dialogues, one of them made 14 times ("grand'chose", spelt "grand-chose" for a long time now). Build 2.0.50, still to be checked in the game.
+
 ### The cloak, and the wheel that slipped
 
 In the warehouse of mission 4, Hiei- saw soldiers on the stairs, stepped aside, turned his cloak on, and they shot him all the same. The recording

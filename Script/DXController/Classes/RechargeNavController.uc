@@ -18,6 +18,10 @@
 //=============================================================================
 class RechargeNavController extends MenuNavController;
 
+// In French, "recharging, please wait" took one line too many: the text, centred, was cut at the
+// top and at the bottom. A shorter one, from DXController.frt; empty in the other languages.
+var localized string ShortRechargingText;
+
 function InitFocus()
 {
     local HUDRechargeWindow s;
@@ -25,6 +29,9 @@ function InitFocus()
     s = HUDRechargeWindow(screen);
     if (s == None)
         return;
+
+    if (ShortRechargingText != "")
+        s.RepairBotRechargingLabel = ShortRechargingText;
 
     // Prefer the affirmative action when it's actionable.
     if (s.btnRecharge != None && s.btnRecharge.bIsSensitive)
@@ -95,7 +102,12 @@ function bool AllowsMenuToggle()
 
 function BuildHints()
 {
-    AddHint("a", "Recharge");
+    local HUDRechargeWindow s;
+
+    // Not while the bot is recharging, or the energy full: the button is greyed out.
+    s = HUDRechargeWindow(screen);
+    if ((s != None) && (s.btnRecharge != None) && s.btnRecharge.bIsSensitive && (focused == s.btnRecharge))
+        AddHint("a", "Recharge");
     AddHint("b", "Close");
 }
 

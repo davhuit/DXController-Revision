@@ -20,6 +20,16 @@ clavier AZERTY français) ; les « plante », « ça marche », etc. ci-dessous 
 Commencée le 27 décembre, juste après la sortie de la v2.0, sur la branche `objective-markers`, fusionnée dans la
 principale le 28 décembre. Rien de tout cela n'est encore dans une release. Cette partie s'écrit au fur et à mesure, tests compris, avec ce qui n'a pas marché.
 
+### Un robot-mec trop bavard
+
+![La fenêtre du robot-mec : le texte est coupé en haut et en bas](docs/screenshots/v2.1/repair-bot-before-french.jpg)
+
+Pendant qu'un robot-mec se recharge, son message en français prend une ligne de plus que la fenêtre : comme le texte est centré, tout remonte, et il est coupé des deux côtés.
+Hiei- l'a vu décentré « des fois » : c'était seulement pendant la recharge. Le mod y met maintenant un message plus court, pour le robot-med aussi. Et l'aide en bas affichait
+« A Recharger » même avec le bouton grisé : plus maintenant.
+
+Cinq fautes de plus dans les dialogues français, dont une faite 14 fois (« grand'chose », qui s'écrit « grand-chose » depuis longtemps). Build 2.0.50, encore à vérifier en jeu.
+
 ### La cape, et la roue qui glissait
 
 Dans l'entrepôt de la mission 4, Hiei- a vu des soldats dans l'escalier, s'est mis sur le côté, a activé sa cape, et ils lui ont tiré dessus quand même.

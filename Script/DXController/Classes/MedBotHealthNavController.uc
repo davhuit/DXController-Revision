@@ -17,9 +17,15 @@
 //=============================================================================
 class MedBotHealthNavController extends MenuNavController;
 
+// See RechargeNavController.ShortRechargingText.
+var localized string ShortRechargingText;
+
 function InitFocus()
 {
     local HUDMedBotHealthScreen s;
+
+    if ((ShortRechargingText != "") && (HUDMedBotHealthScreen(screen) != None))
+        HUDMedBotHealthScreen(screen).MedBotRechargingLabel = ShortRechargingText;
 
     s = HUDMedBotHealthScreen(screen);
     if (s == None)
