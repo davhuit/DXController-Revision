@@ -410,7 +410,7 @@ La vidéo a ensuite été regardée, une image toutes les dix secondes, et a mon
 - « XP - Next: », sur l'écran des modifications en style Human Revolution, devient « XP - Suiv.: ». « Prochain » en entier
   ne tenait pas dans l'onglet.
 - « Piratage rapideMKI » devait retrouver son espace. Hiei- a vu le 31 décembre, avec le build 2.0.39, qu'il manquait toujours :
-  le titre affiché est maintenant corrigé lui-même, dans le build 2.0.40, *à vérifier*.
+  le titre affiché est maintenant corrigé lui-même, dans le build 2.0.40, **vérifié par Hiei-**.
 
 Quelques phrases raccourcies, plus loin dans le jeu, ont aussi été complétées. Build 2.0.14, **vérifié par Hiei-** pour
 la secrétaire, l'écran des modifications et le tir en pleine tête ; les autres seront vus pendant la suite de sa partie.
