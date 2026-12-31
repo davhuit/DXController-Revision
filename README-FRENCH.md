@@ -181,6 +181,8 @@ Revision, et même un qui était déjà dans le Deus Ex d'origine, en 2000. Ils 
   le mod, le bon réglage est affiché et gardé.
 - Sur l'aérodrome des cartes de Revision, le digicode d'une porte du hangar avait un code au hasard, écrit nulle part, et ne se
   piratait pas. Avec le mod, il se pirate, comme celui de l'autre porte.
+- *(spoiler de la mission 3)* Avec Anna Navarre morte, le jeu pouvait oublier de donner l'objectif de l'hélicoptère à la fin de la mission. Avec
+  le mod, il est donné.
 
 **Pas corrigé : la souris avec plusieurs écrans.** À la souris, un clic peut faire passer le jeu en arrière-plan, comme un
 Alt+Tab, surtout après un vrai Alt+Tab. C'est un bug de Revision, pas du mod, et

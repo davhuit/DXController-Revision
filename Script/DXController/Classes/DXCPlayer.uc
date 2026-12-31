@@ -593,6 +593,27 @@ function string GetDisplayName(Actor actor, optional bool bUseFamiliar)
     return Super.GetDisplayName(actor, bUseFamiliar);
 }
 
+// End of mission 3. With Anna Navarre dead, the game can forget to say that the helicopter is
+// waiting: the goal about Lebedev stays open, whatever became of him. Once out of the plane, play
+// the game's own message, made for that: it closes that goal and adds the helicopter's.
+function GiveHelicopterGoal()
+{
+    local DeusExLevelInfo info;
+    local DeusExGoal goal;
+
+    if ((flagBase == None) || !flagBase.GetBool('AnnaNavarre_Dead')
+        || !(flagBase.GetBool('MeetLebedev_Played') || flagBase.GetBool('JuanLebedev_Dead')))
+        return;
+    info = GetLevelInfo();
+    if ((info == None) || !((info.mapName ~= "03_NYC_Hangar") || (info.mapName ~= "03_NYC_Airfield")))
+        return;
+    goal = FindGoal('AssassinateLebedev');
+    if ((goal == None) || goal.IsCompleted() || (FindGoal('GoToHelicopter') != None))
+        return;
+    if (!IsInState('Conversation') && !IsInState('Interpolating') && !IsInState('Paralyzed'))
+        StartDataLinkTransmission("dl_gochopper");
+}
+
 // The game forgets God Mode, Ghost, Invisible and Behind View when the map changes: they are
 // noted twice a second and turned on again on the next map, for three seconds, as some missions
 // reset them when they start. Not in the conversations and the cutscenes, which use the same
@@ -775,6 +796,7 @@ function UpdateRotation(float DeltaTime, float maxPitch)
         SyncStacks();
         SyncRadarAugs();
         KeepCheats();
+        GiveHelicopterGoal();
     }
     if (!bHangarKeypadDone)
         FixHangarKeypad();

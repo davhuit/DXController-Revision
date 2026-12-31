@@ -168,6 +168,8 @@ even one that was already in the original Deus Ex, back in 2000. They are fixed 
   mod, it shows and keeps the right setting.
 - On Revision's airfield, the keypad of one door of the hangar had a random code, written nowhere, and could not be
   hacked. With the mod, it can be hacked, like the one of the other door.
+- *(spoiler for mission 3)* With Anna Navarre dead, the game could forget to give the goal of the helicopter at the end of the mission. With the
+  mod, it is given.
 
 **Not fixed: the mouse with several monitors.** With a mouse, a click can send the game to the background, as Alt+Tab
 would, mostly after a real Alt+Tab. It is a bug of Revision, not of the mod, and
