@@ -127,7 +127,7 @@ piratable. C'est la dernière qui a été retenue : il demande autant de décode
 
 **Le retour, à la fin de la mission 3.** *(spoiler de la mission 3)* Avec Anna Navarre morte, rien ne disait à Hiei- de retourner à l'hélicoptère : l'objectif sur
 Lebedev restait ouvert, et son marqueur montrait l'avion ; et s'il le tue, il se ferme, mais rien ne le remplace. Le jeu a un message radio qui ferme cet objectif et donne celui de l'hélicoptère, mais
-il ne s'est pas joué chez lui. Le mod le lance maintenant à la sortie de l'avion, et le marqueur suit. Build 2.0.45, *à vérifier*.
+il ne s'est pas joué chez lui. Le mod le lance maintenant à la sortie de l'avion, et le marqueur suit. Build 2.0.45, **vérifié par Hiei-** dans les deux cas.
 
 ### Un inventaire qui n'est plus un casse-tête
 
