@@ -184,6 +184,7 @@ ControllerButtonName="Manette"
 AutoSaveButtonName="Sauvegarde auto"
 
 [DXCPlayer]
+RadarRefundText="Points dépensés dans le radar, rendus : "
 nameOf[0]="Mole"
 nameShown[0]="Vagabonde"
 nameOf[1]="StreetBum2"
@@ -456,6 +457,7 @@ actionText="Soins rapides"
 helpText="Manette seulement. Roue des armes ouverte, X utilise un médikit et Y une cellule bio-électrique, sans lâcher votre arme."
 
 [MenuChoice_Radar]
+augHelp="Activé : toutes les modifications radar sont installées, gratuitement, et les points que vous y aviez mis vous sont rendus. Avec modif. : seulement celles que vous achetez."
 enumText[0]="Désactivé"
 enumText[1]="Activé"
 enumText[2]="Avec modif."

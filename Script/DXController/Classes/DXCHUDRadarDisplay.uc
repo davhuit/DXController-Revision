@@ -4,7 +4,8 @@
 // The Human Revolution style has its own, made of augmentations: there, this one is always
 // drawn instead, with what the player's augmentations give (range, colours, cameras and
 // turrets, memory, sonar) and nothing more, but for the
-// memory, three times longer. In the other styles (DXCHUD), it is an option.
+// memory, three times longer. The option installs them all. In the other styles (DXCHUD), it
+// is an option.
 //
 // Drawn after the radar of the game Human Revolution: those the player has seen, and
 // those who search or attack him, on his floor, as arrows pointing where they look.

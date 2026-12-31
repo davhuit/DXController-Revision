@@ -340,6 +340,15 @@ vérifier* : le bouton ne fait simplement rien, comme dans les autres jeux. Le m
 
 ![La deuxième page des Aides de jeu, avec la nouvelle option](docs/screenshots/v2.1/gameplay-assists-2-french.jpg)
 
+### Le radar du style Human Revolution, gratuit
+
+Dans les autres styles, l'option Radar donne tout le radar d'un coup. Dans le style Human Revolution, elle ne faisait rien : le radar y est fait
+de sept augmentations, à un point chacune. Hiei-, en plein milieu de sa partie, a remarqué que les premiers points y passent tous : ce style
+était donc plus dur que les autres, sans bonne raison.
+
+L'option y marche maintenant aussi : elle installe les sept augmentations, sonar compris, et **rend les points** déjà dépensés, même dans une partie
+en cours. Désactivée, elle reprend ce qu'elle a donné : impossible de gagner les points deux fois. Build 2.0.41, *à vérifier*.
+
 ### Des fautes dans les dialogues français
 
 Hiei- commence sa partie, en français, et voit des fautes dans l'intro : « un nouvelle ère », « la ville mythique sur la

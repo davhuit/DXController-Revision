@@ -328,6 +328,15 @@ checked*: the button simply does nothing, as in other games. The message, for th
 
 ![The second page of Gameplay Assists in French, with the new option](docs/screenshots/v2.1/gameplay-assists-2-french.jpg)
 
+### The radar of the Human Revolution style, for free
+
+In the other styles, the Radar option gives the whole radar at once. In the Human Revolution style, it did nothing: the radar is made of
+seven augmentations, one point each. Hiei-, in the middle of his run, noticed that the first points all go there, so this style was
+harder than the others for no good reason.
+
+The option now works there too: it installs the seven augmentations, sonar included, and **gives back the points** already spent on them, in a game
+in progress too. Turned off, it takes away what it gave, so the points cannot be won twice. Build 2.0.41, *to be checked*.
+
 ### Mistakes in the French dialogues
 
 Hiei- starts his run of the game, in French, and sees mistakes in the intro: "un nouvelle ère", "la ville mythique sur la

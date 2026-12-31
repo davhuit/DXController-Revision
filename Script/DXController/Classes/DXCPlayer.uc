@@ -178,6 +178,8 @@ const BagCols    = 5;           // the game's
 const BagRows    = 6;
 const BigBagCols = 7;
 const BigBagRows = 8;
+var travel int RadarGiven;              // see SyncRadarAugs
+var localized string RadarRefundText;
 var travel byte BagSlots[64];
 
 // --- Stacks of 99 (GameplaySettings.StackMode, off by default) ---------------
@@ -553,6 +555,7 @@ function ForgetHeldItems()
 function ResetPlayerToDefaults()
 {
     Super.ResetPlayerToDefaults();
+    RadarGiven = 0;
     ForgetHeldItems();
     // The inventory is empty. The new game chooses its rows (Trench Coat...) but not always its
     // columns: SyncBag makes it bigger again if it can.
@@ -581,6 +584,103 @@ function string GetDisplayName(Actor actor, optional bool bUseFamiliar)
             if (actor.BindName ~= nameOf[i])
                 return nameShown[i];
     return Super.GetDisplayName(actor, bUseFamiliar);
+}
+
+// The seven radar augmentations of the Human Revolution style, one bit each. That style's classes
+// do not exist in the others: only their names here. 0: not one of them.
+function int RadarBit(Augmentation aug)
+{
+    if (aug.IsA('AugRadarRange1'))
+        return 1;
+    if (aug.IsA('AugRadarRange2'))
+        return 2;
+    if (aug.IsA('AugRadarRange3'))
+        return 4;
+    if (aug.IsA('AugRadarFriendFoe'))
+        return 8;
+    if (aug.IsA('AugRadarMemoryTime'))
+        return 16;
+    if (aug.IsA('AugRadarCameraTurret'))
+        return 32;
+    if (aug.IsA('AugRadarSight'))
+        return 64;
+    return 0;
+}
+
+// The Radar option in the Human Revolution style: all the radar augmentations are installed, as
+// the other styles have the radar without paying for it. Those the player had bought are paid
+// back, once. RadarGiven is what comes from the option: taken away when it is turned off. Paid
+// back ones are among them, so turning it off and on again never gives points.
+function SyncRadarAugs()
+{
+    local Augmentation aug;
+    local int bit, points;
+    local bool bOn, bRemoved;
+
+    if ((AugmentationSystem == None) || (Level.NetMode != NM_Standalone)
+        || !Class'DXCHUDRadarDisplay'.static.HasOwnRadar(Self))
+        return;
+    bOn = Class'MenuChoice_Radar'.static.IsOn();
+    if (!bOn && (RadarGiven == 0))
+        return;
+    for (aug = AugmentationSystem.FirstAug; aug != None; aug = aug.next)
+    {
+        bit = RadarBit(aug);
+        if (bit == 0)
+            continue;
+        if (bOn)
+        {
+            if (!aug.bHasIt)
+            {
+                aug.bHasIt = True;
+                aug.bIsActive = True;
+                aug.GotoState('Active');
+            }
+            else if ((RadarGiven & bit) == 0)
+                points += Max(1, int(aug.GetPropertyText("installCost")));
+            RadarGiven = RadarGiven | bit;
+        }
+        else if ((RadarGiven & bit) != 0)
+        {
+            aug.bHasIt = False;
+            aug.bIsActive = False;
+            aug.GotoState('Inactive');
+            RadarGiven = RadarGiven & (127 - bit);
+            bRemoved = True;
+        }
+    }
+    // The game leaves its last value when there is no radar left.
+    if (bRemoved)
+        SetPropertyText("radarRealRange", "0");
+    if (points > 0)
+        GiveAugPoints(points);
+}
+
+// Augmentation upgrade canisters: the points of the Human Revolution style.
+function GiveAugPoints(int points)
+{
+    local AugmentationUpgradeCannister can;
+
+    can = AugmentationUpgradeCannister(FindInventoryType(Class'AugmentationUpgradeCannister'));
+    if (can != None)
+    {
+        can.NumCopies += points;
+        can.UpdateBeltText();
+    }
+    else
+    {
+        can = Spawn(Class'AugmentationUpgradeCannister',,, Location);
+        if (can == None)
+            return;
+        can.NumCopies = points;
+        // No room: it stays on the floor, at the player's feet.
+        FrobTarget = can;
+        if (HandleItemPickup(can, True) && (can != None) && !can.bDeleteMe && (can.Owner == Self))
+            FindInventorySlot(can);
+        FrobTarget = None;
+    }
+    ClientMessage(RadarRefundText $ string(points));
+    Log("DXC-RADAR points given back: " $ string(points));
 }
 
 // The second door of the hangar, on Revision's airfield: its code is "????", four random digits
@@ -622,7 +722,10 @@ function UpdateRotation(float DeltaTime, float maxPitch)
         bCheatsEnabled = True;
     SyncBag();
     if ((Level.TimeSeconds >= NextStackCheck) || (NextStackCheck > Level.TimeSeconds + 1.0))
+    {
         SyncStacks();
+        SyncRadarAugs();
+    }
     if (!bHangarKeypadDone)
         FixHangarKeypad();
     UpdateLeanView(DeltaTime);
@@ -2574,5 +2677,6 @@ exec function BackHitDebug()
 
 defaultproperties
 {
+    RadarRefundText="Points spent on the radar, given back: "
     StrictRefusedString="You refuse the %s. To change this, go to Settings > Revision > Item Refusal."
 }

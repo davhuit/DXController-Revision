@@ -204,13 +204,14 @@ The whole list, even the smallest things, on top of what DXController already do
 - Medkits and bioelectric cells used from the wheel, weapon still in hand
 - Weapon and augmentation wheels the other way round
 - X no longer puts the weapon away; the R-stick click does, and takes it back
-- Objective markers, on screen and on the radar, with the distance (*in progress: the whole story is covered, only missions 1 and 2 are tested*)
+- Objective markers, on screen and on the radar, with the distance (*in progress: the whole story is covered, only missions 1 to 3 are tested*)
 - Items on the floor picked up by walking over them, except those set to False in Revision's Item Refusal menu
 - Contents of broken crates picked up at once, except the items refused in Item Refusal
 - Items refused in Revision's Item Refusal menu never taken, not even with a second press
 - Doors opened at once when the player has the key
 - No reload when the weapon is already full, or when all the ammo left is already in it
 - Radar in every gameplay style, with the cameras and the turrets
+- HumanRev style: the Radar option installs all the radar augmentations, and gives back the points spent on them
 - HumanRev style: the mod's radar instead of Revision's, once you have the augmentations, with a longer memory: 30 seconds instead of 10, and 60 instead of 20 with the memory augmentation, the same as the radar of the other styles
 
 **Wheels**
@@ -334,11 +335,11 @@ Two pages, LB / RB go from one to the other. Restore Defaults turns all the opti
 | Swap wheels | LB opens the augmentation wheel and RB the weapon wheel, instead of the other way round. Quick medkit and cell follows the weapon wheel. Nothing changes in the menus |
 | Keep weapon in hand | X no longer puts your weapon away when nothing is in reach, so you can mash it to pick things up. A click of the right stick puts the weapon away, another takes it back |
 | Automatic keys | A locked door opens directly if you have its key, without taking the key ring in hand. The key ring can still lock it again. Keyboard and mouse too |
-| Radar | People already seen, and those who are after you, on your floor. Grey: calm, orange: searching, red: attacking, green: ally. Cameras and turrets too. In the HumanRev style, the radar comes from the augmentations: this one replaces Revision's as soon as you have them, and there is nothing to choose here. It also shows the other floors, in darker colours, and without Radar Identify Friend Foe everyone is grey, allies included. Calm people stay on it for 30 seconds instead of 10, and for 60 instead of 20 with Radar Memory Time Upgrade: once upgraded, it remembers as long as the radar of the other styles |
+| Radar | People already seen, and those who are after you, on your floor. Grey: calm, orange: searching, red: attacking, green: ally. Cameras and turrets too. In the HumanRev style, the radar comes from the augmentations: this one replaces Revision's as soon as you have them. With the option, they are all installed for free, and the points you spent on them are given back. It also shows the other floors, in darker colours, and without Radar Identify Friend Foe everyone is grey, allies included. Calm people stay on it for 30 seconds instead of 10, and for 60 instead of 20 with Radar Memory Time Upgrade: once upgraded, it remembers as long as the radar of the other styles |
 | Walk over to pick up | Walk over an item on the floor, or right up to it, to pick it up. Not what is on a table, what you have just dropped, what belongs to someone, nor what Revision's own Item Refusal settings exclude: X still takes those (see Strict Item Refusal). Bodies still have to be searched. Keyboard and mouse too |
 | Loot broken crates | Break a crate, a box or a trash can within reach, with any weapon, and what was inside goes straight to your inventory. It stays on the floor if there is no room, if you broke it from farther away, or if Revision's own Item Refusal settings exclude it. Keyboard and mouse too |
 | Strict Item Refusal | For Revision's own Item Refusal settings (Settings > Revision). The game still takes a refused item at the second press, or at once if you already have one. With this option, never: X leaves it there, and so does searching a body. A refused weapon you already have still gives its ammo. Keyboard and mouse too |
-| Objective markers | Shows where your goals are, and how far: gold for the primary ones, blue for the secondary ones, on screen and on the radar. All, Primary or Secondary. In progress: the whole story is covered, only missions 1 and 2 are tested. Keyboard and mouse too |
+| Objective markers | Shows where your goals are, and how far: gold for the primary ones, blue for the secondary ones, on screen and on the radar. All, Primary or Secondary. In progress: the whole story is covered, only missions 1 to 3 are tested. Keyboard and mouse too |
 | No needless reload | The game plays the whole reload again even with a full weapon. With this option, the button does nothing then, nor when all the ammo left is already in the weapon. Changing ammo works as before. Keyboard and mouse too |
 | Automatic tidying | The game refuses an item when no free space has its shape, even with enough free squares here and there. With this option, the inventory is reorganized to make room for it, if possible. Keyboard and mouse too |
 | Bigger inventory | 56 smaller squares (7 x 8) instead of 30 (5 x 6), in the same screen. Can be changed during a game: to turn it off, the items must fit in 30 squares again, or the option says no. Nothing is ever lost. No effect in Revision's Trench Coat and One Item modes. Turn it off before going back to an older version of the mod. Keyboard and mouse too |

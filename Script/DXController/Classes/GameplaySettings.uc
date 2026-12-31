@@ -71,8 +71,8 @@ var config bool BigBag;
 // cigarettes, 2: everything that stacks.
 var config int StackMode;
 
-// See DXCHUDRadarDisplay. 0: off, 3: on. Not read in the Human Revolution style: its radar
-// comes from the augmentations. 1 and 2: on and off, from the first versions.
+// See DXCHUDRadarDisplay. 0: off, 3: on. In the Human Revolution style, on installs all
+// its radar augmentations, see DXCPlayer.SyncRadarAugs. 1 and 2: on and off, from the first versions.
 var config int RadarMode;
 
 // Where the current goals are, on the screen and on the radar, see DXCHUDObjectives. Keyboard and
