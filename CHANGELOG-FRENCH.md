@@ -8,7 +8,8 @@ Human Revolution, et des cheats qui restent activés d'une carte à l'autre.*
 [English version](CHANGELOG.md) · [README en français](README-FRENCH.md)
 
 Historique du portage de DXController vers Deus Ex: Revision, impasses comprises. La
-version la plus récente est en premier ; à l'intérieur d'une version, c'est l'ordre dans lequel les choses ont été faites.
+version la plus récente est en premier. Dans la version en cours, les dernières modifications sont aussi en premier ; dans les
+plus anciennes, c'est l'ordre dans lequel les choses ont été faites.
 
 Tout le code, les analyses et les corrections de ce portage ont été faits par Claude
 (l'assistant IA d'Anthropic). Hiei- a eu l'idée de départ, a fait des suggestions, a compilé
@@ -20,116 +21,7 @@ clavier AZERTY français) ; les « plante », « ça marche », etc. ci-dessous 
 Commencée le 27 décembre, juste après la sortie de la v2.0, sur la branche `objective-markers`, fusionnée dans la
 principale le 28 décembre. Rien de tout cela n'est encore dans une release. Cette partie s'écrit au fur et à mesure, tests compris, avec ce qui n'a pas marché.
 
-### Savoir où aller, comme dans Human Revolution
-
-| Avant | Après |
-|---|---|
-| ![Le QG de l'UNATCO, sans marqueurs](docs/screenshots/v2.1/markers-off.jpg) | ![Le même endroit, avec les objectifs à l'écran et sur le radar](docs/screenshots/v2.1/markers-on.jpg) |
-
-Une idée de Hiei-, qui ne connaît pas le jeu par cœur : les objectifs de *Deus Ex* ne sont que des textes, et rien ne
-montre où ils se trouvent. Dans *Human Revolution*, un marqueur le fait. *Marqueurs d'objectifs* (*Objective markers*),
-sur la deuxième page des Aides de jeu (*Gameplay Assists*), est **désactivé par défaut**, et marche aussi au clavier et à la souris.
-
-- **Doré** pour les objectifs principaux (M1, M2...), **bleu** pour les secondaires (S1, S2...), avec la distance en
-  mètres. Les numéros suivent la liste de l'écran Goals, l'objectif le plus récent en premier : ils **peuvent donc
-  changer** en cours de route. Manderley passe de M1 à M3 quand deux nouveaux objectifs arrivent, puis remonte quand ils sont faits.
-- Deux objectifs sur la même personne **ne font qu'un marqueur**, avec le numéro du plus récent : encore Manderley, pour
-  lui faire le rapport et pour le briefing. Un principal et un secondaire restent séparés, puisque leur couleur diffère.
-- Une **croix** au même étage, un **triangle** quand c'est au-dessus ou en dessous.
-- Hors de vue, le marqueur glisse sur un ovale autour du réticule, avec une petite flèche qui dit où tourner. L'ovale
-  a été mesuré sur des captures de Human Revolution.
-- Le radar montre les mêmes icônes.
-- Au choix : *Tous* (*All*), *Principal* (*Primary*) ou *Secondaire* (*Secondary*).
-
-**Comment il trouve l'endroit.** Les fichiers du jeu disent quand chaque objectif commence et finit, mais pas où il se
-trouve. Le mod vise un personnage, un objet ou une porte vers une autre carte, pas un point fixe. Un marqueur suit donc
-quelqu'un qui s'en va, et la même liste marche avec les cartes de Revision et avec celles d'origine. Au début, les
-objectifs étaient ajoutés un niveau à la fois ; depuis le build 2.0.16, le mod les connaît tous ([voir plus bas](#toute-lhistoire-dun-coup)).
-
-### La mission 1, jouée et rejouée
-
-Hiei- joue le niveau et l'enregistre, puis la vidéo est vérifiée image par image. Il connaît maintenant la mission 1
-par cœur : tout ce qui servira aux autres niveaux se règle donc là.
-
-| Ce qui n'allait pas | Maintenant |
-|---|---|
-| Avec *UI Scaling*, les marqueurs étaient énormes | dessinés plus petits |
-| Deux marqueurs proches se recouvraient | les étiquettes s'empilent |
-| Des marqueurs sous le radar, les messages ou la ceinture | ils s'arrêtent à côté |
-| Quelqu'un derrière, en regardant le sol : la flèche indiquait le mauvais côté | calculée avec les angles, comparée au radar |
-| Deux objectifs chez Manderley : deux fois le même marqueur | un seul |
-
-Un deuxième passage, sur toute la mission, en a trouvé d'autres. Corrigé dans le build 2.0.1 :
-
-- **Le mauvais étage.** Au QG de l'UNATCO, Anna Navarre avait une croix depuis le Level 2, alors qu'elle est au Level 1,
-  et Manderley aussi depuis l'étage au-dessus de lui. On le voit sur l'image plus haut : S1, c'est Anna, et sa
-  croix devrait être un triangle. Les étages du QG sont proches, environ 2 mètres entre Manderley et la salle de pause,
-  et le mod en voulait 3. Il comparait aussi le milieu des corps, et Manderley est assis, sur une estrade.
-  Il compare maintenant le sol sous chacun, avec des hauteurs lues dans les sauvegardes de Hiei-. **Vérifié**
-  en retournant au QG : plus d'erreur d'étage.
-- **Une étiquette loin de son icône.** Près du bord droit, ou à côté d'un marqueur hors de vue, une étiquette pouvait se
-  retrouver sous une autre. Ceux qui sont visibles sont maintenant placés en premier.
-- **Par-dessus la roue des armes.** Les marqueurs sont maintenant cachés tant qu'une roue est ouverte.
-- Le menu principal affiche le numéro du build de test, pour être sûr de celui qui est installé.
-
-**Avec les cartes d'origine aussi.** Hiei- a ensuite joué la mission sur les cartes de 2000 : tous les marqueurs et les
-étages sont justes, avec la même liste. La salle de pause d'Anna y est un étage plus bas, à côté de la salle de réunion, et
-son marqueur suit tout seul.
-
-### Toute l'histoire d'un coup
-
-La mission 2 était la suivante, un niveau à la fois comme prévu. Puis Hiei- demande : pourquoi pas tous d'un coup ? En effet :
-ce qui dessine et suit les marqueurs est le même code partout, et chaque objectif a sa propre ligne dans une liste. Attendre
-un test entre deux niveaux ne servait qu'à le faire attendre.
-
-- Les **126 objectifs** du jeu ont maintenant une cible, avec les cartes de Revision et avec celles d'origine.
-- Quand un objectif est dans une autre carte, le marqueur montre la porte la plus proche qui y mène, même s'il faut en
-  traverser plusieurs. Les ascenseurs, les bateaux et les hélicoptères comptent comme des portes.
-- Quand un objectif peut se faire à plusieurs endroits, c'est le plus proche qui est montré : le marqueur peut changer
-  pendant qu'on marche.
-- Un script lit maintenant toutes les cartes du jeu et dit où va chaque marqueur, et ce qui a changé depuis la dernière
-  fois : corriger un niveau ne peut plus en casser un autre sans qu'on le voie.
-
-Pas de liste ici de ce qui est marqué, pour ne pas dévoiler l'histoire : Hiei- est en pleine partie. Builds 2.0.15 et 2.0.16.
-**Seule la mission 1 a été jouée avec les marqueurs.** Les autres viennent des fichiers du jeu : un marqueur peut encore viser
-derrière un mur ou une porte fermée. Ils seront corrigés niveau par niveau, au fil de sa partie.
-
-**Encore la mission 1, pour être sûr.** Comme le code a beaucoup grossi, Hiei- l'a refaite avec le build 2.0.17, en douze minutes
-avec les cheats, et l'a enregistrée : les mêmes marqueurs aux mêmes endroits que dans la vidéo de la nuit, et pas de
-ralentissement. Un seul lui a paru faux : en sortant de la statue, le QG est indiqué à droite, alors qu'il faut contourner par la
-gauche. Il est juste : un marqueur montre **où** est l'objectif, pas le chemin pour y aller, comme dans *Human Revolution*.
-
-**Le début de la mission 2, Battery Park,** une heure enregistrée avec le build 2.0.25. Les marqueurs sont bons d'un bout à
-l'autre : le baril, puis la personne à qui faire son rapport, puis le chemin vers la carte suivante, avec le triangle vers le
-haut ou vers le bas quand l'objectif est à un autre étage. Les dialogues de cette vidéo ont aussi tous été relus. Une réplique
-corrigée par le mod pendant la conversation restait fausse dans la page Conversations, qui garde le texte du jeu : la page est
-maintenant corrigée aussi, y compris pour les conversations déjà enregistrées, vérifié en jeu avec le build 2.0.29. Un accent
-manquant est aussi corrigé.
-
-![La page Conversations, avec la réplique de Billy en entier](docs/screenshots/v2.1/conversations-billy-french.jpg)
-
-**La suite de la mission 2, Hell's Kitchen et le quartier des entrepôts,** une heure quarante avec le build 2.0.26. Les
-marqueurs sont encore bons : objectifs principal et secondaires en même temps, chemin à travers les autres cartes, étage
-au-dessus ou en dessous. Les dialogues vus dans la vidéo ont été relus, et 13 petites fautes de français sont corrigées. Build
-2.0.28, *à vérifier*.
-
-**La mission 3, presque entière,** en cinq enregistrements, près de deux heures et demie, avec le build 2.0.38. Cette fois,
-une image toutes les vingt secondes a été regardée : sur toutes celles en jeu où il y avait un objectif, le marqueur était là, d'une
-carte à l'autre, l'étage et la distance suivant ses déplacements. Trois fautes de plus dans les sous-titres français (des pluriels, et « Sécessioniste »),
-corrigées dans le build 2.0.39.
-
-**Un digicode sans code.** Hiei- a perdu du temps sur l'aérodrome, devant une porte du hangar (seulement sur les cartes de Revision).
-
-![La porte du hangar et son digicode](docs/screenshots/v2.1/hangar-keypad.jpg)
-
-Les créateurs de la carte ont écrit `????` comme code. Pour le jeu, ça veut dire quatre chiffres au hasard : ils ne sont écrits
-nulle part, et le digicode ne se piratait pas non plus. Il voyait trois solutions : lui donner un code qui existe, le désactiver, ou le rendre
-piratable. C'est la dernière qui a été retenue : il demande autant de décodeurs que l'autre porte du hangar, dont le code se trouve. Build 2.0.39, **vérifié par Hiei-** en jeu.
-
-**Le retour, à la fin de la mission 3.** *(spoiler de la mission 3)* Avec Anna Navarre morte, rien ne disait à Hiei- de retourner à l'hélicoptère : l'objectif sur
-Lebedev restait ouvert, et son marqueur montrait l'avion ; et s'il le tue, il se ferme, mais rien ne le remplace. Le jeu a un message radio qui ferme cet objectif et donne celui de l'hélicoptère, mais
-il ne s'est pas joué chez lui. Le mod le lance maintenant à la sortie de l'avion, et le marqueur suit. Build 2.0.45, **vérifié par Hiei-** dans les deux cas, et avec Anna vivante, où
-le jeu donne l'objectif lui-même et le mod ne s'en mêle pas.
+### La mission 4, première partie
 
 **La première partie de la mission 4,** 54 minutes en deux enregistrements, une image toutes les vingt secondes : les marqueurs sont bons sauf un, du QG de l'UNATCO
 aux deux ordinateurs de l'entrepôt. Trois fautes de plus dans les dialogues français, dont une faite 22 fois (« Et bien » pour « Eh bien »), corrigées dans le build 2.0.46.
@@ -137,29 +29,78 @@ aux deux ordinateurs de l'entrepôt. Trois fautes de plus dans les dialogues fra
 Hiei- a vu ce que les images n'avaient pas montré : après la discussion avec Manderley, aucun marqueur dans le QG de l'UNATCO, seulement une fois dehors. Cet
 objectif, aller à l'héliport, sert dans deux missions, et la sortie du QG n'était connue que pour l'autre. Build 2.0.47, **vérifié par Hiei-**.
 
-### Un inventaire qui n'est plus un casse-tête
+### Le retour, à la fin de la mission 3
 
-Hiei- s'est battu avec son inventaire pendant toute la deuxième mission, et a dû refuser des sodas qui l'auraient bien aidé
-ensuite. *Deus Ex* cherche une place libre de la bonne forme, et refuse l'objet s'il n'y en a pas, même s'il reste assez de cases
-éparpillées. À la souris, on peut poser un objet sur un autre pour les échanger. À la manette, la case devenait seulement rouge :
-dans un sac plein, on ne pouvait presque rien bouger. Dans le build 2.0.29, vérifié en jeu :
+*(spoiler de la mission 3)* Avec Anna Navarre morte, rien ne disait à Hiei- de retourner à l'hélicoptère : l'objectif sur
+Lebedev restait ouvert, et son marqueur montrait l'avion ; et s'il le tue, il se ferme, mais rien ne le remplace. Le jeu a un message radio qui ferme cet objectif et donne celui de l'hélicoptère, mais
+il ne s'est pas joué chez lui. Le mod le lance maintenant à la sortie de l'avion, et le marqueur suit. Build 2.0.45, **vérifié par Hiei-** dans les deux cas, et avec Anna vivante, où
+le jeu donne l'objectif lui-même et le mod ne s'en mêle pas.
 
-- **Échanger :** un objet peut être posé sur d'autres. Ils prennent sa place, ou vont à la place libre la plus proche.
-- **LT réorganise** la grille : les gros objets d'abord, les petits dans les trous. Rien ne bouge si cela ne libère pas une plus
-  grande place, et la barre de raccourcis ne change pas.
-- La croix continue tant qu'on reste appuyé en déplaçant un objet, et le clic du stick droit maintenu jette toute la pile.
-- **Rangement auto**, une nouvelle option des Aides de jeu, désactivée par défaut : un objet qui ne rentre pas est pris si on peut lui
-  faire de la place en réorganisant. Essayé d'abord sur 2 415 sacs inventés où l'objet était refusé alors qu'il restait assez de
-  cases : 2 412 ont pu le prendre.
+### Le radar du style Human Revolution, gratuit
 
-Hiei- a ensuite tout éparpillé exprès pour tester l'option : 15 cases vides, et un fusil d'assaut qui demande une place de 2 x 2.
+Dans les autres styles, l'option Radar donne tout le radar d'un coup. Dans le style Human Revolution, elle ne faisait rien : le radar y est fait
+de sept augmentations, à un point chacune. Hiei-, en plein milieu de sa partie, a remarqué que les premiers points y passent tous : ce style
+était donc plus dur que les autres, sans bonne raison.
 
-| Sans l'option | Avec |
+L'option y marche maintenant aussi : elle installe les sept augmentations, sonar compris, et **rend les points** déjà dépensés, même dans une partie
+en cours. Désactivée, elle reprend ce qu'elle a donné : impossible de gagner les points deux fois.
+
+**Le premier essai n'a rien fait.** Hiei- avait acheté les sept, et son stock est resté à 3 points au lieu de 10. Ce style range ses augmentations
+dans une classe à lui, organisée autrement : le mod lisait la liste des autres styles, vide ici. Le nom resté sans son espace
+avait la même cause. Corrigé dans le build 2.0.43, **vérifié par Hiei-**, dans sa partie en cours et dans une nouvelle.
+
+### Des cheats perdus dans un ascenseur
+
+| Avant l'ascenseur | En haut |
 |---|---|
-| ![L'inventaire éparpillé](docs/screenshots/v2.1/inventory-before-french.jpg) | ![L'inventaire après avoir tout ramassé](docs/screenshots/v2.1/inventory-after-french.jpg) |
-| ![Le fusil d'assaut est refusé](docs/screenshots/v2.1/inventory-refused-french.jpg) | En plus du fusil d'assaut, le fusil à lunette, le canon scié, l'arbalète et une bière rentrent aussi |
+| ![Mode Dieu et Invisible sont activés](docs/screenshots/v2.1/cheats-lift-before.jpg) | ![Les deux sont désactivés](docs/screenshots/v2.1/cheats-lift-after.jpg) |
 
-![La deuxième page des Aides de jeu, avec maintenant six options](docs/screenshots/v2.1/gameplay-assists-2-tidying-french.jpg)
+Hiei- prend un ascenseur pendant un test, et ses cheats sont désactivés en haut. Cet ascenseur mène à une autre carte, et le jeu oublie Mode Dieu, Fantôme,
+Invisible et Vue externe à chaque changement de carte. Ils restent maintenant activés jusqu'à ce qu'on les désactive, comme Munitions illimitées
+et Amphibie le faisaient déjà. Build 2.0.42, **vérifié par Hiei-** avec le même ascenseur.
+
+### Un digicode sans code
+
+Hiei- a perdu du temps sur l'aérodrome, devant une porte du hangar (seulement sur les cartes de Revision).
+
+![La porte du hangar et son digicode](docs/screenshots/v2.1/hangar-keypad.jpg)
+
+Les créateurs de la carte ont écrit `????` comme code. Pour le jeu, ça veut dire quatre chiffres au hasard : ils ne sont écrits
+nulle part, et le digicode ne se piratait pas non plus. Il voyait trois solutions : lui donner un code qui existe, le désactiver, ou le rendre
+piratable. C'est la dernière qui a été retenue : il demande autant de décodeurs que l'autre porte du hangar, dont le code se trouve. Build 2.0.39, **vérifié par Hiei-** en jeu.
+
+### La mission 3, jouée sur les cartes de Revision
+
+**La mission 3, presque entière,** en cinq enregistrements, près de deux heures et demie, avec le build 2.0.38. Cette fois,
+une image toutes les vingt secondes a été regardée : sur toutes celles en jeu où il y avait un objectif, le marqueur était là, d'une
+carte à l'autre, l'étage et la distance suivant ses déplacements. Trois fautes de plus dans les sous-titres français (des pluriels, et « Sécessioniste »),
+corrigées dans le build 2.0.39.
+
+### 509 sodas
+
+Le sac plein, Hiei- s'est demandé combien de sodas tiennent dans une case : 10, et le jeu refuse le 11e même s'il reste des cases.
+Aucune raison technique, juste un nombre dans chaque objet. Sa première idée était 99, puis un doute : y a-t-il seulement 99 médikits
+dans le jeu ? Les cartes ont été comptées, au sol et dans les caisses, sans ce que portent les personnages :
+
+| | Limite du jeu | Cartes Revision | Cartes d'origine |
+|---|---|---|---|
+| Médikits | 15 | 111 | 66 |
+| Décodeurs | 20 | 150 | 128 |
+| Passe-partout | 20 | 74 | 55 |
+| Cellules bioélectriques | 30 | 186 | 125 |
+| Sodas | 10 | **509** | 198 |
+| Gnôles | 10 | 341 | 177 |
+
+D'où *Piles de 99*, une nouvelle option, **désactivée par défaut** : *Nourriture* (avec les boissons, et les cigarettes jusqu'à 50) ou
+*Tout*. Si on la désactive avec 40 sodas, on les garde, et le jeu n'en prend plus tant qu'il en reste 10 ou plus. Build 2.0.35,
+premier essai en jeu : 99 sojas dans une case, et le 100e refusé.
+
+Deux succès demandent de porter le maximum : *Infiltrator* (passe-partout et décodeurs) et *Ready for Action* (médikits et cellules
+bioélectriques). Le jeu compare avec la limite, donc *Tout* en demandait 99 de chaque, alors que les cartes n'ont que 74 passe-partout.
+Le mod les donne maintenant aux nombres habituels, 20 et 20, 15 et 30, avec la fonction du jeu : toujours pas après des cheats (idée de
+Hiei-, build 2.0.38, *pas encore testé*).
+
+![L'inventaire agrandi, avec 99 sojas dans une case](docs/screenshots/v2.1/stack-99-french.jpg)
 
 ### 56 cases au lieu de 30
 
@@ -203,41 +144,225 @@ grand, vu le nombre d'objets, mais le menu disait *Désactivé* avec 56 cases so
 Maintenant, c'est la sauvegarde qui décide : faite avec le grand sac, elle réactive l'option, et seul le joueur la désactive (idée de
 Hiei-, build 2.0.37, vérifié en jeu).
 
-### 509 sodas
+### Un inventaire qui n'est plus un casse-tête
 
-Le sac plein, Hiei- s'est demandé combien de sodas tiennent dans une case : 10, et le jeu refuse le 11e même s'il reste des cases.
-Aucune raison technique, juste un nombre dans chaque objet. Sa première idée était 99, puis un doute : y a-t-il seulement 99 médikits
-dans le jeu ? Les cartes ont été comptées, au sol et dans les caisses, sans ce que portent les personnages :
+Hiei- s'est battu avec son inventaire pendant toute la deuxième mission, et a dû refuser des sodas qui l'auraient bien aidé
+ensuite. *Deus Ex* cherche une place libre de la bonne forme, et refuse l'objet s'il n'y en a pas, même s'il reste assez de cases
+éparpillées. À la souris, on peut poser un objet sur un autre pour les échanger. À la manette, la case devenait seulement rouge :
+dans un sac plein, on ne pouvait presque rien bouger. Dans le build 2.0.29, vérifié en jeu :
 
-| | Limite du jeu | Cartes Revision | Cartes d'origine |
-|---|---|---|---|
-| Médikits | 15 | 111 | 66 |
-| Décodeurs | 20 | 150 | 128 |
-| Passe-partout | 20 | 74 | 55 |
-| Cellules bioélectriques | 30 | 186 | 125 |
-| Sodas | 10 | **509** | 198 |
-| Gnôles | 10 | 341 | 177 |
+- **Échanger :** un objet peut être posé sur d'autres. Ils prennent sa place, ou vont à la place libre la plus proche.
+- **LT réorganise** la grille : les gros objets d'abord, les petits dans les trous. Rien ne bouge si cela ne libère pas une plus
+  grande place, et la barre de raccourcis ne change pas.
+- La croix continue tant qu'on reste appuyé en déplaçant un objet, et le clic du stick droit maintenu jette toute la pile.
+- **Rangement auto**, une nouvelle option des Aides de jeu, désactivée par défaut : un objet qui ne rentre pas est pris si on peut lui
+  faire de la place en réorganisant. Essayé d'abord sur 2 415 sacs inventés où l'objet était refusé alors qu'il restait assez de
+  cases : 2 412 ont pu le prendre.
 
-D'où *Piles de 99*, une nouvelle option, **désactivée par défaut** : *Nourriture* (avec les boissons, et les cigarettes jusqu'à 50) ou
-*Tout*. Si on la désactive avec 40 sodas, on les garde, et le jeu n'en prend plus tant qu'il en reste 10 ou plus. Build 2.0.35,
-premier essai en jeu : 99 sojas dans une case, et le 100e refusé.
+Hiei- a ensuite tout éparpillé exprès pour tester l'option : 15 cases vides, et un fusil d'assaut qui demande une place de 2 x 2.
 
-Deux succès demandent de porter le maximum : *Infiltrator* (passe-partout et décodeurs) et *Ready for Action* (médikits et cellules
-bioélectriques). Le jeu compare avec la limite, donc *Tout* en demandait 99 de chaque, alors que les cartes n'ont que 74 passe-partout.
-Le mod les donne maintenant aux nombres habituels, 20 et 20, 15 et 30, avec la fonction du jeu : toujours pas après des cheats (idée de
-Hiei-, build 2.0.38, *pas encore testé*).
+| Sans l'option | Avec |
+|---|---|
+| ![L'inventaire éparpillé](docs/screenshots/v2.1/inventory-before-french.jpg) | ![L'inventaire après avoir tout ramassé](docs/screenshots/v2.1/inventory-after-french.jpg) |
+| ![Le fusil d'assaut est refusé](docs/screenshots/v2.1/inventory-refused-french.jpg) | En plus du fusil d'assaut, le fusil à lunette, le canon scié, l'arbalète et une bière rentrent aussi |
 
-![L'inventaire agrandi, avec 99 sojas dans une case](docs/screenshots/v2.1/stack-99-french.jpg)
+![La deuxième page des Aides de jeu, avec maintenant six options](docs/screenshots/v2.1/gameplay-assists-2-tidying-french.jpg)
 
-### La souris avec deux écrans
+### La mission 2, jouée sur les cartes de Revision
 
-Un bug de Revision, connu depuis des années, et laissé de côté dans la v2.0 : avec deux écrans, le pointeur de Windows
-glisse sur l'autre, et le clic suivant envoie le jeu en arrière-plan. Revision lit la souris directement, sans ramener le
-pointeur au centre, et ne le bloque dans l'écran que de temps en temps. Windows enlève ce blocage à chaque Alt+Tab. Le
-mod le remet maintenant quand il manque, en plein écran seulement, et libère la souris dès que le jeu n'est plus devant.
+**La suite de la mission 2, Hell's Kitchen et le quartier des entrepôts,** une heure quarante avec le build 2.0.26. Les
+marqueurs sont encore bons : objectifs principal et secondaires en même temps, chemin à travers les autres cartes, étage
+au-dessus ou en dessous. Les dialogues vus dans la vidéo ont été relus, et 13 petites fautes de français sont corrigées. Build
+2.0.28, *à vérifier*.
 
-Premier test : une demi-heure à la manette avec plusieurs Alt+Tab, sans plantage, et le journal montre que le blocage a
-été remis huit fois. **Reste à le tester à la souris.**
+**Le début de la mission 2, Battery Park,** une heure enregistrée avec le build 2.0.25. Les marqueurs sont bons d'un bout à
+l'autre : le baril, puis la personne à qui faire son rapport, puis le chemin vers la carte suivante, avec le triangle vers le
+haut ou vers le bas quand l'objectif est à un autre étage. Les dialogues de cette vidéo ont aussi tous été relus. Une réplique
+corrigée par le mod pendant la conversation restait fausse dans la page Conversations, qui garde le texte du jeu : la page est
+maintenant corrigée aussi, y compris pour les conversations déjà enregistrées, vérifié en jeu avec le build 2.0.29. Un accent
+manquant est aussi corrigé.
+
+![La page Conversations, avec la réplique de Billy en entier](docs/screenshots/v2.1/conversations-billy-french.jpg)
+
+### Recharger une arme pleine
+
+En commençant la deuxième mission, Hiei- se demande pourquoi le jeu permet de recharger plusieurs fois sans tirer. Cela vient du
+jeu : il ne regarde jamais ce qui reste dans l'arme. Cela ne coûte pas de munitions, seulement le temps du rechargement, et cela
+n'aide pas à savoir si l'arme est pleine. Une nouvelle option des Aides de jeu, désactivée par défaut comme les autres, l'empêche :
+le bouton ne fait rien, et un message dit que le chargeur est plein. Build 2.0.25, vérifié en jeu à la manette, au clavier et à la
+souris.
+
+En plein combat, Hiei- appuie tout le temps sur B, et le message revient sans arrêt. Il disparaît dans le build 2.0.26, *à
+vérifier* : le bouton ne fait simplement rien, comme dans les autres jeux. Le message, pour mémoire :
+
+![Le pistolet en main, et le message « Chargeur déjà plein »](docs/screenshots/v2.1/reload-full-french.jpg)
+
+![La deuxième page des Aides de jeu, avec la nouvelle option](docs/screenshots/v2.1/gameplay-assists-2-french.jpg)
+
+### L'enfant de Battery Park
+
+Hiei- demande si ses dialogues, au début de la deuxième mission, ont été vérifiés. Pas vraiment : Claude n'en avait vu que
+quelques phrases dans une vidéo, et l'avait confondu avec un autre enfant de la même mission. Tous ses textes ont maintenant été
+comparés avec l'anglais : rien ne manque, et il n'y avait que deux petites fautes à corriger. L'une est dans une réponse de JC à
+choisir, et le mod ne corrigeait pas encore les réponses : il le fait maintenant. Build 2.0.24, *à vérifier*.
+
+### Les écrans de chapitre en français
+
+| Avant | Après |
+|---|---|
+| ![L'écran de chargement du chapitre I, en anglais](docs/screenshots/v2.1/chapter-english.jpg) | ![Le même en français](docs/screenshots/v2.1/chapter-french.jpg) |
+
+Une idée de Hiei- : chaque chapitre commence par un écran de chargement, resté en anglais dans un jeu en français. Le titre n'est
+pas un texte, il fait partie de l'image, une pour chacun des 13 chapitres. L'anglais a été effacé et le français dessiné à la
+place, avec les couleurs de chaque titre. Un premier essai utilisait une police ressemblante : Hiei- a trouvé ses lettres
+bizarres et moins lisibles. Ce sont donc maintenant les vraies, découpées dans les 13 titres anglais, avec seulement les accents
+en plus, et la même taille dans tous les chapitres. « Chapitre » est fait avec les lettres de « Chapter », déplacées. Plusieurs
+titres sont des phrases des dialogues : ils restent donc proches de la version française.
+
+Ils sont dans un fichier à part, `DXCChapitresFR.utx` : celui de Revision n'est pas modifié, et un jeu en anglais, ou sans ce
+fichier, garde les écrans d'origine. Build 2.0.23, les deux premiers chapitres vus en jeu. Le fichier lui-même n'est pas encore sur GitHub.
+
+Il n'y a pas de chapitre VII ni XIII : le jeu d'origine saute ces numéros, il ne manque rien.
+
+### Des notes sur les images
+
+![La page Images, avec une note écrite sur la photo du chef des terroristes](docs/screenshots/v2.1/image-note-french.jpg)
+
+La page Images du PersOrdinateur permet d'écrire des notes sur les photos, mais elle attend un clic de souris : à la manette,
+Hiei- ne pouvait que passer d'une image à l'autre. Maintenant, X affiche un petit cadre, à déplacer avec la croix ou le stick
+droit, et A écrit la note à cet endroit, avec le clavier virtuel. La croix, à gauche et à droite, passe d'une note à l'autre :
+A la modifie, Y la supprime. Une note laissée vide disparaît.
+
+Build 2.0.18, où Hiei- a écrit celle de l'image, et trouvé deux erreurs. Sans note choisie, A les affiche ou les cache
+toutes : la légende disait toujours « Voir les notes », même pour les cacher, et une fois cachées, le bouton A disparaissait, sans
+moyen de les faire revenir. Corrigé dans le build 2.0.19.
+
+Il a ensuite cherché comment supprimer une note : il fallait d'abord la choisir, et rien ne le disait, alors qu'à la souris la
+dernière s'efface directement. Maintenant, la légende dit comment choisir une note, et Y est toujours là : il supprime la seule
+note de l'image, ou, s'il y en a plusieurs, en choisit d'abord une pour montrer laquelle va partir. Build 2.0.20.
+
+Puis une fausse alerte : pour une deuxième note, le cadre ne bougeait plus. Hiei- utilisait le stick gauche, alors que seuls la
+croix et le stick droit marchaient. Le build 2.0.21 cherchait une autre cause, les touches gardées par la note qui vient d'être
+écrite : il n'en reste qu'un cadre plus grand et une précaution. Mais le stick gauche est le plus naturel pour déplacer quelque
+chose : il marche donc aussi depuis le build 2.0.22, avec lequel il a écrit trois notes
+de suite.
+
+### Les cheats, seulement une fois une partie lancée
+
+Pour vérifier les marqueurs rapidement, Hiei- active *Activer les cheats* et *Mode Dieu* depuis le menu principal, lance une
+partie : pas de mode Dieu. C'est normal, mais trompeur : un cheat agit sur le personnage de la carte en cours, et le menu
+principal a le sien, remplacé par un nouveau au lancement d'une partie. Son idée : les bloquer à cet endroit. Au menu
+principal, toute la page reste maintenant sur *Désactivé* et grisée, Armes, Objets et Modif. compris. La première ligne peut
+encore être sélectionnée, juste pour lire pourquoi. *Activer les cheats* est retenu, et revient dans la partie. Build 2.0.17,
+**vérifié par Hiei-**.
+
+### Toute l'histoire d'un coup
+
+La mission 2 était la suivante, un niveau à la fois comme prévu. Puis Hiei- demande : pourquoi pas tous d'un coup ? En effet :
+ce qui dessine et suit les marqueurs est le même code partout, et chaque objectif a sa propre ligne dans une liste. Attendre
+un test entre deux niveaux ne servait qu'à le faire attendre.
+
+- Les **126 objectifs** du jeu ont maintenant une cible, avec les cartes de Revision et avec celles d'origine.
+- Quand un objectif est dans une autre carte, le marqueur montre la porte la plus proche qui y mène, même s'il faut en
+  traverser plusieurs. Les ascenseurs, les bateaux et les hélicoptères comptent comme des portes.
+- Quand un objectif peut se faire à plusieurs endroits, c'est le plus proche qui est montré : le marqueur peut changer
+  pendant qu'on marche.
+- Un script lit maintenant toutes les cartes du jeu et dit où va chaque marqueur, et ce qui a changé depuis la dernière
+  fois : corriger un niveau ne peut plus en casser un autre sans qu'on le voie.
+
+Pas de liste ici de ce qui est marqué, pour ne pas dévoiler l'histoire : Hiei- est en pleine partie. Builds 2.0.15 et 2.0.16.
+**Seule la mission 1 a été jouée avec les marqueurs.** Les autres viennent des fichiers du jeu : un marqueur peut encore viser
+derrière un mur ou une porte fermée. Ils seront corrigés niveau par niveau, au fil de sa partie.
+
+**Encore la mission 1, pour être sûr.** Comme le code a beaucoup grossi, Hiei- l'a refaite avec le build 2.0.17, en douze minutes
+avec les cheats, et l'a enregistrée : les mêmes marqueurs aux mêmes endroits que dans la vidéo de la nuit, et pas de
+ralentissement. Un seul lui a paru faux : en sortant de la statue, le QG est indiqué à droite, alors qu'il faut contourner par la
+gauche. Il est juste : un marqueur montre **où** est l'objectif, pas le chemin pour y aller, comme dans *Human Revolution*.
+
+### Une heure de vidéo
+
+Hiei- finit la mission 1 d'une traite, sur les cartes de Revision, en Moyen, et l'enregistre : une heure, une seule mort, et
+**tous les marqueurs justes** jusqu'au bateau. Il remarque seulement que la secrétaire de Manderley parle bizarrement : son
+« Bienvenue au QG de l'UNATCO » était passé dans la réplique suivante.
+
+| Avant | Après |
+|---|---|
+| ![Janice Reed, première phrase coupée](docs/screenshots/v2.1/janice-before.jpg) | ![La même phrase, entière](docs/screenshots/v2.1/janice-after.jpg) |
+
+La vidéo a ensuite été regardée, une image toutes les dix secondes, et a montré d'autres petites choses :
+
+- Trois fautes de plus dans les dialogues : Paul, le chef des terroristes, et JC devant Anna Navarre.
+- Des messages en anglais, écrits directement dans le code du jeu : « Head shot! », « Distance bonus! » et « You earned »
+  sont maintenant traduits.
+- « XP - Next: », sur l'écran des modifications en style Human Revolution, devient « XP - Suiv.: ». « Prochain » en entier
+  ne tenait pas dans l'onglet.
+- « Piratage rapideMKI » devait retrouver son espace. Hiei- a vu le 31 décembre, avec le build 2.0.39, qu'il manquait toujours :
+  le titre affiché est maintenant corrigé lui-même, dans le build 2.0.40, **vérifié par Hiei-**.
+
+Quelques phrases raccourcies, plus loin dans le jeu, ont aussi été complétées. Build 2.0.14, **vérifié par Hiei-** pour
+la secrétaire, l'écran des modifications et le tir en pleine tête ; les autres seront vus pendant la suite de sa partie.
+
+### Des dialogues manquants, sur Liberty Island
+
+Pendant sa partie, Hiei- remarque que deux personnages du premier niveau ne disent pas tout en français. Tous les dialogues
+du jeu, près de 2 000 conversations, ont alors été comparés avec l'anglais.
+
+- **La vendeuse d'armes**, à côté de Filben : ses munitions 30.06 à 300 crédits et son conseil d'entrer par l'arrière manquaient.
+  À la fin de sa conversation, dans les cartes d'origine, les textes avaient deux répliques de décalage avec la voix : « Attendez
+  une minute » s'affichait pendant qu'elle disait « I'd give you a break ». Deux répliques, « Merci » et celle sur son frère
+  mort, n'existaient nulle part.
+- **Filben** ne disait pas pourquoi il veut le chef vivant. L'auteur du patch l'avait déjà ajouté pour les cartes de Revision,
+  mais pas pour celles d'origine : c'est sa phrase qui est reprise. La clé était aussi devenue un « code ».
+- **Billy**, le gamin de Battery Park, ne demandait plus à manger. Même chose : la phrase n'était que dans les cartes de Revision.
+
+C'est la seule de tout le jeu dont les textes sont décalés. Comme la même phrase peut être bonne à un endroit et fausse à un
+autre, le mod reconnaît ces répliques au numéro de la voix enregistrée. Build 2.0.12, **vérifié par Hiei-** sur Liberty Island.
+
+Son nom aussi : la traduction appelle « SDF » tous les sans-abri du jeu, alors que l'anglais fait des différences. Elle
+s'appelle maintenant « Vagabonde » (Drifter Woman), les deux Hobo « Vagabond », et les quatre Homeless « Sans-abri ». Les
+autres, appelés simplement Bum, restent « SDF ». Build 2.0.13, vérifié pour elle.
+
+![La vendeuse d'armes de Liberty Island, avec sa phrase entière en français](docs/screenshots/v2.1/dialogue-corrected.jpg)
+
+### Une caméra qui boite
+
+*Player Bob*, la caméra qui monte et descend en marchant, s'appelait « Claudication » en français, ce qui veut dire boiter.
+Hiei- s'est demandé ce que c'était. Avec le mod, c'est « Balancement caméra ». Build 2.0.11, vérifié.
+
+![La page Options en français](docs/screenshots/v2.1/options-french.jpg)
+
+### Plus de pluie en français, un bug de Revision
+
+Avant de lancer l'enregistrement, Hiei- active *Effets météo*, revient sur la page : désactivé. En français, le jeu écrit
+« Vrai » et « Faux », et cette ligne cherche le mot « True ». Elle affichait donc toujours Désactivé, et sortir de la page avec
+OK coupait alors la pluie pour de bon.
+
+Toutes les autres options de Revision ont été vérifiées, jusque dans le moteur : elles comprennent les deux. Mais le mod
+faisait lui-même la même erreur à deux endroits : pour le choix de la modification à remplacer au robot médical, à la manette,
+et pour une option de BioMod qui cache le viseur des armes à lunette. Tout est corrigé dans le build 2.0.10. **Météo et robot
+médical vérifiés par Hiei-** (images ci-dessous, en style BioMod), pas encore le viseur.
+
+| Le robot médical demande quelle modification remplacer | C'est fait |
+|---|---|
+| ![Course silencieuse choisie sur le corps, A pour remplacer et B pour annuler](docs/screenshots/v2.1/medbot-replace.jpg) | ![Amplificateur de vitesse installé à sa place](docs/screenshots/v2.1/medbot-replaced.jpg) |
+
+### Des fautes dans les dialogues français
+
+Hiei- commence sa partie, en français, et voit des fautes dans l'intro : « un nouvelle ère », « la ville mythique sur la
+Montage »... Il y en a sept, déjà présentes dans les fichiers français du jeu d'origine. « Primary unit » était aussi devenu
+« première équipe », alors que Page parle d'une seule personne. Le mod corrige ces phrases quand elles s'affichent, sans toucher
+aux fichiers de la traduction. Les fautes trouvées pendant la partie pourront s'ajouter à la liste. Au début, seules les
+conversations étaient concernées ; depuis le build 2.0.14, les messages radio et les phrases dites en passant aussi. Build 2.0.9, vu pendant la partie.
+
+### Invisible, sans le cheat
+
+Au menu principal, Hiei- a coupé puis remis *Activer les cheats* : *Invisible* était déjà activé (première image). Ce n'était pas le cheat. Au menu principal et dans les cinématiques, le jeu cache lui-même le joueur à
+tout le monde, et la ligne de la page Cheats montre le vrai état du joueur. Elle y est maintenant désactivée et grisée.
+Build 2.0.8, vérifié par Hiei- au menu principal, avec les cheats activés puis coupés.
+
+| Avant : *Invisible* déjà activé, au menu principal | Après |
+|---|---|
+| ![La page Cheats, Invisible activé](docs/screenshots/v2.1/cheats-french.jpg) | ![La même page, Invisible désactivé et grisé](docs/screenshots/v2.1/cheats-french-2.0.8.jpg) |
 
 ### Le mod en français
 
@@ -272,185 +397,71 @@ journal propre ; il ne reste que l'entraînement à essayer.
 couvrir l'icône de l'autre (*à vérifier*). Et le jeu écrit maintenant son journal après un changement de cartes seul, ou de
 New Vision, et plus seulement après un changement de style : vérifié.
 
-### Invisible, sans le cheat
+### La souris avec deux écrans
 
-Au menu principal, Hiei- a coupé puis remis *Activer les cheats* : *Invisible* était déjà activé (première image). Ce n'était pas le cheat. Au menu principal et dans les cinématiques, le jeu cache lui-même le joueur à
-tout le monde, et la ligne de la page Cheats montre le vrai état du joueur. Elle y est maintenant désactivée et grisée.
-Build 2.0.8, vérifié par Hiei- au menu principal, avec les cheats activés puis coupés.
+Un bug de Revision, connu depuis des années, et laissé de côté dans la v2.0 : avec deux écrans, le pointeur de Windows
+glisse sur l'autre, et le clic suivant envoie le jeu en arrière-plan. Revision lit la souris directement, sans ramener le
+pointeur au centre, et ne le bloque dans l'écran que de temps en temps. Windows enlève ce blocage à chaque Alt+Tab. Le
+mod le remet maintenant quand il manque, en plein écran seulement, et libère la souris dès que le jeu n'est plus devant.
 
-| Avant : *Invisible* déjà activé, au menu principal | Après |
+Premier test : une demi-heure à la manette avec plusieurs Alt+Tab, sans plantage, et le journal montre que le blocage a
+été remis huit fois. **Reste à le tester à la souris.**
+
+### La mission 1, jouée et rejouée
+
+Hiei- joue le niveau et l'enregistre, puis la vidéo est vérifiée image par image. Il connaît maintenant la mission 1
+par cœur : tout ce qui servira aux autres niveaux se règle donc là.
+
+| Ce qui n'allait pas | Maintenant |
 |---|---|
-| ![La page Cheats, Invisible activé](docs/screenshots/v2.1/cheats-french.jpg) | ![La même page, Invisible désactivé et grisé](docs/screenshots/v2.1/cheats-french-2.0.8.jpg) |
+| Avec *UI Scaling*, les marqueurs étaient énormes | dessinés plus petits |
+| Deux marqueurs proches se recouvraient | les étiquettes s'empilent |
+| Des marqueurs sous le radar, les messages ou la ceinture | ils s'arrêtent à côté |
+| Quelqu'un derrière, en regardant le sol : la flèche indiquait le mauvais côté | calculée avec les angles, comparée au radar |
+| Deux objectifs chez Manderley : deux fois le même marqueur | un seul |
 
-### Les cheats, seulement une fois une partie lancée
+Un deuxième passage, sur toute la mission, en a trouvé d'autres. Corrigé dans le build 2.0.1 :
 
-Pour vérifier les marqueurs rapidement, Hiei- active *Activer les cheats* et *Mode Dieu* depuis le menu principal, lance une
-partie : pas de mode Dieu. C'est normal, mais trompeur : un cheat agit sur le personnage de la carte en cours, et le menu
-principal a le sien, remplacé par un nouveau au lancement d'une partie. Son idée : les bloquer à cet endroit. Au menu
-principal, toute la page reste maintenant sur *Désactivé* et grisée, Armes, Objets et Modif. compris. La première ligne peut
-encore être sélectionnée, juste pour lire pourquoi. *Activer les cheats* est retenu, et revient dans la partie. Build 2.0.17,
-**vérifié par Hiei-**.
+- **Le mauvais étage.** Au QG de l'UNATCO, Anna Navarre avait une croix depuis le Level 2, alors qu'elle est au Level 1,
+  et Manderley aussi depuis l'étage au-dessus de lui. On le voit sur l'image de la partie plus bas : S1, c'est Anna, et sa
+  croix devrait être un triangle. Les étages du QG sont proches, environ 2 mètres entre Manderley et la salle de pause,
+  et le mod en voulait 3. Il comparait aussi le milieu des corps, et Manderley est assis, sur une estrade.
+  Il compare maintenant le sol sous chacun, avec des hauteurs lues dans les sauvegardes de Hiei-. **Vérifié**
+  en retournant au QG : plus d'erreur d'étage.
+- **Une étiquette loin de son icône.** Près du bord droit, ou à côté d'un marqueur hors de vue, une étiquette pouvait se
+  retrouver sous une autre. Ceux qui sont visibles sont maintenant placés en premier.
+- **Par-dessus la roue des armes.** Les marqueurs sont maintenant cachés tant qu'une roue est ouverte.
+- Le menu principal affiche le numéro du build de test, pour être sûr de celui qui est installé.
 
-### Des cheats perdus dans un ascenseur
+**Avec les cartes d'origine aussi.** Hiei- a ensuite joué la mission sur les cartes de 2000 : tous les marqueurs et les
+étages sont justes, avec la même liste. La salle de pause d'Anna y est un étage plus bas, à côté de la salle de réunion, et
+son marqueur suit tout seul.
 
-| Avant l'ascenseur | En haut |
-|---|---|
-| ![Mode Dieu et Invisible sont activés](docs/screenshots/v2.1/cheats-lift-before.jpg) | ![Les deux sont désactivés](docs/screenshots/v2.1/cheats-lift-after.jpg) |
-
-Hiei- prend un ascenseur pendant un test, et ses cheats sont désactivés en haut. Cet ascenseur mène à une autre carte, et le jeu oublie Mode Dieu, Fantôme,
-Invisible et Vue externe à chaque changement de carte. Ils restent maintenant activés jusqu'à ce qu'on les désactive, comme Munitions illimitées
-et Amphibie le faisaient déjà. Build 2.0.42, **vérifié par Hiei-** avec le même ascenseur.
-
-### Des notes sur les images
-
-![La page Images, avec une note écrite sur la photo du chef des terroristes](docs/screenshots/v2.1/image-note-french.jpg)
-
-La page Images du PersOrdinateur permet d'écrire des notes sur les photos, mais elle attend un clic de souris : à la manette,
-Hiei- ne pouvait que passer d'une image à l'autre. Maintenant, X affiche un petit cadre, à déplacer avec la croix ou le stick
-droit, et A écrit la note à cet endroit, avec le clavier virtuel. La croix, à gauche et à droite, passe d'une note à l'autre :
-A la modifie, Y la supprime. Une note laissée vide disparaît.
-
-Build 2.0.18, où Hiei- a écrit celle de l'image, et trouvé deux erreurs. Sans note choisie, A les affiche ou les cache
-toutes : la légende disait toujours « Voir les notes », même pour les cacher, et une fois cachées, le bouton A disparaissait, sans
-moyen de les faire revenir. Corrigé dans le build 2.0.19.
-
-Il a ensuite cherché comment supprimer une note : il fallait d'abord la choisir, et rien ne le disait, alors qu'à la souris la
-dernière s'efface directement. Maintenant, la légende dit comment choisir une note, et Y est toujours là : il supprime la seule
-note de l'image, ou, s'il y en a plusieurs, en choisit d'abord une pour montrer laquelle va partir. Build 2.0.20.
-
-Puis une fausse alerte : pour une deuxième note, le cadre ne bougeait plus. Hiei- utilisait le stick gauche, alors que seuls la
-croix et le stick droit marchaient. Le build 2.0.21 cherchait une autre cause, les touches gardées par la note qui vient d'être
-écrite : il n'en reste qu'un cadre plus grand et une précaution. Mais le stick gauche est le plus naturel pour déplacer quelque
-chose : il marche donc aussi depuis le build 2.0.22, avec lequel il a écrit trois notes
-de suite.
-
-### Les écrans de chapitre en français
+### Savoir où aller, comme dans Human Revolution
 
 | Avant | Après |
 |---|---|
-| ![L'écran de chargement du chapitre I, en anglais](docs/screenshots/v2.1/chapter-english.jpg) | ![Le même en français](docs/screenshots/v2.1/chapter-french.jpg) |
+| ![Le QG de l'UNATCO, sans marqueurs](docs/screenshots/v2.1/markers-off.jpg) | ![Le même endroit, avec les objectifs à l'écran et sur le radar](docs/screenshots/v2.1/markers-on.jpg) |
 
-Une idée de Hiei- : chaque chapitre commence par un écran de chargement, resté en anglais dans un jeu en français. Le titre n'est
-pas un texte, il fait partie de l'image, une pour chacun des 13 chapitres. L'anglais a été effacé et le français dessiné à la
-place, avec les couleurs de chaque titre. Un premier essai utilisait une police ressemblante : Hiei- a trouvé ses lettres
-bizarres et moins lisibles. Ce sont donc maintenant les vraies, découpées dans les 13 titres anglais, avec seulement les accents
-en plus, et la même taille dans tous les chapitres. « Chapitre » est fait avec les lettres de « Chapter », déplacées. Plusieurs
-titres sont des phrases des dialogues : ils restent donc proches de la version française.
+Une idée de Hiei-, qui ne connaît pas le jeu par cœur : les objectifs de *Deus Ex* ne sont que des textes, et rien ne
+montre où ils se trouvent. Dans *Human Revolution*, un marqueur le fait. *Marqueurs d'objectifs* (*Objective markers*),
+sur la deuxième page des Aides de jeu (*Gameplay Assists*), est **désactivé par défaut**, et marche aussi au clavier et à la souris.
 
-Ils sont dans un fichier à part, `DXCChapitresFR.utx` : celui de Revision n'est pas modifié, et un jeu en anglais, ou sans ce
-fichier, garde les écrans d'origine. Build 2.0.23, les deux premiers chapitres vus en jeu. Le fichier lui-même n'est pas encore sur GitHub.
+- **Doré** pour les objectifs principaux (M1, M2...), **bleu** pour les secondaires (S1, S2...), avec la distance en
+  mètres. Les numéros suivent la liste de l'écran Goals, l'objectif le plus récent en premier : ils **peuvent donc
+  changer** en cours de route. Manderley passe de M1 à M3 quand deux nouveaux objectifs arrivent, puis remonte quand ils sont faits.
+- Deux objectifs sur la même personne **ne font qu'un marqueur**, avec le numéro du plus récent : encore Manderley, pour
+  lui faire le rapport et pour le briefing. Un principal et un secondaire restent séparés, puisque leur couleur diffère.
+- Une **croix** au même étage, un **triangle** quand c'est au-dessus ou en dessous.
+- Hors de vue, le marqueur glisse sur un ovale autour du réticule, avec une petite flèche qui dit où tourner. L'ovale
+  a été mesuré sur des captures de Human Revolution.
+- Le radar montre les mêmes icônes.
+- Au choix : *Tous* (*All*), *Principal* (*Primary*) ou *Secondaire* (*Secondary*).
 
-Il n'y a pas de chapitre VII ni XIII : le jeu d'origine saute ces numéros, il ne manque rien.
-
-### L'enfant de Battery Park
-
-Hiei- demande si ses dialogues, au début de la deuxième mission, ont été vérifiés. Pas vraiment : Claude n'en avait vu que
-quelques phrases dans une vidéo, et l'avait confondu avec un autre enfant de la même mission. Tous ses textes ont maintenant été
-comparés avec l'anglais : rien ne manque, et il n'y avait que deux petites fautes à corriger. L'une est dans une réponse de JC à
-choisir, et le mod ne corrigeait pas encore les réponses : il le fait maintenant. Build 2.0.24, *à vérifier*.
-
-### Recharger une arme pleine
-
-En commençant la deuxième mission, Hiei- se demande pourquoi le jeu permet de recharger plusieurs fois sans tirer. Cela vient du
-jeu : il ne regarde jamais ce qui reste dans l'arme. Cela ne coûte pas de munitions, seulement le temps du rechargement, et cela
-n'aide pas à savoir si l'arme est pleine. Une nouvelle option des Aides de jeu, désactivée par défaut comme les autres, l'empêche :
-le bouton ne fait rien, et un message dit que le chargeur est plein. Build 2.0.25, vérifié en jeu à la manette, au clavier et à la
-souris.
-
-En plein combat, Hiei- appuie tout le temps sur B, et le message revient sans arrêt. Il disparaît dans le build 2.0.26, *à
-vérifier* : le bouton ne fait simplement rien, comme dans les autres jeux. Le message, pour mémoire :
-
-![Le pistolet en main, et le message « Chargeur déjà plein »](docs/screenshots/v2.1/reload-full-french.jpg)
-
-![La deuxième page des Aides de jeu, avec la nouvelle option](docs/screenshots/v2.1/gameplay-assists-2-french.jpg)
-
-### Le radar du style Human Revolution, gratuit
-
-Dans les autres styles, l'option Radar donne tout le radar d'un coup. Dans le style Human Revolution, elle ne faisait rien : le radar y est fait
-de sept augmentations, à un point chacune. Hiei-, en plein milieu de sa partie, a remarqué que les premiers points y passent tous : ce style
-était donc plus dur que les autres, sans bonne raison.
-
-L'option y marche maintenant aussi : elle installe les sept augmentations, sonar compris, et **rend les points** déjà dépensés, même dans une partie
-en cours. Désactivée, elle reprend ce qu'elle a donné : impossible de gagner les points deux fois.
-
-**Le premier essai n'a rien fait.** Hiei- avait acheté les sept, et son stock est resté à 3 points au lieu de 10. Ce style range ses augmentations
-dans une classe à lui, organisée autrement : le mod lisait la liste des autres styles, vide ici. Le nom resté sans son espace
-avait la même cause. Corrigé dans le build 2.0.43, **vérifié par Hiei-**, dans sa partie en cours et dans une nouvelle.
-
-### Des fautes dans les dialogues français
-
-Hiei- commence sa partie, en français, et voit des fautes dans l'intro : « un nouvelle ère », « la ville mythique sur la
-Montage »... Il y en a sept, déjà présentes dans les fichiers français du jeu d'origine. « Primary unit » était aussi devenu
-« première équipe », alors que Page parle d'une seule personne. Le mod corrige ces phrases quand elles s'affichent, sans toucher
-aux fichiers de la traduction. Les fautes trouvées pendant la partie pourront s'ajouter à la liste. Au début, seules les
-conversations étaient concernées ; depuis le build 2.0.14, les messages radio et les phrases dites en passant aussi. Build 2.0.9, vu pendant la partie.
-
-### Plus de pluie en français, un bug de Revision
-
-Avant de lancer l'enregistrement, Hiei- active *Effets météo*, revient sur la page : désactivé. En français, le jeu écrit
-« Vrai » et « Faux », et cette ligne cherche le mot « True ». Elle affichait donc toujours Désactivé, et sortir de la page avec
-OK coupait alors la pluie pour de bon.
-
-Toutes les autres options de Revision ont été vérifiées, jusque dans le moteur : elles comprennent les deux. Mais le mod
-faisait lui-même la même erreur à deux endroits : pour le choix de la modification à remplacer au robot médical, à la manette,
-et pour une option de BioMod qui cache le viseur des armes à lunette. Tout est corrigé dans le build 2.0.10. **Météo et robot
-médical vérifiés par Hiei-** (images ci-dessous, en style BioMod), pas encore le viseur.
-
-| Le robot médical demande quelle modification remplacer | C'est fait |
-|---|---|
-| ![Course silencieuse choisie sur le corps, A pour remplacer et B pour annuler](docs/screenshots/v2.1/medbot-replace.jpg) | ![Amplificateur de vitesse installé à sa place](docs/screenshots/v2.1/medbot-replaced.jpg) |
-
-### Une caméra qui boite
-
-*Player Bob*, la caméra qui monte et descend en marchant, s'appelait « Claudication » en français, ce qui veut dire boiter.
-Hiei- s'est demandé ce que c'était. Avec le mod, c'est « Balancement caméra ». Build 2.0.11, vérifié.
-
-![La page Options en français](docs/screenshots/v2.1/options-french.jpg)
-
-### Des dialogues manquants, sur Liberty Island
-
-Pendant sa partie, Hiei- remarque que deux personnages du premier niveau ne disent pas tout en français. Tous les dialogues
-du jeu, près de 2 000 conversations, ont alors été comparés avec l'anglais.
-
-- **La vendeuse d'armes**, à côté de Filben : ses munitions 30.06 à 300 crédits et son conseil d'entrer par l'arrière manquaient.
-  À la fin de sa conversation, dans les cartes d'origine, les textes avaient deux répliques de décalage avec la voix : « Attendez
-  une minute » s'affichait pendant qu'elle disait « I'd give you a break ». Deux répliques, « Merci » et celle sur son frère
-  mort, n'existaient nulle part.
-- **Filben** ne disait pas pourquoi il veut le chef vivant. L'auteur du patch l'avait déjà ajouté pour les cartes de Revision,
-  mais pas pour celles d'origine : c'est sa phrase qui est reprise. La clé était aussi devenue un « code ».
-- **Billy**, le gamin de Battery Park, ne demandait plus à manger. Même chose : la phrase n'était que dans les cartes de Revision.
-
-C'est la seule de tout le jeu dont les textes sont décalés. Comme la même phrase peut être bonne à un endroit et fausse à un
-autre, le mod reconnaît ces répliques au numéro de la voix enregistrée. Build 2.0.12, **vérifié par Hiei-** sur Liberty Island.
-
-Son nom aussi : la traduction appelle « SDF » tous les sans-abri du jeu, alors que l'anglais fait des différences. Elle
-s'appelle maintenant « Vagabonde » (Drifter Woman), les deux Hobo « Vagabond », et les quatre Homeless « Sans-abri ». Les
-autres, appelés simplement Bum, restent « SDF ». Build 2.0.13, vérifié pour elle.
-
-![La vendeuse d'armes de Liberty Island, avec sa phrase entière en français](docs/screenshots/v2.1/dialogue-corrected.jpg)
-
-### Une heure de vidéo
-
-Hiei- finit la mission 1 d'une traite, sur les cartes de Revision, en Moyen, et l'enregistre : une heure, une seule mort, et
-**tous les marqueurs justes** jusqu'au bateau. Il remarque seulement que la secrétaire de Manderley parle bizarrement : son
-« Bienvenue au QG de l'UNATCO » était passé dans la réplique suivante.
-
-| Avant | Après |
-|---|---|
-| ![Janice Reed, première phrase coupée](docs/screenshots/v2.1/janice-before.jpg) | ![La même phrase, entière](docs/screenshots/v2.1/janice-after.jpg) |
-
-La vidéo a ensuite été regardée, une image toutes les dix secondes, et a montré d'autres petites choses :
-
-- Trois fautes de plus dans les dialogues : Paul, le chef des terroristes, et JC devant Anna Navarre.
-- Des messages en anglais, écrits directement dans le code du jeu : « Head shot! », « Distance bonus! » et « You earned »
-  sont maintenant traduits.
-- « XP - Next: », sur l'écran des modifications en style Human Revolution, devient « XP - Suiv.: ». « Prochain » en entier
-  ne tenait pas dans l'onglet.
-- « Piratage rapideMKI » devait retrouver son espace. Hiei- a vu le 31 décembre, avec le build 2.0.39, qu'il manquait toujours :
-  le titre affiché est maintenant corrigé lui-même, dans le build 2.0.40, **vérifié par Hiei-**.
-
-Quelques phrases raccourcies, plus loin dans le jeu, ont aussi été complétées. Build 2.0.14, **vérifié par Hiei-** pour
-la secrétaire, l'écran des modifications et le tir en pleine tête ; les autres seront vus pendant la suite de sa partie.
+**Comment il trouve l'endroit.** Les fichiers du jeu disent quand chaque objectif commence et finit, mais pas où il se
+trouve. Le mod vise un personnage, un objet ou une porte vers une autre carte, pas un point fixe. Un marqueur suit donc
+quelqu'un qui s'en va, et la même liste marche avec les cartes de Revision et avec celles d'origine. Au début, les
+objectifs étaient ajoutés un niveau à la fois ; depuis le build 2.0.16, le mod les connaît tous ([voir plus haut](#toute-lhistoire-dun-coup)).
 
 ## v2.0 : la vue à couvert, le radar, et tout ce qui a commencé depuis la v1.5
 

@@ -8,7 +8,8 @@ Revolution style, and cheats that stay on from one map to the next.*
 [Version française](CHANGELOG-FRENCH.md) · [README](README.md)
 
 History of the DXController port to Deus Ex: Revision, including the dead ends.
-Newest version first; inside a version, in the order things were done.
+Newest version first. In the version in progress, the latest changes come first too; in the
+older ones, things are told in the order they were done.
 
 All code, analysis and fixes in this port were done by Claude (Anthropic's AI assistant).
 Hiei- had the original idea, made suggestions, compiled the script part (UCC on Windows)
@@ -20,111 +21,7 @@ etc. below are his reports.
 Started on December 27, right after the release of v2.0, on the `objective-markers` branch, merged into the main one on December
 28. Nothing here is in a release yet. This part is written along the way, tests included, with what went wrong.
 
-### Where to go, as in Human Revolution
-
-| Before | After |
-|---|---|
-| ![The UNATCO HQ, without markers](docs/screenshots/v2.1/markers-off.jpg) | ![The same place, with the goals on screen and on the radar](docs/screenshots/v2.1/markers-on.jpg) |
-
-An idea of Hiei-'s, who does not know the game by heart: the goals of *Deus Ex* are only texts, and nothing shows
-where they are. In *Human Revolution*, a marker does. *Objective markers*, on the second Gameplay Assists page, is
-**off by default**, and works with the keyboard and mouse too.
-
-- **Gold** for the primary goals (M1, M2...), **blue** for the secondary ones (S1, S2...), with the distance in
-  metres. The numbers follow the list of the Goals screen, the newest goal first, so they **can change** along the way:
-  Manderley goes from M1 to M3 when two new goals arrive, and back up when they are done.
-- Two goals about the same person **become one marker**, with the number of the newest: Manderley again, to report to
-  him and for the briefing. A primary and a secondary goal stay apart, as their colours differ.
-- A **cross** on the same floor, a **triangle** when it is above or below.
-- Out of sight, the marker slides along an oval around the crosshair, with a small arrow telling where to turn. The
-  oval was measured on screenshots of Human Revolution.
-- The radar shows the same icons.
-- *All*, *Primary* only or *Secondary* only.
-
-**How it finds the place.** The game's files say when each goal starts and ends, but not where it is. The mod
-points at a character, an object or a door to another map, not at a fixed spot. So a marker follows someone who
-walks away, and the same list works with the maps of Revision and with the original ones. At first the
-goals were added one level at a time; since the build 2.0.16, the mod knows them all ([see below](#the-whole-story-at-once)).
-
-### Mission 1, played again and again
-
-Hiei- plays the level and records it, then the video is checked picture by picture. He knows mission 1 by heart by
-now, so everything that will serve for the other levels is settled there.
-
-| What went wrong | Now |
-|---|---|
-| With *UI Scaling*, the markers were huge | drawn smaller |
-| Two markers close together covered each other | the labels are stacked |
-| Markers under the radar, the messages or the belt | they stop next to them |
-| Someone behind, while looking at the floor: the arrow pointed the wrong way | computed from the angles, checked against the radar |
-| Two goals about Manderley: twice the same marker | only one |
-
-A second run, on the whole mission, found more. Fixed in the build 2.0.1:
-
-- **The wrong floor.** In the UNATCO HQ, Anna Navarre had a cross from Level 2, though she is on Level 1, and so did
-  Manderley from the floor above him. It can be seen in the picture above: S1 is Anna, and her cross should
-  be a triangle. The floors of the HQ are close together, about 2 metres between Manderley and the break room, and the mod
-  wanted 3. It also compared the middle of the bodies, and Manderley is sitting, on a platform. Now it compares
-  the floor under each one, with heights read in Hiei-'s saves. **Checked** on a new visit of the HQ: no more
-  wrong floor.
-- **A label away from its icon.** Near the right edge, or next to a marker out of sight, a label could end up under
-  another one. Those in sight are now placed first.
-- **Over the weapon wheel.** The markers are now hidden while a wheel is open.
-- The main menu shows the number of the test build, to be sure of which one is installed.
-
-**With the original maps too.** Hiei- then played the mission on the maps of 2000: every marker and floor right, with the
-same list. Anna's break room is one floor lower there, next to the meeting room, and her marker follows by itself.
-
-### The whole story at once
-
-Mission 2 was next, one level at a time as planned. Then Hiei- asked: why not all of them at once? Indeed: what draws and
-follows the markers is the same code everywhere, and each goal has its own line in a list. Waiting for a test between
-two levels only made him wait.
-
-- All **126 goals** of the game now have a target, with the maps of Revision and with the original ones.
-- When a goal is in another map, the marker shows the closest door on the way there, even with several maps to cross.
-  Lifts, boats and helicopters count as doors.
-- When a goal can be done at several places, the closest one is shown: the marker can move as you walk.
-- A script now reads all the maps of the game and says where each marker goes, and what changed since the last time: a
-  correction for one level cannot break another one unnoticed.
-
-No list here of what is marked, not to spoil the story: Hiei- is in the middle of his run. Builds 2.0.15 and 2.0.16. **Only
-mission 1 has been played with the markers.** The others come from the game's files: a marker may still point behind a wall
-or at a closed door. They will be corrected level by level, along his run.
-
-**Mission 1 again, to be sure.** As the code grew a lot, Hiei- played it once more with the build 2.0.17, in twelve minutes with
-the cheats, and recorded it: same markers at the same places as in the night's video, and no slowdown. One looked wrong to him:
-out of the statue, the headquarters are shown on the right, when the way goes round by the left. It is right: a marker shows
-**where** the goal is, not the way to it, as in *Human Revolution*.
-
-**The start of mission 2, Battery Park,** one hour recorded with the build 2.0.25. The markers are right from end to end: the
-barrel, then the person to report to, then the way to the next map, with the triangle up or down when the goal is on another
-floor. The dialogues of this video were all read too. One line corrected by the mod in the conversation was still the wrong one
-in the Conversations page, which keeps the text of the game: the page is now corrected as well, conversations already recorded
-included, checked in game with the build 2.0.29. A missing accent is also corrected.
-
-![The Conversations page in French, with Billy's whole line](docs/screenshots/v2.1/conversations-billy-french.jpg)
-
-**The rest of mission 2, Hell's Kitchen and the warehouse district,** an hour and forty minutes with the build 2.0.26. The markers
-are right again: main and secondary goals together, the way through other maps, the floor above or below. The dialogues seen in
-the video were read, and 13 small French mistakes are corrected. Build 2.0.28, *to be checked*.
-
-**Mission 3, nearly all of it,** in five recordings, close to two and a half hours, with the build 2.0.38. This time, one picture
-every twenty seconds was watched: on all of those in game with a goal to reach, the marker was there, from one map to the next, the floor
-and the distance following his moves. Three more mistakes in the French subtitles (plurals, and a misspelt word), fixed in the build 2.0.39.
-
-**A keypad with no code.** Hiei- lost time on the airfield, in front of a door of the hangar (on Revision's maps only).
-
-![The door of the hangar and its keypad](docs/screenshots/v2.1/hangar-keypad.jpg)
-
-The makers of the map wrote `????` as its code. For the game, that means four random digits: they are written nowhere, and the
-keypad could not be hacked either. He saw three ways out: give it a code that exists, switch it off, or make it hackable. The last one
-was chosen: it takes as many multitools as the other door of the hangar, whose code can be found. Build 2.0.39, **checked by Hiei-** in game.
-
-**The way back, at the end of mission 3.** *(spoiler for mission 3)* With Anna Navarre dead, Hiei- had nothing telling him to go back to the helicopter: the goal about
-Lebedev stayed open, and its marker showed the plane; and if he kills him, it closes, but nothing replaces it. The game has a radio message that closes that goal and gives the helicopter's, but it
-did not play for him. The mod now plays it once out of the plane, and the marker follows. Build 2.0.45, **checked by Hiei-** in both cases, and with Anna alive, where
-the game gives the goal itself and the mod stays out of it.
+### Mission 4, the first part
 
 **The first part of mission 4,** 54 minutes in two recordings, one picture every twenty seconds: the markers are right but for one, from the UNATCO HQ to the two
 computers of the warehouse. Three more mistakes in the French dialogues, one of them made 22 times ("Et bien" for "Eh bien"), corrected in the build 2.0.46.
@@ -132,28 +29,77 @@ computers of the warehouse. Three more mistakes in the French dialogues, one of 
 Hiei- saw what the pictures had not shown: after the talk with Manderley, no marker inside the UNATCO HQ, only once outside. That goal, going to the helipad, is
 used by two missions, and the way out of the HQ was only known for the other one. Build 2.0.47, **checked by Hiei-**.
 
-### An inventory that is less of a puzzle
+### The way back, at the end of mission 3
 
-Hiei- fought with his inventory during the whole second mission, and had to refuse sodas that would have helped him later. *Deus Ex*
-looks for a free space of the right shape, and refuses the item if there is none, even with enough free squares here and there.
-With the mouse, an item can be put down on another one to swap them. With the gamepad, the square only turned red: in a full
-bag, almost nothing could be moved. In the build 2.0.29, checked in game:
+*(spoiler for mission 3)* With Anna Navarre dead, Hiei- had nothing telling him to go back to the helicopter: the goal about
+Lebedev stayed open, and its marker showed the plane; and if he kills him, it closes, but nothing replaces it. The game has a radio message that closes that goal and gives the helicopter's, but it
+did not play for him. The mod now plays it once out of the plane, and the marker follows. Build 2.0.45, **checked by Hiei-** in both cases, and with Anna alive, where
+the game gives the goal itself and the mod stays out of it.
 
-- **Swap:** an item can be put down on others. They go where it was, or to the closest free place.
-- **LT reorganizes** the grid: big items first, small ones in the holes. Nothing moves if it does not free a bigger space, and the
-  belt stays as it is.
-- The D-pad goes on while held when moving an item, and the R-stick click held drops the whole stack.
-- **Automatic tidying**, a new option of Gameplay Assists, off by default: an item that does not fit is taken if reorganizing makes
-  room for it. Tried first on 2,415 made-up bags where the item was refused with enough free squares: 2,412 could take it.
+### The radar of the Human Revolution style, for free
 
-Hiei- then scattered everything on purpose, to test the option: 15 free squares, and an assault rifle that needs a place of 2 x 2.
+In the other styles, the Radar option gives the whole radar at once. In the Human Revolution style, it did nothing: the radar is made of
+seven augmentations, one point each. Hiei-, in the middle of his run, noticed that the first points all go there, so this style was
+harder than the others for no good reason.
 
-| Without the option | With it |
+The option now works there too: it installs the seven augmentations, sonar included, and **gives back the points** already spent on them, in a game
+in progress too. Turned off, it takes away what it gave, so the points cannot be won twice.
+
+**The first try did nothing.** Hiei- had bought all seven, and his stock stayed at 3 points instead of 10. This style keeps its augmentations
+in a class of its own, laid out differently: the mod read the list of the other styles, empty there. The name of an
+augmentation left without its space had the same cause. Corrected in the build 2.0.43, **checked by Hiei-**, in his game in progress and in a new one.
+
+### Cheats lost in a lift
+
+| Before the lift | Upstairs |
 |---|---|
-| ![The scattered inventory](docs/screenshots/v2.1/inventory-before-french.jpg) | ![The inventory after picking everything up](docs/screenshots/v2.1/inventory-after-french.jpg) |
-| ![The assault rifle is refused](docs/screenshots/v2.1/inventory-refused-french.jpg) | Not only the assault rifle: the sniper rifle, the sawed-off shotgun, the crossbow and a beer fit too |
+| ![God Mode and Invisible are on](docs/screenshots/v2.1/cheats-lift-before.jpg) | ![Both are off](docs/screenshots/v2.1/cheats-lift-after.jpg) |
 
-![The second page of Gameplay Assists in French, now with six options](docs/screenshots/v2.1/gameplay-assists-2-tidying-french.jpg)
+Hiei- takes a lift while testing, and his cheats are off upstairs. That lift leads to another map, and the game forgets God Mode, Ghost, Invisible
+and Behind View each time the map changes. They now stay on until they are turned off, as Unlimited Ammo and Amphibious already
+did. Build 2.0.42, **checked by Hiei-** with the same lift.
+
+### A keypad with no code
+
+Hiei- lost time on the airfield, in front of a door of the hangar (on Revision's maps only).
+
+![The door of the hangar and its keypad](docs/screenshots/v2.1/hangar-keypad.jpg)
+
+The makers of the map wrote `????` as its code. For the game, that means four random digits: they are written nowhere, and the
+keypad could not be hacked either. He saw three ways out: give it a code that exists, switch it off, or make it hackable. The last one
+was chosen: it takes as many multitools as the other door of the hangar, whose code can be found. Build 2.0.39, **checked by Hiei-** in game.
+
+### Mission 3, played on Revision's maps
+
+**Mission 3, nearly all of it,** in five recordings, close to two and a half hours, with the build 2.0.38. This time, one picture
+every twenty seconds was watched: on all of those in game with a goal to reach, the marker was there, from one map to the next, the floor
+and the distance following his moves. Three more mistakes in the French subtitles (plurals, and a misspelt word), fixed in the build 2.0.39.
+
+### 509 sodas
+
+With the bag full, Hiei- wondered how many sodas fit in one square: 10, and the game refuses the 11th even with free squares. No
+technical reason, only a number in each item. His first idea was 99, then a doubt: are there even 99 medkits in the game? The maps
+were counted, on the floor and in the crates, without what people carry:
+
+| | The game's limit | Revision's maps | Original maps |
+|---|---|---|---|
+| Medkits | 15 | 111 | 66 |
+| Multitools | 20 | 150 | 128 |
+| Lockpicks | 20 | 74 | 55 |
+| Bioelectric cells | 30 | 186 | 125 |
+| Sodas | 10 | **509** | 198 |
+| Forties | 10 | 341 | 177 |
+
+So *Stacks of 99*, a new option, **off by default**: *Food* (with the drinks, and the cigarettes up to 50) or *All*. Turned off with 40
+sodas, they stay, and the game takes no more until there are fewer than 10. Build 2.0.35, first test
+in game: 99 soy foods in one square, and the 100th refused.
+
+Two achievements ask to carry the maximum: *Infiltrator* (lockpicks and multitools) and *Ready for Action* (medkits and bioelectric
+cells). The game compares with the limit, so *All* asked for 99 of each, when the maps only have 74 lockpicks. The mod now gives them
+at the usual numbers, 20 and 20, 15 and 30, through the game's own function: still not after cheats (idea of Hiei-, build 2.0.38, *not
+tested yet*).
+
+![The bigger inventory in French, with 99 soy foods in one square](docs/screenshots/v2.1/stack-99-french.jpg)
 
 ### 56 squares instead of 30
 
@@ -197,41 +143,216 @@ there were too many items, but the menu said *Off* with 56 squares in front of h
 now decides: made with the big inventory, it turns the option back on, and only the player turns it off (build 2.0.37, checked
 in game).
 
-### 509 sodas
+### An inventory that is less of a puzzle
 
-With the bag full, Hiei- wondered how many sodas fit in one square: 10, and the game refuses the 11th even with free squares. No
-technical reason, only a number in each item. His first idea was 99, then a doubt: are there even 99 medkits in the game? The maps
-were counted, on the floor and in the crates, without what people carry:
+Hiei- fought with his inventory during the whole second mission, and had to refuse sodas that would have helped him later. *Deus Ex*
+looks for a free space of the right shape, and refuses the item if there is none, even with enough free squares here and there.
+With the mouse, an item can be put down on another one to swap them. With the gamepad, the square only turned red: in a full
+bag, almost nothing could be moved. In the build 2.0.29, checked in game:
 
-| | The game's limit | Revision's maps | Original maps |
-|---|---|---|---|
-| Medkits | 15 | 111 | 66 |
-| Multitools | 20 | 150 | 128 |
-| Lockpicks | 20 | 74 | 55 |
-| Bioelectric cells | 30 | 186 | 125 |
-| Sodas | 10 | **509** | 198 |
-| Forties | 10 | 341 | 177 |
+- **Swap:** an item can be put down on others. They go where it was, or to the closest free place.
+- **LT reorganizes** the grid: big items first, small ones in the holes. Nothing moves if it does not free a bigger space, and the
+  belt stays as it is.
+- The D-pad goes on while held when moving an item, and the R-stick click held drops the whole stack.
+- **Automatic tidying**, a new option of Gameplay Assists, off by default: an item that does not fit is taken if reorganizing makes
+  room for it. Tried first on 2,415 made-up bags where the item was refused with enough free squares: 2,412 could take it.
 
-So *Stacks of 99*, a new option, **off by default**: *Food* (with the drinks, and the cigarettes up to 50) or *All*. Turned off with 40
-sodas, they stay, and the game takes no more until there are fewer than 10. Build 2.0.35, first test
-in game: 99 soy foods in one square, and the 100th refused.
+Hiei- then scattered everything on purpose, to test the option: 15 free squares, and an assault rifle that needs a place of 2 x 2.
 
-Two achievements ask to carry the maximum: *Infiltrator* (lockpicks and multitools) and *Ready for Action* (medkits and bioelectric
-cells). The game compares with the limit, so *All* asked for 99 of each, when the maps only have 74 lockpicks. The mod now gives them
-at the usual numbers, 20 and 20, 15 and 30, through the game's own function: still not after cheats (idea of Hiei-, build 2.0.38, *not
-tested yet*).
+| Without the option | With it |
+|---|---|
+| ![The scattered inventory](docs/screenshots/v2.1/inventory-before-french.jpg) | ![The inventory after picking everything up](docs/screenshots/v2.1/inventory-after-french.jpg) |
+| ![The assault rifle is refused](docs/screenshots/v2.1/inventory-refused-french.jpg) | Not only the assault rifle: the sniper rifle, the sawed-off shotgun, the crossbow and a beer fit too |
 
-![The bigger inventory in French, with 99 soy foods in one square](docs/screenshots/v2.1/stack-99-french.jpg)
+![The second page of Gameplay Assists in French, now with six options](docs/screenshots/v2.1/gameplay-assists-2-tidying-french.jpg)
 
-### The mouse with two monitors
+### Mission 2, played on Revision's maps
 
-A bug of Revision, known for years, and left alone in v2.0: with two monitors, the Windows pointer slips onto the other
-one, and the next click sends the game to the background. Revision reads the mouse directly, without bringing the pointer
-back to the middle, and only locks it to the screen now and then. Windows removes that lock at each Alt+Tab. The mod now
-puts it back when it is missing, in full screen only, and frees the mouse as soon as the game is no longer in front.
+**The rest of mission 2, Hell's Kitchen and the warehouse district,** an hour and forty minutes with the build 2.0.26. The markers
+are right again: main and secondary goals together, the way through other maps, the floor above or below. The dialogues seen in
+the video were read, and 13 small French mistakes are corrected. Build 2.0.28, *to be checked*.
 
-First test: half an hour with the gamepad and several Alt+Tab, no crash, and the log shows the lock put back eight
-times. **Still to be tested with a mouse.**
+**The start of mission 2, Battery Park,** one hour recorded with the build 2.0.25. The markers are right from end to end: the
+barrel, then the person to report to, then the way to the next map, with the triangle up or down when the goal is on another
+floor. The dialogues of this video were all read too. One line corrected by the mod in the conversation was still the wrong one
+in the Conversations page, which keeps the text of the game: the page is now corrected as well, conversations already recorded
+included, checked in game with the build 2.0.29. A missing accent is also corrected.
+
+![The Conversations page in French, with Billy's whole line](docs/screenshots/v2.1/conversations-billy-french.jpg)
+
+### Reloading a full weapon
+
+While starting the second mission, Hiei- wonders why the game lets you reload again and again without firing. It is the game
+itself: it never looks at what is left in the weapon. It costs no ammo, only the time of the reload, and it is no help to know
+whether the weapon is full. A new option of Gameplay Assists, off by default like the others, stops it: the button does nothing,
+and a message says that the weapon is full. Build 2.0.25, checked in game with the gamepad, the keyboard and the mouse.
+
+In a real fight, Hiei- presses B all the time, and the message keeps coming back. It is gone in the build 2.0.26, *to be
+checked*: the button simply does nothing, as in other games. The message, for the record:
+
+![The pistol in hand, and the message that it is already fully loaded, in French](docs/screenshots/v2.1/reload-full-french.jpg)
+
+![The second page of Gameplay Assists in French, with the new option](docs/screenshots/v2.1/gameplay-assists-2-french.jpg)
+
+### The boy of Battery Park
+
+Hiei- asks if his dialogues, at the start of the second mission, had been checked. Not really: Claude had only seen a few of his
+lines in a video, and had mixed him up with another boy of the same mission. All his texts have now been compared with the English
+ones: nothing is missing, and only two small mistakes are corrected. One of them is in an answer of JC to choose, and the mod did
+not correct the answers yet: it does now. Build 2.0.24, *to be checked*.
+
+### The chapter screens in French
+
+| Before | After |
+|---|---|
+| ![The loading screen of chapter I, in English](docs/screenshots/v2.1/chapter-english.jpg) | ![The same one in French](docs/screenshots/v2.1/chapter-french.jpg) |
+
+An idea of Hiei-'s: each chapter starts with a loading screen, still in English in a French game. The title is not a text but
+part of the picture, one for each of the 13 chapters. The English was erased and the French drawn in its place, in the colours of each
+title. A first try used a similar font: Hiei- found its letters odd and harder to read. So they are now the real ones, cut out
+of the 13 English titles, with only the accents added, and the same size in every chapter. "Chapitre" is made of the letters of
+"Chapter", moved around. Several titles are quotes from the dialogues, so they stay close to the French ones.
+
+They are in a file of their own, `DXCChapitresFR.utx`: Revision's is not changed, and a game in English, or without this file,
+keeps the original screens. Build 2.0.23, the first two chapters seen in game. The file itself is not on GitHub yet.
+
+There is no chapter VII or XIII: the original game skips these numbers, nothing is missing.
+
+### Notes on the images
+
+![The Images page, with a note written on the picture of the terrorist commander](docs/screenshots/v2.1/image-note-french.jpg)
+
+The Images page of the datavault lets you write notes on the pictures, but it waits for a click of the mouse: with the gamepad,
+Hiei- could only go from one image to the next. Now X shows a small frame, moved with the D-pad or the right stick, and A writes
+the note there, with the virtual keyboard. D-pad left and right goes through the notes already there: A edits, Y deletes. A
+note left empty goes away.
+
+Build 2.0.18, where Hiei- wrote the one above, and found two mistakes. With no note selected, A shows or hides them all: the
+legend always said "Show notes", even to hide them, and once hidden, A was gone, with no way to bring them back. Fixed in the
+build 2.0.19.
+
+Then he looked for a way to delete a note: it had to be selected first, and nothing said so, when the mouse can delete the last
+one right away. Now the legend says how to choose a note, and Y is always there: it deletes the only note of the image, or, with
+several, selects one first to show which one is going away. Build 2.0.20.
+
+Then a false alarm: for a second note, the frame no longer moved. Hiei- was using the left stick, when only the D-pad and the right
+stick worked. The build 2.0.21 had gone after another cause, the keys kept by the note just written, and only leaves a larger
+frame and a precaution. But the left stick is the natural one to move something, so it works too since the build 2.0.22,
+with which he wrote three notes in a row.
+
+### Cheats, only once a game is started
+
+To check the markers quickly, Hiei- turns on *Enable cheats* and *God mode* from the title screen, starts a game: no God mode.
+Normal, but misleading: a cheat acts on the player of the current map, and the title screen has its own, replaced by a new
+one when a game starts. His idea: block them there. On the title screen, the whole page now stays *Off* and greyed out, Weapons,
+Items and Augs included. The first row can still be selected, only to read why. *Enable cheats* is remembered, and comes back in
+the game. Build 2.0.17, **checked by Hiei-**.
+
+### The whole story at once
+
+Mission 2 was next, one level at a time as planned. Then Hiei- asked: why not all of them at once? Indeed: what draws and
+follows the markers is the same code everywhere, and each goal has its own line in a list. Waiting for a test between
+two levels only made him wait.
+
+- All **126 goals** of the game now have a target, with the maps of Revision and with the original ones.
+- When a goal is in another map, the marker shows the closest door on the way there, even with several maps to cross.
+  Lifts, boats and helicopters count as doors.
+- When a goal can be done at several places, the closest one is shown: the marker can move as you walk.
+- A script now reads all the maps of the game and says where each marker goes, and what changed since the last time: a
+  correction for one level cannot break another one unnoticed.
+
+No list here of what is marked, not to spoil the story: Hiei- is in the middle of his run. Builds 2.0.15 and 2.0.16. **Only
+mission 1 has been played with the markers.** The others come from the game's files: a marker may still point behind a wall
+or at a closed door. They will be corrected level by level, along his run.
+
+**Mission 1 again, to be sure.** As the code grew a lot, Hiei- played it once more with the build 2.0.17, in twelve minutes with
+the cheats, and recorded it: same markers at the same places as in the night's video, and no slowdown. One looked wrong to him:
+out of the statue, the headquarters are shown on the right, when the way goes round by the left. It is right: a marker shows
+**where** the goal is, not the way to it, as in *Human Revolution*.
+
+### One hour of video
+
+Hiei- finishes mission 1 in one go, on the maps of Revision, on Medium, and records it: one hour, a single death, and **every
+marker right** up to the boat. He only notices that Manderley's secretary talks strangely in French: her "Welcome to UNATCO
+HQ" had moved into her next line.
+
+| Before | After |
+|---|---|
+| ![Janice Reed, first line cut](docs/screenshots/v2.1/janice-before.jpg) | ![The same line, whole](docs/screenshots/v2.1/janice-after.jpg) |
+
+The video was then watched, one picture every ten seconds, and showed other small things:
+
+- Three more mistakes in the French dialogues: Paul, the terrorist commander, and JC in front of Anna Navarre.
+- Messages in English whatever the language, written in the game's own code: "Head shot!", "Distance bonus!" and "You
+  earned" are now translated.
+- "XP - Next:", on the augmentations screen of the Human Revolution style, becomes "XP - Suiv.:". The whole word did not
+  fit in the tab.
+- A missing space in the French name of an augmentation. On December 31, with the build 2.0.39, Hiei- saw that it was still
+  missing: the title on screen is now corrected itself, in the build 2.0.40, **checked by Hiei-**.
+
+A few shortened French lines, later in the game, were completed too. Build 2.0.14, **checked by Hiei-** for the secretary,
+the augmentations screen and the head shot; the others will be seen during the rest of his run.
+
+### Missing dialogues, on Liberty Island
+
+During his run, Hiei- notices that two people of the first level do not say everything in French. All the dialogues of the
+game, nearly 2,000 conversations, were then compared with the English ones.
+
+- **The arms dealer**, next to Filben: her 30.06 ammo for 300 credits and her advice, going in from the back, were missing.
+  At the end of her conversation, the texts were two lines late on the voice with the original maps: "Attendez une minute" was
+  shown while she said "I'd give you a break". Two lines, "Thanks" and the one about her dead brother, were nowhere.
+- **Filben** did not say why he needs the commander alive. The author of the patch had already added it for the maps of
+  Revision, but not for the original ones: his sentence is used. The key also was a "code".
+- **Billy**, the boy of Battery Park, did not ask for food any more. Same thing: the sentence was in the maps of Revision only.
+
+She is the only one of the whole game whose texts are shifted. As the same sentence can be right at one place and wrong at
+another, the mod recognizes these lines by the number of the recorded voice. Build 2.0.12, **checked by Hiei-** on Liberty Island.
+
+Her name, too: the French translation calls all the homeless people of the game "SDF", when the English version makes a
+difference. She is now "Vagabonde" (Drifter Woman), the two Hobos are "Vagabond", and the four Homeless ones "Sans-abri". The
+others, simply called Bum, stay "SDF". Build 2.0.13, checked for her.
+
+![The arms dealer of Liberty Island, with her whole line in French](docs/screenshots/v2.1/dialogue-corrected.jpg)
+
+### A limping camera
+
+*Player Bob*, the camera going up and down while walking, was called "Claudication" in French, which means limping. Hiei-
+wondered what it was. With the mod, it is "Balancement caméra". Build 2.0.11, checked.
+
+![The Options page in French](docs/screenshots/v2.1/options-french.jpg)
+
+### No more rain in French, a bug of Revision
+
+Before pressing record, Hiei- turns *Weather Effects* on, comes back to the page: off. In French, the game writes "Vrai" and
+"Faux" for true and false, and this row looks for the word "True". It always showed Off, and leaving the page with OK then
+turned the rain off for real.
+
+All the other options of Revision were checked, down to the engine: they understand both words. But the mod itself made the
+same mistake twice: for the choice of the augmentation to replace at the medical bot, with the gamepad, and for a BioMod option
+which hides the crosshair of scoped weapons. All fixed in the build 2.0.10. **Weather and medical
+bot checked by Hiei-** (pictures below, in the BioMod style), the crosshair not yet.
+
+| The medical bot asks which augmentation to replace | Replaced |
+|---|---|
+| ![Run Silent selected on the body, with A to replace and B to cancel](docs/screenshots/v2.1/medbot-replace.jpg) | ![Speed Enhancement installed in its place](docs/screenshots/v2.1/medbot-replaced.jpg) |
+
+### Mistakes in the French dialogues
+
+Hiei- starts his run of the game, in French, and sees mistakes in the intro: "un nouvelle ère", "la ville mythique sur la
+Montage" (the City on the Hill had become an editing room)... Seven of them, already in the French files of the original
+game. "Primary unit" had also become "première équipe", a team, when Page means one person. The mod corrects these lines when
+they are shown, without touching the files of the translation. Mistakes found during the run can be added to the list. At first,
+only the conversations were covered; since the build 2.0.14, so are the radio messages and the lines said in passing. Build 2.0.9, seen during the run.
+
+### Invisible, without the cheat
+
+On the title screen, Hiei- turned *Enable cheats* off, then on again: *Invisible* was already on (first picture). It was not the cheat. On the title screen and in the cutscenes, the game itself hides the player from
+everyone, and the row of the Cheats page shows the player's real state. It is now off and greyed out there. Build 2.0.8,
+checked by Hiei- on the title screen, with the cheats on and off.
+
+| Before: *Invisible* already on, on the title screen | After |
+|---|---|
+| ![The Cheats page, Invisible on](docs/screenshots/v2.1/cheats-french.jpg) | ![The same page, Invisible off and greyed out](docs/screenshots/v2.1/cheats-french-2.0.8.jpg) |
 
 ### The mod in French
 
@@ -264,180 +385,70 @@ only the training is left to try.
 the icon of the other (*to be checked*). And the game now writes its log after a change of maps alone, or of New Vision,
 not only after a change of style: checked.
 
-### Invisible, without the cheat
+### The mouse with two monitors
 
-On the title screen, Hiei- turned *Enable cheats* off, then on again: *Invisible* was already on (first picture). It was not the cheat. On the title screen and in the cutscenes, the game itself hides the player from
-everyone, and the row of the Cheats page shows the player's real state. It is now off and greyed out there. Build 2.0.8,
-checked by Hiei- on the title screen, with the cheats on and off.
+A bug of Revision, known for years, and left alone in v2.0: with two monitors, the Windows pointer slips onto the other
+one, and the next click sends the game to the background. Revision reads the mouse directly, without bringing the pointer
+back to the middle, and only locks it to the screen now and then. Windows removes that lock at each Alt+Tab. The mod now
+puts it back when it is missing, in full screen only, and frees the mouse as soon as the game is no longer in front.
 
-| Before: *Invisible* already on, on the title screen | After |
+First test: half an hour with the gamepad and several Alt+Tab, no crash, and the log shows the lock put back eight
+times. **Still to be tested with a mouse.**
+
+### Mission 1, played again and again
+
+Hiei- plays the level and records it, then the video is checked picture by picture. He knows mission 1 by heart by
+now, so everything that will serve for the other levels is settled there.
+
+| What went wrong | Now |
 |---|---|
-| ![The Cheats page, Invisible on](docs/screenshots/v2.1/cheats-french.jpg) | ![The same page, Invisible off and greyed out](docs/screenshots/v2.1/cheats-french-2.0.8.jpg) |
+| With *UI Scaling*, the markers were huge | drawn smaller |
+| Two markers close together covered each other | the labels are stacked |
+| Markers under the radar, the messages or the belt | they stop next to them |
+| Someone behind, while looking at the floor: the arrow pointed the wrong way | computed from the angles, checked against the radar |
+| Two goals about Manderley: twice the same marker | only one |
 
-### Cheats, only once a game is started
+A second run, on the whole mission, found more. Fixed in the build 2.0.1:
 
-To check the markers quickly, Hiei- turns on *Enable cheats* and *God mode* from the title screen, starts a game: no God mode.
-Normal, but misleading: a cheat acts on the player of the current map, and the title screen has its own, replaced by a new
-one when a game starts. His idea: block them there. On the title screen, the whole page now stays *Off* and greyed out, Weapons,
-Items and Augs included. The first row can still be selected, only to read why. *Enable cheats* is remembered, and comes back in
-the game. Build 2.0.17, **checked by Hiei-**.
+- **The wrong floor.** In the UNATCO HQ, Anna Navarre had a cross from Level 2, though she is on Level 1, and so did
+  Manderley from the floor above him. It can be seen in the picture of the part below: S1 is Anna, and her cross should
+  be a triangle. The floors of the HQ are close together, about 2 metres between Manderley and the break room, and the mod
+  wanted 3. It also compared the middle of the bodies, and Manderley is sitting, on a platform. Now it compares
+  the floor under each one, with heights read in Hiei-'s saves. **Checked** on a new visit of the HQ: no more
+  wrong floor.
+- **A label away from its icon.** Near the right edge, or next to a marker out of sight, a label could end up under
+  another one. Those in sight are now placed first.
+- **Over the weapon wheel.** The markers are now hidden while a wheel is open.
+- The main menu shows the number of the test build, to be sure of which one is installed.
 
-### Cheats lost in a lift
+**With the original maps too.** Hiei- then played the mission on the maps of 2000: every marker and floor right, with the
+same list. Anna's break room is one floor lower there, next to the meeting room, and her marker follows by itself.
 
-| Before the lift | Upstairs |
-|---|---|
-| ![God Mode and Invisible are on](docs/screenshots/v2.1/cheats-lift-before.jpg) | ![Both are off](docs/screenshots/v2.1/cheats-lift-after.jpg) |
-
-Hiei- takes a lift while testing, and his cheats are off upstairs. That lift leads to another map, and the game forgets God Mode, Ghost, Invisible
-and Behind View each time the map changes. They now stay on until they are turned off, as Unlimited Ammo and Amphibious already
-did. Build 2.0.42, **checked by Hiei-** with the same lift.
-
-### Notes on the images
-
-![The Images page, with a note written on the picture of the terrorist commander](docs/screenshots/v2.1/image-note-french.jpg)
-
-The Images page of the datavault lets you write notes on the pictures, but it waits for a click of the mouse: with the gamepad,
-Hiei- could only go from one image to the next. Now X shows a small frame, moved with the D-pad or the right stick, and A writes
-the note there, with the virtual keyboard. D-pad left and right goes through the notes already there: A edits, Y deletes. A
-note left empty goes away.
-
-Build 2.0.18, where Hiei- wrote the one above, and found two mistakes. With no note selected, A shows or hides them all: the
-legend always said "Show notes", even to hide them, and once hidden, A was gone, with no way to bring them back. Fixed in the
-build 2.0.19.
-
-Then he looked for a way to delete a note: it had to be selected first, and nothing said so, when the mouse can delete the last
-one right away. Now the legend says how to choose a note, and Y is always there: it deletes the only note of the image, or, with
-several, selects one first to show which one is going away. Build 2.0.20.
-
-Then a false alarm: for a second note, the frame no longer moved. Hiei- was using the left stick, when only the D-pad and the right
-stick worked. The build 2.0.21 had gone after another cause, the keys kept by the note just written, and only leaves a larger
-frame and a precaution. But the left stick is the natural one to move something, so it works too since the build 2.0.22,
-with which he wrote three notes in a row.
-
-### The chapter screens in French
+### Where to go, as in Human Revolution
 
 | Before | After |
 |---|---|
-| ![The loading screen of chapter I, in English](docs/screenshots/v2.1/chapter-english.jpg) | ![The same one in French](docs/screenshots/v2.1/chapter-french.jpg) |
+| ![The UNATCO HQ, without markers](docs/screenshots/v2.1/markers-off.jpg) | ![The same place, with the goals on screen and on the radar](docs/screenshots/v2.1/markers-on.jpg) |
 
-An idea of Hiei-'s: each chapter starts with a loading screen, still in English in a French game. The title is not a text but
-part of the picture, one for each of the 13 chapters. The English was erased and the French drawn in its place, in the colours of each
-title. A first try used a similar font: Hiei- found its letters odd and harder to read. So they are now the real ones, cut out
-of the 13 English titles, with only the accents added, and the same size in every chapter. "Chapitre" is made of the letters of
-"Chapter", moved around. Several titles are quotes from the dialogues, so they stay close to the French ones.
+An idea of Hiei-'s, who does not know the game by heart: the goals of *Deus Ex* are only texts, and nothing shows
+where they are. In *Human Revolution*, a marker does. *Objective markers*, on the second Gameplay Assists page, is
+**off by default**, and works with the keyboard and mouse too.
 
-They are in a file of their own, `DXCChapitresFR.utx`: Revision's is not changed, and a game in English, or without this file,
-keeps the original screens. Build 2.0.23, the first two chapters seen in game. The file itself is not on GitHub yet.
+- **Gold** for the primary goals (M1, M2...), **blue** for the secondary ones (S1, S2...), with the distance in
+  metres. The numbers follow the list of the Goals screen, the newest goal first, so they **can change** along the way:
+  Manderley goes from M1 to M3 when two new goals arrive, and back up when they are done.
+- Two goals about the same person **become one marker**, with the number of the newest: Manderley again, to report to
+  him and for the briefing. A primary and a secondary goal stay apart, as their colours differ.
+- A **cross** on the same floor, a **triangle** when it is above or below.
+- Out of sight, the marker slides along an oval around the crosshair, with a small arrow telling where to turn. The
+  oval was measured on screenshots of Human Revolution.
+- The radar shows the same icons.
+- *All*, *Primary* only or *Secondary* only.
 
-There is no chapter VII or XIII: the original game skips these numbers, nothing is missing.
-
-### The boy of Battery Park
-
-Hiei- asks if his dialogues, at the start of the second mission, had been checked. Not really: Claude had only seen a few of his
-lines in a video, and had mixed him up with another boy of the same mission. All his texts have now been compared with the English
-ones: nothing is missing, and only two small mistakes are corrected. One of them is in an answer of JC to choose, and the mod did
-not correct the answers yet: it does now. Build 2.0.24, *to be checked*.
-
-### Reloading a full weapon
-
-While starting the second mission, Hiei- wonders why the game lets you reload again and again without firing. It is the game
-itself: it never looks at what is left in the weapon. It costs no ammo, only the time of the reload, and it is no help to know
-whether the weapon is full. A new option of Gameplay Assists, off by default like the others, stops it: the button does nothing,
-and a message says that the weapon is full. Build 2.0.25, checked in game with the gamepad, the keyboard and the mouse.
-
-In a real fight, Hiei- presses B all the time, and the message keeps coming back. It is gone in the build 2.0.26, *to be
-checked*: the button simply does nothing, as in other games. The message, for the record:
-
-![The pistol in hand, and the message that it is already fully loaded, in French](docs/screenshots/v2.1/reload-full-french.jpg)
-
-![The second page of Gameplay Assists in French, with the new option](docs/screenshots/v2.1/gameplay-assists-2-french.jpg)
-
-### The radar of the Human Revolution style, for free
-
-In the other styles, the Radar option gives the whole radar at once. In the Human Revolution style, it did nothing: the radar is made of
-seven augmentations, one point each. Hiei-, in the middle of his run, noticed that the first points all go there, so this style was
-harder than the others for no good reason.
-
-The option now works there too: it installs the seven augmentations, sonar included, and **gives back the points** already spent on them, in a game
-in progress too. Turned off, it takes away what it gave, so the points cannot be won twice.
-
-**The first try did nothing.** Hiei- had bought all seven, and his stock stayed at 3 points instead of 10. This style keeps its augmentations
-in a class of its own, laid out differently: the mod read the list of the other styles, empty there. The name of an
-augmentation left without its space had the same cause. Corrected in the build 2.0.43, **checked by Hiei-**, in his game in progress and in a new one.
-
-### Mistakes in the French dialogues
-
-Hiei- starts his run of the game, in French, and sees mistakes in the intro: "un nouvelle ère", "la ville mythique sur la
-Montage" (the City on the Hill had become an editing room)... Seven of them, already in the French files of the original
-game. "Primary unit" had also become "première équipe", a team, when Page means one person. The mod corrects these lines when
-they are shown, without touching the files of the translation. Mistakes found during the run can be added to the list. At first,
-only the conversations were covered; since the build 2.0.14, so are the radio messages and the lines said in passing. Build 2.0.9, seen during the run.
-
-### No more rain in French, a bug of Revision
-
-Before pressing record, Hiei- turns *Weather Effects* on, comes back to the page: off. In French, the game writes "Vrai" and
-"Faux" for true and false, and this row looks for the word "True". It always showed Off, and leaving the page with OK then
-turned the rain off for real.
-
-All the other options of Revision were checked, down to the engine: they understand both words. But the mod itself made the
-same mistake twice: for the choice of the augmentation to replace at the medical bot, with the gamepad, and for a BioMod option
-which hides the crosshair of scoped weapons. All fixed in the build 2.0.10. **Weather and medical
-bot checked by Hiei-** (pictures below, in the BioMod style), the crosshair not yet.
-
-| The medical bot asks which augmentation to replace | Replaced |
-|---|---|
-| ![Run Silent selected on the body, with A to replace and B to cancel](docs/screenshots/v2.1/medbot-replace.jpg) | ![Speed Enhancement installed in its place](docs/screenshots/v2.1/medbot-replaced.jpg) |
-
-### A limping camera
-
-*Player Bob*, the camera going up and down while walking, was called "Claudication" in French, which means limping. Hiei-
-wondered what it was. With the mod, it is "Balancement caméra". Build 2.0.11, checked.
-
-![The Options page in French](docs/screenshots/v2.1/options-french.jpg)
-
-### Missing dialogues, on Liberty Island
-
-During his run, Hiei- notices that two people of the first level do not say everything in French. All the dialogues of the
-game, nearly 2,000 conversations, were then compared with the English ones.
-
-- **The arms dealer**, next to Filben: her 30.06 ammo for 300 credits and her advice, going in from the back, were missing.
-  At the end of her conversation, the texts were two lines late on the voice with the original maps: "Attendez une minute" was
-  shown while she said "I'd give you a break". Two lines, "Thanks" and the one about her dead brother, were nowhere.
-- **Filben** did not say why he needs the commander alive. The author of the patch had already added it for the maps of
-  Revision, but not for the original ones: his sentence is used. The key also was a "code".
-- **Billy**, the boy of Battery Park, did not ask for food any more. Same thing: the sentence was in the maps of Revision only.
-
-She is the only one of the whole game whose texts are shifted. As the same sentence can be right at one place and wrong at
-another, the mod recognizes these lines by the number of the recorded voice. Build 2.0.12, **checked by Hiei-** on Liberty Island.
-
-Her name, too: the French translation calls all the homeless people of the game "SDF", when the English version makes a
-difference. She is now "Vagabonde" (Drifter Woman), the two Hobos are "Vagabond", and the four Homeless ones "Sans-abri". The
-others, simply called Bum, stay "SDF". Build 2.0.13, checked for her.
-
-![The arms dealer of Liberty Island, with her whole line in French](docs/screenshots/v2.1/dialogue-corrected.jpg)
-
-### One hour of video
-
-Hiei- finishes mission 1 in one go, on the maps of Revision, on Medium, and records it: one hour, a single death, and **every
-marker right** up to the boat. He only notices that Manderley's secretary talks strangely in French: her "Welcome to UNATCO
-HQ" had moved into her next line.
-
-| Before | After |
-|---|---|
-| ![Janice Reed, first line cut](docs/screenshots/v2.1/janice-before.jpg) | ![The same line, whole](docs/screenshots/v2.1/janice-after.jpg) |
-
-The video was then watched, one picture every ten seconds, and showed other small things:
-
-- Three more mistakes in the French dialogues: Paul, the terrorist commander, and JC in front of Anna Navarre.
-- Messages in English whatever the language, written in the game's own code: "Head shot!", "Distance bonus!" and "You
-  earned" are now translated.
-- "XP - Next:", on the augmentations screen of the Human Revolution style, becomes "XP - Suiv.:". The whole word did not
-  fit in the tab.
-- A missing space in the French name of an augmentation. On December 31, with the build 2.0.39, Hiei- saw that it was still
-  missing: the title on screen is now corrected itself, in the build 2.0.40, **checked by Hiei-**.
-
-A few shortened French lines, later in the game, were completed too. Build 2.0.14, **checked by Hiei-** for the secretary,
-the augmentations screen and the head shot; the others will be seen during the rest of his run.
+**How it finds the place.** The game's files say when each goal starts and ends, but not where it is. The mod
+points at a character, an object or a door to another map, not at a fixed spot. So a marker follows someone who
+walks away, and the same list works with the maps of Revision and with the original ones. At first the
+goals were added one level at a time; since the build 2.0.16, the mod knows them all ([see above](#the-whole-story-at-once)).
 
 ## v2.0: third-person cover, radar, and everything since v1.5 finished
 
