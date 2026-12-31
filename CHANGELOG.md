@@ -121,8 +121,8 @@ keypad could not be hacked either. He saw three ways out: give it a code that ex
 was chosen: it takes as many multitools as the other door of the hangar, whose code can be found. Build 2.0.39, **checked by Hiei-** in game.
 
 **The way back, at the end of mission 3.** *(spoiler for mission 3)* With Anna Navarre dead, Hiei- had nothing telling him to go back to the helicopter: the goal about
-Lebedev stayed open, and its marker showed the plane. The game has a radio message that closes that goal and gives the helicopter's, but it
-did not play for him. The mod now plays it once out of the plane, and the marker follows. Build 2.0.44, *to be checked*.
+Lebedev stayed open, and its marker showed the plane; and if he kills him, it closes, but nothing replaces it. The game has a radio message that closes that goal and gives the helicopter's, but it
+did not play for him. The mod now plays it once out of the plane, and the marker follows. Build 2.0.45, *to be checked*.
 
 ### An inventory that is less of a puzzle
 

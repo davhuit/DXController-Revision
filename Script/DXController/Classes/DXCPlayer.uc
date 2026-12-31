@@ -594,12 +594,12 @@ function string GetDisplayName(Actor actor, optional bool bUseFamiliar)
 }
 
 // End of mission 3. With Anna Navarre dead, the game can forget to say that the helicopter is
-// waiting: the goal about Lebedev stays open, whatever became of him. Once out of the plane, play
-// the game's own message, made for that: it closes that goal and adds the helicopter's.
+// waiting: the goal about Lebedev stays open if he lives, or closes without a new one if the player
+// kills him. Once out of the plane, play the game's own message, made for that: it closes that goal
+// and adds the helicopter's.
 function GiveHelicopterGoal()
 {
     local DeusExLevelInfo info;
-    local DeusExGoal goal;
 
     if ((flagBase == None) || !flagBase.GetBool('AnnaNavarre_Dead')
         || !(flagBase.GetBool('MeetLebedev_Played') || flagBase.GetBool('JuanLebedev_Dead')))
@@ -607,8 +607,7 @@ function GiveHelicopterGoal()
     info = GetLevelInfo();
     if ((info == None) || !((info.mapName ~= "03_NYC_Hangar") || (info.mapName ~= "03_NYC_Airfield")))
         return;
-    goal = FindGoal('AssassinateLebedev');
-    if ((goal == None) || goal.IsCompleted() || (FindGoal('GoToHelicopter') != None))
+    if (FindGoal('GoToHelicopter') != None)
         return;
     if (!IsInState('Conversation') && !IsInState('Interpolating') && !IsInState('Paralyzed'))
         StartDataLinkTransmission("dl_gochopper");
