@@ -131,8 +131,11 @@ Lebedev restait ouvert, et son marqueur montrait l'avion ; et s'il le tue, il se
 il ne s'est pas joué chez lui. Le mod le lance maintenant à la sortie de l'avion, et le marqueur suit. Build 2.0.45, **vérifié par Hiei-** dans les deux cas, et avec Anna vivante, où
 le jeu donne l'objectif lui-même et le mod ne s'en mêle pas.
 
-**La première partie de la mission 4,** 54 minutes en deux enregistrements, une image toutes les vingt secondes : les marqueurs sont bons, du QG de l'UNATCO
+**La première partie de la mission 4,** 54 minutes en deux enregistrements, une image toutes les vingt secondes : les marqueurs sont bons sauf un, du QG de l'UNATCO
 aux deux ordinateurs de l'entrepôt. Trois fautes de plus dans les dialogues français, dont une faite 22 fois (« Et bien » pour « Eh bien »), corrigées dans le build 2.0.46.
+
+Hiei- a vu ce que les images n'avaient pas montré : après la discussion avec Manderley, aucun marqueur dans le QG de l'UNATCO, seulement une fois dehors. Cet
+objectif, aller à l'héliport, sert dans deux missions, et la sortie du QG n'était connue que pour l'autre. Build 2.0.47, *à vérifier*.
 
 ### Un inventaire qui n'est plus un casse-tête
 

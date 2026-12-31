@@ -126,8 +126,11 @@ Lebedev stayed open, and its marker showed the plane; and if he kills him, it cl
 did not play for him. The mod now plays it once out of the plane, and the marker follows. Build 2.0.45, **checked by Hiei-** in both cases, and with Anna alive, where
 the game gives the goal itself and the mod stays out of it.
 
-**The first part of mission 4,** 54 minutes in two recordings, one picture every twenty seconds: the markers are right, from the UNATCO HQ to the two
+**The first part of mission 4,** 54 minutes in two recordings, one picture every twenty seconds: the markers are right but for one, from the UNATCO HQ to the two
 computers of the warehouse. Three more mistakes in the French dialogues, one of them made 22 times ("Et bien" for "Eh bien"), corrected in the build 2.0.46.
+
+Hiei- saw what the pictures had not shown: after the talk with Manderley, no marker inside the UNATCO HQ, only once outside. That goal, going to the helipad, is
+used by two missions, and the way out of the HQ was only known for the other one. Build 2.0.47, *to be checked*.
 
 ### An inventory that is less of a puzzle
 

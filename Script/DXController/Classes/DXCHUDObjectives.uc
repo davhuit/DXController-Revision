@@ -268,7 +268,9 @@ function bool FindLaterSpot(name goalName, out vector spot)
         case 'FindAnnasKillprhase':     // written this way in the game
             return Way("05_NYC_UNATCOHQ<05_NYC_UNATCOMJ12lab", spot) || AtKillphrase(spot);
         case 'GoToHelipad':
-            return Way("05_NYC_UNATCOIsland<05_NYC_UNATCOHQ<05_NYC_UNATCOMJ12lab", spot) || AtJock(spot);
+            // Also the way to Jock in mission 4, once Manderley has spoken.
+            return Way("05_NYC_UNATCOIsland<05_NYC_UNATCOHQ<05_NYC_UNATCOMJ12lab", spot)
+                || Way("04_NYC_UNATCOIsland<04_NYC_UNATCOHQ", spot) || AtJock(spot);
     }
     return FindHongKongSpot(goalName, spot) || FindLastSpot(goalName, spot);
 }
