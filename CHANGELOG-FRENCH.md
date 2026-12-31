@@ -112,6 +112,11 @@ marqueurs sont encore bons : objectifs principal et secondaires en même temps, 
 au-dessus ou en dessous. Les dialogues vus dans la vidéo ont été relus, et 13 petites fautes de français sont corrigées. Build
 2.0.28, *à vérifier*.
 
+**La mission 3, presque entière,** en cinq enregistrements, près de deux heures et demie, avec le build 2.0.38. Cette fois,
+une image toutes les vingt secondes a été regardée : sur toutes celles en jeu où il y avait un objectif, le marqueur était là, d'une
+carte à l'autre, l'étage et la distance suivant ses déplacements. Trois fautes de plus dans les sous-titres français (des pluriels, et « Sécessioniste »),
+corrigées dans le build 2.0.39.
+
 ### Un inventaire qui n'est plus un casse-tête
 
 Hiei- s'est battu avec son inventaire pendant toute la deuxième mission, et a dû refuser des sodas qui l'auraient bien aidé

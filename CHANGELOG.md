@@ -108,6 +108,10 @@ included, checked in game with the build 2.0.29. A missing accent is also correc
 are right again: main and secondary goals together, the way through other maps, the floor above or below. The dialogues seen in
 the video were read, and 13 small French mistakes are corrected. Build 2.0.28, *to be checked*.
 
+**Mission 3, nearly all of it,** in five recordings, close to two and a half hours, with the build 2.0.38. This time, one picture
+every twenty seconds was watched: on all of those in game with a goal to reach, the marker was there, from one map to the next, the floor
+and the distance following his moves. Three more mistakes in the French subtitles (plurals, and a misspelt word), fixed in the build 2.0.39.
+
 ### An inventory that is less of a puzzle
 
 Hiei- fought with his inventory during the whole second mission, and had to refuse sodas that would have helped him later. *Deus Ex*
