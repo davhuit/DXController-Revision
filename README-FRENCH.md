@@ -347,7 +347,7 @@ ou l'autre :
 
 | Page 1 | Page 2 |
 |---|---|
-| ![La première page des Aides de jeu, ici avec presque tout activé](docs/screenshots/v2.1/gameplay-assists-french.jpg) | ![La deuxième page : ce qui va dans l'inventaire, et les marqueurs d'objectifs](docs/screenshots/v2.1/gameplay-assists-2-french.jpg) |
+| ![La première page des Aides de jeu, ici avec presque tout activé](docs/screenshots/v2.1/gameplay-assists-french.jpg) | ![La deuxième page : l'inventaire, les marqueurs d'objectifs et la cape](docs/screenshots/v2.1/gameplay-assists-2-cloak-french.jpg) |
 
 | Option | Effet |
 |---|---|
