@@ -357,7 +357,11 @@ de sept augmentations, à un point chacune. Hiei-, en plein milieu de sa partie,
 était donc plus dur que les autres, sans bonne raison.
 
 L'option y marche maintenant aussi : elle installe les sept augmentations, sonar compris, et **rend les points** déjà dépensés, même dans une partie
-en cours. Désactivée, elle reprend ce qu'elle a donné : impossible de gagner les points deux fois. Build 2.0.41, *à vérifier*.
+en cours. Désactivée, elle reprend ce qu'elle a donné : impossible de gagner les points deux fois.
+
+**Le premier essai n'a rien fait.** Hiei- avait acheté les sept, et son stock est resté à 3 points au lieu de 10. Ce style range ses augmentations
+dans une classe à lui, organisée autrement : le mod lisait la liste des autres styles, vide ici. Le nom resté sans son espace
+avait la même cause. Corrigé dans le build 2.0.43, *à vérifier*.
 
 ### Des fautes dans les dialogues français
 

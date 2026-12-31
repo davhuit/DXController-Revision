@@ -7,7 +7,6 @@ class MenuChoice_Radar extends MenuUIChoiceEnum;
 
 const VALUE_OFF  = 0;
 const VALUE_ON   = 1;
-const VALUE_AUGS = 2;
 
 const MODE_OFF = 0;             // see GameplaySettings
 const MODE_ON  = 3;
@@ -30,8 +29,6 @@ function LoadSetting()
         helpText = augHelp;
     if (IsOn())
         SetValue(VALUE_ON);
-    else if (HasOwnRadar())
-        SetValue(VALUE_AUGS);
     else
         SetValue(VALUE_OFF);
 }
@@ -62,7 +59,6 @@ defaultproperties
 {
     enumText(0)="Off"
     enumText(1)="On"
-    enumText(2)="With augs"
     actionText="Radar"
     augHelp="On: all the radar augmentations are installed, for free, and the points you spent on them are given back. Off: only those you buy."
     helpText="Those you have spotted or who are after you, on your floor. Grey: calm, orange: searching, red: attacking, green: ally."

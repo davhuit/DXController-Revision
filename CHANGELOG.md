@@ -345,7 +345,11 @@ seven augmentations, one point each. Hiei-, in the middle of his run, noticed th
 harder than the others for no good reason.
 
 The option now works there too: it installs the seven augmentations, sonar included, and **gives back the points** already spent on them, in a game
-in progress too. Turned off, it takes away what it gave, so the points cannot be won twice. Build 2.0.41, *to be checked*.
+in progress too. Turned off, it takes away what it gave, so the points cannot be won twice.
+
+**The first try did nothing.** Hiei- had bought all seven, and his stock stayed at 3 points instead of 10. This style keeps its augmentations
+in a class of its own, laid out differently: the mod read the list of the other styles, empty there. The name of an
+augmentation left without its space had the same cause. Corrected in the build 2.0.43, *to be checked*.
 
 ### Mistakes in the French dialogues
 

@@ -457,10 +457,9 @@ actionText="Soins rapides"
 helpText="Manette seulement. Roue des armes ouverte, X utilise un médikit et Y une cellule bio-électrique, sans lâcher votre arme."
 
 [MenuChoice_Radar]
-augHelp="Activé : toutes les modifications radar sont installées, gratuitement, et les points que vous y aviez mis vous sont rendus. Avec modif. : seulement celles que vous achetez."
+augHelp="Activé : toutes les modifications radar sont installées, gratuitement, et les points que vous y aviez mis vous sont rendus. Désactivé : seulement celles que vous achetez."
 enumText[0]="Désactivé"
 enumText[1]="Activé"
-enumText[2]="Avec modif."
 actionText="Radar"
 helpText="Ceux que vous avez repérés ou qui vous cherchent, à votre étage. Gris : calme, orange : cherche, rouge : attaque, vert : allié."
 

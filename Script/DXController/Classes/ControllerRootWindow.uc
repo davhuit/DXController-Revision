@@ -880,8 +880,9 @@ function TranslateScreenTitles(PersonaScreenBaseWindow screen)
         return;
 
     player = DeusExPlayer(parentPawn);
-    if ((player != None) && (player.AugmentationSystem != None))
-        for (aug = player.AugmentationSystem.FirstAug; aug != None; aug = aug.next)
+    // Not through AugmentationSystem.FirstAug: see DXCPlayer.SyncRadarAugs.
+    if (player != None)
+        foreach player.AllActors(Class'Augmentation', aug)
         {
             text = class'DXCConWindowActive'.static.FixLine(aug.AugmentationName);
             if (text != aug.AugmentationName)

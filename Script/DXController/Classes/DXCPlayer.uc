@@ -652,25 +652,31 @@ function int RadarBit(Augmentation aug)
 
 // The Radar option in the Human Revolution style: all the radar augmentations are installed, as
 // the other styles have the radar without paying for it. Those the player had bought are paid
-// back, once. RadarGiven is what comes from the option: taken away when it is turned off. Paid
+// back, once. That style keeps its augmentations in a class of its own, laid out differently:
+// FirstAug must not be read there, only FindAugmentation called. The maps also hold leftovers of
+// former players, with the same names. RadarGiven is what comes from the option: taken away when it is turned off. Paid
 // back ones are among them, so turning it off and on again never gives points.
 function SyncRadarAugs()
 {
-    local Augmentation aug;
-    local int bit, points;
+    local Augmentation other, aug;
+    local int bit, seen, points;
     local bool bOn, bRemoved;
 
     if ((AugmentationSystem == None) || (Level.NetMode != NM_Standalone)
         || !Class'DXCHUDRadarDisplay'.static.HasOwnRadar(Self))
         return;
     bOn = Class'MenuChoice_Radar'.static.IsOn();
-    if (!bOn && (RadarGiven == 0))
+    if ((!bOn && (RadarGiven == 0)) || (bOn && (RadarGiven == 127)))
         return;
-    for (aug = AugmentationSystem.FirstAug; aug != None; aug = aug.next)
+    foreach AllActors(Class'Augmentation', other)
     {
-        bit = RadarBit(aug);
-        if (bit == 0)
+        bit = RadarBit(other);
+        if ((bit == 0) || ((seen & bit) != 0))
             continue;
+        aug = AugmentationSystem.FindAugmentation(other.Class);
+        if (aug == None)
+            continue;
+        seen = seen | bit;
         if (bOn)
         {
             if (!aug.bHasIt)
