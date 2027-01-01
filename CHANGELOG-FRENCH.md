@@ -24,7 +24,7 @@ principale le 28 décembre. Rien de tout cela n'est encore dans une release. Cet
 
 Dans le jeu, quand l'énergie est vide, toutes les modifications s'arrêtent, et il faut utiliser une cellule à la main, même avec dix dans le sac : en plein combat, sous
 cape, c'est le pire moment. L'idée de Hiei- : tant qu'il reste des cellules, la recharge devrait se faire toute seule. Nouvelle option, **Cellules auto** (*Aides de jeu*,
-deuxième page, désactivée par défaut) : une seule cellule à la fois, quand l'énergie est presque à zéro, et seulement si quelque chose en consomme. Build 2.0.51. **Vérifié par Hiei-** dans le métro, sous cape : une cellule utilisée, 25 points rendus, la cape toujours active (image en haut de cette page).
+deuxième page, désactivée par défaut) : une seule cellule à la fois, quand l'énergie est presque à zéro, et seulement si quelque chose en consomme. Build 2.0.51. **Vérifié par Hiei-** dans le métro, sous cape : une cellule utilisée, 25 points rendus, la cape toujours active (image en haut de cette page). Modifications éteintes, aucune cellule ne part.
 
 ![La deuxième page des Aides de jeu, maintenant pleine, avec la nouvelle option en bas](docs/screenshots/v2.1/gameplay-assists-2-cells-french.jpg)
 
