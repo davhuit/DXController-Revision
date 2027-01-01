@@ -25,7 +25,7 @@ principale le 28 décembre. Rien de tout cela n'est encore dans une release. Cet
 En essayant le nouveau QG avec les cheats, Hiei- est resté bloqué devant une porte vitrée, en bas des marches. Ce n'est pas un bug de Revision : elle est automatique, et le cheat Invisible cache
 le joueur à tout, même aux déclencheurs du jeu. Des événements de l'histoire pouvaient être ratés de la même façon. Avec le mod, ils le remarquent à nouveau, et les gardes toujours pas.
 
-Dans le build 2.0.56, la porte restait fermée quand même. La raison probable : une sauvegarde garde la liste des événements que son joueur écoute, et la sienne datait d'avant cette correction. Le build 2.0.57 met cette liste à jour, encore à vérifier en jeu.
+Dans le build 2.0.56, la porte restait fermée quand même. La raison : une sauvegarde garde la liste des événements que son joueur écoute, et la sienne datait d'avant cette correction. Le build 2.0.57 met cette liste à jour : avec la même sauvegarde, la porte s'ouvre. **Vérifié par Hiei-**.
 
 ### Revision 2.0, « Echelon »
 

@@ -25,7 +25,7 @@ Started on December 27, right after the release of v2.0, on the `objective-marke
 Trying the new headquarters with the cheats on, Hiei- was stuck in front of a glass door at the bottom of the stairs. Not a bug of Revision's: it is automatic, and the Invisible cheat hides
 the player from everything, the game's triggers included. Events of the story could be missed the same way. With the mod, they now notice him again, and the guards still do not.
 
-In build 2.0.56, the door stayed shut all the same. The likely reason: a save keeps the list of the events its player listens to, and his was made before this correction. Build 2.0.57 updates that list, still to be checked in the game.
+In build 2.0.56, the door stayed shut all the same. The reason: a save keeps the list of the events its player listens to, and his was made before this correction. Build 2.0.57 updates that list: with the same save, the door opens. **Checked by Hiei-**.
 
 ### Revision 2.0, "Echelon"
 
