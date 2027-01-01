@@ -20,6 +20,11 @@ etc. below are his reports.
 Started on December 27, right after the release of v2.0, on the `objective-markers` branch, merged into the main one on December
 28. Nothing here is in a release yet. This part is written along the way, tests included, with what went wrong.
 
+### A door that did not open for an invisible man
+
+Trying the new headquarters with the cheats on, Hiei- was stuck in front of a glass door at the bottom of the stairs. Not a bug of Revision's: it is automatic, and the Invisible cheat hides
+the player from everything, the game's triggers included. Events of the story could be missed the same way. With the mod, they now notice him again, and the guards still do not. Build 2.0.56, still to be checked in the game.
+
 ### Revision 2.0, "Echelon"
 
 Revision was updated to 2.0 on January 1st, in the middle of Hiei-'s run, with new maps for the training, Liberty Island and the UNATCO headquarters. Compared

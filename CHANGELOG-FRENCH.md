@@ -20,6 +20,11 @@ clavier AZERTY français) ; les « plante », « ça marche », etc. ci-dessous 
 Commencée le 27 décembre, juste après la sortie de la v2.0, sur la branche `objective-markers`, fusionnée dans la
 principale le 28 décembre. Rien de tout cela n'est encore dans une release. Cette partie s'écrit au fur et à mesure, tests compris, avec ce qui n'a pas marché.
 
+### Une porte qui ne s'ouvrait pas pour un homme invisible
+
+En essayant le nouveau QG avec les cheats, Hiei- est resté bloqué devant une porte vitrée, en bas des marches. Ce n'est pas un bug de Revision : elle est automatique, et le cheat Invisible cache
+le joueur à tout, même aux déclencheurs du jeu. Des événements de l'histoire pouvaient être ratés de la même façon. Avec le mod, ils le remarquent à nouveau, et les gardes toujours pas. Build 2.0.56, encore à vérifier en jeu.
+
 ### Revision 2.0, « Echelon »
 
 Revision est passé en 2.0 le 1er janvier, en plein milieu du run de Hiei-, avec de nouvelles cartes pour l'entraînement, Liberty Island et le QG de l'UNATCO. Comparé

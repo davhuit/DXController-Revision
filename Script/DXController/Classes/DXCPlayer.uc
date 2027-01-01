@@ -650,6 +650,41 @@ function NoteCheats()
         bKeptBehind = bBehindView;
 }
 
+// The Invisible cheat also hides the player from the game's triggers: automatic doors stayed shut, and
+// events of the story did not start. Call those it stopped again, as if he could be detected, for
+// the time of that call only: nobody sees him. Not the ones that do not look at it: they have already worked.
+event Touch(Actor Other)
+{
+    Super.Touch(Other);
+    if (IsIgnoredBy(Trigger(Other)))
+    {
+        bDetectable = True;
+        if (Trigger(Other).IsRelevant(Self))
+            Other.Touch(Self);
+        bDetectable = False;
+    }
+}
+
+event UnTouch(Actor Other)
+{
+    Super.UnTouch(Other);
+    if (IsIgnoredBy(Trigger(Other)))
+    {
+        bDetectable = True;
+        if (Trigger(Other).IsRelevant(Self))
+            Other.UnTouch(Self);
+        bDetectable = False;
+    }
+}
+
+function bool IsIgnoredBy(Trigger T)
+{
+    return (T != None) && !bDetectable && bCheatsEnabled && (Level.NetMode == NM_Standalone)
+        && (IsInState('PlayerWalking') || IsInState('PlayerSwimming') || IsInState('PlayerFlying'))
+        && !T.IsA('DataLinkTrigger') && !T.IsA('ConversationTrigger')
+        && !T.IsA('LaserTrigger') && !T.IsA('BeamTrigger');
+}
+
 // The seven radar augmentations of the Human Revolution style, one bit each. That style's classes
 // do not exist in the others: only their names here. 0: not one of them.
 function int RadarBit(Augmentation aug)
