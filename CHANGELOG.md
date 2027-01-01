@@ -20,6 +20,12 @@ etc. below are his reports.
 Started on December 27, right after the release of v2.0, on the `objective-markers` branch, merged into the main one on December
 28. Nothing here is in a release yet. This part is written along the way, tests included, with what went wrong.
 
+### A helicopter without a goal, again
+
+*(spoiler for mission 2)* Once the generator is destroyed, Alex says on the radio that a helicopter is waiting on the roof, and closes the goal. No other replaces it: seen by Hiei-, back in mission 2
+for the Echelon maps. Not new: the message is the same in the original game. In build 2.0.58, the mod adds the missing goal, and its marker shows the roof, or the way back to the warehouse.
+Checked in the files for the Revision maps and for the original ones, like the goal of mission 3 below; the test in the game comes next.
+
 ### A door that did not open for an invisible man
 
 Trying the new headquarters with the cheats on, Hiei- was stuck in front of a glass door at the bottom of the stairs. Not a bug of Revision's: it is automatic, and the Invisible cheat hides

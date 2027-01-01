@@ -183,6 +183,7 @@ var travel bool bKeptGod, bKeptGhost, bKeptInvisible, bKeptBehind;
 var transient int KeptChecks;
 var travel int RadarGiven;              // see SyncRadarAugs
 var localized string RadarRefundText;
+var localized string RoofGoalText;      // see GiveRoofGoal
 var travel byte BagSlots[64];
 
 // --- Stacks of 99 (GameplaySettings.StackMode, off by default) ---------------
@@ -594,6 +595,28 @@ function string GetDisplayName(Actor actor, optional bool bUseFamiliar)
     return Super.GetDisplayName(actor, bUseFamiliar);
 }
 
+// End of mission 2. Once the generator is destroyed, Alex says on the radio that a helicopter is
+// waiting on the roof, and closes the goal, but the game gives no other. Add it. A name of its own:
+// GoToHelicopter is the one of mission 3. The game clears the goals when the next mission starts.
+function GiveRoofGoal()
+{
+    local DeusExLevelInfo info;
+    local DeusExGoal goal;
+
+    info = GetLevelInfo();
+    if ((info == None) || (info.missionNumber != 2) || (FindGoal('GoToWarehouseRoof') != None))
+        return;
+    goal = FindGoal('DestroyGenerator');
+    if (((goal == None) || !goal.IsCompleted())
+        && ((flagBase == None) || !flagBase.GetBool('DL_Pickup_Played')))
+        return;
+    if (IsInState('Conversation') || IsInState('Interpolating') || IsInState('Paralyzed'))
+        return;
+    goal = AddGoal('GoToWarehouseRoof', True);
+    if (goal != None)
+        goal.SetText(RoofGoalText);
+}
+
 // End of mission 3. With Anna Navarre dead, the game can forget to say that the helicopter is
 // waiting: the goal about Lebedev stays open if he lives, or closes without a new one if the player
 // kills him. Once out of the plane, play the game's own message, made for that: it closes that goal
@@ -889,6 +912,7 @@ function UpdateRotation(float DeltaTime, float maxPitch)
             Enable('Touch');
             Enable('UnTouch');
         }
+        GiveRoofGoal();
         GiveHelicopterGoal();
     }
     if (!bHangarKeypadDone)
@@ -2843,5 +2867,6 @@ exec function BackHitDebug()
 defaultproperties
 {
     RadarRefundText="Points spent on the radar, given back: "
+    RoofGoalText="Take the helicopter on the roof of the NSF warehouse, back to UNATCO headquarters."
     StrictRefusedString="You refuse the %s. To change this, go to Settings > Revision > Item Refusal."
 }

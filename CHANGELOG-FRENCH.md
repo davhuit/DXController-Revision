@@ -20,6 +20,12 @@ clavier AZERTY français) ; les « plante », « ça marche », etc. ci-dessous 
 Commencée le 27 décembre, juste après la sortie de la v2.0, sur la branche `objective-markers`, fusionnée dans la
 principale le 28 décembre. Rien de tout cela n'est encore dans une release. Cette partie s'écrit au fur et à mesure, tests compris, avec ce qui n'a pas marché.
 
+### Encore un hélicoptère sans objectif
+
+*(spoiler de la mission 2)* Une fois le générateur détruit, Alex annonce à la radio qu'un hélicoptère attend sur le toit, et ferme l'objectif. Aucun autre ne le remplace : vu par Hiei-, revenu en mission 2
+pour les cartes Echelon. Ce n'est pas nouveau : le message est le même dans le jeu d'origine. Dans le build 2.0.58, le mod ajoute l'objectif manquant, et son marqueur montre le toit, ou le chemin de l'entrepôt.
+Vérifié dans les fichiers pour les cartes de Revision et pour celles d'origine, comme l'objectif de la mission 3 plus bas ; le test en jeu vient ensuite.
+
 ### Une porte qui ne s'ouvrait pas pour un homme invisible
 
 En essayant le nouveau QG avec les cheats, Hiei- est resté bloqué devant une porte vitrée, en bas des marches. Ce n'est pas un bug de Revision : elle est automatique, et le cheat Invisible cache

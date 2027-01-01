@@ -185,6 +185,10 @@ function bool FindSpot(name goalName, out vector spot)
             // at its foot until it blows up, are at the same place in all the maps.
             return AtTag(Class'CrateExplosiveSmall', 'BlowGenerator', spot, True)
                 || AtExit("02_NYC_Warehouse", spot) || AtStreet(spot);
+        case 'GoToWarehouseRoof':       // added by the mod: DXCPlayer.GiveRoofGoal
+            // The roof last: the original Battery Park has an exit to the island too.
+            return AtExit("02_NYC_Warehouse", spot) || AtStreet(spot)
+                || AtDoor("03_NYC_UNATCOIsland", spot);
         case 'InterviewLocals':
             return AtPawn('JordanShea', spot) || AtBindName("ClinicOlderBum", spot)
                 || AtExit("02_NYC_Bar", spot, "02_NYC_FreeClinic") || AtStreet(spot);

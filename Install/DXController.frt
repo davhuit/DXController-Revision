@@ -206,6 +206,7 @@ ControllerButtonName="Manette"
 AutoSaveButtonName="Sauvegarde auto"
 
 [DXCPlayer]
+RoofGoalText="Prenez l'hélicoptère sur le toit de l'entrepôt des NSF pour rentrer au QG de l'UNATCO."
 RadarRefundText="Points dépensés dans le radar, rendus : "
 nameOf[0]="Mole"
 nameShown[0]="Vagabonde"
