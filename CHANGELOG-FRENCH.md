@@ -20,6 +20,11 @@ clavier AZERTY français) ; les « plante », « ça marche », etc. ci-dessous 
 Commencée le 27 décembre, juste après la sortie de la v2.0, sur la branche `objective-markers`, fusionnée dans la
 principale le 28 décembre. Rien de tout cela n'est encore dans une release. Cette partie s'écrit au fur et à mesure, tests compris, avec ce qui n'a pas marché.
 
+### Les marqueurs sur les cartes d'origine
+
+Jusqu'ici, les marqueurs sur les cartes du jeu d'origine n'avaient été vérifiés que dans les fichiers. Hiei- y a commencé une partie, en style Biomod, avec les cheats : **les missions 1 et 2 sont bonnes**.
+Les suivantes viendront au rythme de son run principal, une mission à la fois.
+
 ### Encore un hélicoptère sans objectif
 
 *(spoiler de la mission 2)* Une fois le générateur détruit, Alex annonce à la radio qu'un hélicoptère attend sur le toit, et ferme l'objectif. Aucun autre ne le remplace : vu par Hiei-, revenu en mission 2

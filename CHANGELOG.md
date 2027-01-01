@@ -20,6 +20,11 @@ etc. below are his reports.
 Started on December 27, right after the release of v2.0, on the `objective-markers` branch, merged into the main one on December
 28. Nothing here is in a release yet. This part is written along the way, tests included, with what went wrong.
 
+### The markers on the original maps
+
+Until now, the markers on the maps of the original game had only been checked in the files. Hiei- started a game on them, in the Biomod style, with the cheats: **missions 1 and 2 are right**.
+The next ones will follow his main run, one mission at a time.
+
 ### A helicopter without a goal, again
 
 *(spoiler for mission 2)* Once the generator is destroyed, Alex says on the radio that a helicopter is waiting on the roof, and closes the goal. No other replaces it: seen by Hiei-, back in mission 2
