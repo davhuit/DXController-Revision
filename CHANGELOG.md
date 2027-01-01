@@ -24,7 +24,7 @@ Started on December 27, right after the release of v2.0, on the `objective-marke
 
 *(spoiler for mission 2)* Once the generator is destroyed, Alex says on the radio that a helicopter is waiting on the roof, and closes the goal. No other replaces it: seen by Hiei-, back in mission 2
 for the Echelon maps. Not new: the message is the same in the original game. In build 2.0.58, the mod adds the missing goal, and its marker shows the roof, or the way back to the warehouse.
-Checked in the files for the Revision maps and for the original ones, like the goal of mission 3 below; the test in the game comes next.
+Checked in the files for the Revision maps and for the original ones, like the goal of mission 3 below. **Checked in the game by Hiei-** on the Revision maps.
 
 ### A door that did not open for an invisible man
 

@@ -24,7 +24,7 @@ principale le 28 décembre. Rien de tout cela n'est encore dans une release. Cet
 
 *(spoiler de la mission 2)* Une fois le générateur détruit, Alex annonce à la radio qu'un hélicoptère attend sur le toit, et ferme l'objectif. Aucun autre ne le remplace : vu par Hiei-, revenu en mission 2
 pour les cartes Echelon. Ce n'est pas nouveau : le message est le même dans le jeu d'origine. Dans le build 2.0.58, le mod ajoute l'objectif manquant, et son marqueur montre le toit, ou le chemin de l'entrepôt.
-Vérifié dans les fichiers pour les cartes de Revision et pour celles d'origine, comme l'objectif de la mission 3 plus bas ; le test en jeu vient ensuite.
+Vérifié dans les fichiers pour les cartes de Revision et pour celles d'origine, comme l'objectif de la mission 3 plus bas. **Vérifié en jeu par Hiei-** sur les cartes de Revision.
 
 ### Une porte qui ne s'ouvrait pas pour un homme invisible
 
