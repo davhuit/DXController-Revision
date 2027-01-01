@@ -75,6 +75,10 @@ var config int StackMode;
 // DXCPlayer.LoseEnemies. Keyboard and mouse too.
 var config bool CloakEscape;
 
+// Energy almost gone: a bioelectric cell is used, see DXCPlayer.MaintainEnergy. Keyboard and
+// mouse too.
+var config bool AutoCell;
+
 // See DXCHUDRadarDisplay. 0: off, 3: on. In the Human Revolution style, on installs all
 // its radar augmentations, see DXCPlayer.SyncRadarAugs. 1 and 2: on and off, from the first versions.
 var config int RadarMode;
@@ -87,7 +91,7 @@ var config int ObjectiveMode;
 // DXCPlayer.UpdateRotation turns them on again.
 var config bool CheatsEnabled;
 
-// Restore Defaults, from either page: the nineteen options. Not the cheats, which are not on
+// Restore Defaults, from either page: the twenty options. Not the cheats, which are not on
 // these pages.
 static function ResetAll()
 {
@@ -110,6 +114,7 @@ static function ResetAll()
     Default.StackMode = 0;
     Default.ObjectiveMode = 0;
     Default.CloakEscape = False;
+    Default.AutoCell = False;
     StaticSaveConfig();
 }
 
@@ -133,6 +138,7 @@ defaultproperties
     StackMode=0
     ObjectiveMode=0
     CloakEscape=False
+    AutoCell=False
     RadarMode=0
     CheatsEnabled=False
 }

@@ -189,6 +189,7 @@ var travel byte BagSlots[64];
 const BigStack   = 99;
 const SmokeStack = 50;          // cigarettes: the game remembers the picture of each pack, up to 50
 var transient float NextStackCheck;
+var transient float LastCellTime;              // see MaintainEnergy
 var transient bool bHangarKeypadDone;          // see FixHangarKeypad
 var transient bool bToolsFull, bHealFull;       // see CheckFullStacks
 
@@ -668,6 +669,26 @@ function int RadarBit(Augmentation aug)
     if (aug.IsA('AugRadarSight'))
         return 64;
     return 0;
+}
+
+// GameplaySettings.AutoCell: at zero, the game turns all the augmentations off, whatever the number
+// of cells in the inventory. Just before, one is used, as by hand. Only while something is using
+// the energy: nothing happens with the augmentations off. LastCellTime: never two at once.
+function MaintainEnergy(float deltaTime)
+{
+    local float before;
+
+    before = Energy;
+    Super.MaintainEnergy(deltaTime);
+    if (!Class'GameplaySettings'.Default.AutoCell || (Level.NetMode != NM_Standalone)
+        || (Energy <= 0.0) || (Energy >= before) || (Energy >= EnergyMax * 0.03)
+        || (Health <= 0) || RestrictInput()
+        || ((Level.TimeSeconds >= LastCellTime) && (Level.TimeSeconds < LastCellTime + 1.0)))
+        return;
+    if (FindInventoryType(Class'BioelectricCell') == None)
+        return;
+    LastCellTime = Level.TimeSeconds;
+    ActivateBioCell();
 }
 
 // GameplaySettings.CloakEscape: in the game, whoever is attacking goes on aiming and shooting at a

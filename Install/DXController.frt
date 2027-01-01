@@ -357,6 +357,12 @@ enumText[1]="Activé"
 actionText="Aide à la visée"
 helpText="Manette seulement. Arme en main, maintenez LT pour viser le corps de la cible la plus proche et la suivre. Ennemis d'abord."
 
+[MenuChoice_AutoCell]
+enumText[0]="Désactivé"
+enumText[1]="Activé"
+actionText="Cellules auto"
+helpText="Quand votre énergie est presque à zéro et qu'une modification en consomme, une cellule bio-électrique est utilisée. Clavier et souris aussi."
+
 [MenuChoice_AutoKeys]
 enumText[0]="Désactivé"
 enumText[1]="Activé"

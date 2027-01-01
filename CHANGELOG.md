@@ -20,6 +20,12 @@ etc. below are his reports.
 Started on December 27, right after the release of v2.0, on the `objective-markers` branch, merged into the main one on December
 28. Nothing here is in a release yet. This part is written along the way, tests included, with what went wrong.
 
+### Cells that use themselves
+
+In the game, when the energy runs out, all the augmentations stop, and a cell has to be used by hand, even with ten of them in the bag: in the middle of a fight, under
+a cloak, that is the worst moment. Hiei-'s idea: as long as there are cells, it should recharge by itself. New option, **Automatic cells** (*Gameplay Assists*, second page,
+off by default): one cell at a time, when the energy is almost at zero, and only if something is using it. Build 2.0.51, still to be checked in the game.
+
 ### A repair bot that says too much
 
 ![The repair bot's window in French: the text is cut at the top and at the bottom](docs/screenshots/v2.1/repair-bot-before-french.jpg)

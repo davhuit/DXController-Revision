@@ -20,6 +20,12 @@ clavier AZERTY français) ; les « plante », « ça marche », etc. ci-dessous 
 Commencée le 27 décembre, juste après la sortie de la v2.0, sur la branche `objective-markers`, fusionnée dans la
 principale le 28 décembre. Rien de tout cela n'est encore dans une release. Cette partie s'écrit au fur et à mesure, tests compris, avec ce qui n'a pas marché.
 
+### Des cellules qui s'utilisent toutes seules
+
+Dans le jeu, quand l'énergie est vide, toutes les modifications s'arrêtent, et il faut utiliser une cellule à la main, même avec dix dans le sac : en plein combat, sous
+cape, c'est le pire moment. L'idée de Hiei- : tant qu'il reste des cellules, la recharge devrait se faire toute seule. Nouvelle option, **Cellules auto** (*Aides de jeu*,
+deuxième page, désactivée par défaut) : une seule cellule à la fois, quand l'énergie est presque à zéro, et seulement si quelque chose en consomme. Build 2.0.51, encore à vérifier en jeu.
+
 ### Un robot-mec trop bavard
 
 ![La fenêtre du robot-mec : le texte est coupé en haut et en bas](docs/screenshots/v2.1/repair-bot-before-french.jpg)
