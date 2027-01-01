@@ -20,6 +20,11 @@ etc. below are his reports.
 Started on December 27, right after the release of v2.0, on the `objective-markers` branch, merged into the main one on December
 28. Nothing here is in a release yet. This part is written along the way, tests included, with what went wrong.
 
+### Mission 4, the end
+
+Hiei- finished mission 4 with build 2.0.52: the assault on the hotel, the street, the subway, Battery Park. The markers were right all the way, and nothing from the mod in the log.
+One more mistake in the French dialogues, in a line of Gunther's.
+
 ### Cells that use themselves
 
 In the game, when the energy runs out, all the augmentations stop, and a cell has to be used by hand, even with ten of them in the bag: in the middle of a fight, under
