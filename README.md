@@ -18,6 +18,9 @@ or the [Steam guide](https://steamcommunity.com/sharedfiles/filedetails/?id=3855
 **Supported version:** Deus Ex: Revision **1.7.5** (Steam, October 13, 2026), the latest version at the time
 of release. Other versions are not supported.
 
+**Revision 2.0 (Echelon, January 2027):** supported by the next version of the mod, in progress. It puts the Revision 1 maps back once, at the first start; to play on the new
+maps, set **Map Type** to *Revision 2* (Settings > Game Options), before starting a new game.
+
 **Gameplay styles:** all five are supported (Normal, BioMod, Shifter, HumanRev and Vanilla). The mod was
 adapted to each where needed, then tested in game (see the [changelog](CHANGELOG.md)).
 

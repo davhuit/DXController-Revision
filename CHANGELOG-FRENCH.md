@@ -24,8 +24,12 @@ principale le 28 décembre. Rien de tout cela n'est encore dans une release. Cet
 
 Revision est passé en 2.0 le 1er janvier, en plein milieu du run de Hiei-, avec de nouvelles cartes pour l'entraînement, Liberty Island et le QG de l'UNATCO. Comparé
 avant de compiler : tout ce que le mod utilise est toujours là dans les cinq styles, et sur les neuf nouvelles cartes de l'histoire, aucun objectif n'a perdu son marqueur ; ils suivent les nouveaux emplacements. Les
-cartes de Revision 1 n'ont pas bougé, et se choisissent dans les options du jeu (Map Type) : Hiei- finit son run dessus. Build 2.0.53, compilé pour
-la nouvelle version, encore à vérifier en jeu, comme les marqueurs sur les cartes Echelon.
+cartes de Revision 1 n'ont pas bougé, et se choisissent dans les options du jeu (Map Type) : Hiei- finit son run dessus. Le build 2.0.53 a été compilé pour
+la nouvelle version.
+
+Revision 2.0 active ses nouvelles cartes tout seul, même en pleine partie, alors que son propre menu dit de ne changer de cartes qu'avant d'en commencer une nouvelle. Hiei- voulait les cartes de Revision 1
+par défaut avec le mod : il les remet **une seule fois**, au premier lancement avec Revision 2.0, et redémarre le jeu. Ensuite, le Type de niveaux (Map Type) reste comme le joueur l'a réglé. Build 2.0.54, encore à
+vérifier en jeu, comme les marqueurs sur les cartes Echelon.
 
 ### La mission 4, la fin
 

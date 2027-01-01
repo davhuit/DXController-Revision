@@ -5,6 +5,10 @@ AutoSavingLabel="Sauvegarde auto..."
 [ControllerConsole]
 ChapterScreens="DXCChapitresFR"
 
+[ControllerRootWindow]
+MapsTitle="Cartes"
+MapsText="DXController : les cartes de Revision 1 sont remises. Les nouvelles cartes se choisissent dans Configuration, Options du jeu, Type de niveaux. Le jeu va redémarrer."
+
 [DXCConWindowActive]
 fixFrom[0]="nous ne pourront plus"
 fixTo[0]="nous ne pourrons plus"

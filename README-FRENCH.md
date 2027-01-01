@@ -19,6 +19,9 @@ ou le [guide Steam en français](https://steamcommunity.com/sharedfiles/filedeta
 **Version prise en charge :** Deus Ex: Revision **1.7.5** (Steam, 13 octobre 2026), la dernière
 version au moment de la sortie. Les autres versions ne sont pas prises en charge.
 
+**Revision 2.0 (Echelon, janvier 2027) :** prise en charge par la prochaine version du mod, en cours. Elle remet les cartes de Revision 1 une seule fois, au premier lancement ; pour jouer sur les
+nouvelles cartes, mettez **Type de niveaux** (*Map Type*) sur *Revision 2* (Configuration > Options du jeu), avant de commencer une nouvelle partie.
+
 **Styles de jeu :** les cinq sont pris en charge (Normal, BioMod, Shifter, HumanRev et Vanilla). Le mod
 a été adapté à chacun quand il le fallait, puis testé en jeu (voir le [journal](CHANGELOG-FRENCH.md)).
 

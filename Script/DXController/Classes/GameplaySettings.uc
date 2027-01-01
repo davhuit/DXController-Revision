@@ -87,6 +87,9 @@ var config int RadarMode;
 // mouse too. 0: off, 1: all, 2: primary, 3: secondary.
 var config int ObjectiveMode;
 
+// Not an option: see ControllerRootWindow.KeepFirstMaps.
+var config bool MapsChecked;
+
 // Cheats page, first row. The game turns cheats off when a save is loaded:
 // DXCPlayer.UpdateRotation turns them on again.
 var config bool CheatsEnabled;
@@ -141,4 +144,5 @@ defaultproperties
     AutoCell=False
     RadarMode=0
     CheatsEnabled=False
+    MapsChecked=False
 }

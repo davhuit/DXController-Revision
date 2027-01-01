@@ -24,8 +24,12 @@ Started on December 27, right after the release of v2.0, on the `objective-marke
 
 Revision was updated to 2.0 on January 1st, in the middle of Hiei-'s run, with new maps for the training, Liberty Island and the UNATCO headquarters. Compared
 before compiling: everything the mod uses is still there in the five styles, and on the nine new maps of the story, no goal has lost its marker; they follow the new places. The
-Revision 1 maps have not moved, and can be chosen in the game's options (Map Type): Hiei- finishes his run on them. Build 2.0.53, compiled for
-the new version, still to be checked in the game, as are the markers on the Echelon maps.
+Revision 1 maps have not moved, and can be chosen in the game's options (Map Type): Hiei- finishes his run on them. Build 2.0.53 was compiled for
+the new version.
+
+Revision 2.0 turns its new maps on by itself, even in the middle of a game, while its own menu says to change maps only before starting a new one. Hiei- wanted the Revision 1
+maps as the default with the mod: it puts them back **once**, the first time the game is started with Revision 2.0, and restarts it. After that, Map Type is left as the player sets it. Build 2.0.54, still to be
+checked in the game, as are the markers on the Echelon maps.
 
 ### Mission 4, the end
 

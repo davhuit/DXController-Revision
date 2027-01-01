@@ -72,6 +72,8 @@ var MenuNavController activeNav;
 // Diagnostic: last reported top-screen class name from Tick, used to
 // emit a log line only on transitions (avoid per-frame spam).
 var string lastDiagTopName;
+var localized string MapsTitle, MapsText;        // see KeepFirstMaps
+var transient bool bMapsRestart;
 var transient PersonaScreenBaseWindow titledScreen;   // see TranslateScreenTitles
 
 // Diagnostic: millisecond-of-day sampled at the previous Tick, for the
@@ -744,6 +746,7 @@ function Tick(float deltaSeconds)
 
     SwitchActiveNav(topNav, topScreen);
     SyncScopeZoom();
+    KeepFirstMaps(topScreen);
     KeepLogOnRestart(topScreen);
     SyncHDTPRows(topScreen);
 
@@ -1470,6 +1473,64 @@ function bool IsAnyUIForeground()
     return false;
 }
 
+// Revision 2.0 turns its new maps on by itself, even in the middle of a game, while its own menu says
+// to change maps only before a new one. Put the Revision 1 maps back, once: after that, Map Type is
+// left as the player sets it. Nothing to do with the original maps, or before Revision 2.0.
+function KeepFirstMaps(Window topScreen)
+{
+    local RevJCDentonMale p;
+    local RevMenuUICommandMessageBoxWindow box;
+    local string paths, fixed, entry;
+    local int i;
+
+    p = RevJCDentonMale(parentPawn);
+    if (p == None)
+        return;
+    if (!Class'GameplaySettings'.Default.MapsChecked && (p.CurrentUpgradeVersionMajor >= 2))
+    {
+        Class'GameplaySettings'.Default.MapsChecked = True;
+        Class'GameplaySettings'.static.StaticSaveConfig();
+        paths = p.ConsoleCommand("GET System Paths");
+        entry = "\"..\\EchelonMaps\\*.dx\"";
+        i = InStr(paths, entry);
+        if (i != -1)
+        {
+            fixed = Left(paths, i);
+            paths = Mid(paths, i + Len(entry));
+            if (Left(paths, 1) == ",")
+                paths = Mid(paths, 1);
+            else if (Right(fixed, 1) == ",")
+                fixed = Left(fixed, Len(fixed) - 1);
+            paths = fixed $ paths;
+            // Written back with two backslashes for one, like Revision's own menu.
+            fixed = "";
+            for (i = InStr(paths, "\\"); i != -1; i = InStr(paths, "\\"))
+            {
+                fixed = fixed $ Left(paths, i) $ "\\\\";
+                paths = Mid(paths, i + 1);
+            }
+            fixed = fixed $ paths;
+            p.ConsoleCommand("SET LaunchSystem Paths" @ fixed);
+            p.ConsoleCommand("SET System Paths" @ fixed);
+            p.ConsoleCommand("SET RevJCDentonMale bEchelonMessageDone True");
+            bMapsRestart = True;
+            Log("DXC-MAPS back to Revision 1");
+        }
+    }
+    // Revision's own message, when it has just been updated, restarts the game too: one is enough.
+    if (bMapsRestart && (DXCMenuMain(topScreen) != None))
+    {
+        bMapsRestart = False;
+        box = RevMenuUICommandMessageBoxWindow(CustomMessageBox(Class'RevMenuUICommandMessageBoxWindow',
+            MapsTitle, MapsText, 1, False, None, True));
+        if (box != None)
+        {
+            box.ConsoleCommands[0] = "RELAUNCH -NEWWINDOW";
+            box.SetNotifyWindow(box);
+        }
+    }
+}
+
 // Revision: its Restart messages (gameplay style, maps...) start the new game before the old
 // one has closed Revision.log, so the new one could not open it and had no log at all. Give
 // it a file of its own: three names in turn, never the one still in use.
@@ -1815,4 +1876,6 @@ defaultproperties
     PersonaScreens(5)=Class'DeusEx.PersonaScreenConversations'
     PersonaScreens(6)=Class'DeusEx.PersonaScreenImages'
     PersonaScreens(7)=Class'DeusEx.PersonaScreenLogs'
+    MapsTitle="Maps"
+    MapsText="DXController: back to the Revision 1 maps. The new ones can be chosen in Settings, Game Options, Map Type. The game will now restart."
 }
