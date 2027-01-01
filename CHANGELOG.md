@@ -20,6 +20,13 @@ etc. below are his reports.
 Started on December 27, right after the release of v2.0, on the `objective-markers` branch, merged into the main one on December
 28. Nothing here is in a release yet. This part is written along the way, tests included, with what went wrong.
 
+### Revision 2.0, "Echelon"
+
+Revision was updated to 2.0 on January 1st, in the middle of Hiei-'s run, with new maps for the training, Liberty Island and the UNATCO headquarters. Compared
+before compiling: everything the mod uses is still there in the five styles, and on the nine new maps of the story, no goal has lost its marker; they follow the new places. The
+Revision 1 maps have not moved, and can be chosen in the game's options (Map Type): Hiei- finishes his run on them. Build 2.0.53, compiled for
+the new version, still to be checked in the game, as are the markers on the Echelon maps.
+
 ### Mission 4, the end
 
 Hiei- finished mission 4 with build 2.0.52: the assault on the hotel, the street, the subway, Battery Park. The markers were right all the way, and nothing from the mod in the log.

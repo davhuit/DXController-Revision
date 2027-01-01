@@ -20,6 +20,13 @@ clavier AZERTY français) ; les « plante », « ça marche », etc. ci-dessous 
 Commencée le 27 décembre, juste après la sortie de la v2.0, sur la branche `objective-markers`, fusionnée dans la
 principale le 28 décembre. Rien de tout cela n'est encore dans une release. Cette partie s'écrit au fur et à mesure, tests compris, avec ce qui n'a pas marché.
 
+### Revision 2.0, « Echelon »
+
+Revision est passé en 2.0 le 1er janvier, en plein milieu du run de Hiei-, avec de nouvelles cartes pour l'entraînement, Liberty Island et le QG de l'UNATCO. Comparé
+avant de compiler : tout ce que le mod utilise est toujours là dans les cinq styles, et sur les neuf nouvelles cartes de l'histoire, aucun objectif n'a perdu son marqueur ; ils suivent les nouveaux emplacements. Les
+cartes de Revision 1 n'ont pas bougé, et se choisissent dans les options du jeu (Map Type) : Hiei- finit son run dessus. Build 2.0.53, compilé pour
+la nouvelle version, encore à vérifier en jeu, comme les marqueurs sur les cartes Echelon.
+
 ### La mission 4, la fin
 
 Hiei- a fini la mission 4 avec le build 2.0.52 : l'assaut de l'hôtel, la rue, le métro, Battery Park. Les marqueurs étaient bons tout du long, et rien du mod dans le journal.
