@@ -28,7 +28,11 @@ Pendant qu'un robot-mec se recharge, son message en français prend une ligne de
 Hiei- l'a vu décentré « des fois » : c'était seulement pendant la recharge. Le mod y met maintenant un message plus court, pour le robot-med aussi. Et l'aide en bas affichait
 « A Recharger » même avec le bouton grisé : plus maintenant.
 
-Cinq fautes de plus dans les dialogues français, dont une faite 14 fois (« grand'chose », qui s'écrit « grand-chose » depuis longtemps). Build 2.0.50, encore à vérifier en jeu.
+Cinq fautes de plus dans les dialogues français, dont une faite 14 fois (« grand'chose », qui s'écrit « grand-chose » depuis longtemps). Build 2.0.50.
+
+![La même fenêtre maintenant, juste après une recharge : l'aide ne propose plus que « Fermer »](docs/screenshots/v2.1/repair-bot-after-french.jpg)
+
+Essayé plusieurs fois, le texte reste en place : **vérifié par Hiei-**.
 
 ### La cape, et la roue qui glissait
 

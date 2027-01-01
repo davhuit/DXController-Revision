@@ -28,7 +28,11 @@ While a repair bot recharges, its French message takes one line more than the wi
 Hiei- saw it go off centre "sometimes": only while recharging. The mod now puts a shorter message there, for the medical bot too. And the help at the bottom said
 "A: Recharge" even with the button greyed out: no more.
 
-Five more mistakes in the French dialogues, one of them made 14 times ("grand'chose", spelt "grand-chose" for a long time now). Build 2.0.50, still to be checked in the game.
+Five more mistakes in the French dialogues, one of them made 14 times ("grand'chose", spelt "grand-chose" for a long time now). Build 2.0.50.
+
+![The same window now, just after a recharge: only "Close" in the help](docs/screenshots/v2.1/repair-bot-after-french.jpg)
+
+Tried several times, the text stays in place: **checked by Hiei-**.
 
 ### The cloak, and the wheel that slipped
 
