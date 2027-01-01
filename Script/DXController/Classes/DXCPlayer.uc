@@ -882,6 +882,13 @@ function UpdateRotation(float DeltaTime, float maxPitch)
         SyncStacks();
         SyncRadarAugs();
         KeepCheats();
+        // A save keeps the list of the events its player listens to: in one made before the mod
+        // had Touch and UnTouch, they were never called.
+        if (!bDetectable)
+        {
+            Enable('Touch');
+            Enable('UnTouch');
+        }
         GiveHelicopterGoal();
     }
     if (!bHangarKeypadDone)
