@@ -28,7 +28,7 @@ off by default): one cell at a time, when the energy is almost at zero, and only
 
 ![The second page of Gameplay Assists in French, full now, with the new option at the bottom](docs/screenshots/v2.1/gameplay-assists-2-cells-french.jpg)
 
-The two pages have ten options each now, but not the same height: Hiei- saw everything jump when going from one to the other with LB and RB. Same size for both in build 2.0.52.
+The two pages have ten options each now, but not the same height: Hiei- saw everything jump when going from one to the other with LB and RB. Same size for both in build 2.0.52, **checked by Hiei-** (picture above).
 
 ### A repair bot that says too much
 

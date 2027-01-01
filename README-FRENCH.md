@@ -348,7 +348,7 @@ ou l'autre :
 
 | Page 1 | Page 2 |
 |---|---|
-| ![La première page des Aides de jeu, ici avec presque tout activé](docs/screenshots/v2.1/gameplay-assists-french.jpg) | ![La deuxième page : l'inventaire, les marqueurs d'objectifs, la cape et les cellules](docs/screenshots/v2.1/gameplay-assists-2-cells-french.jpg) |
+| ![La première page des Aides de jeu, ici avec presque tout activé](docs/screenshots/v2.1/gameplay-assists-1-french.jpg) | ![La deuxième page : l'inventaire, les marqueurs d'objectifs, la cape et les cellules](docs/screenshots/v2.1/gameplay-assists-2-cells-french.jpg) |
 
 | Option | Effet |
 |---|---|

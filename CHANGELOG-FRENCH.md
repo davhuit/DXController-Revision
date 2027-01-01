@@ -28,7 +28,7 @@ deuxième page, désactivée par défaut) : une seule cellule à la fois, quand 
 
 ![La deuxième page des Aides de jeu, maintenant pleine, avec la nouvelle option en bas](docs/screenshots/v2.1/gameplay-assists-2-cells-french.jpg)
 
-Les deux pages ont maintenant dix options chacune, mais pas la même hauteur : Hiei- a vu tout sauter en passant de l'une à l'autre avec LB et RB. Même taille pour les deux dans le build 2.0.52.
+Les deux pages ont maintenant dix options chacune, mais pas la même hauteur : Hiei- a vu tout sauter en passant de l'une à l'autre avec LB et RB. Même taille pour les deux dans le build 2.0.52, **vérifié par Hiei-** (image ci-dessus).
 
 ### Un robot-mec trop bavard
 
