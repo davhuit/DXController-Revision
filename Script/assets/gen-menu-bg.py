@@ -70,7 +70,7 @@ PAGES = [
     # Its second page, MenuScreenGameplay2.uc.
     dict(
         prefix="MenuGameplay2Background",
-        client_w=400, client_h=396, help_y=356, row_y0=9, row_gap=35,
+        client_w=400, client_h=408, help_y=368, row_y0=14,
         row_counts=[10],
         single_set=True,
     ),
