@@ -32,7 +32,7 @@ for the Echelon maps. Not new: the message is the same in the original game. In 
 Checked in the files for the Revision maps and for the original ones, like the goal of mission 3 below. **Checked in the game by Hiei-** on the Revision maps, in the Normal style and, with an older save, in the Human Revolution one.
 
 But it stayed in the list in mission 3, seen by Hiei- back on Liberty Island: between two missions, the game only clears the secondary goals and those that are done, and nothing closed this one.
-In build 2.0.59, the mod removes it once out of mission 2.
+In build 2.0.59, the mod removes it once out of mission 2. **Checked by Hiei-**, who flew back from the roof again in his three games.
 
 ### A door that did not open for an invisible man
 
