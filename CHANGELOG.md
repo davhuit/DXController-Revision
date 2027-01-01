@@ -26,6 +26,8 @@ In the game, when the energy runs out, all the augmentations stop, and a cell ha
 a cloak, that is the worst moment. Hiei-'s idea: as long as there are cells, it should recharge by itself. New option, **Automatic cells** (*Gameplay Assists*, second page,
 off by default): one cell at a time, when the energy is almost at zero, and only if something is using it. Build 2.0.51, still to be checked in the game.
 
+![The second page of Gameplay Assists in French, full now, with the new option at the bottom](docs/screenshots/v2.1/gameplay-assists-2-cells-french.jpg)
+
 ### A repair bot that says too much
 
 ![The repair bot's window in French: the text is cut at the top and at the bottom](docs/screenshots/v2.1/repair-bot-before-french.jpg)
