@@ -33,6 +33,10 @@ are still to be checked on the Echelon maps.
 
 ![The mod's message in French, over the main menu of Revision 2.0](docs/screenshots/v2.1/maps-message-french.jpg)
 
+**One of the mod's own corrections broke Map Type with Revision 2.0.** It took both folders of maps out of the list, and counted on Revision to put back the ones it needed; Revision 2.0
+no longer does. Choosing Revision 2 left only its own maps and those of the original game: mission 2 would have been played on the original ones. Found in Hiei-'s settings
+before he got there, and corrected in build 2.0.55.
+
 ### Mission 4, the end
 
 Hiei- finished mission 4 with build 2.0.52: the assault on the hotel, the street, the subway, Battery Park. The markers were right all the way, and nothing from the mod in the log.
