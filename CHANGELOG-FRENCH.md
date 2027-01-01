@@ -44,6 +44,9 @@ restent à vérifier sur les cartes Echelon.
 ne le fait plus. Choisir Revision 2 ne laissait que ses propres cartes et celles du jeu d'origine : la mission 2 se serait jouée sur celles d'origine. Trouvé dans les réglages de Hiei-
 avant qu'il y arrive, et corrigé dans le build 2.0.55.
 
+**Mission 1 sur les cartes Echelon : tous les marqueurs sont bons, vérifié par Hiei-.** L'un d'eux contredit le texte de son objectif, et c'est le texte qui a tort : Anna attend toujours
+« au Niveau Un », en anglais aussi, alors que la nouvelle salle de repos est au même étage que le bureau de Manderley.
+
 ### La mission 4, la fin
 
 Hiei- a fini la mission 4 avec le build 2.0.52 : l'assaut de l'hôtel, la rue, le métro, Battery Park. Les marqueurs étaient bons tout du long, et rien du mod dans le journal.
