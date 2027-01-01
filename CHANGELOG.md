@@ -31,6 +31,9 @@ The next ones will follow his main run, one mission at a time.
 for the Echelon maps. Not new: the message is the same in the original game. In build 2.0.58, the mod adds the missing goal, and its marker shows the roof, or the way back to the warehouse.
 Checked in the files for the Revision maps and for the original ones, like the goal of mission 3 below. **Checked in the game by Hiei-** on the Revision maps, in the Normal style and, with an older save, in the Human Revolution one.
 
+But it stayed in the list in mission 3, seen by Hiei- back on Liberty Island: between two missions, the game only clears the secondary goals and those that are done, and nothing closed this one.
+In build 2.0.59, the mod removes it once out of mission 2.
+
 ### A door that did not open for an invisible man
 
 Trying the new headquarters with the cheats on, Hiei- was stuck in front of a glass door at the bottom of the stairs. Not a bug of Revision's: it is automatic, and the Invisible cheat hides

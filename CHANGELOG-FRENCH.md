@@ -31,6 +31,9 @@ Les suivantes viendront au rythme de son run principal, une mission à la fois.
 pour les cartes Echelon. Ce n'est pas nouveau : le message est le même dans le jeu d'origine. Dans le build 2.0.58, le mod ajoute l'objectif manquant, et son marqueur montre le toit, ou le chemin de l'entrepôt.
 Vérifié dans les fichiers pour les cartes de Revision et pour celles d'origine, comme l'objectif de la mission 3 plus bas. **Vérifié en jeu par Hiei-** sur les cartes de Revision, en style Normal et, avec une ancienne sauvegarde, en style Human Revolution.
 
+Mais il restait dans la liste en mission 3, vu par Hiei- de retour sur Liberty Island : entre deux missions, le jeu n'efface que les objectifs secondaires et ceux qui sont terminés, et rien ne fermait celui-là.
+Dans le build 2.0.59, le mod l'enlève dès qu'on quitte la mission 2.
+
 ### Une porte qui ne s'ouvrait pas pour un homme invisible
 
 En essayant le nouveau QG avec les cheats, Hiei- est resté bloqué devant une porte vitrée, en bas des marches. Ce n'est pas un bug de Revision : elle est automatique, et le cheat Invisible cache

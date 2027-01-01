@@ -597,14 +597,24 @@ function string GetDisplayName(Actor actor, optional bool bUseFamiliar)
 
 // End of mission 2. Once the generator is destroyed, Alex says on the radio that a helicopter is
 // waiting on the roof, and closes the goal, but the game gives no other. Add it. A name of its own:
-// GoToHelicopter is the one of mission 3. The game clears the goals when the next mission starts.
+// GoToHelicopter is the one of mission 3. Nothing in the game closes this one, and a primary goal left
+// open goes on to the next missions: remove it once out of this one.
 function GiveRoofGoal()
 {
     local DeusExLevelInfo info;
     local DeusExGoal goal;
 
     info = GetLevelInfo();
-    if ((info == None) || (info.missionNumber != 2) || (FindGoal('GoToWarehouseRoof') != None))
+    if (info == None)
+        return;
+    goal = FindGoal('GoToWarehouseRoof');
+    if (goal != None)
+    {
+        if (info.missionNumber != 2)
+            DeleteGoal(goal);
+        return;
+    }
+    if (info.missionNumber != 2)
         return;
     goal = FindGoal('DestroyGenerator');
     if (((goal == None) || !goal.IsCompleted())
