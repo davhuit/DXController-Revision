@@ -1,8 +1,8 @@
 # Historique des modifications
 
-![Un soldat tire sur le joueur, puis le perd quand la cape s'active](docs/screenshots/v2.1/cloak-before-after.jpg)
+![Une cellule bio-électrique utilisée toute seule, les deux capes toujours actives](docs/screenshots/v2.1/auto-cell.jpg)
 
-*Les dernières nouveautés : avec une nouvelle option, les ennemis ne vous tirent plus dessus tant que votre cape est active. À gauche, juste avant ; à droite, juste après.*
+*Les dernières nouveautés : avec une nouvelle option, une cellule bio-électrique est utilisée toute seule quand l'énergie est presque vide. Les deux capes restent actives, et le jeu dit combien de cellules il reste.*
 
 [English version](CHANGELOG.md) · [README en français](README-FRENCH.md)
 
@@ -24,7 +24,7 @@ principale le 28 décembre. Rien de tout cela n'est encore dans une release. Cet
 
 Dans le jeu, quand l'énergie est vide, toutes les modifications s'arrêtent, et il faut utiliser une cellule à la main, même avec dix dans le sac : en plein combat, sous
 cape, c'est le pire moment. L'idée de Hiei- : tant qu'il reste des cellules, la recharge devrait se faire toute seule. Nouvelle option, **Cellules auto** (*Aides de jeu*,
-deuxième page, désactivée par défaut) : une seule cellule à la fois, quand l'énergie est presque à zéro, et seulement si quelque chose en consomme. Build 2.0.51, encore à vérifier en jeu.
+deuxième page, désactivée par défaut) : une seule cellule à la fois, quand l'énergie est presque à zéro, et seulement si quelque chose en consomme. Build 2.0.51. **Vérifié par Hiei-** dans le métro, sous cape : une cellule utilisée, 25 points rendus, la cape toujours active (image en haut de cette page).
 
 ![La deuxième page des Aides de jeu, maintenant pleine, avec la nouvelle option en bas](docs/screenshots/v2.1/gameplay-assists-2-cells-french.jpg)
 

@@ -1,8 +1,8 @@
 # Changelog
 
-![A soldier shooting at the player, then losing him as the cloak is turned on](docs/screenshots/v2.1/cloak-before-after.jpg)
+![A bioelectric cell used by itself, both cloaks still on](docs/screenshots/v2.1/auto-cell.jpg)
 
-*The latest: with a new option, enemies no longer shoot at you while your cloak is on. On the left, just before; on the right, just after.*
+*The latest: with a new option, a bioelectric cell is used by itself when the energy is almost gone. Both cloaks stay on, and the game says how many cells are left.*
 
 [Version française](CHANGELOG-FRENCH.md) · [README](README.md)
 
@@ -24,7 +24,7 @@ Started on December 27, right after the release of v2.0, on the `objective-marke
 
 In the game, when the energy runs out, all the augmentations stop, and a cell has to be used by hand, even with ten of them in the bag: in the middle of a fight, under
 a cloak, that is the worst moment. Hiei-'s idea: as long as there are cells, it should recharge by itself. New option, **Automatic cells** (*Gameplay Assists*, second page,
-off by default): one cell at a time, when the energy is almost at zero, and only if something is using it. Build 2.0.51, still to be checked in the game.
+off by default): one cell at a time, when the energy is almost at zero, and only if something is using it. Build 2.0.51. **Checked by Hiei-** in the subway, cloaked: one cell used, 25 points back, the cloak still on (picture at the top of this page).
 
 ![The second page of Gameplay Assists in French, full now, with the new option at the bottom](docs/screenshots/v2.1/gameplay-assists-2-cells-french.jpg)
 
