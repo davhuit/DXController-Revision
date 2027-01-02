@@ -25,7 +25,7 @@ principale le 28 décembre. Rien de tout cela n'est encore dans une release. Cet
 *(spoiler de la mission 3)* Vu par Hiei- sur le terrain d'aviation, pendant son contrôle des cartes de Revision 2 : un objectif dans la liste, mais pas de marqueur. « Localisez le terrain d'aviation » guidait jusqu'à cette carte, puis n'avait plus rien à montrer,
 alors que le jeu ne le ferme que quand un message radio donne l'objectif suivant, près des quais ou à la sortie de l'ascenseur. Ses sauvegardes montrent le même trou dans son run principal, sur les cartes de Revision 1. Le cheat Fantôme le fait durer : il traverse cet endroit sans déclencher le message.
 
-Dans le build 2.0.60, le marqueur montre le plus proche des deux endroits où le message se lance, puis passe à l'objectif suivant. Ce sont les mêmes sur les cartes de Revision et sur celles d'origine. Reste à vérifier en jeu.
+Dans le build 2.0.60, le marqueur montre le plus proche des deux endroits où le message se lance, puis passe à l'objectif suivant. Ce sont les mêmes sur les cartes de Revision et sur celles d'origine. **Vérifié par Hiei-** avec les cartes de Revision 2, qui gardent le même terrain d'aviation que Revision 1 : le message attend au bout du tuyau. Reste à voir la carte d'origine en jeu.
 
 ### Les marqueurs sur les cartes d'origine
 
