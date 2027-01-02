@@ -23,7 +23,9 @@ Started on December 27, right after the release of v2.0, on the `objective-marke
 ### Gunther no longer waits outside
 
 *(spoiler for mission 3)* With Anna Navarre dead, the mod already gives the goal of the helicopter (build 2.0.45, below), but only once out of the plane. Checking the three endings again on foot, Hiei- killed her, waited, and thought the correction was broken.
-In build 2.0.66, Gunther's message comes in the plane itself: five seconds after the last radio message or conversation, so that Alex can first say what he thinks of it. Out of the plane, it still comes at once. To be tested.
+In build 2.0.66, Gunther's message comes in the plane itself: five seconds after the last radio message or conversation, so that Alex can first say what he thinks of it. Out of the plane, it still comes at once. **Checked by Hiei-** on the Revision 2 maps.
+
+He also noticed that Alex now spoke last: the game only starts his message near the exit of the plane. In build 2.0.67, the mod starts both, in the right order: Alex about three seconds after Anna's death, then Gunther. To be tested.
 
 ### When the cheats break the story
 

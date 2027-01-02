@@ -658,8 +658,8 @@ function GiveRoofGoal()
 // End of mission 3. With Anna Navarre dead, the game can forget to say that the helicopter is
 // waiting: the goal about Lebedev stays open if he lives, or closes without a new one if the player
 // kills him. Play the game's own message, made for that: it closes that goal and adds the
-// helicopter's. At once out of the plane; still in it, after five seconds without any radio message or
-// conversation, as Alex has something to say there about Anna.
+// helicopter's. At once out of the plane. Still in it, first the message of Alex about Anna, which the
+// game only starts near the exit (it is never played twice), then this one.
 function GiveHelicopterGoal()
 {
     local DeusExLevelInfo info;
@@ -675,7 +675,13 @@ function GiveHelicopterGoal()
         HelicopterChecks++;     // twice a second
         if ((dataLinkPlay != None) || (conPlay != None) || IsInState('Conversation'))
             HelicopterChecks = 0;
-        if (HelicopterChecks < 10)
+        if (!flagBase.GetBool('DL_AlexShocked_Played') && (HelicopterChecks < 20))
+        {
+            if ((HelicopterChecks >= 5) && StartDataLinkTransmission("DL_AlexShocked"))
+                HelicopterChecks = 0;
+            return;
+        }
+        if (HelicopterChecks < 4)
             return;
         HelicopterChecks = 0;
     }

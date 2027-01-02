@@ -23,7 +23,9 @@ principale le 28 décembre. Rien de tout cela n'est encore dans une release. Cet
 ### Gunther n'attend plus dehors
 
 *(spoiler de la mission 3)* Quand Anna Navarre est morte, le mod donne déjà l'objectif de l'hélicoptère (build 2.0.45, plus bas), mais seulement une fois sorti de l'avion. En revérifiant les trois fins à pied, Hiei- l'a tuée, a attendu, et a cru la correction cassée.
-Dans le build 2.0.66, le message de Gunther arrive dans l'avion même : cinq secondes après le dernier message radio ou la dernière discussion, pour qu'Alex puisse d'abord dire ce qu'il en pense. Hors de l'avion, il arrive toujours tout de suite. À tester.
+Dans le build 2.0.66, le message de Gunther arrive dans l'avion même : cinq secondes après le dernier message radio ou la dernière discussion, pour qu'Alex puisse d'abord dire ce qu'il en pense. Hors de l'avion, il arrive toujours tout de suite. **Vérifié par Hiei-** sur les cartes de Revision 2.
+
+Il a aussi remarqué qu'Alex parlait maintenant en dernier : le jeu ne lance son message que près de la sortie de l'avion. Dans le build 2.0.67, le mod lance les deux, dans le bon ordre : Alex environ trois secondes après la mort d'Anna, puis Gunther. À tester.
 
 ### Quand les cheats cassent l'histoire
 
