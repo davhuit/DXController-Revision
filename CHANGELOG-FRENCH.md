@@ -1,8 +1,8 @@
 # Historique des modifications
 
-![Une cellule bio-électrique utilisée toute seule, les deux capes toujours actives](docs/screenshots/v2.1/auto-cell.jpg)
+![Anna Navarre devant Castle Clinton, où elle pouvait ne jamais arriver](docs/screenshots/v2.1/anna-castle-clinton.jpg)
 
-*Les dernières nouveautés : avec une nouvelle option, une cellule bio-électrique est utilisée toute seule quand l'énergie est presque vide. Les deux capes restent actives, et le jeu dit combien de cellules il reste.*
+*Les dernières nouveautés : les missions 1 à 4 vérifiées sur les cartes de Revision 1, de Revision 2 et du jeu d'origine, et les bugs trouvés en route corrigés, comme Anna Navarre coincée dans une haie de Battery Park. Les sauvegardes peuvent aussi être nommées à la manette.*
 
 [English version](CHANGELOG.md) · [README en français](README-FRENCH.md)
 
@@ -144,6 +144,8 @@ deuxième page, désactivée par défaut) : une seule cellule à la fois, quand 
 ![La deuxième page des Aides de jeu, maintenant pleine, avec la nouvelle option en bas](docs/screenshots/v2.1/gameplay-assists-2-cells-french.jpg)
 
 Les deux pages ont maintenant dix options chacune, mais pas la même hauteur : Hiei- a vu tout sauter en passant de l'une à l'autre avec LB et RB. Même taille pour les deux dans le build 2.0.52, **vérifié par Hiei-** (image ci-dessus).
+
+![Une cellule bio-électrique utilisée toute seule, les deux capes toujours actives](docs/screenshots/v2.1/auto-cell.jpg)
 
 ### Un robot-mec trop bavard
 

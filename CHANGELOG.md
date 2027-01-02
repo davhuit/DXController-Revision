@@ -1,8 +1,8 @@
 # Changelog
 
-![A bioelectric cell used by itself, both cloaks still on](docs/screenshots/v2.1/auto-cell.jpg)
+![Anna Navarre in front of Castle Clinton, where she could fail to arrive](docs/screenshots/v2.1/anna-castle-clinton.jpg)
 
-*The latest: with a new option, a bioelectric cell is used by itself when the energy is almost gone. Both cloaks stay on, and the game says how many cells are left.*
+*The latest: missions 1 to 4 checked on the maps of Revision 1, Revision 2 and the original game, and the bugs found on the way corrected, like Anna Navarre stuck in a hedge of Battery Park. Saves can also be named with the gamepad.*
 
 [Version française](CHANGELOG-FRENCH.md) · [README](README.md)
 
@@ -144,6 +144,8 @@ off by default): one cell at a time, when the energy is almost at zero, and only
 ![The second page of Gameplay Assists in French, full now, with the new option at the bottom](docs/screenshots/v2.1/gameplay-assists-2-cells-french.jpg)
 
 The two pages have ten options each now, but not the same height: Hiei- saw everything jump when going from one to the other with LB and RB. Same size for both in build 2.0.52, **checked by Hiei-** (picture above).
+
+![A bioelectric cell used by itself, both cloaks still on](docs/screenshots/v2.1/auto-cell.jpg)
 
 ### A repair bot that says too much
 
