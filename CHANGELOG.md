@@ -84,7 +84,7 @@ In build 2.0.60, the marker shows the nearest of the two places where the messag
 
 ### The markers on the original maps
 
-Until now, the markers on the maps of the original game had only been checked in the files. Hiei- started a game on them, in the Biomod style, with the cheats: **missions 1, 2 and 3 are right**.
+Until now, the markers on the maps of the original game had only been checked in the files. Hiei- started a game on them, in the Biomod style, with the cheats: **missions 1 to 4 are right**.
 The next ones will follow his main run, one mission at a time.
 
 ### A helicopter without a goal, again

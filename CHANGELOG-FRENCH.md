@@ -84,7 +84,7 @@ Dans le build 2.0.60, le marqueur montre le plus proche des deux endroits où le
 
 ### Les marqueurs sur les cartes d'origine
 
-Jusqu'ici, les marqueurs sur les cartes du jeu d'origine n'avaient été vérifiés que dans les fichiers. Hiei- y a commencé une partie, en style Biomod, avec les cheats : **les missions 1, 2 et 3 sont bonnes**.
+Jusqu'ici, les marqueurs sur les cartes du jeu d'origine n'avaient été vérifiés que dans les fichiers. Hiei- y a commencé une partie, en style Biomod, avec les cheats : **les missions 1 à 4 sont bonnes**.
 Les suivantes viendront au rythme de son run principal, une mission à la fois.
 
 ### Encore un hélicoptère sans objectif
