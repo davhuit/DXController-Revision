@@ -20,12 +20,19 @@ etc. below are his reports.
 Started on December 27, right after the release of v2.0, on the `objective-markers` branch, merged into the main one on December
 28. Nothing here is in a release yet. This part is written along the way, tests included, with what went wrong.
 
+### A crash while loading a save
+
+Going from one save to another, tapping A a lot, Hiei- got a "General protection fault". The error window names one of the mod's functions. When a level is loaded, the windows of the game are destroyed one by one,
+and for each of them, the mod looked at its on-screen keyboard, even when the keyboard was already gone. Most of the time nothing shows; this time, it crashed.
+
+In build 2.0.62, the mod forgets each of its windows as soon as it is destroyed. The crash was not reproduced, so this cause is the likely one, not a proven one. Still to be checked in the game.
+
 ### The commander spared, and nothing to do next
 
 *(spoiler for mission 1)* Back at the Statue for another check, Hiei- gave the commander the aggressive answer, then left him alive: no radio message, and no goal any more. The game gives the one of the headquarters
 after the calm answer, or once the commander is dead, and forgets this third way, though an achievement waits for it (All Bark, No Bite). The original game does the same.
 
-In build 2.0.61, the mod gives that goal, with the game's own words, and its marker leads to the headquarters. Paul closes it, as usual. Still to be checked in the game.
+In build 2.0.61, the mod gives that goal, with the game's own words, and its marker leads to the headquarters. Paul closes it, as usual. **Checked by Hiei-** on the Revision 1 maps.
 
 ### On the airfield, a goal without a marker
 

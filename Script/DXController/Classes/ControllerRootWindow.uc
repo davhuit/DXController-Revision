@@ -599,6 +599,22 @@ event DescendantRemoved(Window descendant)
 {
     Super.DescendantRemoved(descendant);
 
+    // Our own windows are destroyed too, one by one, when a level is loaded: forget each of them at
+    // once. The checks below read the keyboard for every window destroyed after it, and reading a
+    // destroyed window can crash the game.
+    if (descendant == keyboard)
+        keyboard = None;
+    if (descendant == radial)
+        radial = None;
+    if (descendant == focusOverlay)
+        focusOverlay = None;
+    if (descendant == hintOverlay)
+        hintOverlay = None;
+    if (descendant == autoSaveToast)
+        autoSaveToast = None;
+    if (descendant == titledScreen)
+        titledScreen = None;
+
     // Force the keyboard closed when the screen owning its target
     // field is torn down. This catches an inner ComputerScreenX swap
     // (e.g. a successful login), where the removed descendant is the
