@@ -20,6 +20,17 @@ etc. below are his reports.
 Started on December 27, right after the release of v2.0, on the `objective-markers` branch, merged into the main one on December
 28. Nothing here is in a release yet. This part is written along the way, tests included, with what went wrong.
 
+### Anna Navarre, stuck in a bush
+
+*(spoiler for mission 2)* In Battery Park, Anna runs to Castle Clinton, and sometimes never gets there: she stays in a hedge, against a lamp post. Seen by Hiei- and by another player on Steam after the update to Revision 2.0,
+then filmed by Hiei- on the Revision 1 maps too.
+
+![Anna against the hedge and the lamp post, in Battery Park](docs/screenshots/v2.1/anna-bush.jpg)
+
+The path she must follow goes right through a bush that Revision added at the entrance; the original map has no hedge there. The map and its bushes are the same as before Revision 2.0, so the mistake is probably
+older, and does not show every time: Hiei- had also seen her arrive. In build 2.0.64, the two bushes around that lamp post only stop the player, no longer the characters. If she still stays there six seconds, the mod puts her on the other side of the hedge.
+This is a correction apart, easy to remove, and it turns itself off if Revision moves these bushes. To be tested.
+
 ### Naming a save with the gamepad
 
 Looking for the virtual keyboard to test the correction below, Hiei- opened the save screen: there was none. The name of a save could only be typed on a real keyboard, a gap left since the first version of the mod.

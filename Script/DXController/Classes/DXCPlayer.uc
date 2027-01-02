@@ -193,6 +193,8 @@ const SmokeStack = 50;          // cigarettes: the game remembers the picture of
 var transient float NextStackCheck;
 var transient float LastCellTime;              // see MaintainEnergy
 var transient bool bHangarKeypadDone;          // see FixHangarKeypad
+var transient bool bAnnaBushesDone;            // see FixAnnaInBatteryPark
+var transient int AnnaStuckChecks;             // see FixAnnaInBatteryPark
 var transient bool bToolsFull, bHealFull;       // see CheckFullStacks
 
 // Items on the floor (GameplaySettings.WalkPickUp): see UpdateWalkPickUp.
@@ -918,6 +920,65 @@ function FixHangarKeypad()
         }
 }
 
+// TEMPORARY, for a mistake in a map of Revision (seen in 1.7.5 and 2.0): 02_NYC_BatteryPark.
+// Anna Navarre must run to Castle Clinton, but the path between PathNode101 and PathNode13 goes right
+// through a bush that Revision added (Bushes17), next to a lamp post: she often stays there.
+// 1) the two bushes around that post no longer stop the characters, only the player;
+// 2) if she still stays there six seconds, she is put on the other side of the hedge, one step away.
+// Does nothing if the bushes are not at the same place (original map, or map corrected by Revision).
+// TO REMOVE IT: delete this function, its call in UpdateRotation, and the two variables
+// bAnnaBushesDone and AnnaStuckChecks. Nothing else uses them, and the saves do not need them.
+function FixAnnaInBatteryPark()
+{
+    local DeusExLevelInfo info;
+    local Bushes1 bush;
+    local AnnaNavarre anna;
+    local vector spot;
+
+    if (bAnnaBushesDone && (AnnaStuckChecks < 0))
+        return;
+    info = GetLevelInfo();
+    if (info == None)
+        return;
+    if (!bAnnaBushesDone)
+    {
+        bAnnaBushesDone = True;
+        AnnaStuckChecks = -1;
+        if (!(info.mapName ~= "02_NYC_BatteryPark"))
+            return;
+        foreach AllActors(Class'Bushes1', bush)
+            if ((VSize(bush.Location - vect(-1661, -1148, 362)) < 8.0)
+                || (VSize(bush.Location - vect(-1788, -1149, 362)) < 8.0))
+            {
+                bush.SetCollision(True, False, True);
+                AnnaStuckChecks = 0;
+            }
+        if (AnnaStuckChecks < 0)
+            return;
+    }
+
+    foreach AllActors(Class'AnnaNavarre', anna)
+        break;
+    if ((anna == None) || (anna.Health <= 0) || !(anna.IsInState('RunningTo') || anna.IsInState('BackingOff'))
+        || (anna.Location.X < -2100) || (anna.Location.X > -1300)
+        || (anna.Location.Y < -1350) || (anna.Location.Y > -1000))
+    {
+        AnnaStuckChecks = 0;
+        return;
+    }
+    AnnaStuckChecks++;      // twice a second; running through takes about three seconds
+    if (AnnaStuckChecks < 12)
+        return;
+    AnnaStuckChecks = 0;
+    spot = anna.Location;
+    spot.X = -1655;
+    if (anna.Location.Y < -1146)
+        spot.Y = -1070;
+    else
+        spot.Y = -1240;
+    Log("DXC-ANNA stuck at " $ string(anna.Location) $ ", moved: " $ string(anna.SetLocation(spot)));
+}
+
 // DXController's override of PlayerPawn.UpdateRotation: the stock code adds
 // 32*DeltaTime*aTurn straight into the int rotation, truncating the fraction
 // every frame, so small (scoped) stick deflections produce no motion at all.
@@ -947,6 +1008,7 @@ function UpdateRotation(float DeltaTime, float maxPitch)
             Enable('Touch');
             Enable('UnTouch');
         }
+        FixAnnaInBatteryPark();
         GiveBaseGoal();
         GiveRoofGoal();
         GiveHelicopterGoal();

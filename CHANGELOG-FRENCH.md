@@ -20,6 +20,17 @@ clavier AZERTY français) ; les « plante », « ça marche », etc. ci-dessous 
 Commencée le 27 décembre, juste après la sortie de la v2.0, sur la branche `objective-markers`, fusionnée dans la
 principale le 28 décembre. Rien de tout cela n'est encore dans une release. Cette partie s'écrit au fur et à mesure, tests compris, avec ce qui n'a pas marché.
 
+### Anna Navarre, coincée dans un buisson
+
+*(spoiler de la mission 2)* À Battery Park, Anna court vers Castle Clinton, et parfois n'y arrive jamais : elle reste dans une haie, contre un lampadaire. Vu par Hiei- et par un autre joueur sur Steam après la mise à jour de Revision 2.0,
+puis filmé par Hiei- sur les cartes de Revision 1 aussi.
+
+![Anna contre la haie et le lampadaire, à Battery Park](docs/screenshots/v2.1/anna-bush.jpg)
+
+Le chemin qu'elle doit suivre passe en plein dans un buisson que Revision a ajouté à l'entrée ; la carte d'origine n'a pas de haie à cet endroit. La carte et ses buissons sont les mêmes qu'avant Revision 2.0 : le défaut est donc sans doute
+plus ancien, et n'arrive pas à chaque fois, car Hiei- l'avait aussi vue arriver. Dans le build 2.0.64, les deux buissons autour de ce lampadaire n'arrêtent plus que le joueur, et plus les personnages. Si elle y reste quand même six secondes, le mod la met de l'autre côté de la haie.
+C'est une correction à part, facile à retirer, et qui s'éteint toute seule si Revision déplace ces buissons. À tester.
+
 ### Nommer une sauvegarde à la manette
 
 En cherchant le clavier virtuel pour tester la correction ci-dessous, Hiei- a ouvert l'écran de sauvegarde : il n'y en avait pas. Le nom d'une sauvegarde ne se tapait qu'au vrai clavier, un oubli qui datait de la première version du mod.
