@@ -120,7 +120,7 @@ are being checked on the Echelon maps, mission by mission.
 no longer does. Choosing Revision 2 left only its own maps and those of the original game: mission 2 would have been played on the original ones. Found in Hiei-'s settings
 before he got there, and corrected in build 2.0.55.
 
-**Mission 1 on the Echelon maps: all the markers are right, checked by Hiei-.** One of them goes against the text of its goal, and it is the text that is wrong: Anna still waits
+**Missions 1 to 4 on the Echelon maps: all the markers are right, checked by Hiei-.** Only mission 5 is left. In mission 1, one of them goes against the text of its goal, and it is the text that is wrong: Anna still waits
 "on Level 1", in English too, while the new break room is on the same floor as Manderley's office.
 
 ### Mission 4, the end
