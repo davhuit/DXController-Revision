@@ -71,11 +71,11 @@ Dans le build 2.0.61, le mod donne cet objectif, avec le texte du jeu, et son ma
 *(spoiler de la mission 3)* Vu par Hiei- sur le terrain d'aviation, pendant son contrôle des cartes de Revision 2 : un objectif dans la liste, mais pas de marqueur. « Localisez le terrain d'aviation » guidait jusqu'à cette carte, puis n'avait plus rien à montrer,
 alors que le jeu ne le ferme que quand un message radio donne l'objectif suivant, près des quais ou à la sortie de l'ascenseur. Ses sauvegardes montrent le même trou dans son run principal, sur les cartes de Revision 1. Le cheat Fantôme le fait durer : il traverse cet endroit sans déclencher le message.
 
-Dans le build 2.0.60, le marqueur montre le plus proche des deux endroits où le message se lance, puis passe à l'objectif suivant. Ce sont les mêmes sur les cartes de Revision et sur celles d'origine. **Vérifié par Hiei-** avec les cartes de Revision 2 en style Normal, puis avec celles de Revision 1 en style Human Revolution : le message attend au bout du tuyau. Reste à voir la carte d'origine en jeu.
+Dans le build 2.0.60, le marqueur montre le plus proche des deux endroits où le message se lance, puis passe à l'objectif suivant. Ce sont les mêmes sur les cartes de Revision et sur celles d'origine. **Vérifié par Hiei-** avec les cartes de Revision 2 en style Normal, puis avec celles de Revision 1 en style Human Revolution : le message attend au bout du tuyau. Bon aussi sur la carte d'origine.
 
 ### Les marqueurs sur les cartes d'origine
 
-Jusqu'ici, les marqueurs sur les cartes du jeu d'origine n'avaient été vérifiés que dans les fichiers. Hiei- y a commencé une partie, en style Biomod, avec les cheats : **les missions 1 et 2 sont bonnes**.
+Jusqu'ici, les marqueurs sur les cartes du jeu d'origine n'avaient été vérifiés que dans les fichiers. Hiei- y a commencé une partie, en style Biomod, avec les cheats : **les missions 1 et 2 sont bonnes**, et la mission 3 jusqu'à l'avion.
 Les suivantes viendront au rythme de son run principal, une mission à la fois.
 
 ### Encore un hélicoptère sans objectif
