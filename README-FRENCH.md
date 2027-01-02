@@ -189,7 +189,6 @@ Revision, et même un qui était déjà dans le Deus Ex d'origine, en 2000. Ils 
 - *(spoiler de la mission 2)* À Battery Park, Anna Navarre pouvait rester coincée dans une haie en allant à Castle Clinton. Avec le mod, elle passe.
 - *(spoiler de la mission 2)* Une fois le générateur détruit, le jeu ne donnait aucun objectif pour l'hélicoptère du toit. Avec le mod, il
   est donné, avec son marqueur.
-- *(spoiler de la mission 3)* En allant droit aux quais de l'héliport, on ratait un message radio, et Anna Navarre, puis Jock à la fin, ne parlaient plus. Avec le mod, ils parlent.
 - *(spoiler de la mission 3)* Avec Anna Navarre morte, le jeu pouvait oublier de donner l'objectif de l'hélicoptère à la fin de la mission. Avec
   le mod, il est donné.
 

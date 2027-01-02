@@ -20,14 +20,6 @@ clavier AZERTY français) ; les « plante », « ça marche », etc. ci-dessous 
 Commencée le 27 décembre, juste après la sortie de la v2.0, sur la branche `objective-markers`, fusionnée dans la
 principale le 28 décembre. Rien de tout cela n'est encore dans une release. Cette partie s'écrit au fur et à mesure, tests compris, avec ce qui n'a pas marché.
 
-### Un message radio raté, et plus personne ne parle
-
-*(spoiler de la mission 3)* Dans l'avion, Anna Navarre venait vers Hiei- et ne disait rien. La première fois, il avait traversé l'héliport avec le cheat Fantôme, qui ne déclenche aucun message. Il a recommencé sans les cheats : toujours rien.
-Anna ne parle qu'à un joueur qui a entendu un certain message radio, et celui-ci se lance à un seul endroit, au fond de l'héliport, plus loin que le chemin des quais. En allant droit aux quais, on ne l'entend jamais. Jock, à la fin, en a besoin aussi : il ne ramènerait pas le joueur.
-Le jeu d'origine fait pareil, et ça ne vient pas de Revision 2.0 : dans son run principal, Hiei- avait simplement visité tout l'héliport.
-
-Dans le build 2.0.65, une fois dans le hangar ou dans l'avion, le mod fait comme si le message avait été entendu. Marche aussi avec une sauvegarde déjà faite à cet endroit. À tester.
-
 ### Anna Navarre, coincée dans un buisson
 
 *(spoiler de la mission 2)* À Battery Park, Anna court vers Castle Clinton, et parfois n'y arrive jamais : elle reste dans une haie, contre un lampadaire. Vu par Hiei- et par un autre joueur sur Steam après la mise à jour de Revision 2.0,
