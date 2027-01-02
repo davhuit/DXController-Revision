@@ -20,6 +20,13 @@ clavier AZERTY français) ; les « plante », « ça marche », etc. ci-dessous 
 Commencée le 27 décembre, juste après la sortie de la v2.0, sur la branche `objective-markers`, fusionnée dans la
 principale le 28 décembre. Rien de tout cela n'est encore dans une release. Cette partie s'écrit au fur et à mesure, tests compris, avec ce qui n'a pas marché.
 
+### L'entraînement, en français, sur les nouvelles cartes
+
+Revision 2.0 apporte aussi de nouvelles cartes pour l'entraînement. Hiei- l'a fait du début à la fin à la manette, avec le jeu en français, en style Normal : les instructeurs citent les boutons de la manette, en français,
+et rien n'est coupé. Leurs phrases n'ont pas changé avec la 2.0. C'était le dernier texte du mod jamais vu en français dans le jeu.
+
+![Gunther explique comment désamorcer une GLO à la manette](docs/screenshots/v2.1/training-french.jpg)
+
 ### Explosé en pleine discussion
 
 *(spoiler de la mission 3)* Hiei- s'est fait sauter avec Anna Navarre, juste au moment où une discussion commençait : « General protection fault ». La caméra des dialogues se souvient des personnages qu'elle montre, et rien ne la prévient
@@ -548,7 +555,7 @@ Dans cette page, les versions plus anciennes gardent les noms anglais : les menu
   les cache dans tous les menus, sans toucher aux fichiers du patch ; les raccourcis eux-mêmes devraient encore marcher (*pas vérifié*).
 
 Les deux premiers sont dans le build 2.0.6, les deux derniers dans le 2.0.7. **Vérifié par Hiei-** dans les menus, en français, avec un
-journal propre ; il ne reste que l'entraînement à essayer.
+journal propre ; l'entraînement a été fait en français plus tard (voir plus haut).
 
 **De petites choses, en passant.** Deux objectifs visibles côte à côte : l'étiquette de l'un passe à gauche au lieu de
 couvrir l'icône de l'autre (*à vérifier*). Et le jeu écrit maintenant son journal après un changement de cartes seul, ou de

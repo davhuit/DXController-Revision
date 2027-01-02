@@ -20,6 +20,13 @@ etc. below are his reports.
 Started on December 27, right after the release of v2.0, on the `objective-markers` branch, merged into the main one on December
 28. Nothing here is in a release yet. This part is written along the way, tests included, with what went wrong.
 
+### The training, in French, on the new maps
+
+Revision 2.0 also brings new maps for the training. Hiei- played it from start to end with the gamepad and the game in French, in the Normal style: the instructors name the buttons of the gamepad, in French,
+and nothing is cut. Their sentences have not changed with 2.0. This was the last text of the mod never seen in French in the game.
+
+![Gunther explaining how to disarm a LAM with the gamepad, in French](docs/screenshots/v2.1/training-french.jpg)
+
 ### Blown up in the middle of a conversation
 
 *(spoiler for mission 3)* Hiei- blew himself up with Anna Navarre, just as a conversation was starting: "General protection fault". The camera of the conversations remembers the characters it shows, and nothing tells it
@@ -536,7 +543,7 @@ the patch does. It takes one more file, `DXController.frt`, which a game in Engl
   without touching the files of the patch; the shortcuts themselves should still work (*not checked*).
 
 The first two are in the build 2.0.6, the last two in the 2.0.7. **Checked by Hiei-** in the menus, in French, with a clean log;
-only the training is left to try.
+the training was played in French later (see above).
 
 **Smaller things, along the way.** Two goals in sight side by side: the label of one goes to the left instead of covering
 the icon of the other (*to be checked*). And the game now writes its log after a change of maps alone, or of New Vision,
