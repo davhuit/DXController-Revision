@@ -176,6 +176,7 @@ even one that was already in the original Deus Ex, back in 2000. They are fixed 
 - *(spoiler for mission 2)* In Battery Park, Anna Navarre could stay stuck in a hedge on her way to Castle Clinton. With the mod, she goes through.
 - *(spoiler for mission 2)* Once the generator is destroyed, the game gave no goal for the helicopter on the roof. With the mod, it is
   given, with its marker.
+- *(spoiler for mission 3)* By going straight to the docks of the helicopter base, a radio message was missed, and Anna Navarre, then Jock at the end, no longer spoke. With the mod, they do.
 - *(spoiler for mission 3)* With Anna Navarre dead, the game could forget to give the goal of the helicopter at the end of the mission. With the
   mod, it is given.
 

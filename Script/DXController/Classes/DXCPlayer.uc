@@ -674,6 +674,28 @@ function GiveHelicopterGoal()
         StartDataLinkTransmission("dl_gochopper");
 }
 
+// Mission 3. In the plane, Anna Navarre, and Jock at the end, only speak to a player who heard the radio
+// message DL_Airfield. It starts at one place at the back of the helicopter base, after the way to the
+// docks: who goes straight to the docks never hears it. Jock silent, the mission cannot be finished.
+// Once further on, do as if it had been heard.
+function NoteAirfieldMessage()
+{
+    local DeusExLevelInfo info;
+
+    if ((flagBase == None) || flagBase.GetBool('DL_Airfield_Played'))
+        return;
+    info = GetLevelInfo();
+    if (info == None)
+        return;
+    if ((info.mapName ~= "03_NYC_Hangar") || (info.mapName ~= "03_NYC_747")
+        || ((info.mapName ~= "03_NYC_Airfield")
+            && (flagBase.GetBool('MeetLebedev_Played') || flagBase.GetBool('JuanLebedev_Dead'))))
+    {
+        flagBase.SetBool('DL_Airfield_Played', True);
+        Log("DXC-AIRFIELD message not heard, noted as heard");
+    }
+}
+
 // The game forgets God Mode, Ghost, Invisible and Behind View when the map changes: they are
 // noted twice a second and turned on again on the next map, for three seconds, as some missions
 // reset them when they start. Not in the conversations and the cutscenes, which use the same
@@ -1011,6 +1033,7 @@ function UpdateRotation(float DeltaTime, float maxPitch)
         FixAnnaInBatteryPark();
         GiveBaseGoal();
         GiveRoofGoal();
+        NoteAirfieldMessage();
         GiveHelicopterGoal();
     }
     if (!bHangarKeypadDone)

@@ -20,6 +20,14 @@ etc. below are his reports.
 Started on December 27, right after the release of v2.0, on the `objective-markers` branch, merged into the main one on December
 28. Nothing here is in a release yet. This part is written along the way, tests included, with what went wrong.
 
+### One missed radio message, and nobody speaks any more
+
+*(spoiler for mission 3)* In the plane, Anna Navarre came to Hiei- and said nothing. The first time, he had crossed the helicopter base with the Ghost cheat, which sets off no message. He did it again without the cheats: still nothing.
+Anna only speaks to a player who heard one radio message, and it starts at a single place at the back of the base, further than the way to the docks. Going straight to the docks, it is never heard. Jock, at the end, needs it too: he would not take the player home.
+The original game does the same, and it does not come from Revision 2.0: in his main run, Hiei- had simply explored the whole base.
+
+In build 2.0.65, once in the hangar or in the plane, the mod does as if the message had been heard. Also works with a save already made there. To be tested.
+
 ### Anna Navarre, stuck in a bush
 
 *(spoiler for mission 2)* In Battery Park, Anna runs to Castle Clinton, and sometimes never gets there: she stays in a hedge, against a lamp post. Seen by Hiei- and by another player on Steam after the update to Revision 2.0,
