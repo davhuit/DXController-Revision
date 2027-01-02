@@ -29,7 +29,7 @@ puis filmé par Hiei- sur les cartes de Revision 1 aussi.
 
 Le chemin qu'elle doit suivre passe en plein dans un buisson que Revision a ajouté à l'entrée ; la carte d'origine n'a pas de haie à cet endroit. La carte et ses buissons sont les mêmes qu'avant Revision 2.0, mais Hiei- avait
 joué ce passage plein de fois sans jamais le voir : le piège était là, et quelque chose dans le code de la 2.0 l'y envoie sans doute, même si ce n'est pas à chaque fois. Quoi exactement, ce n'est pas trouvé. Dans le build 2.0.64, les deux buissons autour de ce lampadaire n'arrêtent plus que le joueur, et plus les personnages. Si elle y reste quand même six secondes, le mod la met de l'autre côté de la haie.
-C'est une correction à part, facile à retirer, et qui s'éteint toute seule si Revision déplace ces buissons. Premier essai de Hiei- sur les cartes de Revision 1 : elle arrive à destination. D'autres essais suivront, car le bug n'arrivait pas à chaque fois.
+C'est une correction à part, facile à retirer, et qui s'éteint toute seule si Revision déplace ces buissons. **Vérifié par Hiei-**, qui l'a suivie jusqu'au bout, sur les cartes de Revision 1 (style Human Revolution) et sur celles de Revision 2 (Normal) : elle y arrive toute seule les deux fois.
 
 ![Anna devant Castle Clinton, avec le build 2.0.64](docs/screenshots/v2.1/anna-castle-clinton.jpg)
 
