@@ -25,14 +25,14 @@ Started on December 27, right after the release of v2.0, on the `objective-marke
 *(spoiler for mission 3)* Hiei- blew himself up with Anna Navarre, just as a conversation was starting: "General protection fault". The camera of the conversations remembers the characters it shows, and nothing tells it
 when one of them disappears. It was still looking for Anna. A weakness of the game, which can happen in any conversation, without cheats.
 
-In build 2.0.68, the mod checks them before each picture, and shows the player instead as soon as one is gone. The crash was not reproduced, so this cause is the likely one. To be tested.
+In build 2.0.68, the mod checks them before each picture, and shows the player instead as soon as one is gone. Hiei- tried again with the previous build, and it did not crash: this cause is the likely one, not a proven one. With build 2.0.68, the conversations are unchanged, and it has not come back.
 
 ### Gunther no longer waits outside
 
 *(spoiler for mission 3)* With Anna Navarre dead, the mod already gives the goal of the helicopter (build 2.0.45, below), but only once out of the plane. Checking the three endings again on foot, Hiei- killed her, waited, and thought the correction was broken.
 In build 2.0.66, Gunther's message comes in the plane itself: five seconds after the last radio message or conversation, so that Alex can first say what he thinks of it. Out of the plane, it still comes at once. **Checked by Hiei-** on the Revision 2 maps.
 
-He also noticed that Alex now spoke last: the game only starts his message near the exit of the plane. In build 2.0.67, the mod starts both, in the right order: Alex about three seconds after Anna's death, then Gunther. To be tested.
+He also noticed that Alex now spoke last: the game only starts his message near the exit of the plane. In build 2.0.67, the mod starts both, in the right order: Alex about three seconds after Anna's death, then Gunther. **Checked by Hiei-**, up to the end of the mission, on the Revision 1, Revision 2 and original maps.
 
 ### When the cheats break the story
 
@@ -84,7 +84,7 @@ In build 2.0.60, the marker shows the nearest of the two places where the messag
 
 ### The markers on the original maps
 
-Until now, the markers on the maps of the original game had only been checked in the files. Hiei- started a game on them, in the Biomod style, with the cheats: **missions 1 and 2 are right**, and mission 3 up to the plane.
+Until now, the markers on the maps of the original game had only been checked in the files. Hiei- started a game on them, in the Biomod style, with the cheats: **missions 1, 2 and 3 are right**.
 The next ones will follow his main run, one mission at a time.
 
 ### A helicopter without a goal, again

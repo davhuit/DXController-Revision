@@ -25,14 +25,14 @@ principale le 28 décembre. Rien de tout cela n'est encore dans une release. Cet
 *(spoiler de la mission 3)* Hiei- s'est fait sauter avec Anna Navarre, juste au moment où une discussion commençait : « General protection fault ». La caméra des dialogues se souvient des personnages qu'elle montre, et rien ne la prévient
 quand l'un d'eux disparaît. Elle cherchait encore Anna. Un point faible du jeu, qui peut arriver dans n'importe quelle discussion, sans cheats.
 
-Dans le build 2.0.68, le mod les vérifie avant chaque image, et montre le joueur à la place dès que l'un d'eux a disparu. Le plantage n'a pas été reproduit : cette cause est donc la plus probable. À tester.
+Dans le build 2.0.68, le mod les vérifie avant chaque image, et montre le joueur à la place dès que l'un d'eux a disparu. Hiei- a réessayé avec le build précédent, et ça n'a pas replanté : cette cause est la plus probable, pas une certitude. Avec le build 2.0.68, les dialogues sont inchangés, et il n'est pas revenu.
 
 ### Gunther n'attend plus dehors
 
 *(spoiler de la mission 3)* Quand Anna Navarre est morte, le mod donne déjà l'objectif de l'hélicoptère (build 2.0.45, plus bas), mais seulement une fois sorti de l'avion. En revérifiant les trois fins à pied, Hiei- l'a tuée, a attendu, et a cru la correction cassée.
 Dans le build 2.0.66, le message de Gunther arrive dans l'avion même : cinq secondes après le dernier message radio ou la dernière discussion, pour qu'Alex puisse d'abord dire ce qu'il en pense. Hors de l'avion, il arrive toujours tout de suite. **Vérifié par Hiei-** sur les cartes de Revision 2.
 
-Il a aussi remarqué qu'Alex parlait maintenant en dernier : le jeu ne lance son message que près de la sortie de l'avion. Dans le build 2.0.67, le mod lance les deux, dans le bon ordre : Alex environ trois secondes après la mort d'Anna, puis Gunther. À tester.
+Il a aussi remarqué qu'Alex parlait maintenant en dernier : le jeu ne lance son message que près de la sortie de l'avion. Dans le build 2.0.67, le mod lance les deux, dans le bon ordre : Alex environ trois secondes après la mort d'Anna, puis Gunther. **Vérifié par Hiei-**, jusqu'à la fin de la mission, sur les cartes de Revision 1, de Revision 2 et d'origine.
 
 ### Quand les cheats cassent l'histoire
 
@@ -84,7 +84,7 @@ Dans le build 2.0.60, le marqueur montre le plus proche des deux endroits où le
 
 ### Les marqueurs sur les cartes d'origine
 
-Jusqu'ici, les marqueurs sur les cartes du jeu d'origine n'avaient été vérifiés que dans les fichiers. Hiei- y a commencé une partie, en style Biomod, avec les cheats : **les missions 1 et 2 sont bonnes**, et la mission 3 jusqu'à l'avion.
+Jusqu'ici, les marqueurs sur les cartes du jeu d'origine n'avaient été vérifiés que dans les fichiers. Hiei- y a commencé une partie, en style Biomod, avec les cheats : **les missions 1, 2 et 3 sont bonnes**.
 Les suivantes viendront au rythme de son run principal, une mission à la fois.
 
 ### Encore un hélicoptère sans objectif
