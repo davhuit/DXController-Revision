@@ -25,7 +25,7 @@ Started on December 27, right after the release of v2.0, on the `objective-marke
 *(spoiler for mission 3)* Seen by Hiei- on the airfield, during his check of the Revision 2 maps: a goal in the list, but no marker. "Locate the airfield" led as far as that map, then had nothing left to show,
 while the game only closes it when a radio message gives the next goal, by the docks or at the exit of the elevator. His saves show the same gap in his main run, on the Revision 1 maps. The Ghost cheat makes it last, as it goes through that place without setting the message off.
 
-In build 2.0.60, the marker shows the nearest of the two places where the message starts, then moves on to the next goal. They are the same on the Revision maps and on the original ones. **Checked by Hiei-** with the Revision 2 maps, which use the same airfield as Revision 1: the message waits at the end of the pipe. The original map is still to be seen in the game.
+In build 2.0.60, the marker shows the nearest of the two places where the message starts, then moves on to the next goal. They are the same on the Revision maps and on the original ones. **Checked by Hiei-** with the Revision 2 maps in the Normal style, then with those of Revision 1 in the Human Revolution one: the message waits at the end of the pipe. The original map is still to be seen in the game.
 
 ### The markers on the original maps
 
