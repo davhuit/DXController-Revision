@@ -171,6 +171,8 @@ even one that was already in the original Deus Ex, back in 2000. They are fixed 
   mod, it shows and keeps the right setting.
 - On Revision's airfield, the keypad of one door of the hangar had a random code, written nowhere, and could not be
   hacked. With the mod, it can be hacked, like the one of the other door.
+- *(spoiler for mission 1)* With the aggressive answer to the commander of the statue, then leaving him alive, the game gave no goal until the
+  talk with Paul. With the mod, the one of the headquarters is given, with its marker.
 - *(spoiler for mission 2)* Once the generator is destroyed, the game gave no goal for the helicopter on the roof. With the mod, it is
   given, with its marker.
 - *(spoiler for mission 3)* With Anna Navarre dead, the game could forget to give the goal of the helicopter at the end of the mission. With the

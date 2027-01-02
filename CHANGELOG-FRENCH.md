@@ -20,6 +20,13 @@ clavier AZERTY français) ; les « plante », « ça marche », etc. ci-dessous 
 Commencée le 27 décembre, juste après la sortie de la v2.0, sur la branche `objective-markers`, fusionnée dans la
 principale le 28 décembre. Rien de tout cela n'est encore dans une release. Cette partie s'écrit au fur et à mesure, tests compris, avec ce qui n'a pas marché.
 
+### Le commandant épargné, et plus rien à faire
+
+*(spoiler de la mission 1)* De retour à la Statue pour une autre vérification, Hiei- a donné la réponse agressive au commandant, puis l'a laissé en vie : pas de message radio, et plus aucun objectif. Le jeu donne celui du QG
+après la réponse calme, ou une fois le commandant mort, et oublie cette troisième voie, alors qu'un succès l'attend (All Bark, No Bite). Le jeu d'origine fait pareil.
+
+Dans le build 2.0.61, le mod donne cet objectif, avec le texte du jeu, et son marqueur mène au QG. Paul le ferme, comme d'habitude. Reste à vérifier en jeu.
+
 ### Sur le terrain d'aviation, un objectif sans marqueur
 
 *(spoiler de la mission 3)* Vu par Hiei- sur le terrain d'aviation, pendant son contrôle des cartes de Revision 2 : un objectif dans la liste, mais pas de marqueur. « Localisez le terrain d'aviation » guidait jusqu'à cette carte, puis n'avait plus rien à montrer,

@@ -20,6 +20,13 @@ etc. below are his reports.
 Started on December 27, right after the release of v2.0, on the `objective-markers` branch, merged into the main one on December
 28. Nothing here is in a release yet. This part is written along the way, tests included, with what went wrong.
 
+### The commander spared, and nothing to do next
+
+*(spoiler for mission 1)* Back at the Statue for another check, Hiei- gave the commander the aggressive answer, then left him alive: no radio message, and no goal any more. The game gives the one of the headquarters
+after the calm answer, or once the commander is dead, and forgets this third way, though an achievement waits for it (All Bark, No Bite). The original game does the same.
+
+In build 2.0.61, the mod gives that goal, with the game's own words, and its marker leads to the headquarters. Paul closes it, as usual. Still to be checked in the game.
+
 ### On the airfield, a goal without a marker
 
 *(spoiler for mission 3)* Seen by Hiei- on the airfield, during his check of the Revision 2 maps: a goal in the list, but no marker. "Locate the airfield" led as far as that map, then had nothing left to show,

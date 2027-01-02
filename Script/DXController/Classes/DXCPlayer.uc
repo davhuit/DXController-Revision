@@ -184,6 +184,7 @@ var transient int KeptChecks;
 var travel int RadarGiven;              // see SyncRadarAugs
 var localized string RadarRefundText;
 var localized string RoofGoalText;      // see GiveRoofGoal
+var localized string BaseGoalText;      // see GiveBaseGoal
 var travel byte BagSlots[64];
 
 // --- Stacks of 99 (GameplaySettings.StackMode, off by default) ---------------
@@ -595,6 +596,30 @@ function string GetDisplayName(Actor actor, optional bool bUseFamiliar)
     return Super.GetDisplayName(actor, bUseFamiliar);
 }
 
+// End of mission 1. Give the commander of the statue the aggressive answer, then spare him: the mission
+// is done and an achievement waits for that choice, but only the two other endings (calm answer,
+// commander dead) have a radio message, which gives the goal of the headquarters. Add that goal, same
+// name: Paul, Manderley and the briefing close it, and the radio adds no second one if the commander
+// dies later.
+function GiveBaseGoal()
+{
+    local DeusExLevelInfo info;
+    local DeusExGoal goal;
+
+    if ((flagBase == None) || !flagBase.GetBool('StatueMissionComplete')
+        || !flagBase.GetBool('PlayerAttackedStatueTerrorist') || flagBase.GetBool('TerroristCommander_Dead')
+        || flagBase.GetBool('PaulCongratulations_Played') || flagBase.GetBool('MeetManderley_Played'))
+        return;
+    info = GetLevelInfo();
+    if ((info == None) || (info.missionNumber != 1) || (FindGoal('ReportToBase') != None))
+        return;
+    if (IsInState('Conversation') || IsInState('Interpolating') || IsInState('Paralyzed'))
+        return;
+    goal = AddGoal('ReportToBase', True);
+    if (goal != None)
+        goal.SetText(BaseGoalText);
+}
+
 // End of mission 2. Once the generator is destroyed, Alex says on the radio that a helicopter is
 // waiting on the roof, and closes the goal, but the game gives no other. Add it. A name of its own:
 // GoToHelicopter is the one of mission 3. Nothing in the game closes this one, and a primary goal left
@@ -922,6 +947,7 @@ function UpdateRotation(float DeltaTime, float maxPitch)
             Enable('Touch');
             Enable('UnTouch');
         }
+        GiveBaseGoal();
         GiveRoofGoal();
         GiveHelicopterGoal();
     }
@@ -2877,6 +2903,7 @@ exec function BackHitDebug()
 defaultproperties
 {
     RadarRefundText="Points spent on the radar, given back: "
+    BaseGoalText="Report to headquarters on the west side of the island for a debriefing."
     RoofGoalText="Take the helicopter on the roof of the NSF warehouse, back to UNATCO headquarters."
     StrictRefusedString="You refuse the %s. To change this, go to Settings > Revision > Item Refusal."
 }

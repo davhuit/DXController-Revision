@@ -184,6 +184,8 @@ Revision, et même un qui était déjà dans le Deus Ex d'origine, en 2000. Ils 
   le mod, le bon réglage est affiché et gardé.
 - Sur l'aérodrome des cartes de Revision, le digicode d'une porte du hangar avait un code au hasard, écrit nulle part, et ne se
   piratait pas. Avec le mod, il se pirate, comme celui de l'autre porte.
+- *(spoiler de la mission 1)* Avec la réponse agressive au commandant de la statue, puis en le laissant en vie, le jeu ne donnait aucun objectif
+  jusqu'à la discussion avec Paul. Avec le mod, celui du QG est donné, avec son marqueur.
 - *(spoiler de la mission 2)* Une fois le générateur détruit, le jeu ne donnait aucun objectif pour l'hélicoptère du toit. Avec le mod, il
   est donné, avec son marqueur.
 - *(spoiler de la mission 3)* Avec Anna Navarre morte, le jeu pouvait oublier de donner l'objectif de l'hélicoptère à la fin de la mission. Avec
