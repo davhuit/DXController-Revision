@@ -27,8 +27,8 @@ then filmed by Hiei- on the Revision 1 maps too.
 
 ![Anna against the hedge and the lamp post, in Battery Park](docs/screenshots/v2.1/anna-bush.jpg)
 
-The path she must follow goes right through a bush that Revision added at the entrance; the original map has no hedge there. The map and its bushes are the same as before Revision 2.0, so the mistake is probably
-older, and does not show every time: Hiei- had also seen her arrive. In build 2.0.64, the two bushes around that lamp post only stop the player, no longer the characters. If she still stays there six seconds, the mod puts her on the other side of the hedge.
+The path she must follow goes right through a bush that Revision added at the entrance; the original map has no hedge there. The map and its bushes are the same as before Revision 2.0, but Hiei- had
+played this part many times without ever seeing it: the trap was there, and something in the code of 2.0 probably sends her into it, though not every time. What exactly was not found. In build 2.0.64, the two bushes around that lamp post only stop the player, no longer the characters. If she still stays there six seconds, the mod puts her on the other side of the hedge.
 This is a correction apart, easy to remove, and it turns itself off if Revision moves these bushes. To be tested.
 
 ### Naming a save with the gamepad

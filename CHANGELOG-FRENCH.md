@@ -27,8 +27,8 @@ puis filmé par Hiei- sur les cartes de Revision 1 aussi.
 
 ![Anna contre la haie et le lampadaire, à Battery Park](docs/screenshots/v2.1/anna-bush.jpg)
 
-Le chemin qu'elle doit suivre passe en plein dans un buisson que Revision a ajouté à l'entrée ; la carte d'origine n'a pas de haie à cet endroit. La carte et ses buissons sont les mêmes qu'avant Revision 2.0 : le défaut est donc sans doute
-plus ancien, et n'arrive pas à chaque fois, car Hiei- l'avait aussi vue arriver. Dans le build 2.0.64, les deux buissons autour de ce lampadaire n'arrêtent plus que le joueur, et plus les personnages. Si elle y reste quand même six secondes, le mod la met de l'autre côté de la haie.
+Le chemin qu'elle doit suivre passe en plein dans un buisson que Revision a ajouté à l'entrée ; la carte d'origine n'a pas de haie à cet endroit. La carte et ses buissons sont les mêmes qu'avant Revision 2.0, mais Hiei- avait
+joué ce passage plein de fois sans jamais le voir : le piège était là, et quelque chose dans le code de la 2.0 l'y envoie sans doute, même si ce n'est pas à chaque fois. Quoi exactement, ce n'est pas trouvé. Dans le build 2.0.64, les deux buissons autour de ce lampadaire n'arrêtent plus que le joueur, et plus les personnages. Si elle y reste quand même six secondes, le mod la met de l'autre côté de la haie.
 C'est une correction à part, facile à retirer, et qui s'éteint toute seule si Revision déplace ces buissons. À tester.
 
 ### Nommer une sauvegarde à la manette
