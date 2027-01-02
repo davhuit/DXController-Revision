@@ -214,7 +214,9 @@ function bool FindLaterSpot(name goalName, out vector spot)
         case 'SeeCarter':
             return AtExit("UNATCOHQ", spot) || AtPawn('SamCarter', spot);
         case 'LocateAirfield':
-            return Way("03_NYC_Airfield<03_NYC_AirfieldHeliBase<03_NYC_MolePeople<03_NYC_BrooklynBridgeStation<03_NYC_BatteryPark<03_NYC_UNATCOIsland", spot);
+            return Way("03_NYC_Airfield<03_NYC_AirfieldHeliBase<03_NYC_MolePeople<03_NYC_BrooklynBridgeStation<03_NYC_BatteryPark<03_NYC_UNATCOIsland", spot)
+                // On the airfield, the goal stays open until this message.
+                || AtDataLink('DL_LebedevKill', spot);
         case 'TalkToCharlie':
             return Way("03_NYC_BrooklynBridgeStation<03_NYC_BatteryPark<03_NYC_MolePeople", spot)
                 || AtBindName("CharlieFann", spot);

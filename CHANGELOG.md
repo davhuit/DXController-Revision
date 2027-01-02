@@ -20,6 +20,13 @@ etc. below are his reports.
 Started on December 27, right after the release of v2.0, on the `objective-markers` branch, merged into the main one on December
 28. Nothing here is in a release yet. This part is written along the way, tests included, with what went wrong.
 
+### On the airfield, a goal without a marker
+
+*(spoiler for mission 3)* Seen by Hiei- on the airfield, during his check of the Revision 2 maps: a goal in the list, but no marker. "Locate the airfield" led as far as that map, then had nothing left to show,
+while the game only closes it when a radio message gives the next goal, by the docks or at the exit of the elevator. His saves show the same gap in his main run, on the Revision 1 maps. The Ghost cheat makes it last, as it goes through that place without setting the message off.
+
+In build 2.0.60, the marker shows the nearest of the two places where the message starts, then moves on to the next goal. They are the same on the Revision maps and on the original ones. Still to be checked in the game.
+
 ### The markers on the original maps
 
 Until now, the markers on the maps of the original game had only been checked in the files. Hiei- started a game on them, in the Biomod style, with the cheats: **missions 1 and 2 are right**.

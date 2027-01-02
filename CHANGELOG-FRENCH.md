@@ -20,6 +20,13 @@ clavier AZERTY français) ; les « plante », « ça marche », etc. ci-dessous 
 Commencée le 27 décembre, juste après la sortie de la v2.0, sur la branche `objective-markers`, fusionnée dans la
 principale le 28 décembre. Rien de tout cela n'est encore dans une release. Cette partie s'écrit au fur et à mesure, tests compris, avec ce qui n'a pas marché.
 
+### Sur le terrain d'aviation, un objectif sans marqueur
+
+*(spoiler de la mission 3)* Vu par Hiei- sur le terrain d'aviation, pendant son contrôle des cartes de Revision 2 : un objectif dans la liste, mais pas de marqueur. « Localisez le terrain d'aviation » guidait jusqu'à cette carte, puis n'avait plus rien à montrer,
+alors que le jeu ne le ferme que quand un message radio donne l'objectif suivant, près des quais ou à la sortie de l'ascenseur. Ses sauvegardes montrent le même trou dans son run principal, sur les cartes de Revision 1. Le cheat Fantôme le fait durer : il traverse cet endroit sans déclencher le message.
+
+Dans le build 2.0.60, le marqueur montre le plus proche des deux endroits où le message se lance, puis passe à l'objectif suivant. Ce sont les mêmes sur les cartes de Revision et sur celles d'origine. Reste à vérifier en jeu.
+
 ### Les marqueurs sur les cartes d'origine
 
 Jusqu'ici, les marqueurs sur les cartes du jeu d'origine n'avaient été vérifiés que dans les fichiers. Hiei- y a commencé une partie, en style Biomod, avec les cheats : **les missions 1 et 2 sont bonnes**.
