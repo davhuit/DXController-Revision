@@ -50,7 +50,7 @@ la nouvelle version.
 
 Revision 2.0 active ses nouvelles cartes tout seul, même en pleine partie, alors que son propre menu dit de ne changer de cartes qu'avant d'en commencer une nouvelle. Hiei- voulait les cartes de Revision 1
 par défaut avec le mod : il les remet **une seule fois**, au premier lancement avec Revision 2.0, et redémarre le jeu. Ensuite, le Type de niveaux (Map Type) reste comme le joueur l'a réglé. Build 2.0.54 ; les marqueurs
-restent à vérifier sur les cartes Echelon.
+sont en cours de vérification sur les cartes Echelon, mission par mission.
 
 ![Le message du mod, par-dessus le menu principal de Revision 2.0](docs/screenshots/v2.1/maps-message-french.jpg)
 

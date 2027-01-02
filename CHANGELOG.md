@@ -50,7 +50,7 @@ the new version.
 
 Revision 2.0 turns its new maps on by itself, even in the middle of a game, while its own menu says to change maps only before starting a new one. Hiei- wanted the Revision 1
 maps as the default with the mod: it puts them back **once**, the first time the game is started with Revision 2.0, and restarts it. After that, Map Type is left as the player sets it. Build 2.0.54; the markers
-are still to be checked on the Echelon maps.
+are being checked on the Echelon maps, mission by mission.
 
 ![The mod's message in French, over the main menu of Revision 2.0](docs/screenshots/v2.1/maps-message-french.jpg)
 
