@@ -37,7 +37,7 @@ C'est une correction à part, facile à retirer, et qui s'éteint toute seule si
 
 En cherchant le clavier virtuel pour tester la correction ci-dessous, Hiei- a ouvert l'écran de sauvegarde : il n'y en avait pas. Le nom d'une sauvegarde ne se tapait qu'au vrai clavier, un oubli qui datait de la première version du mod.
 
-Dans le build 2.0.63, **Y** ouvre le clavier virtuel sur le nom, avec majuscules et minuscules, et la légende le dit. A sauvegarde ensuite avec ce nom. Comme les noms du jeu sont longs, X peut maintenant rester appuyé pour effacer, ici et partout où ce clavier s'ouvre. À tester.
+Dans le build 2.0.63, **Y** ouvre le clavier virtuel sur le nom, avec majuscules et minuscules, et la légende le dit. A sauvegarde ensuite avec ce nom. Comme les noms du jeu sont longs, X peut maintenant rester appuyé pour effacer, ici et partout où ce clavier s'ouvre. **Vérifié par Hiei-**.
 
 ### Un plantage en chargeant une sauvegarde
 
@@ -51,7 +51,7 @@ Dans le build 2.0.62, le mod oublie chacune de ses fenêtres dès qu'elle est d�
 *(spoiler de la mission 1)* De retour à la Statue pour une autre vérification, Hiei- a donné la réponse agressive au commandant, puis l'a laissé en vie : pas de message radio, et plus aucun objectif. Le jeu donne celui du QG
 après la réponse calme, ou une fois le commandant mort, et oublie cette troisième voie, alors qu'un succès l'attend (All Bark, No Bite). Le jeu d'origine fait pareil.
 
-Dans le build 2.0.61, le mod donne cet objectif, avec le texte du jeu, et son marqueur mène au QG. Paul le ferme, comme d'habitude. **Vérifié par Hiei-** sur les cartes de Revision 1 (style Human Revolution) et sur celles d'origine (Biomod).
+Dans le build 2.0.61, le mod donne cet objectif, avec le texte du jeu, et son marqueur mène au QG. Paul le ferme, comme d'habitude. **Vérifié par Hiei-** sur les cartes de Revision 1, de Revision 2 et d'origine.
 
 ### Sur le terrain d'aviation, un objectif sans marqueur
 

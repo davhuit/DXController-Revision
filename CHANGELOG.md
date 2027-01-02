@@ -37,7 +37,7 @@ This is a correction apart, easy to remove, and it turns itself off if Revision 
 
 Looking for the virtual keyboard to test the correction below, Hiei- opened the save screen: there was none. The name of a save could only be typed on a real keyboard, a gap left since the first version of the mod.
 
-In build 2.0.63, **Y** opens the virtual keyboard on the name, with capitals and lowercase, and the legend says so. A then saves with that name. As the game's own names are long, X can now be held to erase, here and everywhere else this keyboard opens. To be tested.
+In build 2.0.63, **Y** opens the virtual keyboard on the name, with capitals and lowercase, and the legend says so. A then saves with that name. As the game's own names are long, X can now be held to erase, here and everywhere else this keyboard opens. **Checked by Hiei-**.
 
 ### A crash while loading a save
 
@@ -51,7 +51,7 @@ In build 2.0.62, the mod forgets each of its windows as soon as it is destroyed.
 *(spoiler for mission 1)* Back at the Statue for another check, Hiei- gave the commander the aggressive answer, then left him alive: no radio message, and no goal any more. The game gives the one of the headquarters
 after the calm answer, or once the commander is dead, and forgets this third way, though an achievement waits for it (All Bark, No Bite). The original game does the same.
 
-In build 2.0.61, the mod gives that goal, with the game's own words, and its marker leads to the headquarters. Paul closes it, as usual. **Checked by Hiei-** on the Revision 1 maps (Human Revolution style) and on the original ones (Biomod).
+In build 2.0.61, the mod gives that goal, with the game's own words, and its marker leads to the headquarters. Paul closes it, as usual. **Checked by Hiei-** on the Revision 1, Revision 2 and original maps.
 
 ### On the airfield, a goal without a marker
 
