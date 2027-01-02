@@ -194,6 +194,7 @@ var transient float NextStackCheck;
 var transient float LastCellTime;              // see MaintainEnergy
 var transient bool bHangarKeypadDone;          // see FixHangarKeypad
 var transient bool bAnnaBushesDone;            // see FixAnnaInBatteryPark
+var transient int HelicopterChecks;            // see GiveHelicopterGoal
 var transient int AnnaStuckChecks;             // see FixAnnaInBatteryPark
 var transient bool bToolsFull, bHealFull;       // see CheckFullStacks
 
@@ -656,8 +657,9 @@ function GiveRoofGoal()
 
 // End of mission 3. With Anna Navarre dead, the game can forget to say that the helicopter is
 // waiting: the goal about Lebedev stays open if he lives, or closes without a new one if the player
-// kills him. Once out of the plane, play the game's own message, made for that: it closes that goal
-// and adds the helicopter's.
+// kills him. Play the game's own message, made for that: it closes that goal and adds the
+// helicopter's. At once out of the plane; still in it, after five seconds without any radio message or
+// conversation, as Alex has something to say there about Anna.
 function GiveHelicopterGoal()
 {
     local DeusExLevelInfo info;
@@ -666,9 +668,18 @@ function GiveHelicopterGoal()
         || !(flagBase.GetBool('MeetLebedev_Played') || flagBase.GetBool('JuanLebedev_Dead')))
         return;
     info = GetLevelInfo();
-    if ((info == None) || !((info.mapName ~= "03_NYC_Hangar") || (info.mapName ~= "03_NYC_Airfield")))
+    if ((info == None) || (FindGoal('GoToHelicopter') != None))
         return;
-    if (FindGoal('GoToHelicopter') != None)
+    if (info.mapName ~= "03_NYC_747")
+    {
+        HelicopterChecks++;     // twice a second
+        if ((dataLinkPlay != None) || (conPlay != None) || IsInState('Conversation'))
+            HelicopterChecks = 0;
+        if (HelicopterChecks < 10)
+            return;
+        HelicopterChecks = 0;
+    }
+    else if (!((info.mapName ~= "03_NYC_Hangar") || (info.mapName ~= "03_NYC_Airfield")))
         return;
     if (!IsInState('Conversation') && !IsInState('Interpolating') && !IsInState('Paralyzed'))
         StartDataLinkTransmission("dl_gochopper");

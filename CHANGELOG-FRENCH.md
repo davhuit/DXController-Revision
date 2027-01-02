@@ -20,6 +20,11 @@ clavier AZERTY français) ; les « plante », « ça marche », etc. ci-dessous 
 Commencée le 27 décembre, juste après la sortie de la v2.0, sur la branche `objective-markers`, fusionnée dans la
 principale le 28 décembre. Rien de tout cela n'est encore dans une release. Cette partie s'écrit au fur et à mesure, tests compris, avec ce qui n'a pas marché.
 
+### Gunther n'attend plus dehors
+
+*(spoiler de la mission 3)* Quand Anna Navarre est morte, le mod donne déjà l'objectif de l'hélicoptère (build 2.0.45, plus bas), mais seulement une fois sorti de l'avion. En revérifiant les trois fins à pied, Hiei- l'a tuée, a attendu, et a cru la correction cassée.
+Dans le build 2.0.66, le message de Gunther arrive dans l'avion même : cinq secondes après le dernier message radio ou la dernière discussion, pour qu'Alex puisse d'abord dire ce qu'il en pense. Hors de l'avion, il arrive toujours tout de suite. À tester.
+
 ### Quand les cheats cassent l'histoire
 
 *(spoiler de la mission 3)* Pendant le contrôle de la mission 3 avec les cheats, Anna Navarre venait vers Hiei- dans l'avion et ne disait rien. Pas un bug : elle ne parle qu'à un joueur qui a entendu un message radio à l'entrée de l'héliport,
