@@ -29,7 +29,9 @@ then filmed by Hiei- on the Revision 1 maps too.
 
 The path she must follow goes right through a bush that Revision added at the entrance; the original map has no hedge there. The map and its bushes are the same as before Revision 2.0, but Hiei- had
 played this part many times without ever seeing it: the trap was there, and something in the code of 2.0 probably sends her into it, though not every time. What exactly was not found. In build 2.0.64, the two bushes around that lamp post only stop the player, no longer the characters. If she still stays there six seconds, the mod puts her on the other side of the hedge.
-This is a correction apart, easy to remove, and it turns itself off if Revision moves these bushes. To be tested.
+This is a correction apart, easy to remove, and it turns itself off if Revision moves these bushes. First try by Hiei- on the Revision 1 maps: she gets there. More tries to come, as the bug did not show every time.
+
+![Anna in front of Castle Clinton, with build 2.0.64](docs/screenshots/v2.1/anna-castle-clinton.jpg)
 
 ### Naming a save with the gamepad
 
