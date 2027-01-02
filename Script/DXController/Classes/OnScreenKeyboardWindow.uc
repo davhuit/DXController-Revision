@@ -160,8 +160,8 @@ event bool VirtualKeyPressed(EInputKey key, bool bRepeat)
     return true;   // modal: consume every key while open
 }
 
-// D-pad acts on auto-repeat (hold a direction to travel the grid);
-// A / X / B / Esc fire once per press.
+// The D-pad and X act on auto-repeat (hold a direction to travel the grid, X to erase);
+// A / B / Esc fire once per press.
 function HandleKey(EInputKey key, bool bRepeat)
 {
     if (!bOpen)
@@ -172,10 +172,11 @@ function HandleKey(EInputKey key, bool bRepeat)
     if (key == IK_JoyPovLeft)  { MoveFocus(-1, 0); return; }
     if (key == IK_JoyPovRight) { MoveFocus( 1, 0); return; }
 
+    if (key == IK_Joy3)        { DoBackspace();    return; }      // X, held to erase a long name
+
     if (!bRepeat)
     {
         if (key == IK_Joy1)   { ActivateFocusedKey(); return; }   // A
-        if (key == IK_Joy3)   { DoBackspace();        return; }   // X
         if (key == IK_Joy4)   { if (bCaseToggle) bLowerCase = !bLowerCase; return; } // Y: case (notes)
         if (key == IK_Joy2)   { CloseKbd("B");        return; }   // B
         if (key == IK_Joy8)   { CloseKbd("Start");    return; }   // Start: done

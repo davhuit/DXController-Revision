@@ -261,6 +261,8 @@ The whole list, even the smallest things, on top of what DXController already do
 - Start presses OK: saves, and goes back one screen
 - LB / RB change pages in the options, even backwards in Custom Difficulty
 - Long lists: the right stick scrolls, LT / RT move by page, Y goes to the buttons at the bottom (All True, All False...), X sorts, R-stick click reverses the order
+- Save Game: Y edits the name of the save with the virtual keyboard
+- Virtual keyboard: X can be held to erase
 - Load Game and Save Game: the right stick moves from save to save, faster when pushed further, and LT / RT move by page
 - HDTP Options: with Global on None or All, the other lines show what really applies, greyed out
 - The legend moves to a free place when the menu takes the whole height of the screen
@@ -411,7 +413,7 @@ DXController's controls, plus the additions of this port (marked *port*).
 | Right stick | Scroll text |
 | Options screens with several pages | LB / RB previous / next page (*port*) |
 | New Game, on Realistic | X for Unrealistic and back (*port*, BioMod and Shifter only) |
-| Load Game, Save Game | Right stick another save, LT / RT page up / down, A load / save, X delete (*port*: stick and triggers) |
+| Load Game, Save Game | Right stick another save, LT / RT page up / down, A load / save, X delete, Y edit the name of the save (*port*: stick, triggers and Y) |
 | Stats screens, Challenges | LB / RB category or difficulty, X sort by the next column, right stick click reverse the order, right stick scroll, LT / RT page up / down, Y bottom buttons and back (*port*) |
 | Modifiers, Item Refusal, Lay-D Denton | A switch, X sort by value / name, right stick scroll, LT / RT page up / down, Y bottom buttons (Switch, All True, All False) and back (*port*) |
 | Medical bot | LB / RB other tab; D-pad left / right Health, Augmentations, Exit; when the slot is taken, D-pad, then A, to pick the augmentation to replace (*port*) |

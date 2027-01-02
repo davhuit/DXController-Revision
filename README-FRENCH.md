@@ -274,6 +274,8 @@ La liste complète, même les plus petits, en plus de ce que fait déjà DXContr
 - Start appuie sur OK : enregistre et revient à l'écran d'avant
 - LB / RB changent de page dans les options, même en arrière dans Custom Difficulty
 - Longues listes : le stick droit fait défiler, LT / RT avancent par page, Y va aux boutons du bas (All True, All False...), X trie, clic du stick droit inverse l'ordre
+- Save Game : Y modifie le nom de la sauvegarde avec le clavier virtuel
+- Clavier virtuel : X peut rester appuyé pour effacer
 - Load Game et Save Game : le stick droit passe d'une sauvegarde à l'autre, plus vite quand on le pousse plus loin, et LT / RT avancent par page
 - HDTP Options : avec Global sur None ou All, les autres lignes montrent ce qui s'applique vraiment, en gris
 - La légende va à une place libre quand le menu prend toute la hauteur de l'écran
@@ -431,7 +433,7 @@ Les commandes de DXController, plus les ajouts de ce portage (marqués *portage*
 | Stick droit | Faire défiler le texte |
 | Écrans d'options à plusieurs pages | LB / RB page précédente / suivante (*portage*) |
 | New Game, sur Realistic | X pour Unrealistic et retour (*portage*, BioMod et Shifter seulement) |
-| Load Game, Save Game | Stick droit changer de sauvegarde, LT / RT page vers le haut / le bas, A charger / sauvegarder, X supprimer (*portage* : stick et gâchettes) |
+| Load Game, Save Game | Stick droit changer de sauvegarde, LT / RT page vers le haut / le bas, A charger / sauvegarder, X supprimer, Y modifier le nom de la sauvegarde (*portage* : stick, gâchettes et Y) |
 | Écrans Stats, Challenges | LB / RB catégorie ou difficulté, X trier par la colonne suivante, clic du stick droit inverser l'ordre, stick droit défiler, LT / RT page vers le haut / le bas, Y boutons du bas et retour (*portage*) |
 | Modifiers, Item Refusal, Lay-D Denton | A changer, X trier par valeur / nom, stick droit défiler, LT / RT page vers le haut / le bas, Y boutons du bas (Switch, All True, All False) et retour (*portage*) |
 | Robot médical | LB / RB autre onglet ; croix gauche / droite Health, Augmentations, Exit ; si l'emplacement est pris, croix puis A pour choisir l'augmentation à remplacer (*portage*) |

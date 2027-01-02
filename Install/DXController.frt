@@ -352,6 +352,8 @@ translated[122]="Echanger"
 translated[123]="Réorganiser"
 translated[124]="Inventaire réorganisé"
 translated[125]="Rien à réorganiser"
+translated[126]="Modifier le nom"
+translated[127]="NOM DE LA SAUVEGARDE"
 
 [InvNavController]
 NoCompatibleWeaponLabel="Aucune arme compatible"

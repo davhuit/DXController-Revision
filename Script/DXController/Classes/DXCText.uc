@@ -160,4 +160,6 @@ defaultproperties
     english(123)="Reorganize"
     english(124)="Inventory reorganized"
     english(125)="Nothing to reorganize"
+    english(126)="Edit name"
+    english(127)="SAVE NAME"
 }

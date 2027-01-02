@@ -20,6 +20,12 @@ clavier AZERTY français) ; les « plante », « ça marche », etc. ci-dessous 
 Commencée le 27 décembre, juste après la sortie de la v2.0, sur la branche `objective-markers`, fusionnée dans la
 principale le 28 décembre. Rien de tout cela n'est encore dans une release. Cette partie s'écrit au fur et à mesure, tests compris, avec ce qui n'a pas marché.
 
+### Nommer une sauvegarde à la manette
+
+En cherchant le clavier virtuel pour tester la correction ci-dessous, Hiei- a ouvert l'écran de sauvegarde : il n'y en avait pas. Le nom d'une sauvegarde ne se tapait qu'au vrai clavier, un oubli qui datait de la première version du mod.
+
+Dans le build 2.0.63, **Y** ouvre le clavier virtuel sur le nom, avec majuscules et minuscules, et la légende le dit. A sauvegarde ensuite avec ce nom. Comme les noms du jeu sont longs, X peut maintenant rester appuyé pour effacer, ici et partout où ce clavier s'ouvre. À tester.
+
 ### Un plantage en chargeant une sauvegarde
 
 En passant d'une sauvegarde à l'autre, en appuyant beaucoup sur A, Hiei- a eu un « General protection fault ». La fenêtre d'erreur cite une fonction du mod. Quand un niveau se charge, les fenêtres du jeu sont détruites une par une,

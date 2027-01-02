@@ -20,6 +20,12 @@ etc. below are his reports.
 Started on December 27, right after the release of v2.0, on the `objective-markers` branch, merged into the main one on December
 28. Nothing here is in a release yet. This part is written along the way, tests included, with what went wrong.
 
+### Naming a save with the gamepad
+
+Looking for the virtual keyboard to test the correction below, Hiei- opened the save screen: there was none. The name of a save could only be typed on a real keyboard, a gap left since the first version of the mod.
+
+In build 2.0.63, **Y** opens the virtual keyboard on the name, with capitals and lowercase, and the legend says so. A then saves with that name. As the game's own names are long, X can now be held to erase, here and everywhere else this keyboard opens. To be tested.
+
 ### A crash while loading a save
 
 Going from one save to another, tapping A a lot, Hiei- got a "General protection fault". The error window names one of the mod's functions. When a level is loaded, the windows of the game are destroyed one by one,
