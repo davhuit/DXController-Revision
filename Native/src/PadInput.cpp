@@ -168,6 +168,7 @@ class UPadInput : public XInputExt
 		bPollPending = bSendingHold = bEngineSendsHold = 0;
 		LastPoll = BlockUntil = 0;
 		bHadFocus = 1;
+		bMouseKept = 0; MouseLogs = 0;
 		Pad = new CGamepad();
 		if (Pad->InitSdl())
 			Pad->Init(InViewport);
@@ -183,6 +184,7 @@ class UPadInput : public XInputExt
 
 	void Destroy()
 	{
+		FreeMouse();
 		if (GPad == this) { Unhook(); GPad = NULL; }
 		if (Pad)
 		{
@@ -269,6 +271,49 @@ class UPadInput : public XInputExt
 		return XInputExt::Process(Ar, iKey, State, Delta);
 	}
 
+	// Deux ecrans : Revision lit les mouvements de la souris sans ramener le pointeur de Windows au
+	// centre, et ne l'enferme dans l'ecran (ClipCursor) que de temps en temps. Windows leve cette
+	// limite a chaque Alt+Tab : le pointeur, invisible, part alors sur l'autre ecran et le clic
+	// suivant fait sortir du jeu. On la remet a chaque image si elle manque, en plein ecran
+	// seulement, sans toucher a une limite plus petite posee par le jeu.
+	void KeepMouse()
+	{
+		RECT W, C;
+		if (!GHookWnd || !Viewport->IsFullscreen() || !GetWindowRect(GHookWnd, &W) || !GetClipCursor(&C))
+			return;
+		if (W.right - W.left < 320 || W.bottom - W.top < 200)
+			return;		// fenetre reduite
+		// La notre, mais la resolution a change depuis : a refaire, meme si elle est plus petite.
+		const UBOOL bOld = bMouseKept && SameRect(C, Kept) && !SameRect(W, Kept);
+		if (!bOld && C.left >= W.left && C.top >= W.top && C.right <= W.right && C.bottom <= W.bottom)
+			return;
+		if (!ClipCursor(&W))
+			return;
+		Kept = W;
+		bMouseKept = 1;
+		if (MouseLogs < 20)
+		{
+			MouseLogs++;
+			GLog->Logf(TEXT("DXCRev: souris libre (%i,%i,%i,%i), gardee dans l'ecran du jeu (%i,%i,%i,%i)"),
+				C.left, C.top, C.right, C.bottom, W.left, W.top, W.right, W.bottom);
+		}
+	}
+	// Le jeu n'est plus devant : la souris redevient libre, si c'est nous qui la tenions.
+	void FreeMouse()
+	{
+		RECT C;
+		if (bMouseKept && GetClipCursor(&C) && SameRect(C, Kept))
+			ClipCursor(NULL);
+		bMouseKept = 0;
+	}
+	static UBOOL SameRect(const RECT& A, const RECT& B)
+	{
+		return A.left == B.left && A.top == B.top && A.right == B.right && A.bottom == B.bottom;
+	}
+	RECT  Kept;
+	UBOOL bMouseKept;
+	INT   MouseLogs;
+
 	// Appele depuis la boucle de messages, entre deux images (une fois par image).
 	void PollNow()
 	{
@@ -281,6 +326,12 @@ class UPadInput : public XInputExt
 		UEngine* E = GetEngine();
 		if (!Pad || !E || !Viewport || !Viewport->Actor)
 			return;
+
+		// Avant l'attente ci-dessous : au retour d'un Alt+Tab, le premier clic peut venir tout de suite.
+		if (GetForegroundWindow() == GHookWnd)
+			KeepMouse();
+		else
+			FreeMouse();
 
 		// Pas d'evenement manette pendant une sauvegarde / un chargement, ni juste apres.
 		// Revision sauvegarde automatiquement en debut de mission (et recharge le niveau
@@ -379,7 +430,10 @@ static long __stdcall PadWndProc(void* h, unsigned Msg, unsigned W, long L)
 		return 0;
 	}
 	if (Msg == WM_KILLFOCUS && GPad)
+	{
 		GPad->bHadFocus = 0;
+		GPad->FreeMouse();
+	}
 	if (Msg == WM_SETFOCUS)
 		QueryPerformanceCounter(&GFocusTime);
 	return CallWindowProcW(GOldProc, h, Msg, W, L);
