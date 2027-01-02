@@ -390,6 +390,10 @@ augmentations une par une, niveaux... En utiliser un bloque les succès pour la 
 **Activer les cheats** tout seul ne bloque rien, mais tant qu'il est activé, les nouvelles sauvegardes portent la mention
 « CHEATS ACTIVES », même sans aucun cheat utilisé : pensez à le désactiver ensuite.
 
+**Les cheats peuvent casser l'histoire.** Le jeu lance souvent ses conversations et ses événements quand le joueur passe à un endroit, ou quand un personnage le voit. **Fantôme** traverse ces endroits sans rien
+déclencher, et avec **Invisible**, un personnage qui attend de vous voir peut ne jamais venir. La suite peut alors être bloquée, bien plus tard et sans aucun message. *(spoiler de la mission 3)* Exemple : traversez l'héliport
+en Fantôme, et un message radio est raté ; dans l'avion, Anna Navarre reste alors muette. Désactivez ces deux-là dès que vous n'en avez plus besoin, et gardez une sauvegarde d'avant.
+
 Au menu principal, les cheats sont **bloqués sur Désactivé**, volontairement : ils agissent sur le personnage de la carte en
 cours, et un nouveau est créé au lancement d'une partie. Tout ce qui serait activé là serait donc perdu. Lancez ou chargez
 d'abord une partie, puis ouvrez la page. *Activer les cheats* est retenu d'une partie à l'autre ; les autres, comme le mode

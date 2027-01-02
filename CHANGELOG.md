@@ -20,6 +20,14 @@ etc. below are his reports.
 Started on December 27, right after the release of v2.0, on the `objective-markers` branch, merged into the main one on December
 28. Nothing here is in a release yet. This part is written along the way, tests included, with what went wrong.
 
+### When the cheats break the story
+
+*(spoiler for mission 3)* During the checks of mission 3 with the cheats, Anna Navarre came to Hiei- in the plane and said nothing. Not a bug: she only speaks to a player who heard a radio message at the entrance of the helicopter base,
+and the Ghost cheat goes through that place without setting it off. Jock, at the end of the mission, needs the same message. Claude first took it for a hole in the game and wrote a correction (build 2.0.65), removed before it was even compiled:
+without cheats, nobody can miss that message. Done again on foot, it is there. The README now warns about it.
+
+![The message that Ghost missed, at the entrance of the helicopter base](docs/screenshots/v2.1/helibase-message-french.jpg)
+
 ### Anna Navarre, stuck in a bush
 
 *(spoiler for mission 2)* In Battery Park, Anna runs to Castle Clinton, and sometimes never gets there: she stays in a hedge, against a lamp post. Seen by Hiei- and by another player on Steam after the update to Revision 2.0,

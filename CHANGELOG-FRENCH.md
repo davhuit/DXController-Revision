@@ -20,6 +20,14 @@ clavier AZERTY français) ; les « plante », « ça marche », etc. ci-dessous 
 Commencée le 27 décembre, juste après la sortie de la v2.0, sur la branche `objective-markers`, fusionnée dans la
 principale le 28 décembre. Rien de tout cela n'est encore dans une release. Cette partie s'écrit au fur et à mesure, tests compris, avec ce qui n'a pas marché.
 
+### Quand les cheats cassent l'histoire
+
+*(spoiler de la mission 3)* Pendant le contrôle de la mission 3 avec les cheats, Anna Navarre venait vers Hiei- dans l'avion et ne disait rien. Pas un bug : elle ne parle qu'à un joueur qui a entendu un message radio à l'entrée de l'héliport,
+et le cheat Fantôme traverse cet endroit sans le déclencher. Jock, à la fin de la mission, a besoin du même message. Claude l'a d'abord pris pour un trou du jeu et a écrit une correction (build 2.0.65), retirée avant même d'être compilée :
+sans cheats, personne ne peut rater ce message. Refait à pied, il est bien là. Le README prévient maintenant.
+
+![Le message raté par Fantôme, à l'entrée de l'héliport](docs/screenshots/v2.1/helibase-message-french.jpg)
+
 ### Anna Navarre, coincée dans un buisson
 
 *(spoiler de la mission 2)* À Battery Park, Anna court vers Castle Clinton, et parfois n'y arrive jamais : elle reste dans une haie, contre un lampadaire. Vu par Hiei- et par un autre joueur sur Steam après la mise à jour de Revision 2.0,

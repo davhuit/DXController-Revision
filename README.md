@@ -370,6 +370,10 @@ augmentations one by one, levels... Using one blocks the achievements for the cu
 **Enable cheats** alone blocks nothing, but while it is On your new saves are marked "CHEATS ENABLED", even if no cheat
 was used: turn it back Off when you are done.
 
+**Cheats can break the story.** The game often starts its conversations and events when the player walks through a place, or when a character sees him. **Ghost** goes through these places without setting
+anything off, and with **Invisible**, a character who waits to see you may never come. What follows can then be blocked, much later and with no message. *(spoiler for mission 3)* Example: cross the helicopter base with
+Ghost, and a radio message is missed; in the plane, Anna Navarre then stays silent. Turn these two off as soon as you no longer need them, and keep a save from before.
+
 On the title screen, the cheats are **blocked on Off**, on purpose: they act on the player of the current map, and a new one is
 made when a game starts, so anything turned on there would be lost. Start or load a game first, then open the page. *Enable
 cheats* is remembered from one game to the next; the others, God mode for example, are to be turned on in the game.
