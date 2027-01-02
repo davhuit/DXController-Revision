@@ -193,12 +193,13 @@ Revision, et même un qui était déjà dans le Deus Ex d'origine, en 2000. Ils 
 - *(spoiler de la mission 3)* Avec Anna Navarre morte, le jeu pouvait oublier de donner l'objectif de l'hélicoptère à la fin de la mission. Avec
   le mod, il est donné.
 
-**Pas corrigé : la souris avec plusieurs écrans.** À la souris, un clic peut faire passer le jeu en arrière-plan, comme un
-Alt+Tab, surtout après un vrai Alt+Tab. C'est un bug de Revision, pas du mod, et
+**Corrigé dans la version en cours, encore à tester davantage : la souris avec plusieurs écrans.** À la souris, un clic
+pouvait faire passer le jeu en arrière-plan, comme un Alt+Tab, surtout après un vrai Alt+Tab. C'est un bug de Revision, et
 [des joueurs le signalent depuis des années](https://steamcommunity.com/app/397550/discussions/0/135512291865052996/) (en
-anglais) : le pointeur de Windows glisse sur l'autre écran, et le clic y tombe. Ça n'arrive jamais à la manette. Ce sera
-peut-être corrigé dans la prochaine version : tout a été testé pour la 2.0, et un changement comme celui-là demande de
-rejouer un certain temps pour être sûr. Pas question de risquer de tout casser juste avant la sortie. En attendant, coupez l'autre écran pendant que vous jouez (Windows+P, « Écran du PC uniquement »).
+anglais) : le pointeur de Windows glisse sur l'autre écran, et le clic y tombe. Ça n'arrive jamais à la manette. Avec le
+mod, le pointeur reste sur l'écran du jeu, en plein écran, et redevient libre dès que le jeu n'est plus devant. Le
+correctif a encore peu servi à la souris : ce sera fait avant la prochaine sortie. Dans la 2.0 à télécharger, ce n'est pas
+corrigé : coupez l'autre écran pendant que vous jouez (Windows+P, « Écran du PC uniquement »).
 
 ## Tous les ajouts
 
@@ -319,7 +320,6 @@ Revision a 255 succès Steam, et ils marchent toujours avec le mod. Beaucoup son
 Des idées pour après la 2.0, rien n'est promis :
 
 - The Nameless Mod 2.0 ?
-- La souris gardée sur l'écran du jeu, avec plusieurs écrans ([voir plus haut](#bugs-de-revision-corrigés-par-le-mod)) ?
 
 ## Rapports de bugs
 
