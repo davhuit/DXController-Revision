@@ -302,7 +302,16 @@ Revision has 255 Steam achievements, and they still work with the mod. Many are 
 
 ## Coming next?
 
-Ideas for after the 2.0, nothing promised:
+In progress, for the v2.1 (details in the [changelog](CHANGELOG.md)):
+
+- **Objective markers**, as in Human Revolution, on screen and on the radar: the whole story is covered, missions 1 to 4
+  are tested in game, on the maps of Revision 1, Revision 2 and the original game. The next ones are being tested.
+- The mod in French.
+- Revision 2.0 (Echelon) supported.
+- The mouse kept on the screen of the game, with several monitors: done, still to be tested more
+  ([see above](#revision-bugs-fixed-by-the-mod)).
+
+An idea for later, nothing promised:
 
 - The Nameless Mod 2.0?
 

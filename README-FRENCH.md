@@ -317,7 +317,17 @@ Revision a 255 succès Steam, et ils marchent toujours avec le mod. Beaucoup son
 
 ## À venir ?
 
-Des idées pour après la 2.0, rien n'est promis :
+En cours, pour la v2.1 (détails dans l'[historique](CHANGELOG-FRENCH.md)) :
+
+- **Les marqueurs d'objectifs**, comme dans Human Revolution, à l'écran et sur le radar : toute l'histoire est couverte, les
+  missions 1 à 4 sont testées en jeu, sur les cartes de Revision 1, de Revision 2 et du jeu d'origine. Les suivantes sont
+  en cours de test.
+- Le mod en français.
+- La prise en charge de Revision 2.0 (Echelon).
+- La souris gardée sur l'écran du jeu, avec plusieurs écrans : fait, encore à tester davantage
+  ([voir plus haut](#bugs-de-revision-corrigés-par-le-mod)).
+
+Une idée pour plus tard, rien n'est promis :
 
 - The Nameless Mod 2.0 ?
 
