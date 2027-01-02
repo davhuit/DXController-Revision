@@ -336,11 +336,36 @@ function MoveLeanProjectile(DeusExProjectile proj)
     }
 }
 
+// The camera of the conversations keeps the characters it shows, and nothing tells it when one of them
+// disappears, blown up during the scene for example: the game crashed a moment later. Show the player
+// instead, as soon as a character is gone.
+function CheckConversationCamera()
+{
+    local ConCamera cam;
+
+    if (conPlay == None)
+        return;
+    cam = conPlay.cameraInfo;
+    if (cam == None)
+        return;
+    if ((cam.firstActor != None) && cam.firstActor.bDeleteMe)
+        cam.firstActor = Self;
+    if ((cam.secondActor != None) && cam.secondActor.bDeleteMe)
+        cam.secondActor = Self;
+    if ((cam.cameraActor != None) && cam.cameraActor.bDeleteMe)
+        cam.cameraActor = Self;
+    if ((cam.lastFirstActor != None) && cam.lastFirstActor.bDeleteMe)
+        cam.lastFirstActor = Self;
+    if ((cam.lastSecondActor != None) && cam.lastSecondActor.bDeleteMe)
+        cam.lastSecondActor = Self;
+}
+
 event PlayerCalcView(out Actor ViewActor, out vector CameraLocation, out rotator CameraRotation)
 {
     local vector eye, X, Y, Z, wanted, hitLoc, hitNormal;
     local rotator turned;
 
+    CheckConversationCamera();
     if (!bLeanBehind || !bBehindView || InConversation())
     {
         Super.PlayerCalcView(ViewActor, CameraLocation, CameraRotation);

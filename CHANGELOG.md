@@ -20,6 +20,13 @@ etc. below are his reports.
 Started on December 27, right after the release of v2.0, on the `objective-markers` branch, merged into the main one on December
 28. Nothing here is in a release yet. This part is written along the way, tests included, with what went wrong.
 
+### Blown up in the middle of a conversation
+
+*(spoiler for mission 3)* Hiei- blew himself up with Anna Navarre, just as a conversation was starting: "General protection fault". The camera of the conversations remembers the characters it shows, and nothing tells it
+when one of them disappears. It was still looking for Anna. A weakness of the game, which can happen in any conversation, without cheats.
+
+In build 2.0.68, the mod checks them before each picture, and shows the player instead as soon as one is gone. The crash was not reproduced, so this cause is the likely one. To be tested.
+
 ### Gunther no longer waits outside
 
 *(spoiler for mission 3)* With Anna Navarre dead, the mod already gives the goal of the helicopter (build 2.0.45, below), but only once out of the plane. Checking the three endings again on foot, Hiei- killed her, waited, and thought the correction was broken.

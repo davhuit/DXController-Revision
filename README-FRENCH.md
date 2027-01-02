@@ -184,6 +184,7 @@ Revision, et même un qui était déjà dans le Deus Ex d'origine, en 2000. Ils 
   le mod, le bon réglage est affiché et gardé.
 - Sur l'aérodrome des cartes de Revision, le digicode d'une porte du hangar avait un code au hasard, écrit nulle part, et ne se
   piratait pas. Avec le mod, il se pirate, comme celui de l'autre porte.
+- Le jeu pouvait planter si un personnage explosait en pleine discussion. Le mod l'évite.
 - *(spoiler de la mission 1)* Avec la réponse agressive au commandant de la statue, puis en le laissant en vie, le jeu ne donnait aucun objectif
   jusqu'à la discussion avec Paul. Avec le mod, celui du QG est donné, avec son marqueur.
 - *(spoiler de la mission 2)* À Battery Park, Anna Navarre pouvait rester coincée dans une haie en allant à Castle Clinton. Avec le mod, elle passe.

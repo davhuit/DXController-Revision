@@ -171,6 +171,7 @@ even one that was already in the original Deus Ex, back in 2000. They are fixed 
   mod, it shows and keeps the right setting.
 - On Revision's airfield, the keypad of one door of the hangar had a random code, written nowhere, and could not be
   hacked. With the mod, it can be hacked, like the one of the other door.
+- The game could crash if a character was blown up in the middle of a conversation. The mod avoids it.
 - *(spoiler for mission 1)* With the aggressive answer to the commander of the statue, then leaving him alive, the game gave no goal until the
   talk with Paul. With the mod, the one of the headquarters is given, with its marker.
 - *(spoiler for mission 2)* In Battery Park, Anna Navarre could stay stuck in a hedge on her way to Castle Clinton. With the mod, she goes through.

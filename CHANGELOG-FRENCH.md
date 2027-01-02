@@ -20,6 +20,13 @@ clavier AZERTY français) ; les « plante », « ça marche », etc. ci-dessous 
 Commencée le 27 décembre, juste après la sortie de la v2.0, sur la branche `objective-markers`, fusionnée dans la
 principale le 28 décembre. Rien de tout cela n'est encore dans une release. Cette partie s'écrit au fur et à mesure, tests compris, avec ce qui n'a pas marché.
 
+### Explosé en pleine discussion
+
+*(spoiler de la mission 3)* Hiei- s'est fait sauter avec Anna Navarre, juste au moment où une discussion commençait : « General protection fault ». La caméra des dialogues se souvient des personnages qu'elle montre, et rien ne la prévient
+quand l'un d'eux disparaît. Elle cherchait encore Anna. Un point faible du jeu, qui peut arriver dans n'importe quelle discussion, sans cheats.
+
+Dans le build 2.0.68, le mod les vérifie avant chaque image, et montre le joueur à la place dès que l'un d'eux a disparu. Le plantage n'a pas été reproduit : cette cause est donc la plus probable. À tester.
+
 ### Gunther n'attend plus dehors
 
 *(spoiler de la mission 3)* Quand Anna Navarre est morte, le mod donne déjà l'objectif de l'hélicoptère (build 2.0.45, plus bas), mais seulement une fois sorti de l'avion. En revérifiant les trois fins à pied, Hiei- l'a tuée, a attendu, et a cru la correction cassée.
